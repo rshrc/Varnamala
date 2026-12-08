@@ -83,3 +83,11 @@ screenshots/feature/
 # Demo media is served from Cloudflare Pages (tool/media_cdn.rb); only the list is in git
 /media/*
 !/media/index.yaml
+
+# Recorded lesson audio lives on Cloudflare Pages (tool/course_audio_cdn.rb);
+# course_audio/<language>/recordings.yaml says what exists.
+/course_audio/*/audio/
+
+# ElevenLabs key, local only
+/sound_key.sh
+/cloudflare.sh

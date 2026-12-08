@@ -10,7 +10,7 @@
 #
 # Steps:
 #   1. Compile Katha stories (stories/ -> assets/katha/), which the build bundles.
-#   2. Push Katha recordings to Cloudflare Pages. Wrangler uploads only what
+#   2. Push Katha and lesson recordings to Cloudflare Pages. Wrangler uploads only what
 #      changed, so with nothing new recorded this takes seconds. Needs
 #      CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, from the environment
 #      or ~/.katha/cloudflare.env; without them the step is skipped.
@@ -58,8 +58,9 @@ if options[:audio]
   if credentials
     step('Push Katha audio to Cloudflare', credentials, 'ruby', 'tool/katha_cdn.rb', 'push',
          '--message', "deploy #{Time.now.strftime('%Y-%m-%d %H:%M')}", dry: dry)
+    step('Push lesson audio to Cloudflare', credentials, 'ruby', 'tool/course_audio_cdn.rb', 'push', dry: dry)
   else
-    puts "\n==> Push Katha audio: skipped (no CLOUDFLARE_API_TOKEN, and no #{CLOUDFLARE_ENV})"
+    puts "\n==> Push Katha and lesson audio: skipped (no CLOUDFLARE_API_TOKEN, and no #{CLOUDFLARE_ENV})"
   end
 end
 

@@ -26,6 +26,7 @@ import 'package:words625/courses/concept_catalogue.dart';
 import 'package:words625/courses/courses.dart';
 import 'package:words625/di/injection.dart';
 import 'package:words625/domain/course/course.dart';
+import 'package:words625/service/speech_service.dart';
 import 'package:words625/views/courses/components/community_sheet.dart';
 import 'package:words625/views/lesson/components/lesson_app_bar.dart';
 import 'package:words625/views/lesson/components/interactive_completion_view.dart';
@@ -120,6 +121,11 @@ class LessonPageState extends State<LessonPage> {
       orElse: () => TargetLanguage.kannada,
     );
     _language = language;
+    // So the first sentence's recording is found the moment it is tapped.
+    // Widget tests build lessons without the speech service.
+    if (getIt.isRegistered<SpeechService>()) {
+      getIt<SpeechService>().prepare(language);
+    }
     final level = levels[_unitIndex];
     final exerciseContext = CourseExerciseContext(
       language: language,
@@ -273,8 +279,9 @@ class LessonPageState extends State<LessonPage> {
                     const SizedBox(height: 16),
                     Text(
                       'No lessons available',
-                      style: Theme.of(context).textTheme.titleMedium
-                          ?.copyWith(color: context.appTextSecondary),
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        color: context.appTextSecondary,
+                      ),
                     ),
                   ],
                 ),
