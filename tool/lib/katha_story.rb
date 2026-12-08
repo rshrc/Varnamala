@@ -4,6 +4,7 @@ require 'fileutils'
 require 'json'
 require 'yaml'
 require_relative 'katha_recordings'
+require_relative 'katha_takes'
 
 # Katha stories as people write them, and as the app reads them.
 #
@@ -360,9 +361,21 @@ module KathaStory
     raise Error.new(file, stray.first, 'is not a beat in script.yaml') unless stray.empty?
 
     recordings = series.recordings[lang]
+    takes = takes_for(series.name, lang)
     lines = beats.to_h do |beat|
       id = beat['id']
       spec = yaml[id] or raise Error.new(file, id, 'missing: every beat in script.yaml needs a line here')
+      taken = takes&.line(episode, id)
+      if taken
+        # Played from inside its scene's take: the line's stretch of it, and
+        # word timings measured from the line's start.
+        line = compile_line(spec, file, id, taken, warnings, "#{episode}/#{lang} #{id} (take)")
+        if line['audio']
+          line['audio'] = "audio/#{lang}/#{Takes.file(taken.take)}"
+          line['clip'] = taken.clip
+          next [id, line]
+        end
+      end
       line = compile_line(spec, file, id, recordings.line(episode, id), warnings, "#{episode}/#{lang} #{id}")
       if line['audio']
         line['audio'] = "audio/#{lang}/#{Recordings.line_file(episode, id)}"
@@ -384,6 +397,15 @@ module KathaStory
       'props_swap' => {},
       'beats' => lines
     }
+  end
+
+  # Scenes recorded in one take (tool/render_katha_takes.rb). A line in a take
+  # plays from it; one without falls back to its own recording, then to the
+  # device voice. KATHA_TAKES=0 builds without them.
+  def takes_for(series, lang)
+    return nil if ENV['KATHA_TAKES'] == '0'
+
+    (@takes ||= {})[[series, lang]] ||= Takes.load(series, lang)
   end
 
   def compile_line(spec, file, where, recording, warnings, label)

@@ -49,7 +49,7 @@ class _KathaReaderLoader extends StatefulWidget {
 
 class _KathaReaderLoaderState extends State<_KathaReaderLoader> {
   late final Future<KathaEpisode> _story = KathaRepository().load(
-    series: KathaCatalogue.series,
+    series: KathaCatalogue.forTelling(widget.lang).id,
     episode: widget.episode,
     lang: widget.lang,
   );

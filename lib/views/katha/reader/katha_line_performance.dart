@@ -32,7 +32,11 @@ class KathaLinePerformance {
     this.recording,
     this.language,
     this.casting,
+    this.rate = 1,
   });
+
+  /// How fast the recording plays: below 1 is slower, at the same pitch.
+  final double rate;
 
   final KathaBeat beat;
   final KathaLine line;
@@ -83,7 +87,7 @@ class KathaLinePerformance {
   }
 
   Future<void> _playRecording(String recording) async {
-    final take = await voice.start(recording);
+    final take = await voice.start(recording, clip: line.clip, rate: rate);
     if (_cancelled) return;
 
     final moments = _Timeline();
@@ -101,8 +105,9 @@ class KathaLinePerformance {
       for (final sentence in line.sentences()) {
         final from = line.tokens[sentence.first].time!.start;
         final to = line.tokens[sentence.last].time!.end;
+        _spoken.add((from, to));
         moments
-          ..at(from, () => game.talk(beat.speaker, (to - from) / 1000))
+          ..at(from, () => game.talk(beat.speaker, (to - from) / 1000 / rate))
           ..at(to, game.hush);
       }
     }
@@ -113,15 +118,55 @@ class KathaLinePerformance {
     });
     _timers.add(poll);
     moments.playUntil(take.positionMs);
+    _take = take;
 
     // The line is over when the recording says so. The ceiling only covers a
-    // browser that never reports the end.
-    final ceiling = Duration(milliseconds: line.tokens.last.time!.end + 4000);
-    await take.done.timeout(ceiling, onTimeout: () {});
+    // browser that never reports the end, and waits again while the line is
+    // held for a tapped word.
+    final ceiling = Duration(
+      milliseconds: (line.tokens.last.time!.end / rate).round() + 4000,
+    );
+    while (true) {
+      final over = await take.done
+          .then((_) => true)
+          .timeout(ceiling, onTimeout: () => false);
+      if (over || !voice.held) break;
+    }
+    _take = null;
     poll.cancel();
     if (_cancelled) return;
     moments.playRest(); // anything timed past the recording's last sample
     _finish();
+  }
+
+  /// The recording playing, while it plays.
+  KathaTake? _take;
+
+  /// When each sentence is spoken, in ms into the line: the lips move
+  /// through these.
+  final List<(int, int)> _spoken = [];
+
+  /// Pauses the line mid-word, to say a tapped word on its own. The
+  /// highlight stands still with the recording. False if there is nothing
+  /// playing to pause: the line has ended, or reads with the device voice.
+  bool hold() {
+    if (_take == null || _cancelled) return false;
+    voice.hold();
+    game.hush();
+    return true;
+  }
+
+  /// Carries on from where [hold] paused, lips and all.
+  void resume() {
+    final take = _take;
+    if (take == null || _cancelled || !voice.held) return;
+    final at = take.positionMs;
+    for (final (from, to) in _spoken) {
+      if (from <= at && at < to) {
+        game.talk(beat.speaker, (to - at) / 1000 / rate);
+      }
+    }
+    voice.resume();
   }
 
   Future<void> _speak() async {

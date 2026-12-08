@@ -27,6 +27,7 @@
 #
 # What the live site holds, per language, at https://<project>.pages.dev/:
 #   <episode>-<beat>.mp3     a line          (the telling's "audio/<lang>/..." minus the prefix)
+#   takes/<episode>-<p>.mp3  a whole scene in one take (tool/render_katha_takes.rb)
 #   words/<hash>.mp3         a single word
 #   words/index.json         word -> file, which the app reads
 
@@ -40,8 +41,9 @@ require_relative 'lib/cloudflare_pages'
 require_relative 'lib/katha_story'
 
 ROOT = File.expand_path('..', __dir__)
-SERIES = 'dev-in-the-city'
-SERIES_DIR = File.join(ROOT, 'assets', 'katha', SERIES)
+# Each language's stories belong to one series (its own city and newcomer):
+# kn and hi are Dev in the City, ta is Riya in Chennai.
+SERIES_ROOT = File.join(ROOT, 'assets', 'katha')
 
 # Browsers keep a recording for a day and may use it for a week while they
 # check for a newer one in the background: a re-recorded line reaches
@@ -62,15 +64,23 @@ module KathaCdn
 
   def project_name(lang) = "katha-audio-#{lang}"
 
-  def languages = KathaStory::Voices.load(SERIES).languages
+  def languages = KathaStory.series_list.flat_map { |series| KathaStory::Voices.load(series).languages }
+
+  # The series [lang] is told in.
+  def series_of(lang)
+    KathaStory.series_list.find { |series| KathaStory::Voices.load(series).languages.include?(lang) } or
+      raise ArgumentError, "no series is told in #{lang}"
+  end
 
   # Where this checkout keeps a language's MP3s (not in git).
-  def source_dir(lang) = File.join(SERIES_DIR, 'audio', lang)
+  def source_dir(lang) = File.join(SERIES_ROOT, series_of(lang), 'audio', lang)
 
-  def recordings(lang) = KathaStory::Recordings.load(SERIES, lang)
+  def recordings(lang) = KathaStory::Recordings.load(series_of(lang), lang)
 
-  # Every recording the site should serve, from stories/<series>/recordings/.
-  def expected(lang) = recordings(lang).files.sort
+  # Every recording the site should serve: lines and words from
+  # stories/<series>/recordings/, and scenes recorded in one take from
+  # stories/<series>/takes/ (takes/<episode>-<panel>.mp3).
+  def expected(lang) = (recordings(lang).files + KathaStory::Takes.load(series_of(lang), lang).files).sort
 
   def missing(lang) = expected(lang).reject { |path| File.exist?(File.join(source_dir(lang), path)) }
 

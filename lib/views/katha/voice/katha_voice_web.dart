@@ -30,9 +30,33 @@ class KathaVoice {
   Completer<void>? _started;
   Completer<void>? _ended;
 
+  /// The recording the element is loaded with: the url [start] was given,
+  /// and what was actually set (its blob: copy, or the url itself).
+  String? _url;
+  String? _source;
+  Timer? _clipEnd;
+
   /// Plays [url] and returns once sound has actually started. Throws if it
   /// cannot play, or if another [start] or a [stop] replaced it first.
-  Future<KathaTake> start(String url) async {
+  ///
+  /// [rate] below 1 slows it down; browsers keep the pitch.
+  ///
+  /// With [clip] (`[from, to]` in ms) only that stretch plays: a line inside
+  /// a scene recorded in one take. The take's position is reported from
+  /// `from`, and the take is "done" at `to`. A clip that begins where the
+  /// previous one stopped carries straight on, so lines of one scene play
+  /// as the continuous recording they are.
+  Future<KathaTake> start(
+    String url, {
+    double rate = 1,
+    List<int>? clip,
+  }) async {
+    final from = clip?.first ?? 0;
+    final to = clip?.last;
+    final carryOn =
+        clip != null &&
+        _url == url &&
+        (_audio.currentTime * 1000 - from).abs() < 150;
     stop();
     final generation = _generation;
     final source = await _fetched(url) ?? url;
@@ -44,6 +68,7 @@ class KathaVoice {
     started.future.catchError((_) {});
     late final JSFunction onPlaying, onEnded, onError;
     void detach() {
+      _clipEnd?.cancel();
       _audio.removeEventListener('playing', onPlaying);
       _audio.removeEventListener('ended', onEnded);
       _audio.removeEventListener('error', onError);
@@ -66,9 +91,20 @@ class KathaVoice {
     _audio
       ..addEventListener('playing', onPlaying)
       ..addEventListener('ended', onEnded)
-      ..addEventListener('error', onError)
-      ..src = source;
+      ..addEventListener('error', onError);
     try {
+      if (!carryOn) {
+        if (_source != source || clip == null) {
+          _url = url;
+          _source = source;
+          _audio.src = source;
+        }
+        if (clip != null) await _seek(from, generation);
+      }
+      // A new source resets the rate to the default, so both are set after it.
+      _audio
+        ..defaultPlaybackRate = rate
+        ..playbackRate = rate;
       await _audio.play().toDart;
       await started.future.timeout(const Duration(seconds: 8));
     } catch (_) {
@@ -78,10 +114,72 @@ class KathaVoice {
       rethrow;
     }
     if (generation != _generation) throw const KathaSuperseded();
+    if (to != null) {
+      // Checked every few ms rather than on 'timeupdate', which browsers fire
+      // only four times a second. The line ends in the silence before the
+      // next, so stopping a frame late cuts nothing off.
+      _clipEnd = Timer.periodic(const Duration(milliseconds: 8), (_) {
+        if (_audio.currentTime * 1000 < to) return;
+        _audio.pause();
+        detach();
+        if (!ended.isCompleted) ended.complete();
+      });
+    }
     return KathaTake(
-      position: () => (_audio.currentTime * 1000).round(),
+      position: () => (_audio.currentTime * 1000).round() - from,
       done: ended.future,
     );
+  }
+
+  /// Moves to [ms] once the element knows the recording's length, which a
+  /// seek needs.
+  Future<void> _seek(int ms, int generation) async {
+    if (_audio.readyState < 1) {
+      final loaded = Completer<void>();
+      final onLoaded = ((JSAny? _) {
+        if (!loaded.isCompleted) loaded.complete();
+      }).toJS;
+      _audio.addEventListener('loadedmetadata', onLoaded);
+      try {
+        await loaded.future.timeout(const Duration(seconds: 8));
+      } finally {
+        _audio.removeEventListener('loadedmetadata', onLoaded);
+      }
+      if (generation != _generation) throw const KathaSuperseded();
+    }
+    _audio.currentTime = ms / 1000;
+  }
+
+  bool _held = false;
+  int _heldGeneration = -1;
+
+  /// Whether the recording is paused by [hold], waiting to [resume].
+  bool get held => _held;
+
+  /// Pauses the recording where it is, without ending it: its take stays
+  /// unfinished and its position stands still until [resume].
+  void hold() {
+    if (_held || _audio.paused) return;
+    _held = true;
+    _heldGeneration = _generation;
+    _audio.pause();
+  }
+
+  /// Carries on from where [hold] paused, unless a [start] or [stop] has
+  /// replaced that recording since.
+  void resume() {
+    if (!_held) return;
+    _held = false;
+    if (_heldGeneration != _generation) return;
+    _audio.play().toDart.then((_) {}, onError: (_) {});
+  }
+
+  /// Changes the speed of what is playing now, without restarting it.
+  /// Positions stay in the recording's own time, so highlights keep up.
+  set rate(double value) {
+    _audio
+      ..defaultPlaybackRate = value
+      ..playbackRate = value;
   }
 
   /// Starts downloading [urls] now, so they play the moment they are asked
@@ -98,6 +196,7 @@ class KathaVoice {
     if (_unlocked) return;
     _unlocked = true;
     final generation = _generation;
+    _url = _source = null;
     _audio.src = _silence;
     _audio.play().toDart.then((_) {
       // Only pause the silence: a line may already have taken over.
@@ -109,6 +208,8 @@ class KathaVoice {
   /// released.
   void stop() {
     _generation++;
+    _held = false;
+    _clipEnd?.cancel();
     _audio.pause();
     final started = _started;
     if (started != null && !started.isCompleted) {
@@ -168,8 +269,12 @@ class KathaVoice {
 extension type _Audio._(JSObject _) implements JSObject {
   external factory _Audio();
   external set src(String value);
+  external int get readyState;
+  external bool get paused;
   external double get currentTime;
   external set currentTime(double value);
+  external set playbackRate(double value);
+  external set defaultPlaybackRate(double value);
   external JSPromise<JSAny?> play();
   external void pause();
   external void addEventListener(String type, JSFunction listener);

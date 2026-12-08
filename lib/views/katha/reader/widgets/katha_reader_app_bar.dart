@@ -13,6 +13,10 @@ class KathaReaderAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
 
+  /// `1×`, `0.85×`, `0.7×`.
+  static String _speedLabel(double speed) =>
+      '${speed == speed.roundToDouble() ? speed.round() : speed}×';
+
   @override
   Widget build(BuildContext context) {
     final telling = controller.story.telling;
@@ -35,6 +39,21 @@ class KathaReaderAppBar extends StatelessWidget implements PreferredSizeWidget {
         ],
       ),
       actions: [
+        Tooltip(
+          message: 'Speed: tap to change',
+          child: TextButton(
+            onPressed: controller.cycleSpeed,
+            style: TextButton.styleFrom(
+              minimumSize: const Size(48, 40),
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              shape: const StadiumBorder(),
+              backgroundColor: controller.speed < 1
+                  ? Theme.of(context).colorScheme.secondaryContainer
+                  : null,
+            ),
+            child: Text(_speedLabel(controller.speed)),
+          ),
+        ),
         IconButton(
           tooltip: controller.translations
               ? 'Hide the English'

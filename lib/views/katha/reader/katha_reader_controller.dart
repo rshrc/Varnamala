@@ -58,6 +58,10 @@ class KathaReaderController extends ChangeNotifier {
   final KathaVoice _wordVoice;
   late final Future<bool> _hasDeviceVoice;
 
+  /// The speeds a learner can pick, in the order the button steps through
+  /// them. Slower than 0.7 and the voices start to smear.
+  static const speeds = [1.0, 0.85, 0.7];
+
   /// How many lines ahead to download while one plays.
   static const _lookahead = 3;
 
@@ -70,6 +74,7 @@ class KathaReaderController extends ChangeNotifier {
   bool _finished = false;
   bool _lineDone = false;
   bool _autoplay = true;
+  double _speed = speeds.first;
   bool _pictureOnly = false;
   bool _translations = true;
   KathaSpelling _spelling = KathaSpelling.casual;
@@ -98,6 +103,10 @@ class KathaReaderController extends ChangeNotifier {
   bool get atLastLine => _index == beats.length - 1;
   bool get autoplay => _autoplay;
 
+  /// How fast the recordings play: 1 is as recorded, below 1 slower at the
+  /// same pitch.
+  double get speed => _speed;
+
   /// The words are hidden: listen and watch.
   bool get pictureOnly => _pictureOnly;
 
@@ -109,7 +118,7 @@ class KathaReaderController extends ChangeNotifier {
 
   /// The episode after this one, if there is one yet.
   String? get nextEpisode {
-    final episodes = KathaCatalogue.episodes;
+    final episodes = KathaCatalogue.byId(story.scene.series).episodes;
     final at = episodes.indexOf(story.scene.id);
     return at < 0 || at == episodes.length - 1 ? null : episodes[at + 1];
   }
@@ -164,6 +173,10 @@ class KathaReaderController extends ChangeNotifier {
     }
     _perform(beat);
     _prefetchFrom(index + 1);
+    // The words on screen, so a tapped one is said the moment it is tapped.
+    _wordVoice.prefetch([
+      for (final token in lineFor(beat).tokens) ?story.wordAudioFor(token),
+    ]);
   }
 
   Future<void> _perform(KathaBeat beat) async {
@@ -178,6 +191,7 @@ class KathaReaderController extends ChangeNotifier {
       recording: story.audioFor(line),
       language: story.language,
       casting: _castingFor(beat.speaker),
+      rate: _speed,
       onChunk: (chunk) {
         _chunk = chunk;
         notifyListeners();
@@ -195,12 +209,27 @@ class KathaReaderController extends ChangeNotifier {
   void _playOnAfterBreath(KathaBeat beat) {
     if (!_autoplay || atLastLine) return;
     final following = beats[_index + 1];
-    final breath = following.panel == beat.panel
+    final breath = _sameTake(beat, following)
+        ? Duration
+              .zero // the take's own pause between them is the breath
+        : following.panel == beat.panel
         ? kathaLineBreath
         : kathaPanelBreath;
-    _breath = Timer(breath, () {
+    // A slower story breathes slower too, as the take's own pauses do.
+    _breath = Timer(breath * (1 / _speed), () {
       if (_autoplay && !_disposed) next();
     });
+  }
+
+  /// Whether [a] and [b] are lines of one scene recorded in one take, so
+  /// [b] carries on from where [a] stopped.
+  bool _sameTake(KathaBeat a, KathaBeat b) {
+    final lineA = lineFor(a);
+    final lineB = lineFor(b);
+    return lineA.clip != null &&
+        lineB.clip != null &&
+        lineA.audio == lineB.audio &&
+        lineA.clip!.last == lineB.clip!.first;
   }
 
   /// Stops the line playing, its timers, and every voice.
@@ -208,6 +237,8 @@ class KathaReaderController extends ChangeNotifier {
     _performance?.cancel();
     _performance = null;
     _breath?.cancel();
+    _nextAfterWord = false;
+    _wordTicket++; // a word being said no longer resumes anything
     _speech.stop();
     _voice.stop();
     _game.hush();
@@ -227,11 +258,13 @@ class KathaReaderController extends ChangeNotifier {
   );
 
   /// Starts downloading the recordings of the lines from [index] on, so the
-  /// next one plays the moment it is reached.
-  void _prefetchFrom(int index) => _voice.prefetch([
-    for (final beat in beats.skip(index).take(_lookahead))
-      ?story.audioFor(lineFor(beat)),
-  ]);
+  /// next one plays the moment it is reached. Lines of a scene recorded in
+  /// one take share its file, so this counts files, not lines.
+  void _prefetchFrom(int index) => _voice.prefetch(
+    {
+      for (final beat in beats.skip(index)) ?story.audioFor(lineFor(beat)),
+    }.take(_lookahead),
+  );
 
   /// The device voice for [speaker], from the scene's cast. Each character
   /// gets their own variant, so on a device with several voices for the
@@ -249,6 +282,14 @@ class KathaReaderController extends ChangeNotifier {
   }
 
   // ---------------------------------------------------------------- settings
+
+  /// Steps to the next speed in [speeds]. A line already playing changes
+  /// speed where it is; it does not start again.
+  void cycleSpeed() {
+    _speed = speeds[(speeds.indexOf(_speed) + 1) % speeds.length];
+    _voice.rate = _speed;
+    notifyListeners();
+  }
 
   void toggleAutoplay() {
     _autoplay = !_autoplay;
@@ -283,14 +324,47 @@ class KathaReaderController extends ChangeNotifier {
     sayWord(token);
   }
 
-  /// Says [token] on its own: its recording if it has one, else the device
-  /// voice.
+  /// Says [token] on its own, pausing the story around it: the line stops
+  /// where it is, the word is said, and after a beat the line carries on
+  /// from the same spot. Several words tapped in a row keep it paused until
+  /// the last is said.
   Future<void> sayWord(KathaToken token) async {
+    final ticket = ++_wordTicket;
+    final held = _performance?.hold() ?? false;
+    if (_breath?.isActive ?? false) {
+      _breath!.cancel(); // the next line waits for the word too
+      _nextAfterWord = true;
+    }
+    await _sayWordAlone(token);
+    if (ticket != _wordTicket || _disposed) return; // another word since
+    await Future<void>.delayed(_afterWord * (1 / _speed));
+    if (ticket != _wordTicket || _disposed) return;
+    if (held) _performance?.resume();
+    if (_nextAfterWord) {
+      _nextAfterWord = false;
+      if (_autoplay && _lineDone && !_finished) next();
+    }
+  }
+
+  /// The beat between a tapped word and the story carrying on, so the two
+  /// do not run into each other.
+  static const _afterWord = Duration(milliseconds: 300);
+
+  /// Bumped by every word said; a word that finds it changed was followed
+  /// by another, which resumes the story instead.
+  int _wordTicket = 0;
+
+  /// A tapped word cut the pause between lines short; the next line
+  /// follows the word.
+  bool _nextAfterWord = false;
+
+  /// [token]'s recording if it has one, else the device voice.
+  Future<void> _sayWordAlone(KathaToken token) async {
     final recording = story.wordAudioFor(token);
     if (recording != null) {
       try {
         _wordVoice.unlock();
-        await (await _wordVoice.start(recording)).done;
+        await (await _wordVoice.start(recording, rate: _speed)).done;
         return;
       } on KathaSuperseded {
         return; // another word was tapped

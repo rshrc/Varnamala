@@ -21,6 +21,11 @@ abstract class KathaLine with _$KathaLine {
     /// (`audio/kn/s1e01-b08.mp3`). Null means the device voice reads it.
     String? audio,
 
+    /// Where the line is in [audio], `[from, to]` in ms, when [audio] is a
+    /// whole scene recorded in one take. Token times are then measured from
+    /// `from`. Null when [audio] is the line on its own.
+    List<int>? clip,
+
     /// The line in natural English (`Priya rolls her eyes.`), shown faintly
     /// beneath it. The token glosses give the words; this gives the sense.
     @JsonKey(name: 'tr') String? translation,

@@ -36,10 +36,11 @@ require 'json'
 require 'net/http'
 require 'optparse'
 require 'uri'
+require_relative 'lib/audio_tail'
+require_relative 'lib/eleven_labs'
 require_relative 'lib/katha_story'
 
 ROOT = File.expand_path('..', __dir__)
-API = 'https://api.elevenlabs.io'
 SENTENCE_END = /(?<=[.!?।॥۔؟])\s+/
 PUNCTUATION = /[.,!?;:।॥۔،؟…"“”‘’]/
 
@@ -73,30 +74,7 @@ OptionParser.new do |o|
   end
 end.parse!
 
-def key!
-  ENV.fetch('ELEVENLABS_API_KEY') { abort 'Set ELEVENLABS_API_KEY first.' }
-end
-
-def request(method, path, body: nil, query: {})
-  uri = URI("#{API}#{path}")
-  uri.query = URI.encode_www_form(query) unless query.empty?
-  req = (method == :post ? Net::HTTP::Post : Net::HTTP::Get).new(uri)
-  req['xi-api-key'] = key!
-  req['Content-Type'] = 'application/json'
-  req.body = JSON.generate(body) if body
-  attempts = 0
-  loop do
-    res = Net::HTTP.start(uri.host, uri.port, use_ssl: true, read_timeout: 120) { |h| h.request(req) }
-    return res if res.is_a?(Net::HTTPSuccess)
-    attempts += 1
-    if (res.code == '429' || res.code.start_with?('5')) && attempts < 5
-      sleep(2**attempts)
-      next
-    end
-    detail = (JSON.parse(res.body)['detail'] rescue res.body)
-    raise "#{res.code} #{path}: #{detail.is_a?(Hash) ? detail['message'] || detail : detail}"
-  end
-end
+def request(...) = ElevenLabs.request(...)
 
 # ------------------------------------------------------------------ casting
 
@@ -280,6 +258,8 @@ workers = Array.new(opts[:concurrency]) do
         dir = audio_dir(series_dir, job[:lang], job[:kind])
         FileUtils.mkdir_p(dir)
         File.binwrite(File.join(dir, job[:file]), Base64.decode64(body['audio_base64']))
+        # A tapped word pauses the story until it ends: no dead air after it.
+        AudioTail.trim!(File.join(dir, job[:file])) if job[:kind] == :word
         job[:t] = timings(body['alignment'], job[:tokens]) if job[:kind] == :line
         lock.synchronize do
           spent += (res['character-cost'] || job[:text].length).to_i
