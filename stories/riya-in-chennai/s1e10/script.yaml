@@ -1,0 +1,41 @@
+# s1e10: Pongal. Who is where, and what happens, beat by beat.
+# Format: stories/README.md
+
+p1:
+  set: aunty_house_dawn
+  cast:
+    riya:    kolam @ 0.3
+    lakshmi: standing @ 0.74
+  props:
+    kolam: kolam_crooked
+  beats:
+    b01: { who: narrator, tags: [softly] }
+    b02: { who: narrator, start: [kolam.draw] }
+    b03: { who: riya, mood: wary, icons: [pinch], tags: [concentrating] }
+    b04: { who: narrator }
+    b05: { who: riya, mood: sheepish, icons: [question], tags: [nervously], start: [riya.sheepish] }
+    b06: { who: narrator, tags: [slowly], start: [lakshmi.look] }
+    b07: { who: narrator, tags: [softly], start: [kolam.fix] }
+    b08: { who: lakshmi, mood: happy, icons: [ok, heart], tags: [warmly], start: [lakshmi.smile] }
+    b09: { who: riya, mood: happy, icons: [question, heart], tags: [overjoyed], start: [riya.cheer] }
+    b10: { who: lakshmi, mood: happy, icons: [house, heart], tags: [tenderly], start: [lakshmi.nod] }
+
+p2:
+  set: aunty_house_pongal
+  cast:
+    riya:    standing @ 0.2
+    lakshmi: standing @ 0.4
+    kavin:   standing @ 0.58
+    karthik: standing @ 0.86
+  props:
+    kolam: kolam
+  beats:
+    b11: { who: narrator }
+    b12: { who: kavin, mood: calling, icons: [flame, heart], tags: [shouting joyfully], start: [kavin.cheer] }
+    b13: { who: lakshmi, mood: happy, icons: [flame, heart], tags: [joyfully], start: [lakshmi.laugh] }
+    b14: { who: riya, mood: calling, icons: [flame, heart], tags: [shouting joyfully], start: [riya.cheer] }
+    b15: { who: karthik, mood: amused, icons: [speech, ok], tags: [amazed], start: [karthik.laugh] }
+    b16: { who: riya, mood: proud, icons: [person, heart], tags: [proudly] }
+    b17: { who: lakshmi, mood: happy, icons: [heart, person], tags: [tenderly], start: [lakshmi.nod] }
+    b18: { who: narrator }
+    b19: { who: arun, mood: happy, icons: [plane, heart], tags: [excited], cliffhanger: true }

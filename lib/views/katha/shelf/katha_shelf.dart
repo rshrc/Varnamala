@@ -11,7 +11,8 @@ import 'package:words625/views/katha/shelf/widgets/katha_not_told_yet.dart';
 import 'package:words625/views/katha/shelf/widgets/katha_season_heading.dart';
 import 'package:words625/views/katha/shelf/widgets/katha_shelf_header.dart';
 
-/// The Stories tab: Dev in the City, every season, in the learner's language.
+/// The Stories tab: the series told in the learner's language (Dev in the
+/// City for Kannada and Hindi, Riya in Chennai for Tamil), every season.
 ///
 /// A language with no tellings yet says so and offers the ones that exist,
 /// rather than showing an empty shelf.
@@ -23,7 +24,6 @@ class KathaShelf extends StatefulWidget {
 }
 
 class _KathaShelfState extends State<KathaShelf> {
-  static const _series = KathaCatalogue.series;
   final _repository = KathaRepository();
   final Map<String, Future<List<KathaEpisode>>> _seasons = {};
 
@@ -33,8 +33,12 @@ class _KathaShelfState extends State<KathaShelf> {
   /// Every written episode in [lang], in reading order.
   Future<List<KathaEpisode>> _season(String lang) =>
       _seasons[lang] ??= Future.wait([
-        for (final episode in KathaCatalogue.episodes)
-          _repository.load(series: _series, episode: episode, lang: lang),
+        for (final episode in KathaCatalogue.forTelling(lang).episodes)
+          _repository.load(
+            series: KathaCatalogue.forTelling(lang).id,
+            episode: episode,
+            lang: lang,
+          ),
       ]);
 
   @override
@@ -44,12 +48,16 @@ class _KathaShelfState extends State<KathaShelf> {
     );
     final own = KathaLanguages.tellingFor(language);
     final lang = own ?? _chosen;
+    final series = KathaCatalogue.forTelling(
+      lang ?? KathaLanguages.toldIn.first,
+    );
 
     return ContentBounds(
       child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
         children: [
           KathaShelfHeader(
+            series: series,
             language: lang == null ? null : KathaLanguages.byCode[lang],
           ),
           const SizedBox(height: 16),
@@ -77,7 +85,7 @@ class _KathaShelfState extends State<KathaShelf> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     for (final (n, episodes)
-                        in KathaCatalogue.seasons.indexed.toList().reversed)
+                        in series.seasons.indexed.toList().reversed)
                       if (episodes.isNotEmpty) ...[
                         KathaSeasonHeading(
                           season: n + 1,
@@ -88,8 +96,7 @@ class _KathaShelfState extends State<KathaShelf> {
                             padding: const EdgeInsets.only(bottom: 12),
                             child: KathaEpisodeCard(
                               number: i + 1,
-                              story:
-                                  season[KathaCatalogue.episodes.indexOf(id)],
+                              story: season[series.episodes.indexOf(id)],
                               onOpen: () => context.router.push(
                                 KathaReaderRoute(lang: lang, episode: id),
                               ),

@@ -1,0 +1,48 @@
+# s1e08: First day, first show. Who is where, and what happens, beat by beat.
+# Format: stories/README.md
+
+p1:
+  set: street_auto
+  ambient: traffic
+  cast:
+    riya:    standing @ 0.22
+    karthik: standing @ 0.4
+    selvam:  in_auto @ 0.7
+  props:
+    meter: auto_meter on selvam.auto
+  beats:
+    b01: { who: narrator }
+    b02: { who: karthik, mood: calling, icons: [auto, go], tags: [shouting], start: [karthik.wave] }
+    b03: { who: selvam, mood: happy, icons: [person, ok], tags: [delighted], start: [selvam.laugh] }
+    b04: { who: riya, mood: happy, icons: [person, heart], tags: [delighted], start: [riya.wave] }
+    b05: { who: selvam, mood: curious, icons: [speech, question] }
+    b06: { who: riya, mood: proud, icons: [pinch, ok], tags: [proudly], start: [riya.laugh] }
+    b07: { who: selvam, mood: proud, icons: [auto, meter], tags: [grandly], start: [meter.tap] }
+
+p2:
+  set: cinema
+  cast:
+    riya:    in_cinema @ 0.4
+    karthik: in_cinema @ 0.62
+  beats:
+    b08: { who: narrator, start: [crowd.cheer] }
+    b09: { who: karthik, mood: calling, icons: [person, firework], tags: [screaming], start: [karthik.cheer] }
+    b10: { who: riya, mood: curious, icons: [speech, question], tags: [shouting over the noise] }
+    b11: { who: karthik, mood: firm, icons: [speech, mic], tags: [shouting over the noise] }
+    b12: { who: narrator, tags: [dramatic] }
+    b13: { who: riya, mood: calling, icons: [heart, house], tags: [shouting], start: [riya.cheer, crowd.cheer] }
+    b14: { who: narrator, start: [crowd.cheer] }
+    b15: { who: karthik, mood: shocked, icons: [speech, question], tags: [amazed], start: [karthik.laugh] }
+    b16: { who: riya, mood: proud, icons: [ok, heart], tags: [proudly], start: [riya.laugh] }
+
+p3:
+  set: chai_stall
+  cast:
+    riya:    standing_tea @ 0.34
+    karthik: standing_tea @ 0.62
+  beats:
+    b17: { who: narrator }
+    b18: { who: riya, mood: happy, icons: [ok], tags: [hoarse] }
+    b19: { who: karthik, mood: happy, icons: [person, heart], start: [karthik.point] }
+    b20: { who: riya, mood: amused, icons: [pinch], tags: [hoarsely laughing], start: [riya.laugh] }
+    b21: { who: narrator, tags: [wistfully], cliffhanger: true }

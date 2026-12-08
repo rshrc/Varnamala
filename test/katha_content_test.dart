@@ -10,12 +10,24 @@ void main() {
 
   Future<KathaEpisode> load(String lang, [String episode = 's1e01']) =>
       KathaRepository().load(
-        series: KathaCatalogue.series,
+        series: KathaCatalogue.forTelling(lang).id,
         episode: episode,
         lang: lang,
       );
 
-  final episodes = KathaCatalogue.episodes;
+  /// Every telling of every episode, across every series.
+  final tellings = [
+    for (final series in KathaCatalogue.all)
+      for (final episode in series.episodes)
+        for (final lang in series.tellings) (episode, lang),
+  ];
+
+  /// Every episode once, in the first language its series is told in: for
+  /// checks on the scene, which all of an episode's tellings share.
+  final scenes = [
+    for (final series in KathaCatalogue.all)
+      for (final episode in series.episodes) (episode, series.tellings.first),
+  ];
 
   /// Panels the reader actually shows: those set somewhere already drawn.
   List<String> drawn(KathaEpisode story) => [
@@ -24,10 +36,7 @@ void main() {
   ];
 
   group('Katha sample episode', () {
-    for (final (episode, lang) in [
-      for (final e in episodes)
-        for (final l in ['kn', 'hi']) (e, l),
-    ]) {
+    for (final (episode, lang) in tellings) {
       test('$episode: the $lang telling fits the scene', () async {
         final story = await load(lang, episode);
         expect(story.telling.problemsAgainst(story.scene), isEmpty);
@@ -55,10 +64,7 @@ void main() {
     test(
       'every move a drawn scene asks of a person exists in the move library',
       () async {
-        for (final (episode, lang) in [
-          for (final e in episodes)
-            for (final l in ['kn', 'hi']) (e, l),
-        ]) {
+        for (final (episode, lang) in tellings) {
           final story = await load(lang, episode);
           final scene = story.scene;
           for (final panelId in drawn(story)) {
@@ -145,8 +151,8 @@ void main() {
     );
 
     test('every spoken beat in a drawn scene has a picture bubble', () async {
-      for (final episode in episodes) {
-        final story = await load('kn', episode);
+      for (final (episode, lang) in scenes) {
+        final story = await load(lang, episode);
         for (final beat in [
           for (final id in drawn(story)) ...story.scene.beatsIn(id),
         ].where((beat) => !beat.isNarration)) {
@@ -160,8 +166,8 @@ void main() {
     });
 
     test('each episode ends on a cliffhanger', () async {
-      for (final episode in episodes) {
-        final beats = (await load('kn', episode)).scene.beats;
+      for (final (episode, lang) in scenes) {
+        final beats = (await load(lang, episode)).scene.beats;
         expect(beats.last.cliffhanger, isTrue, reason: episode);
       }
     });
@@ -231,10 +237,7 @@ void main() {
   });
 
   group('recorded voices', () {
-    final pairs = [
-      for (final e in episodes)
-        for (final l in ['kn', 'hi']) (e, l),
-    ];
+    final pairs = tellings;
 
     test(
       'a line is directed once, or once per sentence in every telling',
@@ -264,7 +267,27 @@ void main() {
             final file = story.recordingFile(entry.value);
             if (file == null) continue;
             final where = '$episode/$lang ${entry.key}';
-            expect(file, '$episode-${entry.key}.mp3', reason: where);
+            final clip = entry.value.clip;
+            if (clip == null) {
+              expect(file, '$episode-${entry.key}.mp3', reason: where);
+            } else {
+              // A line inside its scene's take (tool/render_katha_takes.rb).
+              final panel = story.scene.beats
+                  .firstWhere((b) => b.id == entry.key)
+                  .panel;
+              expect(
+                file,
+                matches(RegExp('^takes/$episode-$panel(\\.\\d+)?\\.mp3\$')),
+                reason: where,
+              );
+              expect(clip, hasLength(2), reason: where);
+              expect(clip.first < clip.last, isTrue, reason: where);
+              expect(
+                entry.value.tokens.last.time!.end <= clip.last - clip.first,
+                isTrue,
+                reason: '$where: words run past the end of the line',
+              );
+            }
             expect(
               story.audioFor(entry.value),
               '${KathaAudio.baseFor(lang)}$file',
@@ -294,8 +317,8 @@ void main() {
     );
 
     test('every chained cue names a cue the scene has', () async {
-      for (final episode in episodes) {
-        final scene = (await load('kn', episode)).scene;
+      for (final (episode, lang) in scenes) {
+        final scene = (await load(lang, episode)).scene;
         for (final cue in scene.cues.values) {
           for (final step in cue.then) {
             expect(

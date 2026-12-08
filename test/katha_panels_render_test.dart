@@ -24,39 +24,44 @@ void main() {
     await tester.runAsync(() async {
       final repository = KathaRepository();
       var drawn = 0;
-      for (final episode in KathaCatalogue.episodes) {
-        final story = await repository.load(
-          series: KathaCatalogue.series,
-          episode: episode,
-          lang: 'kn',
-        );
-        for (final panel in story.scene.panels) {
-          if (!kathaDrawnBackdrops.contains(panel.background)) continue;
-          final game = await initializeGame(
-            () => KathaPanelGame(scene: story.scene, panel: panel),
+      for (final series in KathaCatalogue.all) {
+        for (final episode in series.episodes) {
+          final story = await repository.load(
+            series: series.id,
+            episode: episode,
+            lang: series.tellings.first,
           );
-          game.onGameResize(Vector2(kathaWorldWidth, kathaWorldHeight));
-          await game.ready();
-          game.update(0);
+          for (final panel in story.scene.panels) {
+            if (!kathaDrawnBackdrops.contains(panel.background)) continue;
+            final game = await initializeGame(
+              () => KathaPanelGame(scene: story.scene, panel: panel),
+            );
+            game.onGameResize(Vector2(kathaWorldWidth, kathaWorldHeight));
+            await game.ready();
+            game.update(0);
 
-          final recorder = ui.PictureRecorder();
-          game.render(ui.Canvas(recorder));
-          final image = await recorder.endRecording().toImage(
-            kathaWorldWidth.toInt(),
-            kathaWorldHeight.toInt(),
-          );
-          final png = await image.toByteData(format: ui.ImageByteFormat.png);
-          expect(png, isNotNull, reason: '$episode ${panel.id}');
-          if (out != null) {
-            File('$out/$episode-${panel.id}.png')
-              ..createSync(recursive: true)
-              ..writeAsBytesSync(png!.buffer.asUint8List());
+            final recorder = ui.PictureRecorder();
+            game.render(ui.Canvas(recorder));
+            final image = await recorder.endRecording().toImage(
+              kathaWorldWidth.toInt(),
+              kathaWorldHeight.toInt(),
+            );
+            final png = await image.toByteData(format: ui.ImageByteFormat.png);
+            expect(png, isNotNull, reason: '$episode ${panel.id}');
+            if (out != null) {
+              File('$out/${series.id}-$episode-${panel.id}.png')
+                ..createSync(recursive: true)
+                ..writeAsBytesSync(png!.buffer.asUint8List());
+            }
+            game.close();
+            drawn++;
           }
-          game.close();
-          drawn++;
         }
       }
-      expect(drawn, greaterThan(KathaCatalogue.episodes.length));
+      expect(
+        drawn,
+        greaterThan(KathaCatalogue.all.expand((s) => s.episodes).length),
+      );
     });
   });
 }

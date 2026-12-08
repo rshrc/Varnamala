@@ -7,4 +7,5 @@ export 'katha/katha_catalogue.dart';
 export 'katha/katha_episode.dart';
 export 'katha/katha_languages.dart';
 export 'katha/katha_repository.dart';
+export 'katha/katha_series.dart';
 export 'katha/katha_word_index.dart';

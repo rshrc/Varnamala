@@ -3,6 +3,7 @@ import 'package:words625/core/logger.dart';
 import 'package:words625/domain/katha.dart';
 import 'package:words625/views/katha/scene/engine/katha_actor.dart';
 import 'package:words625/views/katha/scene/engine/katha_palette.dart';
+import 'package:words625/views/katha/scene/sets/aunty_house.dart';
 import 'package:words625/views/katha/scene/sets/fair.dart';
 import 'package:words625/views/katha/scene/sets/hall.dart';
 import 'package:words625/views/katha/scene/sets/lake.dart';
@@ -13,11 +14,18 @@ import 'package:words625/views/katha/scene/staging/poses/chaiwala_poses.dart';
 import 'package:words625/views/katha/scene/staging/poses/cow_poses.dart';
 import 'package:words625/views/katha/scene/staging/poses/daughter_poses.dart';
 import 'package:words625/views/katha/scene/staging/poses/dev_poses.dart';
+import 'package:words625/views/katha/scene/staging/poses/karthik_poses.dart';
+import 'package:words625/views/katha/scene/staging/poses/kavin_poses.dart';
 import 'package:words625/views/katha/scene/staging/poses/kid_poses.dart';
+import 'package:words625/views/katha/scene/staging/poses/lakshmi_poses.dart';
 import 'package:words625/views/katha/scene/staging/poses/landlady_poses.dart';
+import 'package:words625/views/katha/scene/staging/poses/manager_poses.dart';
+import 'package:words625/views/katha/scene/staging/poses/muniamma_poses.dart';
 import 'package:words625/views/katha/scene/staging/poses/neta_poses.dart';
 import 'package:words625/views/katha/scene/staging/poses/priya_poses.dart';
 import 'package:words625/views/katha/scene/staging/poses/raju_poses.dart';
+import 'package:words625/views/katha/scene/staging/poses/riya_poses.dart';
+import 'package:words625/views/katha/scene/staging/poses/selvam_poses.dart';
 import 'package:words625/views/katha/scene/staging/poses/son_poses.dart';
 
 /// Turns a panel's cast and props into what is drawn: who stands where, in
@@ -53,6 +61,15 @@ class KathaStaging {
     'char.kid' => placeKid(placement),
     'char.landlady' => placeLandlady(placement),
     'char.cow' => placeCow(placement),
+    // Riya in Chennai.
+    'char.riya' => placeRiya(placement),
+    'char.selvam' => placeSelvam(placement),
+    'char.manager' => placeManager(placement),
+    'char.kavin' => placeKavin(placement),
+    'char.lakshmi' => placeLakshmi(placement),
+    'char.karthik' => placeKarthik(placement),
+    'char.muniamma' => placeMuniamma(placement),
+    'char.broker' => placeBroker(placement),
     _ => unplaced(placement),
   };
 
@@ -74,6 +91,7 @@ class KathaStaging {
     'bg.lake_dawn' || 'bg.lake_night' => LakeBackdrop.ground,
     'bg.fair' => FairBackdrop.ground,
     'bg.hall' => HallBackdrop.ground,
+    final bg when bg.startsWith('bg.aunty_house') => AuntyHouseBackdrop.ground,
     _ => 216,
   };
 

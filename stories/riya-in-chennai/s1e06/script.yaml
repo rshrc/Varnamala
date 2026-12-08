@@ -1,0 +1,50 @@
+# s1e06: Power cut. Who is where, and what happens, beat by beat.
+# Format: stories/README.md
+
+p1:
+  set: pg_room_night
+  cast:
+    riya: on_bed_phone @ 0.45
+  props:
+    fan:   ceiling_fan
+    power: power_cut
+  beats:
+    b01: { who: narrator }
+    b02: { who: narrator, start: [power.cut] }
+    b03: { who: riya, mood: shocked, icons: [bolt, "no"], tags: [startled], start: [riya.shock] }
+    b04: { who: riya, mood: weary, icons: [phone, bolt], digits: "10", tags: [worried] }
+
+p2:
+  set: aunty_house_rain
+  cast:
+    riya:    standing @ 0.3
+    lakshmi: standing @ 0.66
+  beats:
+    b05: { who: lakshmi, mood: calling, icons: [person, go], tags: [calling out], start: [lakshmi.point] }
+    b06: { who: riya, mood: calling, icons: [ok], tags: [calling back] }
+
+p3:
+  set: home_dining
+  cast:
+    riya:    floor_meal @ 0.36
+    lakshmi: floor_meal @ 0.62
+    kavin:   standing @ 0.86
+  props:
+    power:  power_cut
+    candle: candle
+  beats:
+    b07: { who: narrator, start: [candle.light] }
+    b08: { who: lakshmi, mood: firm, icons: [plate], start: [lakshmi.serve] }
+    b09: { who: riya, mood: happy, icons: [plate, heart], tags: [softly], start: [riya.eat] }
+    b10: { who: kavin, mood: happy, icons: [plate, ok], tags: [proudly], start: [kavin.cheer] }
+    b11: { who: narrator }
+    b12: { who: lakshmi, mood: happy, icons: [phone, heart], tags: [lighting up], start: [lakshmi.smile] }
+    b13: { who: arun, mood: breezy, icons: [phone, rain] }
+    b14: { who: lakshmi, mood: breezy, icons: [bolt, ok], tags: [brightly] }
+    b15: { who: arun, mood: breezy, icons: [phone, briefcase], tags: [hurried] }
+    b16: { who: narrator, tags: [softly], start: [lakshmi.sigh] }
+    b17: { who: narrator, tags: [softly] }
+    b18: { who: riya, mood: curious, icons: [plate, question], tags: [gently] }
+    b19: { who: lakshmi, mood: happy, icons: [ok], tags: [softly], start: [lakshmi.smile] }
+    b20: { who: narrator, tags: [warmly] }
+    b21: { who: narrator, tags: [ominously], cliffhanger: true }

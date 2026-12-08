@@ -1,0 +1,45 @@
+# s1e09: Deepavali away. Who is where, and what happens, beat by beat.
+# Format: stories/README.md
+
+p1:
+  set: office
+  cast:
+    riya:    standing_phone @ 0.32
+    karthik: standing @ 0.68
+  beats:
+    b01: { who: narrator }
+    b02: { who: karthik, mood: happy, icons: [go, question], start: [karthik.wave] }
+    b03: { who: riya, mood: weary, icons: [calendar, "no"], tags: [sadly] }
+    b04: { who: narrator, tags: [softly] }
+    b05: { who: riya, mood: weary, icons: [heart, "no"], tags: [sadly], start: [riya.sigh] }
+
+p2:
+  set: aunty_house_night
+  cast:
+    riya:    standing @ 0.28
+    lakshmi: standing_phone @ 0.68
+  beats:
+    b06: { who: narrator, tags: [softly] }
+    b07: { who: arun, mood: sheepish, icons: [phone, plane, "no"], tags: [apologetic] }
+    b08: { who: lakshmi, mood: weary, icons: [heart, ok], tags: [hiding sadness], start: [lakshmi.sigh] }
+    b09: { who: narrator, tags: [softly] }
+
+p3:
+  set: terrace_festival
+  cast:
+    riya:    standing @ 0.3
+    lakshmi: standing @ 0.55
+    kavin:   standing @ 0.8
+  props:
+    diya:      diya
+    fireworks: fireworks
+  beats:
+    b10: { who: kavin, mood: calling, icons: [diya, go], tags: [excited], start: [kavin.cheer] }
+    b11: { who: narrator }
+    b12: { who: kavin, mood: firm, icons: [diya, person], tags: [bossy], start: [kavin.point] }
+    b13: { who: narrator, start: [diya.light] }
+    b14: { who: lakshmi, mood: happy, icons: [heart, person], tags: [tenderly], start: [lakshmi.smile] }
+    b15: { who: riya, mood: happy, icons: [heart, person], tags: [tenderly], start: [riya.happy] }
+    b16: { who: narrator, start: [fireworks.show] }
+    b17: { who: kavin, mood: calling, icons: [firework, heart], tags: [shouting joyfully], start: [kavin.cheer] }
+    b18: { who: lakshmi, mood: sly, icons: [calendar, person], tags: [teasing], start: [lakshmi.point], cliffhanger: true }

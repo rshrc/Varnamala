@@ -2,7 +2,10 @@ import 'package:flame/components.dart';
 import 'package:words625/views/katha/scene/effects/night_tint.dart';
 import 'package:words625/views/katha/scene/effects/weather.dart';
 import 'package:words625/views/katha/scene/props/festival.dart';
+import 'package:words625/views/katha/scene/sets/aunty_house.dart';
 import 'package:words625/views/katha/scene/sets/chai_stall.dart';
+import 'package:words625/views/katha/scene/sets/cinema.dart';
+import 'package:words625/views/katha/scene/sets/chennai_central.dart';
 import 'package:words625/views/katha/scene/sets/cricket_lane.dart';
 import 'package:words625/views/katha/scene/sets/fair.dart';
 import 'package:words625/views/katha/scene/sets/hall.dart';
@@ -16,6 +19,7 @@ import 'package:words625/views/katha/scene/sets/pg_room.dart';
 import 'package:words625/views/katha/scene/sets/signal.dart';
 import 'package:words625/views/katha/scene/sets/street.dart';
 import 'package:words625/views/katha/scene/sets/terrace.dart';
+import 'package:words625/views/katha/scene/sets/veg_corner.dart';
 import 'package:words625/views/katha/scene/sets/ward_meeting.dart';
 
 /// Backdrops that have been drawn. A panel set somewhere not yet drawn (the
@@ -44,12 +48,24 @@ const Set<String> kathaDrawnBackdrops = {
   'bg.lake_night',
   'bg.fair',
   'bg.hall',
+  'bg.chennai_central',
+  'bg.aunty_house',
+  'bg.aunty_house_home',
+  'bg.aunty_house_dawn',
+  'bg.aunty_house_night',
+  'bg.aunty_house_rain',
+  'bg.aunty_house_pongal',
+  'bg.veg_corner',
+  'bg.cinema',
 };
 
 /// Actors a backdrop brings with it, which a cue can name like a prop: the
 /// crane over the terrace, the lights on the house at Deepavali.
 const Map<String, Set<String>> kathaBackdropActors = {
   'bg.terrace': {'crane'},
+  'bg.chennai_central': {'crowd'},
+  'bg.cinema': {'crowd'},
+  'bg.aunty_house_rain': {'rain'},
   'bg.terrace_night': {'crane'},
   'bg.terrace_festival': {'crane'},
   'bg.pg_door_festival': {'lights'},
@@ -62,6 +78,38 @@ const Map<String, Set<String>> kathaBackdropActors = {
 /// A backdrop and the small lives going on in it.
 List<Component> kathaBackground(String id) => switch (id) {
   'bg.signal' => [SignalBackdrop(), BanyanMonkey()],
+  // Riya in Chennai: Lakshmi aunty's house, through the day and the year.
+  'bg.aunty_house' => [AuntyHouseBackdrop(), WallCrow()],
+  'bg.aunty_house_home' => [AuntyHouseBackdrop(toLet: false), WallCrow()],
+  'bg.aunty_house_dawn' => [
+    AuntyHouseBackdrop(time: AuntyHouseTime.dawn, toLet: false),
+    WallCrow(),
+  ],
+  'bg.aunty_house_night' => [
+    AuntyHouseBackdrop(time: AuntyHouseTime.night, toLet: false),
+    NightTint(),
+  ],
+  'bg.aunty_house_rain' => [
+    AuntyHouseBackdrop(time: AuntyHouseTime.night, toLet: false),
+    NightTint(),
+    RainOverlay(actorId: 'rain'),
+  ],
+  'bg.aunty_house_pongal' => [
+    AuntyHouseBackdrop(time: AuntyHouseTime.pongal, toLet: false),
+    WallCrow(),
+  ],
+  'bg.veg_corner' => [VegCornerBackdrop(), VegHeaps(), CornerDog()],
+  'bg.cinema' => [
+    CinemaBackdrop(),
+    CinemaSeatsFront(),
+    CinemaCrowd(actorId: 'crowd'),
+  ],
+  'bg.chennai_central' => [
+    ChennaiCentralBackdrop(),
+    StationCrowd(actorId: 'crowd'),
+    CornicePigeons(),
+    HeatShimmer(),
+  ],
   'bg.pg_door' => [PgDoorBackdrop(), WallSquirrel()],
   'bg.pg_door_night' => [PgDoorBackdrop(night: true), NightTint()],
   'bg.pg_room' => [PgRoomBackdrop()],

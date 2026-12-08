@@ -15,6 +15,7 @@ import 'package:words625/views/katha/scene/props/auto_rickshaw.dart';
 import 'package:words625/views/katha/scene/props/festival.dart';
 import 'package:words625/views/katha/scene/props/lake_cleanup.dart';
 import 'package:words625/views/katha/scene/props/street_props.dart';
+import 'package:words625/views/katha/scene/sets/aunty_house.dart';
 import 'package:words625/views/katha/scene/sets/cricket_lane.dart';
 import 'package:words625/views/katha/scene/sets/kitchen.dart';
 import 'package:words625/views/katha/scene/sets/lake.dart';
@@ -36,6 +37,14 @@ extension KathaProps on KathaStaging {
             .firstOrNull;
         final dx = driver == null ? 0.0 : driver.x * kathaWorldWidth - 260;
         return AutoMeter(actorId: prop.id, position: Vector2(212 + dx, 150));
+      // The kolam at the gate: finished, blank (drawn on cue), or Riya's
+      // first, crooked one.
+      case 'prop.kolam':
+        return Kolam(actorId: prop.id);
+      case 'prop.kolam_blank':
+        return Kolam(actorId: prop.id, drawn: false);
+      case 'prop.kolam_crooked':
+        return Kolam(actorId: prop.id, drawn: false, crooked: true);
       case 'prop.traffic_signal':
         return TrafficSignal(actorId: prop.id);
       case 'prop.ceiling_fan':

@@ -7,8 +7,13 @@ import 'package:words625/views/katha/shelf/widgets/katha_info_sheet.dart';
 import 'package:words625/views/theme.dart';
 
 class KathaShelfHeader extends StatelessWidget {
-  const KathaShelfHeader({super.key, required this.language});
+  const KathaShelfHeader({
+    super.key,
+    required this.series,
+    required this.language,
+  });
 
+  final KathaSeries series;
   final TargetLanguage? language;
 
   @override
@@ -42,7 +47,7 @@ class KathaShelfHeader extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Dev in the City',
+                    series.title,
                     style: GoogleFonts.literata(
                       fontSize: 26,
                       fontWeight: FontWeight.w700,
@@ -55,8 +60,9 @@ class KathaShelfHeader extends StatelessWidget {
                     children: [
                       Expanded(
                         child: Text(
-                          'Watch, listen, and follow Dev through the city while '
-                          'picking up Kannada in context.',
+                          series.blurb(
+                            language?.name.toTitleCase ?? 'the language',
+                          ),
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color: on.withValues(alpha: 0.9),
                             height: 1.4,
@@ -80,8 +86,8 @@ class KathaShelfHeader extends StatelessWidget {
                   const SizedBox(height: 12),
                   Text(
                     language == null
-                        ? '${KathaCatalogue.episodes.length} episodes'
-                        : '${KathaCatalogue.episodes.length} episodes · ${language!.name.toTitleCase}',
+                        ? '${series.episodes.length} episodes'
+                        : '${series.episodes.length} episodes · ${language!.name.toTitleCase}',
                     style: theme.textTheme.labelLarge?.copyWith(
                       color: on,
                       fontWeight: FontWeight.w700,

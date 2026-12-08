@@ -8,15 +8,28 @@ import 'package:words625/views/katha/scene/engine/katha_palette.dart';
 import 'package:words625/views/katha/scene/engine/limb.dart';
 import 'package:words625/views/katha/scene/engine/rig_part.dart';
 
+/// Which auto driver: the same body and the same auto, a different man.
+enum AutoDriver {
+  /// Raju Autowala, Bengaluru: oiled side parting, sunglasses up in his hair,
+  /// a brick checked towel.
+  raju,
+
+  /// Selvam, Chennai: thick curly hair, three lines of vibhuti and a kumkum
+  /// dot on his forehead, a teal checked towel.
+  selvam,
+}
+
 /// Raju Autowala: the auto driver. Seated, facing left toward Dev. Only the
 /// upper body is drawn; the auto hides the rest.
 ///
-/// [facing] +1 turns him round to talk to his passenger.
+/// [facing] +1 turns him round to talk to his passenger. [driver] draws
+/// Selvam instead, Riya's driver in Chennai.
 CutoutRig buildRaju({
   required String id,
   required Vector2 seat,
   double facing = -1,
   bool standing = false,
+  AutoDriver driver = AutoDriver.raju,
 }) {
   const headRadius = 13.0;
   const skin = KathaInk.skinDeep;
@@ -34,7 +47,7 @@ CutoutRig buildRaju({
       canvas,
       radius: headRadius,
       skin: skin,
-      hair: _rajuHair,
+      hair: driver == AutoDriver.selvam ? _selvamHair : _rajuHair,
       moustache: true,
     ),
   );
@@ -72,7 +85,13 @@ CutoutRig buildRaju({
     position: seat,
     headRadius: headRadius,
     legs: standing ? RigPart(draw: (canvas, _) => _drawRajuLegs(canvas)) : null,
-    torso: RigPart(priority: 1, draw: (canvas, _) => _drawRajuTorso(canvas)),
+    torso: RigPart(
+      priority: 1,
+      draw: (canvas, _) => _drawRajuTorso(
+        canvas,
+        towel: driver == AutoDriver.selvam ? KathaInk.teal : KathaInk.brick,
+      ),
+    ),
     head: head,
     face: face,
     leftArm: leftArm,
@@ -157,7 +176,7 @@ void _rajuHair(Canvas canvas, double r) {
   );
 }
 
-void _drawRajuTorso(Canvas canvas) {
+void _drawRajuTorso(Canvas canvas, {required Color towel}) {
   const skin = KathaInk.skinDeep;
   canvas.drawRect(const Rect.fromLTRB(-4, -37, 4, -29), Paint()..color = skin);
   canvas.drawOval(
@@ -233,14 +252,14 @@ void _drawRajuTorso(Canvas canvas) {
     ..strokeWidth = 1;
   canvas.drawLine(const Offset(0, -23.5), const Offset(0, 5), seam);
 
-  // The towel over his far shoulder: brick with pale checks.
+  // The towel over his far shoulder, with pale checks.
   canvas.save();
   canvas.translate(12.5, -31);
   canvas.rotate(0.1);
-  const towel = Rect.fromLTRB(-3.6, -1, 3.6, 22);
+  const cloth = Rect.fromLTRB(-3.6, -1, 3.6, 22);
   canvas.drawRRect(
-    RRect.fromRectAndRadius(towel, const Radius.circular(1.4)),
-    Paint()..color = KathaInk.brick,
+    RRect.fromRectAndRadius(cloth, const Radius.circular(1.4)),
+    Paint()..color = towel,
   );
   final check = Paint()
     ..color = KathaInk.paper.withValues(alpha: 0.75)
@@ -250,4 +269,48 @@ void _drawRajuTorso(Canvas canvas) {
   }
   canvas.drawLine(const Offset(0, -1), const Offset(0, 22), check);
   canvas.restore();
+}
+
+/// Thick curly hair, grey coming in at the temples, and a forehead marked
+/// for the day: three lines of vibhuti, a kumkum dot.
+void _selvamHair(Canvas canvas, double r) {
+  final ink = Paint()..color = KathaInk.ink;
+  canvas.drawPath(
+    Path()
+      ..moveTo(-r * 1.02, r * 0.24)
+      ..cubicTo(-r * 1.16, -r * 0.9, -r * 0.5, -r * 1.3, r * 0.1, -r * 1.24)
+      ..cubicTo(r * 0.8, -r * 1.2, r * 1.16, -r * 0.8, r * 1.02, r * 0.24)
+      ..lineTo(r * 0.88, r * 0.16)
+      ..lineTo(r * 0.86, -r * 0.5)
+      ..quadraticBezierTo(0, -r * 0.84, -r * 0.86, -r * 0.5)
+      ..lineTo(-r * 0.88, r * 0.16)
+      ..close(),
+    ink,
+  );
+  // The curls standing up off the crown.
+  for (final (x, y, c) in [
+    (-0.7, -0.92, 0.26),
+    (-0.36, -1.14, 0.28),
+    (0.02, -1.22, 0.28),
+    (0.4, -1.14, 0.27),
+    (0.72, -0.9, 0.24),
+  ]) {
+    canvas.drawCircle(Offset(r * x, r * y), r * c, ink);
+  }
+  final grey = Paint()..color = KathaInk.paper.withValues(alpha: 0.38);
+  canvas.drawRect(Rect.fromLTWH(r * 0.86, -r * 0.24, r * 0.14, r * 0.4), grey);
+  canvas.drawRect(Rect.fromLTWH(-r * 1.0, -r * 0.2, r * 0.14, r * 0.4), grey);
+  // Vibhuti: three soft white lines across the forehead.
+  final ash = Paint()
+    ..color = KathaInk.paper.withValues(alpha: 0.9)
+    ..strokeWidth = r * 0.07
+    ..strokeCap = StrokeCap.round;
+  for (final y in [-0.58, -0.47, -0.36]) {
+    canvas.drawLine(Offset(-r * 0.42, r * y), Offset(r * 0.42, r * y), ash);
+  }
+  canvas.drawCircle(
+    Offset(0, -r * 0.47),
+    r * 0.09,
+    Paint()..color = KathaInk.brick,
+  );
 }

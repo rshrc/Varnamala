@@ -1,4 +1,5 @@
 import 'package:words625/core/enums.dart';
+import 'package:words625/courses/katha/katha_catalogue.dart';
 
 /// Which languages Katha is told in, and how a telling's language code maps
 /// to the app's. The only place a BCP-47 code is tied to a [TargetLanguage];
@@ -21,8 +22,10 @@ abstract final class KathaLanguages {
     'ur': TargetLanguage.urdu,
   };
 
-  /// The languages the stories are told in so far.
-  static const toldIn = ['kn', 'hi'];
+  /// The languages the stories are told in so far, series by series.
+  static final toldIn = [
+    for (final series in KathaCatalogue.all) ...series.tellings,
+  ];
 
   /// The telling code for [language], if Katha is told in it yet.
   static String? tellingFor(TargetLanguage language) =>

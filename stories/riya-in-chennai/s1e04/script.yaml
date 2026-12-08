@@ -1,0 +1,45 @@
+# s1e04: First day. Who is where, and what happens, beat by beat.
+# Format: stories/README.md
+
+p1:
+  set: office
+  cast:
+    riya:    standing @ 0.3
+    karthik: standing @ 0.68
+  beats:
+    b01: { who: narrator }
+    b02: { who: karthik, mood: happy, icons: [person, question], start: [karthik.wave] }
+    b03: { who: riya, mood: breezy, icons: [person, pin] }
+    b04: { who: karthik, mood: curious, icons: [speech, question] }
+    b05: { who: riya, mood: sheepish, icons: [pinch], start: [riya.sheepish] }
+    b06: { who: karthik, mood: sly, icons: [speech, ok], start: [karthik.smug] }
+    b07: { who: riya, mood: curious, icons: [question] }
+    b08: { who: karthik, mood: firm, icons: [ok], tags: [explaining], start: [karthik.nod] }
+
+p2:
+  set: office
+  cast:
+    riya:    standing @ 0.3
+    karthik: standing @ 0.68
+  beats:
+    b09: { who: narrator }
+    b10: { who: riya, mood: curious, icons: [plate, question] }
+    b11: { who: narrator, tags: [quietly] }
+    b12: { who: karthik, mood: amused, icons: [plate, ok], tags: [laughing], start: [karthik.laugh] }
+    b13: { who: riya, mood: firm, icons: [ok], start: [riya.eat] }
+    b14: { who: riya, mood: happy, icons: [plate, heart], tags: [delighted] }
+
+p3:
+  set: chai_stall
+  cast:
+    riya:    standing_tea @ 0.34
+    karthik: standing_tea @ 0.62
+  beats:
+    b15: { who: narrator }
+    b16: { who: karthik, mood: curious, icons: [calendar, question] }
+    b17: { who: riya, mood: proud, icons: [ok], tags: [proudly], start: [riya.happy] }
+    b18: { who: karthik, mood: amused, icons: ["no", ok], tags: [laughing], start: [karthik.laugh] }
+    b19: { who: riya, mood: happy, icons: [ok, heart], start: [riya.laugh] }
+    b20: { who: karthik, mood: sly, icons: [tea, rupee], start: [karthik.point] }
+    b21: { who: riya, mood: amused, icons: [ok], tags: [amused] }
+    b22: { who: narrator, cliffhanger: true }
