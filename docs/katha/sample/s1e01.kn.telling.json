@@ -1,0 +1,128 @@
+{
+  "$schema": "../schema/telling.schema.json",
+  "scene": "s1e01",
+  "lang": "kn",
+  "script": "Knda",
+  "level": "A1",
+  "review": { "status": "beta", "reviewers": [] },
+  "strings": {
+    "s1e01.title": { "n": "ಆಗಮನ", "r": "aagamana", "g": "Arrival" },
+    "s1e01.tease": { "n": "ಹತ್ತು ತಿಂಗಳು ಅಡ್ವಾನ್ಸ್?!", "r": "hattu tingaLu aDvaans?!", "g": "Ten months' advance?!" },
+    "sign.bus_stand": { "n": "ಬಸ್ ನಿಲ್ದಾಣ", "r": "bas nildaaNa", "g": "Bus stand" }
+  },
+  "props_swap": {},
+  "beats": {
+    "b01": {
+      "n": "ದೇವ್ ನಗರಕ್ಕೆ ಬಂದಿದ್ದಾನೆ.",
+      "audio": "audio/kn/s1e01/b01.opus",
+      "chunks": [[0], [1, 2]],
+      "tokens": [
+        { "r": "dev", "n": "ದೇವ್", "l": "dev", "g": "Dev", "name": true },
+        { "r": "nagarakke", "n": "ನಗರಕ್ಕೆ", "l": "nagara", "g": "to the city", "m": [{ "r": "nagara" }, { "r": "kke", "fn": "DIR" }] },
+        { "r": "bandiddaane", "n": "ಬಂದಿದ್ದಾನೆ", "l": "baru", "g": "has come", "m": [{ "r": "band" }, { "r": "idd", "fn": "PERF" }, { "r": "aane", "fn": "3SG.M" }], "cue": "dev.arrive" }
+      ]
+    },
+    "b02": {
+      "n": "ಅವನ ಕೈಯಲ್ಲಿ ಒಂದು ದೊಡ್ಡ ಬ್ಯಾಗ್ ಇದೆ.",
+      "audio": "audio/kn/s1e01/b02.opus",
+      "chunks": [[0, 1], [2, 3, 4], [5]],
+      "tokens": [
+        { "r": "avana", "n": "ಅವನ", "l": "avanu", "g": "his", "m": [{ "r": "avan" }, { "r": "a", "fn": "GEN" }] },
+        { "r": "kaiyalli", "n": "ಕೈಯಲ್ಲಿ", "l": "kai", "g": "in (his) hand", "m": [{ "r": "kai" }, { "r": "yalli", "fn": "LOC" }] },
+        { "r": "ondu", "n": "ಒಂದು", "l": "ondu", "g": "a/one" },
+        { "r": "doDDa", "n": "ದೊಡ್ಡ", "l": "doDDa", "g": "big" },
+        { "r": "byaag", "n": "ಬ್ಯಾಗ್", "l": "byaag", "g": "bag", "loan": true, "cue": "dev.bag_lift" },
+        { "r": "ide", "n": "ಇದೆ", "l": "iru", "g": "is (there)" }
+      ]
+    },
+    "b03": {
+      "n": "ತುಂಬಾ ಜನ. ತುಂಬಾ ಗದ್ದಲ.",
+      "audio": "audio/kn/s1e01/b03.opus",
+      "chunks": [[0, 1], [2, 3]],
+      "tokens": [
+        { "r": "tumbaa", "n": "ತುಂಬಾ", "l": "tumbaa", "g": "a lot of" },
+        { "r": "jana", "n": "ಜನ", "l": "jana", "g": "people", "cue": "crowd.bustle" },
+        { "r": "tumbaa", "n": "ತುಂಬಾ", "l": "tumbaa", "g": "a lot of" },
+        { "r": "gaddala", "n": "ಗದ್ದಲ", "l": "gaddala", "g": "noise/commotion" }
+      ]
+    },
+    "b04": {
+      "n": "ಆಟೋ! ಗಾಂಧಿನಗರಕ್ಕೆ ಬರ್ತೀರಾ?",
+      "audio": "audio/kn/s1e01/b04.opus",
+      "chunks": [[0], [1, 2]],
+      "tokens": [
+        { "r": "aaToo", "n": "ಆಟೋ", "l": "aaToo", "g": "auto!", "loan": true, "cue": "dev.wave" },
+        { "r": "gaandhinagarakke", "n": "ಗಾಂಧಿನಗರಕ್ಕೆ", "l": "gaandhinagara", "g": "to Gandhi Nagar", "name": true, "m": [{ "r": "gaandhinagara" }, { "r": "kke", "fn": "DIR" }] },
+        { "r": "bartiiraa", "n": "ಬರ್ತೀರಾ", "l": "baru", "g": "will you come?", "m": [{ "r": "bar" }, { "r": "tiir", "fn": "PRES.2.HON" }, { "r": "aa", "fn": "Q" }] }
+      ]
+    },
+    "b05": {
+      "n": "ಬರ್ತೀನಿ. ನೂರೈವತ್ತು ರೂಪಾಯಿ.",
+      "audio": "audio/kn/s1e01/b05.opus",
+      "chunks": [[0], [1, 2]],
+      "tokens": [
+        { "r": "bartiini", "n": "ಬರ್ತೀನಿ", "l": "baru", "g": "I'll come", "m": [{ "r": "bar" }, { "r": "tiini", "fn": "PRES.1SG" }], "cue": "raju.nod" },
+        { "r": "nuuraivattu", "n": "ನೂರೈವತ್ತು", "l": "nuuraivattu", "g": "one hundred fifty", "cue": "raju.fingers" },
+        { "r": "ruupaayi", "n": "ರೂಪಾಯಿ", "l": "ruupaayi", "g": "rupees" }
+      ]
+    },
+    "b06": {
+      "n": "ಮೀಟರ್ ಹಾಕಿ.",
+      "audio": "audio/kn/s1e01/b06.opus",
+      "chunks": [[0, 1]],
+      "tokens": [
+        { "r": "miiTar", "n": "ಮೀಟರ್", "l": "miiTar", "g": "meter", "loan": true, "cue": "meter.tap" },
+        { "r": "haaki", "n": "ಹಾಕಿ", "l": "haaku", "g": "put (on), please", "m": [{ "r": "haak" }, { "r": "i", "fn": "IMP.HON" }] }
+      ]
+    },
+    "b07": {
+      "n": "ಮೀಟರ್ ಕೆಲಸ ಮಾಡ್ತಿಲ್ಲ, ಸಾರ್.",
+      "audio": "audio/kn/s1e01/b07.opus",
+      "chunks": [[0, 1, 2], [3]],
+      "tokens": [
+        { "r": "miiTar", "n": "ಮೀಟರ್", "l": "miiTar", "g": "meter", "loan": true },
+        { "r": "kelasa", "n": "ಕೆಲಸ", "l": "kelasa", "g": "work" },
+        { "r": "maaDtilla", "n": "ಮಾಡ್ತಿಲ್ಲ", "l": "maaDu", "g": "isn't doing", "m": [{ "r": "maaD" }, { "r": "ti", "fn": "PROG" }, { "r": "lla", "fn": "NEG" }], "cue": "raju.shrug" },
+        { "r": "saar", "n": "ಸಾರ್", "l": "saar", "g": "sir", "loan": true }
+      ]
+    },
+    "b08": {
+      "n": "ನೂರು ರೂಪಾಯಿ?",
+      "audio": "audio/kn/s1e01/b08.opus",
+      "chunks": [[0, 1]],
+      "tokens": [
+        { "r": "nuuru", "n": "ನೂರು", "l": "nuuru", "g": "hundred" },
+        { "r": "ruupaayi", "n": "ರೂಪಾಯಿ", "l": "ruupaayi", "g": "rupees" }
+      ]
+    },
+    "b09": {
+      "n": "ನೂರು ಇಪ್ಪತ್ತು. ಲಾಸ್ಟ್.",
+      "audio": "audio/kn/s1e01/b09.opus",
+      "chunks": [[0, 1], [2]],
+      "tokens": [
+        { "r": "nuuru", "n": "ನೂರು", "l": "nuuru", "g": "hundred" },
+        { "r": "ippattu", "n": "ಇಪ್ಪತ್ತು", "l": "ippattu", "g": "twenty" },
+        { "r": "laasT", "n": "ಲಾಸ್ಟ್", "l": "laasT", "g": "last (final offer)", "loan": true }
+      ]
+    },
+    "b10": {
+      "n": "ಸರಿ.",
+      "audio": "audio/kn/s1e01/b10.opus",
+      "chunks": [[0]],
+      "tokens": [
+        { "r": "sari", "n": "ಸರಿ", "l": "sari", "g": "okay" }
+      ]
+    },
+    "b11": {
+      "n": "ಹತ್ತು ತಿಂಗಳು ಅಡ್ವಾನ್ಸ್ ಬೇಕು.",
+      "audio": "audio/kn/s1e01/b11.opus",
+      "chunks": [[0, 1], [2, 3]],
+      "tokens": [
+        { "r": "hattu", "n": "ಹತ್ತು", "l": "hattu", "g": "ten", "cue": "landlady.ten" },
+        { "r": "tingaLu", "n": "ತಿಂಗಳು", "l": "tingaLu", "g": "months" },
+        { "r": "aDvaans", "n": "ಅಡ್ವಾನ್ಸ್", "l": "aDvaans", "g": "advance (deposit)", "loan": true },
+        { "r": "beeku", "n": "ಬೇಕು", "l": "beeku", "g": "is needed" }
+      ]
+    }
+  }
+}

@@ -289,6 +289,42 @@ whether the device can actually read the language, because Kannada and Odia
 voices are common on Android and rare in desktop browsers. Native script sent
 to a device with no matching voice is worse than romanization, not better.
 
+### Lesson audio: recorded, one language at a time
+
+Options 1 and 3 above, combined, for Kannada first: every line a lesson reads
+aloud (each First words word and each question's `sentence`) is written out in
+its own script and recorded with ElevenLabs. **Lines are looked up by their
+romanized text**, so the app never needs the script and the course JSON is
+untouched.
+
+```
+course_audio/voices.yaml             model, settings, each language's voice
+course_audio/<language>/<course>.yaml   romanized line -> native script (by hand)
+course_audio/<language>/recordings.yaml romanized line -> MP3 (by the recorder)
+```
+
+```bash
+ruby tool/render_course_audio.rb check kannada          # every spoken line has script?
+ruby tool/render_course_audio.rb kannada --dry-run      # what it would record, and the cost
+ruby tool/render_course_audio.rb kannada --limit 10     # a sample to listen to first
+ruby tool/course_audio_cdn.rb push kannada              # -> course-audio-kn.pages.dev
+```
+
+- `SpeechService.speak` tries `RecordedSpeech` first and falls back to the
+  device voice for anything unrecorded: lines with `{name}`, a language with no
+  site yet, or no network. The slow button plays the same file at 0.72x.
+- The MP3s are on their own Cloudflare Pages site per language
+  (`course-audio-<code>`), separate from Katha's. File names are a fingerprint
+  of script + voice + settings, so they are cached for a year; only
+  `index.json` is short-lived. `./deploy` pushes them alongside Katha's.
+- The script is transcribed **as the course writes the line**, colloquial forms
+  and all, so what is heard matches what is read. A wrong line is fixed in the
+  course first, then in the script; the recorder re-records only what changed.
+- Editing a course sentence orphans its recording until the script entry is
+  updated and the recorder re-run: `check` lists the stale entries.
+- Adding a language: a `languages:` row in `voices.yaml`, then one YAML file
+  per course. `check` holds every line to the script's Unicode block.
+
 ### Answer feedback sounds
 
 The strike lands instantly and the ring is gone inside half a second - a miss
@@ -472,8 +508,88 @@ ruby tool/generate_manifests.rb           # regenerate every manifest.json (and 
 ruby tool/generate_emblems.rb             # regenerate the language-picker emblems
 ruby tool/find_untranslated_glosses.rb    # entries whose gloss is just the word again
 ruby tool/fetch_vocab_art.rb              # download the 60 First words pictures
+ruby tool/render_course_audio.rb check    # every line lessons speak has native script
+ruby tool/course_audio_cdn.rb status      # recorded lesson audio, per language
 flutter test test/course_repository_test.dart
 ```
+
+### Katha stories: YAML in, JSON out, audio on Cloudflare
+
+Katha (the illustrated story series) is **written in `stories/<series>/`** as
+YAML: a screenplay per episode (`script.yaml`), one file per language with one
+row per word, and a series file for the cast and the cue library. Format:
+[`stories/README.md`](stories/README.md).
+
+- `ruby tool/katha_build.rb` compiles it into `assets/katha/<series>/<episode>/`.
+  That JSON is **gitignored**. Run the build before `flutter test`/`build`
+  (`./deploy` does). Never edit the JSON; the next build overwrites it.
+- Recording paths and word timings are **not in the YAML**. The recorder writes
+  them to `stories/<series>/recordings/<lang>/<episode>.yaml` (one row per line:
+  fingerprint, then each word's start-end ms), and the build merges them in.
+  Voices and model settings are in `stories/<series>/voices.yaml`.
+- **The MP3s are not in git.** Each language has its own Cloudflare Pages site
+  (`katha-audio-<lang>.pages.dev`). `ruby tool/katha_cdn.rb push` uploads what
+  changed, and `pull` restores a checkout. A deploy replaces the whole site, so
+  push refuses to run from a checkout that is missing recordings.
+- Demo videos for the README live on a third Pages project, `varnamala-media`:
+  `media/index.yaml` lists them (in git), the files are not, and
+  `ruby tool/media_cdn.rb push|pull` moves them.
+- The reader streams from the CDN through `KathaVoice`
+  (`lib/views/katha/voice/`). It prefetches the next lines into memory and
+  drives highlights, cues and lips from the audio element's own `currentTime`,
+  never from a timer started at `play()`. That way a line that buffers cannot
+  fall out of sync.
+
+### One series per language, recorded a scene at a time
+
+Each language gets **its own city and its own newcomer**, not Dev translated.
+Kannada and Hindi tell *Dev in the City* (`stories/dev-in-the-city/`), and
+Tamil tells *Riya in Chennai* (`stories/riya-in-chennai/`). The app maps a
+telling to its series in `lib/courses/katha/katha_catalogue.dart`. A new
+language means a new `KathaSeries` there, plus its folder under `stories/`.
+
+Scenes are recorded **as one continuous take each**, with ElevenLabs
+text-to-dialogue. Recording lines one by one loses the tone between them, and
+an argument stops sounding like one.
+
+```bash
+ruby tool/render_katha_takes.rb --series riya-in-chennai --lang ta --episode s1e02 --dry-run
+ruby tool/render_katha_takes.rb --lang kn --episode s1e01 --retime   # re-measure, no credits
+```
+
+- A take is never cut. `stories/<series>/takes/<lang>/<episode>.yaml` says where
+  each line starts and ends inside it. The reader plays the take straight
+  through; replay and back seek within it.
+- Word timings come from **forced alignment** (`ElevenLabs.align`), measured on
+  the finished audio. The timings a generation reports about itself can be a
+  second out, or stop partway. Each line boundary goes in the longest real
+  pause between two lines' words.
+- `tool/katha_cdn.rb push` uploads takes beside the line recordings, which stay
+  as the fallback.
+- Tap-to-hear word recordings are trimmed of ElevenLabs' trailing silence
+  (`tool/lib/audio_tail.rb`): a tapped word pauses the story until it ends.
+
+### Katha code layout
+
+```
+lib/domain/katha/        freezed models, one per file; barrel: domain/katha.dart
+lib/courses/katha/       catalogue, languages, audio addresses, episode, repository
+lib/views/katha/
+  reader/                KathaReaderPage -> KathaReaderController (ChangeNotifier)
+                         -> KathaLinePerformance (plays one line); widgets/ per part
+  shelf/                 the Stories tab
+  voice/                 KathaVoice: CDN audio, prefetch, iOS unlock
+  scene/
+    katha_panel_game.dart  runs a panel: cues, lips, bubbles, sleep/wake
+    staging/               placement -> components; poses/ one file per character
+    engine/                rig, limb, face, moves, palette, paint kit
+    characters/ sets/ props/ effects/ bubbles/   the art, one subject per file
+```
+
+Two tests guard the art. `test/katha_panels_render_test.dart` draws every
+panel of every episode, and `test/katha_bubble_icons_test.dart` draws every
+bubble icon. With `KATHA_SNAPSHOTS=<dir>` they save PNGs: take a set before a
+refactor and another after, then compare them byte for byte.
 
 `PILOT_COURSES` in `tool/validate_courses.rb` lists courses still rolling out
 language by language — a missing one warns instead of failing the build. Empty
