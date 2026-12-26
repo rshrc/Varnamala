@@ -1,15 +1,15 @@
 import 'package:flame/components.dart';
-import 'package:words625/domain/katha.dart';
-import 'package:words625/views/katha/scene/characters/raju.dart';
-import 'package:words625/views/katha/scene/engine/katha_palette.dart';
-import 'package:words625/views/katha/scene/props/auto_rickshaw.dart';
-import 'package:words625/views/katha/scene/staging/katha_staging.dart';
+import 'package:words625/domain/story.dart';
+import 'package:words625/views/story/scene/characters/raju.dart';
+import 'package:words625/views/story/scene/engine/story_palette.dart';
+import 'package:words625/views/story/scene/props/auto_rickshaw.dart';
+import 'package:words625/views/story/scene/staging/story_staging.dart';
 
 /// Selvam, Riya's auto driver in Chennai, drawn in each pose the stories
 /// use: Raju's body and auto, his own face.
-extension SelvamPoses on KathaStaging {
-  List<Component> placeSelvam(KathaPlacement placement) {
-    final x = placement.x * kathaWorldWidth;
+extension SelvamPoses on StoryStaging {
+  List<Component> placeSelvam(StoryPlacement placement) {
+    final x = placement.x * storyWorldWidth;
     const driver = AutoDriver.selvam;
     switch (placement.pose) {
       case 'in_auto':
