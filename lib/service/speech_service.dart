@@ -1,5 +1,6 @@
 // Flutter imports:
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 
 // Package imports:
 import 'package:flutter_tts/flutter_tts.dart';
@@ -9,6 +10,7 @@ import 'package:words625/core/enums.dart';
 import 'package:words625/core/speakable_text.dart';
 import 'package:words625/core/logger.dart';
 import 'package:words625/service/recorded_speech.dart';
+import 'package:words625/service/word_scripts.dart';
 
 /// How fast a phrase is read.
 enum SpeechPace {
@@ -77,7 +79,7 @@ class SpeechCasting {
 /// A lesson line with a recording (`course_audio/`) plays that instead: a
 /// real voice reading the line's own script, not a device voice guessing at
 /// romanized text. Story characters ([SpeechCasting]) are never looked up
-/// there; Katha has recordings of its own.
+/// there; the stories have recordings of their own.
 class SpeechService {
   SpeechService(this._tts, {RecordedSpeech? recordings})
     : _recordings = recordings ?? RecordedSpeech();
@@ -122,6 +124,10 @@ class SpeechService {
           untilDone: waitUntilSpoken,
         );
         if (played) return;
+        if (!text.trim().contains(' ')) {
+          final words = await loadWordScripts(rootBundle, language);
+          text = words?[text.trim()] as String? ?? text;
+        }
       }
       final voice = casting == null
           ? await _voiceFor(language)
@@ -152,6 +158,9 @@ class SpeechService {
 
   /// Fetches [language]'s list of recorded lines ahead of the first tap.
   void prepare(TargetLanguage language) => _recordings.prepare(language);
+
+  void prepareWords(TargetLanguage language, Iterable<String> words) =>
+      _recordings.prepareWords(language, words);
 
   /// Whether [language] can actually be read in its own voice on this device.
   ///
