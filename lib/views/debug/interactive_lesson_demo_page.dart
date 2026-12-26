@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:auto_route/auto_route.dart';
 
 // Project imports:
+import 'package:words625/views/widgets/app_back_button.dart';
+import 'package:words625/routing/leave_page.dart';
 import 'package:words625/application/interactive_lesson_engine.dart';
 import 'package:words625/views/debug/interactive_lesson_samples.dart';
 import 'package:words625/views/lesson/exercises/exercise_evaluation.dart';
@@ -38,6 +40,7 @@ class _InteractiveLessonDemoPageState extends State<InteractiveLessonDemoPage> {
       animation: _engine,
       builder: (context, _) => Scaffold(
         appBar: AppBar(
+          leading: const AppBackButton(),
           title: const Row(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -130,8 +133,10 @@ class _LessonBody extends StatelessWidget {
                   ],
                   Text(
                     exercise.prompt,
-                    style: Theme.of(context).textTheme.headlineSmall
-                        ?.copyWith(fontWeight: FontWeight.w800, height: 1.25),
+                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      height: 1.25,
+                    ),
                   ),
                   const SizedBox(height: 18),
                   IgnorePointer(
@@ -170,7 +175,8 @@ class _MistakeReviewNotice extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: 'Mistake review. This exercise revisits something you missed earlier.',
+      label:
+          'Mistake review. This exercise revisits something you missed earlier.',
       excludeSemantics: true,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 11),
@@ -250,8 +256,10 @@ class _FeedbackPanel extends StatelessWidget {
               const SizedBox(width: 8),
               Text(
                 correct ? 'Correct' : 'Not quite',
-                style: Theme.of(context).textTheme.titleMedium
-                    ?.copyWith(color: color, fontWeight: FontWeight.w900),
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  color: color,
+                  fontWeight: FontWeight.w900,
+                ),
               ),
             ],
           ),
@@ -354,8 +362,9 @@ class _LessonSummary extends StatelessWidget {
               const SizedBox(height: 20),
               Text(
                 'Sample complete',
-                style: Theme.of(context).textTheme.headlineSmall
-                    ?.copyWith(fontWeight: FontWeight.w900),
+                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                  fontWeight: FontWeight.w900,
+                ),
               ),
               const SizedBox(height: 8),
               Text(
@@ -389,7 +398,7 @@ class _LessonSummary extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               TextButton(
-                onPressed: () => context.router.maybePop(),
+                onPressed: () => context.router.leave(),
                 child: const Text('BACK TO APP'),
               ),
             ],
