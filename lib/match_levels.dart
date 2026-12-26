@@ -31,7 +31,7 @@ final allLevel1WordsKannada = {
   "Stand": "Nilu",
   "Sit": "Koodu",
   "Speak": "Maatanadu",
-  "Listen": "Keliri"
+  "Listen": "Keliri",
 };
 
 final allLevel1WordsTamil = {
@@ -64,7 +64,7 @@ final allLevel1WordsTamil = {
   "Stand": "Nillu",
   "Sit": "Utkaar",
   "Speak": "Pesu",
-  "Listen": "Kaelu"
+  "Listen": "Kaelu",
 };
 
 final allLevel1WordsTelugu = {
@@ -97,7 +97,7 @@ final allLevel1WordsTelugu = {
   "Stand": "Nilabaduta",
   "Sit": "Kurchu",
   "Speak": "Matladu",
-  "Listen": "Vinu"
+  "Listen": "Vinu",
 };
 
 final allLevel1WordsMalayalam = {
@@ -130,7 +130,7 @@ final allLevel1WordsMalayalam = {
   "Stand": "Nilkuka",
   "Sit": "Irrikkuka",
   "Speak": "Samsarikkuka",
-  "Listen": "Kelkkuka"
+  "Listen": "Kelkkuka",
 };
 
 final allLevel1WordsHindi = {
@@ -163,7 +163,7 @@ final allLevel1WordsHindi = {
   "Stand": "Khade raho",
   "Sit": "Baitho",
   "Speak": "Bolo",
-  "Listen": "Suno"
+  "Listen": "Suno",
 };
 
 final allLevel1WordsBengali = {
@@ -196,7 +196,7 @@ final allLevel1WordsBengali = {
   "Stand": "Dariye thako",
   "Sit": "Bosho",
   "Speak": "Bolo",
-  "Listen": "Shono"
+  "Listen": "Shono",
 };
 
 final allLevel1WordsOdia = {
@@ -229,7 +229,7 @@ final allLevel1WordsOdia = {
   "Stand": "Tiha hua",
   "Sit": "Basa",
   "Speak": "Kuha",
-  "Listen": "Suna"
+  "Listen": "Suna",
 };
 
 final allLevel1WordsNepali = {
@@ -262,7 +262,7 @@ final allLevel1WordsNepali = {
   "Stand": "Ubhinu",
   "Sit": "Basnu",
   "Speak": "Bolnu",
-  "Listen": "Sunnu"
+  "Listen": "Sunnu",
 };
 
 final allLevel1WordsAssamese = {
@@ -295,7 +295,7 @@ final allLevel1WordsAssamese = {
   "Stand": "Thiya houk",
   "Sit": "Bahok",
   "Speak": "Kua",
-  "Listen": "Xuna"
+  "Listen": "Xuna",
 };
 
 final allLevel1WordsGujarati = {
@@ -328,7 +328,7 @@ final allLevel1WordsGujarati = {
   "Stand": "Ubha raho",
   "Sit": "Beso",
   "Speak": "Bol",
-  "Listen": "Sambhal"
+  "Listen": "Sambhal",
 };
 
 final allLevel1WordsUrdu = {
@@ -361,7 +361,7 @@ final allLevel1WordsUrdu = {
   "Stand": "Khare ho",
   "Sit": "Baitho",
   "Speak": "Bolo",
-  "Listen": "Suno"
+  "Listen": "Suno",
 };
 
 final allLevel1WordsSanskrit = {
@@ -394,7 +394,7 @@ final allLevel1WordsSanskrit = {
   "Stand": "Tishthatu",
   "Sit": "Upavishatu",
   "Speak": "Vadatu",
-  "Listen": "Shrnotu"
+  "Listen": "Shrnotu",
 };
 
 final allLevel1WordsMarathi = {
@@ -427,7 +427,7 @@ final allLevel1WordsMarathi = {
   "Stand": "Ubha raha",
   "Sit": "Bas",
   "Speak": "Bol",
-  "Listen": "Aik"
+  "Listen": "Aik",
 };
 
 final wordsMap = {
