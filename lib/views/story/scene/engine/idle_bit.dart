@@ -2,7 +2,7 @@ import 'dart:async' as async;
 import 'dart:math' as math;
 
 import 'package:flame/components.dart';
-import 'package:words625/views/katha/scene/katha_panel_game.dart';
+import 'package:words625/views/story/scene/story_panel_game.dart';
 
 /// A small piece of background life: a tail that wags, a crow that pecks.
 ///
@@ -13,7 +13,7 @@ import 'package:words625/views/katha/scene/katha_panel_game.dart';
 /// Each bit sits out some windows at random, so the street never repeats
 /// itself exactly. None of this runs under reduced motion.
 abstract class IdleBit extends PositionComponent
-    with HasGameReference<KathaPanelGame> {
+    with HasGameReference<StoryPanelGame> {
   IdleBit({
     required this.seconds,
     this.chance = 0.6,
