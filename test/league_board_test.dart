@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:words625/core/enums.dart';
 import 'package:words625/domain/league.dart';
 import 'package:words625/views/leaderboard/components/league_board.dart';
+import 'package:words625/views/leaderboard/components/podium.dart';
 import 'package:words625/views/theme.dart';
 
 LeaderboardEntry rival(String name, int xp) => LeaderboardEntry(
@@ -92,10 +93,10 @@ void main() {
     );
     await tester.pump();
 
-    // Gold takes a different glyph from silver and bronze, and fourth gets a
-    // number rather than a medal.
-    expect(find.byIcon(Icons.workspace_premium_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.military_tech_rounded), findsNWidgets(2));
+    // Each place has its own medal, and fourth gets a number instead.
+    for (final place in Podium.values) {
+      expect(find.bySemanticsLabel(place.label), findsOneWidget);
+    }
     expect(find.text('4'), findsOneWidget);
     expect(find.text('1'), findsNothing);
   });
