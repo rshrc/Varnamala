@@ -1,0 +1,85 @@
+# s1e07: The old photo.
+# Format: stories/README.md
+
+p4:
+  set: home_dining
+  cast:
+    meera:   standing @ 0.3
+    naseema: standing @ 0.7
+  props:
+    old_photo: kochi_door_photo
+  beats:
+    b24: { who: narrator, tags: [softly, softly] }
+    b25: { who: meera, mood: firm, icons: [rain, person], tags: [scolding fondly], start: [meera.point] }
+    b26: { who: naseema, mood: annoyed, icons: ["no"], tags: [grumbling], start: [naseema.fume] }
+    b27: { who: meera, mood: sly, icons: [rain, question], tags: [teasing], start: [meera.nod] }
+    b28: { who: naseema, mood: sheepish, icons: [person], tags: [meekly], start: [naseema.nod] }
+    b29: { who: meera, mood: curious, icons: [window, question], tags: [eager, carefully], start: [meera.think] }
+    b30: { who: naseema, mood: shocked, icons: [window, "no"], tags: [frightened, quietly], start: [naseema.shock] }
+    b31: { who: naseema, mood: firm, icons: [window, heart], tags: [deciding, softly], start: [naseema.point] }
+    b32: { who: meera, mood: shocked, icons: [clock, house], tags: [alarmed, worried], start: [meera.shock] }
+    b33: { who: naseema, mood: firm, icons: [go], tags: [commanding], start: [naseema.point] }
+
+p1:
+  set: kochi_printshop
+  cast:
+    meera: standing @ 0.25
+    anu:   standing @ 0.72
+  beats:
+    b01: narrator
+    b02: { who: meera, mood: calling, icons: [house, "no"], tags: ["rushing in, breathless", pleading], start: [meera.wave] }
+    b03: { who: anu, mood: weary, icons: [clock, plate], tags: [groaning, "tired, whining"], start: [anu.sigh] }
+    b04: { who: meera, mood: wary, icons: [window, sun], tags: [pleading], start: [meera.think] }
+    b05: { who: anu, mood: annoyed, icons: [clock, bolt], tags: [irritated, exasperated], start: [anu.fume] }
+    b06: { who: meera, mood: annoyed, icons: [calendar, person], tags: ["emotional, bursting out"], start: [meera.fume] }
+    b07: { who: anu, mood: shocked, icons: [calendar, heart], tags: [taken aback, softening], start: [anu.shock] }
+
+p2:
+  set: kochi_printshop
+  cast:
+    meera: standing @ 0.28
+    anu:   standing @ 0.66
+  props:
+    old_photo: kochi_door_photo
+  beats:
+    b08: { who: narrator, tags: [softly] }
+    b09: { who: anu, mood: happy, icons: [person, question], tags: [charmed, curious], start: [anu.smile] }
+    b10: { who: meera, mood: happy, icons: [person, heart], tags: [fondly], start: [meera.smile] }
+    b11: { who: anu, mood: curious, icons: [window, letter], tags: ["noticing, intrigued"], start: [anu.think] }
+    b12: { who: meera, mood: wary, icons: [book, person], tags: ["nervous, breathless", whispering], start: [meera.think] }
+    b13: { who: anu, mood: happy, icons: [house, heart], tags: ["reading slowly, tenderly", softly], start: [anu.smile] }
+    b14: { who: meera, mood: shocked, icons: [calendar, heart], tags: ["moved, close to tears"], start: [meera.shock] }
+
+p5:
+  set: kochi_printshop
+  cast:
+    meera: standing @ 0.3
+    anu:   standing @ 0.7
+  props:
+    old_photo: kochi_door_photo
+  beats:
+    b34: { who: anu, mood: proud, icons: [poster, ok], tags: [pleased, playfully], start: [anu.smile] }
+    b35: { who: meera, mood: curious, icons: [rupee, question], tags: [gratefully], start: [meera.think] }
+    b36: { who: anu, mood: breezy, icons: [rupee, "no"], tags: [lightly], start: [anu.nod] }
+    b37: { who: meera, mood: firm, icons: [rupee], tags: [insisting], start: [meera.point] }
+    b38: { who: anu, mood: weary, icons: [poster, "no"], tags: [quietly], start: [anu.sigh] }
+    b39: { who: narrator, tags: [hushed] }
+    b40: { who: anu, mood: firm, icons: [house, heart], tags: [sincerely, firmly], start: [anu.point] }
+    b41: { who: meera, mood: happy, icons: [heart, person], tags: [tenderly, warmly], start: [meera.smile] }
+    b42: { who: anu, mood: happy, icons: [plate, question], tags: ["brightening, hopeful"], start: [anu.smile] }
+
+p3:
+  set: kochi_blue_door
+  cast:
+    meera:   standing @ 0.22
+    naseema: standing @ 0.7
+  beats:
+    b15: { who: narrator, tags: [softly] }
+    b16: { who: meera, mood: happy, icons: [window, ok], tags: ["softly, excited"], start: [meera.smile] }
+    b17: { who: naseema, mood: weary, icons: [letter, person], tags: [whispering, "overwhelmed, whispering"], start: [naseema.sigh] }
+    b18: { who: meera, mood: curious, icons: [person, question], tags: [gently teasing], start: [meera.think] }
+    b19: { who: naseema, mood: weary, icons: [heart, person], tags: [ashamed, voice breaking], start: [naseema.sigh] }
+    b20: { who: meera, mood: happy, icons: [house, ok], tags: [tenderly], start: [meera.smile] }
+    b21: { who: naseema, mood: firm, icons: [house, "no"], tags: ["sniffling, suddenly resolute"], start: [naseema.point] }
+    b22: { who: meera, mood: shocked, icons: [mosquito, house], tags: ["alarmed, laughing"], start: [meera.shock] }
+    b23: { who: naseema, mood: amused, icons: [boat, clock], tags: [laughing, "eager, excited"], start: [naseema.smile], cliffhanger: true }
