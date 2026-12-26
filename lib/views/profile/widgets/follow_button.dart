@@ -45,9 +45,7 @@ class _FollowButtonState extends State<FollowButton> {
         .doc(widget.targetUserId)
         .get();
 
-    setState(() {
-      _isFollowing = followingDoc.exists;
-    });
+    if (mounted) setState(() => _isFollowing = followingDoc.exists);
   }
 
   Future<void> _toggleFollow() async {
@@ -68,7 +66,7 @@ class _FollowButtonState extends State<FollowButton> {
       await userDoc.set({
         'friendsCount': FieldValue.increment(-1),
       }, SetOptions(merge: true));
-      setState(() => _isFollowing = false);
+      if (mounted) setState(() => _isFollowing = false);
     } else {
       final currentUserSnapshot = await userDoc.get();
       final currentUserData = currentUserSnapshot.data();
@@ -92,45 +90,22 @@ class _FollowButtonState extends State<FollowButton> {
       await userDoc.set({
         'friendsCount': FieldValue.increment(1),
       }, SetOptions(merge: true));
-      setState(() => _isFollowing = true);
+      if (mounted) setState(() => _isFollowing = true);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 32,
-      child: Material(
-        color: _isFollowing ? Colors.transparent : context.appAccent,
-        borderRadius: BorderRadius.circular(VarnamalaTheme.radiusSmall),
-        child: InkWell(
-          onTap: _toggleFollow,
-          borderRadius: BorderRadius.circular(VarnamalaTheme.radiusSmall),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            decoration: _isFollowing
-                ? BoxDecoration(
-                    borderRadius: BorderRadius.circular(
-                      VarnamalaTheme.radiusSmall,
-                    ),
-                    border: Border.all(color: context.appBorder),
-                  )
-                : null,
-            child: Center(
-              child: Text(
-                _isFollowing ? 'Following' : 'Follow',
-                style: TextStyle(
-                  color: _isFollowing
-                      ? context.appTextSecondary
-                      : Theme.of(context).colorScheme.onPrimary,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
+    return _isFollowing
+        ? OutlinedButton(
+            style: compactButton,
+            onPressed: _toggleFollow,
+            child: const Text('Following'),
+          )
+        : FilledButton(
+            style: compactButton,
+            onPressed: _toggleFollow,
+            child: const Text('Follow'),
+          );
   }
 }
