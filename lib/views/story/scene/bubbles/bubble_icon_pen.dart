@@ -1,6 +1,5 @@
-
 import 'package:flutter/painting.dart';
-import 'package:words625/views/katha/scene/engine/katha_palette.dart';
+import 'package:words625/views/story/scene/engine/story_palette.dart';
 
 /// Draws one icon with a [BubbleIconPen].
 typedef BubbleIconPainter = void Function(BubbleIconPen pen);
@@ -10,9 +9,9 @@ typedef BubbleIconPainter = void Function(BubbleIconPen pen);
 final class BubbleIconPen {
   BubbleIconPen(this.canvas, this.box)
     : c = box.center,
-      ink = Paint()..color = KathaInk.ink,
+      ink = Paint()..color = StoryInk.ink,
       stroke = Paint()
-        ..color = KathaInk.ink
+        ..color = StoryInk.ink
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.6
         ..strokeCap = StrokeCap.round;
