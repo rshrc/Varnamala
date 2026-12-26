@@ -2,12 +2,12 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flame/components.dart';
-import 'package:words625/views/katha/scene/characters/shared_parts.dart';
-import 'package:words625/views/katha/scene/engine/cutout_rig.dart';
-import 'package:words625/views/katha/scene/engine/face.dart';
-import 'package:words625/views/katha/scene/engine/katha_palette.dart';
-import 'package:words625/views/katha/scene/engine/limb.dart';
-import 'package:words625/views/katha/scene/engine/rig_part.dart';
+import 'package:words625/views/story/scene/characters/shared_parts.dart';
+import 'package:words625/views/story/scene/engine/cutout_rig.dart';
+import 'package:words625/views/story/scene/engine/face.dart';
+import 'package:words625/views/story/scene/engine/story_palette.dart';
+import 'package:words625/views/story/scene/engine/limb.dart';
+import 'package:words625/views/story/scene/engine/rig_part.dart';
 
 /// What Lakshmi aunty has in her hand.
 enum LakshmiCarrying {
@@ -61,7 +61,7 @@ CutoutRig buildLakshmi({
     ),
   );
   final blouse = lakshmiBlouse;
-  final cuff = Color.lerp(blouse, KathaInk.ink, 0.2)!;
+  final cuff = Color.lerp(blouse, StoryInk.ink, 0.2)!;
   final phone = carrying == LakshmiCarrying.phone;
   final holding =
       carrying == LakshmiCarrying.coffee || carrying == LakshmiCarrying.rasam;
@@ -117,7 +117,7 @@ CutoutRig buildLakshmi({
   final (left, right) = facing < 0 ? (near, far) : (far, near);
   return CutoutRig(
     actorId: id,
-    linkColor: KathaInk.leafShade,
+    linkColor: StoryInk.leafShade,
     position: feet,
     headRadius: headRadius,
     legs: seated
@@ -136,24 +136,24 @@ CutoutRig buildLakshmi({
 }
 
 final Color lakshmiSkin = Color.lerp(
-  KathaInk.skinWarm,
-  KathaInk.skinDeep,
+  StoryInk.skinWarm,
+  StoryInk.skinDeep,
   0.45,
 )!;
 
 /// The saree's green: deep, cotton, washed a hundred times.
-final Color lakshmiSaree = Color.lerp(KathaInk.leafShade, KathaInk.teal, 0.25)!;
+final Color lakshmiSaree = Color.lerp(StoryInk.leafShade, StoryInk.teal, 0.25)!;
 final Color lakshmiBlouse = Color.lerp(
-  KathaInk.marigoldShade,
-  KathaInk.brick,
+  StoryInk.marigoldShade,
+  StoryInk.brick,
   0.4,
 )!;
 
 /// Grey hair drawn back hard into a knot at the nape, not a strand loose.
 void _lakshmiHair(Canvas canvas, double r) {
-  final grey = Paint()..color = Color.lerp(KathaInk.paper, KathaInk.ink, 0.42)!;
+  final grey = Paint()..color = Color.lerp(StoryInk.paper, StoryInk.ink, 0.42)!;
   final silver = Paint()
-    ..color = KathaInk.paper.withValues(alpha: 0.55)
+    ..color = StoryInk.paper.withValues(alpha: 0.55)
     ..style = PaintingStyle.stroke
     ..strokeWidth = r * 0.06
     ..strokeCap = StrokeCap.round;
@@ -182,7 +182,7 @@ void _lakshmiHair(Canvas canvas, double r) {
     Offset(-r * 0.36, -r * 0.5),
     Offset(r * 0.28, -r * 0.5),
     Paint()
-      ..color = KathaInk.paper.withValues(alpha: 0.9)
+      ..color = StoryInk.paper.withValues(alpha: 0.9)
       ..strokeWidth = r * 0.07
       ..strokeCap = StrokeCap.round,
   );
@@ -193,7 +193,7 @@ void _lakshmiHair(Canvas canvas, double r) {
     math.pi - 0.4,
     false,
     Paint()
-      ..color = KathaInk.marigold
+      ..color = StoryInk.marigold
       ..style = PaintingStyle.stroke
       ..strokeWidth = r * 0.04,
   );
@@ -221,7 +221,7 @@ void _drawSareeTop(Canvas canvas, Color skin, double facing) {
   // A strip of midriff, the saree's waist, and the body of the drape.
   canvas.drawRect(
     const Rect.fromLTRB(-14.5, -66, 14.5, -60),
-    Paint()..color = Color.lerp(skin, KathaInk.ink, 0.08)!,
+    Paint()..color = Color.lerp(skin, StoryInk.ink, 0.08)!,
   );
   final drape = Path()
     ..moveTo(-16, -61)
@@ -244,7 +244,7 @@ void _drawSareeTop(Canvas canvas, Color skin, double facing) {
   canvas.save();
   canvas.clipPath(pallu);
   final fold = Paint()
-    ..color = KathaInk.ink.withValues(alpha: 0.12)
+    ..color = StoryInk.ink.withValues(alpha: 0.12)
     ..strokeWidth = 1.2;
   for (var i = 0; i < 4; i++) {
     canvas.drawLine(
@@ -255,14 +255,14 @@ void _drawSareeTop(Canvas canvas, Color skin, double facing) {
   }
   canvas.restore();
   final border = Paint()
-    ..color = KathaInk.marigold
+    ..color = StoryInk.marigold
     ..strokeWidth = 1.6
     ..strokeCap = StrokeCap.round;
   canvas.drawLine(Offset(facing * 4, -46), Offset(-facing * 17.5, -70), border);
   canvas.drawLine(Offset(facing * 16, -58), Offset(facing * 4, -46), border);
   // Tucked pleats at the waist.
   final pleat = Paint()
-    ..color = KathaInk.ink.withValues(alpha: 0.16)
+    ..color = StoryInk.ink.withValues(alpha: 0.16)
     ..strokeWidth = 1;
   for (final x in [-7.0, -3.5, 0.0]) {
     canvas.drawLine(Offset(-facing * x, -60), Offset(-facing * x, -36), pleat);
@@ -282,20 +282,20 @@ void _drawSareeSkirt(Canvas canvas, Color skin) {
     Paint()..color = lakshmiSaree,
   );
   final pleat = Paint()
-    ..color = KathaInk.ink.withValues(alpha: 0.14)
+    ..color = StoryInk.ink.withValues(alpha: 0.14)
     ..strokeWidth = 1.1;
   for (final x in [-6.0, -2.5, 1.0, 4.5]) {
     canvas.drawLine(Offset(x, -35), Offset(x + 0.8, -5), pleat);
   }
   canvas.drawRect(
     const Rect.fromLTRB(-17, -6.4, 17, -3),
-    Paint()..color = KathaInk.marigold,
+    Paint()..color = StoryInk.marigold,
   );
   canvas.drawRect(
     const Rect.fromLTRB(-17, -7.2, 17, -6.4),
-    Paint()..color = KathaInk.brick,
+    Paint()..color = StoryInk.brick,
   );
-  final sole = Paint()..color = Color.lerp(KathaInk.ink, KathaInk.paper, 0.35)!;
+  final sole = Paint()..color = Color.lerp(StoryInk.ink, StoryInk.paper, 0.35)!;
   for (final x in [-11.0, 1.0]) {
     canvas.drawOval(
       Rect.fromLTRB(x + 1, -4, x + 10, -0.6),
@@ -333,8 +333,8 @@ void _upright(
   canvas.restore();
 }
 
-final _steel = Color.lerp(KathaInk.paper, KathaInk.ink, 0.22)!;
-final _steelLight = Color.lerp(KathaInk.paper, KathaInk.ink, 0.06)!;
+final _steel = Color.lerp(StoryInk.paper, StoryInk.ink, 0.22)!;
+final _steelLight = Color.lerp(StoryInk.paper, StoryInk.ink, 0.06)!;
 
 void _coffee(Canvas canvas, Offset hand) {
   // The davara, a wide shallow bowl, and the tumbler standing in it.
@@ -359,7 +359,7 @@ void _coffee(Canvas canvas, Offset hand) {
   canvas.drawRect(
     Rect.fromLTRB(hand.dx - 3.6, hand.dy - 13, hand.dx + 3.6, hand.dy - 11.6),
     Paint()
-      ..color = Color.lerp(KathaInk.marigoldShade, KathaInk.brickShade, 0.5)!,
+      ..color = Color.lerp(StoryInk.marigoldShade, StoryInk.brickShade, 0.5)!,
   );
   _steam(canvas, Offset(hand.dx, hand.dy - 15));
 }
@@ -374,14 +374,14 @@ void _rasam(Canvas canvas, Offset hand) {
   );
   canvas.drawOval(
     Rect.fromLTRB(hand.dx - 9, hand.dy - 8, hand.dx + 9, hand.dy - 4),
-    Paint()..color = Color.lerp(KathaInk.brick, KathaInk.marigold, 0.35)!,
+    Paint()..color = Color.lerp(StoryInk.brick, StoryInk.marigold, 0.35)!,
   );
   _steam(canvas, Offset(hand.dx, hand.dy - 10));
 }
 
 void _steam(Canvas canvas, Offset at) {
   final steam = Paint()
-    ..color = KathaInk.paper.withValues(alpha: 0.7)
+    ..color = StoryInk.paper.withValues(alpha: 0.7)
     ..style = PaintingStyle.stroke
     ..strokeWidth = 1
     ..strokeCap = StrokeCap.round;

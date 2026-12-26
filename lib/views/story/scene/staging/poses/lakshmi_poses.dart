@@ -1,14 +1,14 @@
 import 'package:flame/components.dart';
-import 'package:words625/domain/katha.dart';
-import 'package:words625/views/katha/scene/characters/lakshmi.dart';
-import 'package:words625/views/katha/scene/engine/katha_palette.dart';
-import 'package:words625/views/katha/scene/sets/home_dining.dart';
-import 'package:words625/views/katha/scene/staging/katha_staging.dart';
+import 'package:words625/domain/story.dart';
+import 'package:words625/views/story/scene/characters/lakshmi.dart';
+import 'package:words625/views/story/scene/engine/story_palette.dart';
+import 'package:words625/views/story/scene/sets/home_dining.dart';
+import 'package:words625/views/story/scene/staging/story_staging.dart';
 
 /// Lakshmi aunty, drawn in each pose the stories use.
-extension LakshmiPoses on KathaStaging {
-  List<Component> placeLakshmi(KathaPlacement placement) {
-    final x = placement.x * kathaWorldWidth;
+extension LakshmiPoses on StoryStaging {
+  List<Component> placeLakshmi(StoryPlacement placement) {
+    final x = placement.x * storyWorldWidth;
     final facing = this.facing(placement);
     if (placement.pose == 'floor_meal') {
       // Cross-legged on the floor, her saree over her knees, a plate.
