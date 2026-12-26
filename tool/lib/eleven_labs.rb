@@ -69,6 +69,30 @@ module ElevenLabs
     end
   end
 
+  # What is heard in the audio file at [path], as text in [lang]. Billed like
+  # forced alignment, a few credits a minute.
+  def transcribe(path, lang)
+    attempts = 0
+    loop do
+      req = Net::HTTP::Post.new(URI("#{API}/v1/speech-to-text"))
+      req['xi-api-key'] = key!
+      File.open(path, 'rb') do |file|
+        req.set_form([['file', file, { filename: File.basename(path), content_type: 'audio/mpeg' }],
+                      %w[model_id scribe_v2], ['language_code', lang], %w[tag_audio_events false]],
+                     'multipart/form-data')
+        res = Net::HTTP.start(req.uri.host, req.uri.port, use_ssl: true, read_timeout: 300) { |h| h.request(req) }
+        return JSON.parse(res.body)['text'] if res.is_a?(Net::HTTPSuccess)
+
+        attempts += 1
+        if (res.code == '429' || res.code.start_with?('5')) && attempts < 5
+          sleep(2**attempts)
+          next
+        end
+        raise "#{res.code} speech-to-text: #{res.body[0, 300]}"
+      end
+    end
+  end
+
   # Credits used and allowed this billing period, and when it resets.
   def balance
     sub = JSON.parse(request(:get, '/v1/user/subscription').body)
