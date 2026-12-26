@@ -42,9 +42,7 @@ class SideNavigator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     final extended = context.breakpoint.hasExtendedSideNavigation;
-    final selectedColor = homeDestinations[currentIndex].color(context);
 
     return Container(
       decoration: BoxDecoration(
@@ -67,16 +65,14 @@ class SideNavigator extends StatelessWidget {
         labelType: extended
             ? NavigationRailLabelType.none
             : NavigationRailLabelType.all,
-        indicatorColor: selectedColor.withValues(alpha: isDark ? 0.18 : 0.1),
+        indicatorColor: context.appTint(context.appAccent, .16),
         indicatorShape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(VarnamalaTheme.radiusLarge),
+          borderRadius: BorderRadius.circular(AppRadius.large),
         ),
-        // Only one destination is selected at a time, so the rail-wide
-        // selected style can carry that destination's own accent.
         selectedLabelTextStyle: TextStyle(
           fontSize: 12,
-          fontWeight: FontWeight.w600,
-          color: selectedColor,
+          fontWeight: FontWeight.w800,
+          color: context.appAccent,
         ),
         unselectedLabelTextStyle: TextStyle(
           fontSize: 12,
@@ -84,8 +80,11 @@ class SideNavigator extends StatelessWidget {
           color: context.appTextSecondary,
         ),
         destinations: [
-          for (final destination in homeDestinations)
-            _destination(context, destination),
+          for (final destination in HomeDestination.values)
+            NavigationRailDestination(
+              icon: destination.icon(),
+              label: Text(destination.label),
+            ),
         ],
         trailing: Expanded(
           child: Align(
@@ -123,19 +122,6 @@ class SideNavigator extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-
-  NavigationRailDestination _destination(
-    BuildContext context,
-    HomeDestination destination,
-  ) {
-    final color = destination.color(context);
-    final resting = homeDestinationRestingColor(context, color);
-    return NavigationRailDestination(
-      icon: Icon(destination.icon, size: 26, color: resting),
-      selectedIcon: Icon(destination.icon, size: 26, color: color),
-      label: Text(destination.label),
     );
   }
 }
