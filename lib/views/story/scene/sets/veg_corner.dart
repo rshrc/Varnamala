@@ -2,8 +2,8 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flame/components.dart';
-import 'package:words625/views/katha/scene/engine/idle_bit.dart';
-import 'package:words625/views/katha/scene/engine/katha_palette.dart';
+import 'package:words625/views/story/scene/engine/idle_bit.dart';
+import 'package:words625/views/story/scene/engine/story_palette.dart';
 
 /// `bg.veg_corner`: Muniamma's corner, where two lanes meet under a neem
 /// tree. A faded beach umbrella, a brass scale, a milk booth across the
@@ -23,20 +23,20 @@ class VegCornerBackdrop extends PositionComponent {
 
   static void _paint(Canvas canvas) {
     canvas.drawRect(
-      const Rect.fromLTWH(0, 0, kathaWorldWidth, kathaWorldHeight),
-      Paint()..color = KathaInk.paper,
+      const Rect.fromLTWH(0, 0, storyWorldWidth, storyWorldHeight),
+      Paint()..color = StoryInk.paper,
     );
     // The wall behind: plaster, and old cinema posters pasted over each
     // other, torn at the corners.
     canvas.drawRect(
       const Rect.fromLTRB(0, 90, 400, 200),
-      Paint()..color = Color.lerp(KathaInk.paper, KathaInk.khaki, 0.5)!,
+      Paint()..color = Color.lerp(StoryInk.paper, StoryInk.khaki, 0.5)!,
     );
     for (final (x, y, w, h, c) in [
-      (20.0, 104.0, 40.0, 54.0, KathaInk.teal),
-      (54.0, 110.0, 36.0, 48.0, KathaInk.brick),
-      (290.0, 100.0, 42.0, 56.0, KathaInk.marigold),
-      (326.0, 108.0, 38.0, 50.0, KathaInk.leaf),
+      (20.0, 104.0, 40.0, 54.0, StoryInk.teal),
+      (54.0, 110.0, 36.0, 48.0, StoryInk.brick),
+      (290.0, 100.0, 42.0, 56.0, StoryInk.marigold),
+      (326.0, 108.0, 38.0, 50.0, StoryInk.leaf),
     ]) {
       canvas.drawRect(
         Rect.fromLTWH(x, y, w, h),
@@ -46,11 +46,11 @@ class VegCornerBackdrop extends PositionComponent {
       canvas.drawCircle(
         Offset(x + w / 2, y + h * 0.4),
         w * 0.2,
-        Paint()..color = KathaInk.skinWarm.withValues(alpha: 0.8),
+        Paint()..color = StoryInk.skinWarm.withValues(alpha: 0.8),
       );
       canvas.drawRect(
         Rect.fromLTWH(x + 4, y + h - 12, w - 8, 6),
-        Paint()..color = KathaInk.paper.withValues(alpha: 0.7),
+        Paint()..color = StoryInk.paper.withValues(alpha: 0.7),
       );
       canvas.drawPath(
         Path()
@@ -58,21 +58,21 @@ class VegCornerBackdrop extends PositionComponent {
           ..lineTo(x + w - 9, y)
           ..lineTo(x + w, y + 10)
           ..close(),
-        Paint()..color = Color.lerp(KathaInk.paper, KathaInk.khaki, 0.5)!,
+        Paint()..color = Color.lerp(StoryInk.paper, StoryInk.khaki, 0.5)!,
       );
     }
     // The milk booth across the lane: a small blue kiosk.
     canvas.drawRect(
       const Rect.fromLTRB(150, 120, 196, 196),
-      Paint()..color = Color.lerp(KathaInk.teal, KathaInk.paper, 0.2)!,
+      Paint()..color = Color.lerp(StoryInk.teal, StoryInk.paper, 0.2)!,
     );
     canvas.drawRect(
       const Rect.fromLTRB(156, 132, 190, 156),
-      Paint()..color = KathaInk.interior,
+      Paint()..color = StoryInk.interior,
     );
     canvas.drawRect(
       const Rect.fromLTRB(146, 114, 200, 122),
-      Paint()..color = KathaInk.paper,
+      Paint()..color = StoryInk.paper,
     );
     // The neem: trunk and a wide crown of small leaves.
     canvas.drawPath(
@@ -82,11 +82,11 @@ class VegCornerBackdrop extends PositionComponent {
         ..lineTo(252, 80)
         ..cubicTo(248, 124, 256, 160, 254, 204)
         ..close(),
-      Paint()..color = KathaInk.brickShade,
+      Paint()..color = StoryInk.brickShade,
     );
-    final leaf = Paint()..color = KathaInk.leaf;
+    final leaf = Paint()..color = StoryInk.leaf;
     final leafLight = Paint()
-      ..color = Color.lerp(KathaInk.leaf, KathaInk.paper, 0.25)!;
+      ..color = Color.lerp(StoryInk.leaf, StoryInk.paper, 0.25)!;
     for (final (x, y, r) in [
       (210.0, 70.0, 30.0),
       (250.0, 52.0, 34.0),
@@ -106,18 +106,18 @@ class VegCornerBackdrop extends PositionComponent {
     // The lane: packed earth and a strip of road.
     canvas.drawRect(
       const Rect.fromLTRB(0, 196, 400, 260),
-      Paint()..color = Color.lerp(KathaInk.footpath, KathaInk.khaki, 0.35)!,
+      Paint()..color = Color.lerp(StoryInk.footpath, StoryInk.khaki, 0.35)!,
     );
     canvas.drawRect(
       const Rect.fromLTRB(0, 196, 400, 199),
-      Paint()..color = KathaInk.ink.withValues(alpha: 0.12),
+      Paint()..color = StoryInk.ink.withValues(alpha: 0.12),
     );
     // Her umbrella: a big faded beach umbrella, stripes gone pale.
     canvas.drawLine(
       const Offset(300, 214),
       const Offset(296, 120),
       Paint()
-        ..color = KathaInk.ink
+        ..color = StoryInk.ink
         ..strokeWidth = 1.6,
     );
     final canopy = Path()
@@ -126,21 +126,21 @@ class VegCornerBackdrop extends PositionComponent {
       ..close();
     canvas.drawPath(
       canopy,
-      Paint()..color = Color.lerp(KathaInk.brick, KathaInk.paper, 0.35)!,
+      Paint()..color = Color.lerp(StoryInk.brick, StoryInk.paper, 0.35)!,
     );
     canvas.save();
     canvas.clipPath(canopy);
     for (var x = 236.0; x < 360; x += 20) {
       canvas.drawRect(
         Rect.fromLTWH(x, 90, 10, 50),
-        Paint()..color = Color.lerp(KathaInk.marigold, KathaInk.paper, 0.45)!,
+        Paint()..color = Color.lerp(StoryInk.marigold, StoryInk.paper, 0.45)!,
       );
     }
     canvas.restore();
     // Her mat.
     canvas.drawRect(
       const Rect.fromLTRB(244, 206, 356, 214),
-      Paint()..color = Color.lerp(KathaInk.leaf, KathaInk.khaki, 0.5)!,
+      Paint()..color = Color.lerp(StoryInk.leaf, StoryInk.khaki, 0.5)!,
     );
   }
 }
@@ -162,7 +162,7 @@ class VegHeaps extends PositionComponent {
 
   static void _paint(Canvas canvas) {
     final sack = Paint()
-      ..color = Color.lerp(KathaInk.khaki, KathaInk.khakiShade, 0.4)!;
+      ..color = Color.lerp(StoryInk.khaki, StoryInk.khakiShade, 0.4)!;
     canvas.drawRRect(
       RRect.fromLTRBR(240, 210, 362, 232, const Radius.circular(4)),
       sack,
@@ -185,23 +185,23 @@ class VegHeaps extends PositionComponent {
 
     heap(
       258,
-      KathaInk.brick,
-      KathaInk.paper.withValues(alpha: 0.5),
+      StoryInk.brick,
+      StoryInk.paper.withValues(alpha: 0.5),
     ); // tomatoes
     heap(
       286,
-      Color.lerp(KathaInk.brick, KathaInk.paper, 0.4)!,
-      KathaInk.paper.withValues(alpha: 0.4),
+      Color.lerp(StoryInk.brick, StoryInk.paper, 0.4)!,
+      StoryInk.paper.withValues(alpha: 0.4),
     ); // onions
     heap(
       316,
       const Color(0xFF5B3A6B),
-      KathaInk.paper.withValues(alpha: 0.3),
+      StoryInk.paper.withValues(alpha: 0.3),
       r: 4.8,
     ); // brinjals
     // Green chillies, a loose pile.
     final chilli = Paint()
-      ..color = KathaInk.leaf
+      ..color = StoryInk.leaf
       ..strokeWidth = 2
       ..strokeCap = StrokeCap.round;
     for (var i = 0; i < 9; i++) {
@@ -214,7 +214,7 @@ class VegHeaps extends PositionComponent {
     }
     // Drumsticks lying across the front, and a bundle of curry leaves.
     final stick = Paint()
-      ..color = KathaInk.leafShade
+      ..color = StoryInk.leafShade
       ..strokeWidth = 2.2
       ..strokeCap = StrokeCap.round;
     for (var i = 0; i < 4; i++) {
@@ -231,11 +231,11 @@ class VegHeaps extends PositionComponent {
           width: 4,
           height: 7,
         ),
-        Paint()..color = KathaInk.leaf,
+        Paint()..color = StoryInk.leaf,
       );
     }
     // The brass scale.
-    final brass = Paint()..color = KathaInk.marigoldShade;
+    final brass = Paint()..color = StoryInk.marigoldShade;
     canvas.drawLine(
       const Offset(368, 196),
       const Offset(368, 228),
@@ -247,7 +247,7 @@ class VegHeaps extends PositionComponent {
         Offset(x, 198),
         Offset(x, 206),
         Paint()
-          ..color = KathaInk.ink.withValues(alpha: 0.5)
+          ..color = StoryInk.ink.withValues(alpha: 0.5)
           ..strokeWidth = 0.6,
       );
       canvas.drawArc(
@@ -255,7 +255,7 @@ class VegHeaps extends PositionComponent {
         0,
         math.pi,
         true,
-        Paint()..color = KathaInk.marigoldShade,
+        Paint()..color = StoryInk.marigoldShade,
       );
     }
   }
@@ -268,7 +268,7 @@ class CornerDog extends IdleBit {
   @override
   void render(Canvas canvas) {
     final fur = Paint()
-      ..color = Color.lerp(KathaInk.khakiShade, KathaInk.brickShade, 0.3)!;
+      ..color = Color.lerp(StoryInk.khakiShade, StoryInk.brickShade, 0.3)!;
     canvas.drawOval(const Rect.fromLTRB(-16, -8, 12, 2), fur);
     canvas.drawCircle(const Offset(12, -5), 5, fur);
     final twitch = math.sin(t * math.pi * 4) * 0.4 * math.sin(t * math.pi);
@@ -277,14 +277,14 @@ class CornerDog extends IdleBit {
     canvas.rotate(-0.4 + twitch);
     canvas.drawOval(
       const Rect.fromLTRB(-2, -5, 2, 1),
-      Paint()..color = KathaInk.brickShade,
+      Paint()..color = StoryInk.brickShade,
     );
     canvas.restore();
     canvas.drawLine(
       const Offset(14.4, -4.4),
       const Offset(16, -4.4),
       Paint()
-        ..color = KathaInk.ink
+        ..color = StoryInk.ink
         ..strokeWidth = 0.8,
     );
   }
