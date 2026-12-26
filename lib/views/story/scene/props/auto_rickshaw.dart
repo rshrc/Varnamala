@@ -2,9 +2,9 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flame/components.dart';
-import 'package:words625/views/katha/scene/engine/idle_bit.dart';
-import 'package:words625/views/katha/scene/engine/katha_actor.dart';
-import 'package:words625/views/katha/scene/engine/katha_palette.dart';
+import 'package:words625/views/story/scene/engine/idle_bit.dart';
+import 'package:words625/views/story/scene/engine/story_actor.dart';
+import 'package:words625/views/story/scene/engine/story_palette.dart';
 
 /// The auto-rickshaw, in two layers so the driver can sit *inside* it: the
 /// canopy and cabin behind him, the body and wheels in front.
@@ -24,8 +24,8 @@ class AutoRickshawBack extends PositionComponent {
       ..quadraticBezierTo(348, 129, 348, 146)
       ..lineTo(348, 200)
       ..close();
-    canvas.drawPath(canopy, Paint()..color = KathaInk.ink);
-    final interior = Paint()..color = KathaInk.interior;
+    canvas.drawPath(canopy, Paint()..color = StoryInk.ink);
+    final interior = Paint()..color = StoryInk.interior;
     canvas.drawRRect(
       RRect.fromLTRBR(244, 139, 292, 202, const Radius.circular(5)),
       interior,
@@ -40,7 +40,7 @@ class AutoRickshawBack extends PositionComponent {
       ..quadraticBezierTo(230, 140, 240, 139)
       ..lineTo(240, 198)
       ..close();
-    canvas.drawPath(windshield, Paint()..color = KathaInk.windshield);
+    canvas.drawPath(windshield, Paint()..color = StoryInk.windshield);
   }
 }
 
@@ -50,15 +50,15 @@ class AutoRickshawFront extends PositionComponent {
 
   @override
   void render(Canvas canvas) {
-    final ink = Paint()..color = KathaInk.ink;
-    final paper = Paint()..color = KathaInk.paper;
+    final ink = Paint()..color = StoryInk.ink;
+    final paper = Paint()..color = StoryInk.paper;
 
     // Handlebar, in front of the driver's hands.
     canvas.drawLine(
       const Offset(231, 182),
       const Offset(244, 190),
       Paint()
-        ..color = KathaInk.ink
+        ..color = StoryInk.ink
         ..strokeWidth = 3
         ..strokeCap = StrokeCap.round,
     );
@@ -70,10 +70,10 @@ class AutoRickshawFront extends PositionComponent {
       ..lineTo(348, 200)
       ..lineTo(350, 237)
       ..close();
-    canvas.drawPath(body, Paint()..color = KathaInk.marigold);
+    canvas.drawPath(body, Paint()..color = StoryInk.marigold);
     canvas.drawRect(
       const Rect.fromLTRB(211, 226, 350, 231),
-      Paint()..color = KathaInk.marigoldShade,
+      Paint()..color = StoryInk.marigoldShade,
     );
 
     // Wheels, each with a mudguard over the top.
@@ -86,7 +86,7 @@ class AutoRickshawFront extends PositionComponent {
         math.pi,
         false,
         Paint()
-          ..color = KathaInk.marigoldShade
+          ..color = StoryInk.marigoldShade
           ..strokeWidth = 3.5
           ..style = PaintingStyle.stroke,
       );
@@ -99,14 +99,14 @@ class AutoRickshawFront extends PositionComponent {
         ..cubicTo(326, 213, 329, 208, 332, 212)
         ..cubicTo(335, 208, 338, 213, 332, 219)
         ..close(),
-      Paint()..color = KathaInk.brick,
+      Paint()..color = StoryInk.brick,
     );
     for (var i = 0; i < 7; i++) {
       final u = i / 6;
       canvas.drawCircle(
         Offset(210 + u * 14, 203 + math.sin(u * math.pi) * 3.4),
         1.7,
-        Paint()..color = i.isEven ? KathaInk.brick : KathaInk.paper,
+        Paint()..color = i.isEven ? StoryInk.brick : StoryInk.paper,
       );
     }
     canvas.drawCircle(const Offset(212, 210), 4.6, paper);
@@ -114,7 +114,7 @@ class AutoRickshawFront extends PositionComponent {
       const Offset(212, 210),
       4.6,
       Paint()
-        ..color = KathaInk.ink
+        ..color = StoryInk.ink
         ..strokeWidth = 1.3
         ..style = PaintingStyle.stroke,
     );
@@ -124,9 +124,9 @@ class AutoRickshawFront extends PositionComponent {
 /// `prop.auto_meter`: the fare meter on its stalk beside the windscreen.
 /// Its window shows dashes until Raju admits it is broken, and a cross from
 /// then on - "broken" needs no words.
-class AutoMeter extends KathaActor {
+class AutoMeter extends StoryActor {
   AutoMeter({required super.actorId, required super.position})
-    : super(linkColor: KathaInk.marigold, priority: 3);
+    : super(linkColor: StoryInk.marigold, priority: 3);
 
   bool broken = false;
 
@@ -156,12 +156,12 @@ class AutoMeter extends KathaActor {
   @override
   void render(Canvas canvas) {
     super.render(canvas);
-    final ink = Paint()..color = KathaInk.ink;
+    final ink = Paint()..color = StoryInk.ink;
     canvas.drawLine(
       const Offset(15, 18),
       const Offset(19, 44),
       Paint()
-        ..color = KathaInk.ink
+        ..color = StoryInk.ink
         ..strokeWidth = 2.4,
     );
     canvas.drawRRect(
@@ -170,17 +170,17 @@ class AutoMeter extends KathaActor {
     );
     canvas.drawRRect(
       RRect.fromLTRBR(4, 4, 24, 14, const Radius.circular(2)),
-      Paint()..color = KathaInk.paper,
+      Paint()..color = StoryInk.paper,
     );
     final mark = Paint()
       ..strokeWidth = 1.8
       ..strokeCap = StrokeCap.round;
     if (broken) {
-      mark.color = KathaInk.brick;
+      mark.color = StoryInk.brick;
       canvas.drawLine(const Offset(10.5, 5.8), const Offset(17.5, 12.2), mark);
       canvas.drawLine(const Offset(17.5, 5.8), const Offset(10.5, 12.2), mark);
     } else {
-      mark.color = KathaInk.teal;
+      mark.color = StoryInk.teal;
       canvas.drawLine(const Offset(8, 9), const Offset(12, 9), mark);
       canvas.drawLine(const Offset(16, 9), const Offset(20, 9), mark);
     }
@@ -198,7 +198,7 @@ class AutoCharm extends IdleBit {
         priority: 3,
       );
 
-  static final _lemon = Color.lerp(KathaInk.marigold, KathaInk.paper, 0.45)!;
+  static final _lemon = Color.lerp(StoryInk.marigold, StoryInk.paper, 0.45)!;
 
   @override
   void render(Canvas canvas) {
@@ -208,12 +208,12 @@ class AutoCharm extends IdleBit {
       Offset.zero,
       const Offset(0, 5),
       Paint()
-        ..color = KathaInk.ink
+        ..color = StoryInk.ink
         ..strokeWidth = 0.8,
     );
     canvas.drawCircle(const Offset(0, 7.6), 2.9, Paint()..color = _lemon);
     final chilli = Paint()
-      ..color = KathaInk.leaf
+      ..color = StoryInk.leaf
       ..strokeWidth = 1.5
       ..strokeCap = StrokeCap.round;
     for (final x in [-2.4, 0.0, 2.4]) {
