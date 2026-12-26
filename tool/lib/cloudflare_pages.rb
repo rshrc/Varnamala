@@ -4,7 +4,7 @@ require 'json'
 require 'net/http'
 require 'uri'
 
-# A small client for the parts of the Cloudflare Pages API the Katha tools
+# A small client for the parts of the Cloudflare Pages API the story tools
 # use: projects and their deployments. Uploading files is left to Wrangler,
 # which speaks Pages' content-addressed upload protocol and only sends what
 # changed; see CloudflarePages#deploy.
