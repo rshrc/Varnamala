@@ -2,9 +2,9 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flame/components.dart';
-import 'package:words625/views/katha/scene/engine/idle_bit.dart';
-import 'package:words625/views/katha/scene/engine/katha_actor.dart';
-import 'package:words625/views/katha/scene/engine/katha_palette.dart';
+import 'package:words625/views/story/scene/engine/idle_bit.dart';
+import 'package:words625/views/story/scene/engine/story_actor.dart';
+import 'package:words625/views/story/scene/engine/story_palette.dart';
 
 /// `bg.chennai_central`: the station at noon. The red-brick front with its
 /// white bands and rows of arches, the clock tower reading twelve, autos
@@ -22,19 +22,19 @@ class ChennaiCentralBackdrop extends PositionComponent {
   void render(Canvas canvas) => canvas.drawPicture(_picture);
 
   /// The station's red, a touch warmer than the palette brick.
-  static final _brick = Color.lerp(KathaInk.brick, KathaInk.marigold, 0.12)!;
-  static final _brickShade = Color.lerp(_brick, KathaInk.ink, 0.22)!;
-  static const _trim = KathaInk.paper;
-  static final _arch = Color.lerp(_brick, KathaInk.ink, 0.5)!;
+  static final _brick = Color.lerp(StoryInk.brick, StoryInk.marigold, 0.12)!;
+  static final _brickShade = Color.lerp(_brick, StoryInk.ink, 0.22)!;
+  static const _trim = StoryInk.paper;
+  static final _arch = Color.lerp(_brick, StoryInk.ink, 0.5)!;
 
   static void _paint(Canvas canvas) {
     // A white-hot sky, paler toward the sun.
     canvas.drawRect(
-      const Rect.fromLTWH(0, 0, kathaWorldWidth, kathaWorldHeight),
+      const Rect.fromLTWH(0, 0, storyWorldWidth, storyWorldHeight),
       Paint()
         ..shader = Gradient.linear(const Offset(0, 0), const Offset(0, 190), [
-          Color.lerp(KathaInk.paper, KathaInk.marigold, 0.22)!,
-          KathaInk.paper,
+          Color.lerp(StoryInk.paper, StoryInk.marigold, 0.22)!,
+          StoryInk.paper,
         ]),
     );
     // The sun, high and merciless, with its glare.
@@ -44,11 +44,11 @@ class ChennaiCentralBackdrop extends PositionComponent {
       34,
       Paint()
         ..shader = Gradient.radial(sun, 34, [
-          KathaInk.marigold.withValues(alpha: 0.35),
-          KathaInk.marigold.withValues(alpha: 0),
+          StoryInk.marigold.withValues(alpha: 0.35),
+          StoryInk.marigold.withValues(alpha: 0),
         ]),
     );
-    canvas.drawCircle(sun, 12, Paint()..color = kathaFlameCore);
+    canvas.drawCircle(sun, 12, Paint()..color = storyFlameCore);
 
     _wings(canvas);
     _mainBlock(canvas);
@@ -98,7 +98,7 @@ class ChennaiCentralBackdrop extends PositionComponent {
     // Shade under the cornice: the sun is overhead.
     canvas.drawRect(
       const Rect.fromLTRB(74, 99, 326, 103),
-      Paint()..color = KathaInk.ink.withValues(alpha: 0.12),
+      Paint()..color = StoryInk.ink.withValues(alpha: 0.12),
     );
   }
 
@@ -127,7 +127,7 @@ class ChennaiCentralBackdrop extends PositionComponent {
         Offset(cx, 40),
         Offset(cx, 30),
         Paint()
-          ..color = KathaInk.ink
+          ..color = StoryInk.ink
           ..strokeWidth = 1.2,
       );
     }
@@ -139,7 +139,7 @@ class ChennaiCentralBackdrop extends PositionComponent {
     canvas.drawRect(tower, Paint()..color = _brick);
     canvas.drawRect(
       const Rect.fromLTRB(178, 40, 186, 184),
-      Paint()..color = KathaInk.ink.withValues(alpha: 0.08),
+      Paint()..color = StoryInk.ink.withValues(alpha: 0.08),
     );
     final trim = Paint()..color = _trim;
     canvas.drawRect(const Rect.fromLTRB(174, 36, 226, 41), trim);
@@ -151,12 +151,12 @@ class ChennaiCentralBackdrop extends PositionComponent {
       face,
       15,
       Paint()
-        ..color = KathaInk.ink
+        ..color = StoryInk.ink
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.6,
     );
     final tick = Paint()
-      ..color = KathaInk.ink
+      ..color = StoryInk.ink
       ..strokeWidth = 1.1;
     for (var i = 0; i < 12; i++) {
       final a = i * math.pi / 6;
@@ -172,7 +172,7 @@ class ChennaiCentralBackdrop extends PositionComponent {
       face + const Offset(0.6, -7),
       tick..strokeWidth = 2.4,
     );
-    canvas.drawCircle(face, 1.6, Paint()..color = KathaInk.ink);
+    canvas.drawCircle(face, 1.6, Paint()..color = StoryInk.ink);
     // The entrance at the tower's foot: a tall arch onto the dark booking
     // hall, a white surround, and the name board over it (blank, as signboard
     // text comes from the telling).
@@ -196,7 +196,7 @@ class ChennaiCentralBackdrop extends PositionComponent {
     );
     canvas.drawRect(
       const Rect.fromLTRB(184, 138, 216, 145),
-      Paint()..color = KathaInk.leaf.withValues(alpha: 0.85),
+      Paint()..color = StoryInk.leaf.withValues(alpha: 0.85),
     );
     // Arched windows below the clock.
     _archWindow(canvas, 186, 96, 10, 22);
@@ -216,7 +216,7 @@ class ChennaiCentralBackdrop extends PositionComponent {
       const Offset(200, 19),
       const Offset(200, 2),
       Paint()
-        ..color = KathaInk.ink
+        ..color = StoryInk.ink
         ..strokeWidth = 1,
     );
     canvas.drawPath(
@@ -225,7 +225,7 @@ class ChennaiCentralBackdrop extends PositionComponent {
         ..lineTo(212, 6)
         ..lineTo(200, 9)
         ..close(),
-      Paint()..color = KathaInk.marigold,
+      Paint()..color = StoryInk.marigold,
     );
   }
 
@@ -256,25 +256,25 @@ class ChennaiCentralBackdrop extends PositionComponent {
   static void _forecourt(Canvas canvas) {
     // The forecourt, baking: a pale band and a darker road beyond.
     canvas.drawRect(
-      const Rect.fromLTRB(0, 184, kathaWorldWidth, kathaWorldHeight),
-      Paint()..color = KathaInk.footpath,
+      const Rect.fromLTRB(0, 184, storyWorldWidth, storyWorldHeight),
+      Paint()..color = StoryInk.footpath,
     );
     canvas.drawRect(
-      const Rect.fromLTRB(0, 184, kathaWorldWidth, 188),
-      Paint()..color = KathaInk.ink.withValues(alpha: 0.12),
+      const Rect.fromLTRB(0, 184, storyWorldWidth, 188),
+      Paint()..color = StoryInk.ink.withValues(alpha: 0.12),
     );
     // Paving joints.
     final joint = Paint()
-      ..color = KathaInk.ink.withValues(alpha: 0.07)
+      ..color = StoryInk.ink.withValues(alpha: 0.07)
       ..strokeWidth = 1;
-    for (var y = 196.0; y < kathaWorldHeight; y += 14) {
-      canvas.drawLine(Offset(0, y), Offset(kathaWorldWidth, y), joint);
+    for (var y = 196.0; y < storyWorldHeight; y += 14) {
+      canvas.drawLine(Offset(0, y), Offset(storyWorldWidth, y), joint);
     }
-    for (var x = 10.0; x < kathaWorldWidth; x += 34) {
-      canvas.drawLine(Offset(x, 188), Offset(x - 12, kathaWorldHeight), joint);
+    for (var x = 10.0; x < storyWorldWidth; x += 34) {
+      canvas.drawLine(Offset(x, 188), Offset(x - 12, storyWorldHeight), joint);
     }
     // Hard noon shadows, short, right under things.
-    final shadow = Paint()..color = KathaInk.ink.withValues(alpha: 0.12);
+    final shadow = Paint()..color = StoryInk.ink.withValues(alpha: 0.12);
     canvas.drawOval(const Rect.fromLTRB(318, 212, 392, 220), shadow);
   }
 
@@ -291,17 +291,17 @@ class ChennaiCentralBackdrop extends PositionComponent {
         ..lineTo(22, 0)
         ..lineTo(24, 16)
         ..close();
-      canvas.drawPath(body, Paint()..color = KathaInk.marigold);
+      canvas.drawPath(body, Paint()..color = StoryInk.marigold);
       // The black canopy that every Chennai auto wears.
       canvas.drawRRect(
         RRect.fromLTRBR(4, -6, 24, 1, const Radius.circular(3)),
-        Paint()..color = KathaInk.ink,
+        Paint()..color = StoryInk.ink,
       );
       canvas.drawRect(
         const Rect.fromLTRB(5, 2, 13, 9),
-        Paint()..color = KathaInk.windshield,
+        Paint()..color = StoryInk.windshield,
       );
-      final tyre = Paint()..color = KathaInk.ink;
+      final tyre = Paint()..color = StoryInk.ink;
       canvas.drawCircle(const Offset(4, 17), 3, tyre);
       canvas.drawCircle(const Offset(20, 17), 3, tyre);
       canvas.restore();
@@ -315,45 +315,45 @@ class ChennaiCentralBackdrop extends PositionComponent {
       const Offset(356, 214),
       const Offset(356, 160),
       Paint()
-        ..color = KathaInk.ink
+        ..color = StoryInk.ink
         ..strokeWidth = 1.4,
     );
     final canopy = Path()
       ..moveTo(326, 168)
       ..quadraticBezierTo(356, 148, 386, 168)
       ..close();
-    canvas.drawPath(canopy, Paint()..color = KathaInk.teal);
+    canvas.drawPath(canopy, Paint()..color = StoryInk.teal);
     canvas.save();
     canvas.clipPath(canopy);
     for (var x = 326.0; x < 386; x += 12) {
       canvas.drawRect(
         Rect.fromLTWH(x, 150, 6, 20),
-        Paint()..color = KathaInk.paper.withValues(alpha: 0.5),
+        Paint()..color = StoryInk.paper.withValues(alpha: 0.5),
       );
     }
     canvas.restore();
     // The cart.
     canvas.drawRect(
       const Rect.fromLTRB(330, 194, 384, 204),
-      Paint()..color = KathaInk.brickShade,
+      Paint()..color = StoryInk.brickShade,
     );
-    final wheel = Paint()..color = KathaInk.ink;
+    final wheel = Paint()..color = StoryInk.ink;
     canvas.drawCircle(const Offset(340, 210), 5, wheel);
     canvas.drawCircle(const Offset(374, 210), 5, wheel);
     canvas.drawCircle(
       const Offset(340, 210),
       2,
-      Paint()..color = KathaInk.marigold,
+      Paint()..color = StoryInk.marigold,
     );
     canvas.drawCircle(
       const Offset(374, 210),
       2,
-      Paint()..color = KathaInk.marigold,
+      Paint()..color = StoryInk.marigold,
     );
     // A heap of green coconuts.
-    final nut = Paint()..color = KathaInk.leaf;
+    final nut = Paint()..color = StoryInk.leaf;
     final nutLight = Paint()
-      ..color = Color.lerp(KathaInk.leaf, KathaInk.paper, 0.25)!;
+      ..color = Color.lerp(StoryInk.leaf, StoryInk.paper, 0.25)!;
     for (final (x, y) in [
       (336.0, 190.0),
       (346.0, 189.0),
@@ -376,13 +376,13 @@ class ChennaiCentralBackdrop extends PositionComponent {
     canvas.drawCircle(
       const Offset(366, 176),
       2.4,
-      Paint()..color = KathaInk.paper,
+      Paint()..color = StoryInk.paper,
     );
     canvas.drawLine(
       const Offset(366, 176),
       const Offset(369, 168),
       Paint()
-        ..color = KathaInk.brick
+        ..color = StoryInk.brick
         ..strokeWidth = 1,
     );
   }
@@ -391,9 +391,9 @@ class ChennaiCentralBackdrop extends PositionComponent {
 /// The crowd spilling out of the station: commuters, a porter in red with a
 /// trunk on his head, a family with too many bags. They shift and bob when
 /// the scene cues them (`crowd bustle`).
-class StationCrowd extends KathaActor {
+class StationCrowd extends StoryActor {
   StationCrowd({required super.actorId})
-    : super(linkColor: KathaInk.brick, position: Vector2.zero(), priority: -6);
+    : super(linkColor: StoryInk.brick, position: Vector2.zero(), priority: -6);
 
   double _left = 0;
   double _clock = 0;
@@ -423,14 +423,14 @@ class StationCrowd extends KathaActor {
 
   // x, height, shirt, carrying something on the head.
   static final _people = [
-    (96.0, 30.0, KathaInk.teal, false),
-    (112.0, 27.0, Color.lerp(KathaInk.marigold, KathaInk.paper, 0.3)!, false),
-    (150.0, 31.0, KathaInk.brick, true), // the porter
-    (166.0, 28.0, KathaInk.leafShade, false),
-    (236.0, 29.0, KathaInk.denim, false),
-    (252.0, 24.0, KathaInk.marigoldShade, false),
-    (268.0, 30.0, Color.lerp(KathaInk.paper, KathaInk.teal, 0.4)!, false),
-    (296.0, 28.0, KathaInk.brickShade, false),
+    (96.0, 30.0, StoryInk.teal, false),
+    (112.0, 27.0, Color.lerp(StoryInk.marigold, StoryInk.paper, 0.3)!, false),
+    (150.0, 31.0, StoryInk.brick, true), // the porter
+    (166.0, 28.0, StoryInk.leafShade, false),
+    (236.0, 29.0, StoryInk.denim, false),
+    (252.0, 24.0, StoryInk.marigoldShade, false),
+    (268.0, 30.0, Color.lerp(StoryInk.paper, StoryInk.teal, 0.4)!, false),
+    (296.0, 28.0, StoryInk.brickShade, false),
   ];
 
   @override
@@ -441,11 +441,11 @@ class StationCrowd extends KathaActor {
       final bob = _left > 0 ? math.sin(_clock * 9 + i * 1.7).abs() * 1.6 : 0.0;
       final drift = _left > 0 ? math.sin(_clock * 2.6 + i) * 2.2 : 0.0;
       final base = Offset(x + drift, 206 - bob);
-      final skin = i.isEven ? KathaInk.skinDeep : KathaInk.skinWarm;
+      final skin = i.isEven ? StoryInk.skinDeep : StoryInk.skinWarm;
       // Legs, body, head: small and far, so drawn simply.
       canvas.drawRect(
         Rect.fromLTRB(base.dx - 3, base.dy - h * 0.42, base.dx + 3, base.dy),
-        Paint()..color = Color.lerp(KathaInk.ink, KathaInk.paper, 0.3)!,
+        Paint()..color = Color.lerp(StoryInk.ink, StoryInk.paper, 0.3)!,
       );
       canvas.drawRRect(
         RRect.fromLTRBR(
@@ -464,17 +464,17 @@ class StationCrowd extends KathaActor {
         math.pi,
         math.pi,
         true,
-        Paint()..color = KathaInk.ink,
+        Paint()..color = StoryInk.ink,
       );
       if (load) {
         // The porter's trunk, balanced on a coil of cloth.
         canvas.drawRect(
           Rect.fromLTRB(head.dx - 8, head.dy - 12, head.dx + 8, head.dy - 4),
-          Paint()..color = KathaInk.leaf,
+          Paint()..color = StoryInk.leaf,
         );
         canvas.drawRect(
           Rect.fromLTRB(head.dx - 8, head.dy - 9, head.dx + 8, head.dy - 8),
-          Paint()..color = KathaInk.marigold,
+          Paint()..color = StoryInk.marigold,
         );
       }
     }
@@ -485,12 +485,12 @@ class StationCrowd extends KathaActor {
 class CornicePigeons extends IdleBit {
   CornicePigeons() : super(seconds: 1.6, chance: 0.7, position: Vector2(0, 0));
 
-  static final _grey = Color.lerp(KathaInk.paper, KathaInk.ink, 0.42)!;
+  static final _grey = Color.lerp(StoryInk.paper, StoryInk.ink, 0.42)!;
 
   @override
   void render(Canvas canvas) {
     final body = Paint()..color = _grey;
-    final neck = Paint()..color = Color.lerp(KathaInk.teal, _grey, 0.4)!;
+    final neck = Paint()..color = Color.lerp(StoryInk.teal, _grey, 0.4)!;
     for (final (i, x) in [118.0, 132.0, 262.0, 286.0].indexed) {
       // Each in turn dips its head to peck.
       final peck = math.max(0.0, math.sin((t * 2 - i * 0.25) * math.pi)) * 2.4;
@@ -501,7 +501,7 @@ class CornicePigeons extends IdleBit {
         Offset(x + 5.4, y - 5.2 + peck),
         Offset(x + 6.8, y - 4.6 + peck),
         Paint()
-          ..color = KathaInk.marigoldShade
+          ..color = StoryInk.marigoldShade
           ..strokeWidth = 0.9,
       );
       canvas.drawLine(
@@ -524,7 +524,7 @@ class HeatShimmer extends IdleBit {
     if (t == 0) return;
     final fade = math.sin(t * math.pi);
     final line = Paint()
-      ..color = KathaInk.paper.withValues(alpha: 0.32 * fade)
+      ..color = StoryInk.paper.withValues(alpha: 0.32 * fade)
       ..strokeWidth = 1.1
       ..style = PaintingStyle.stroke;
     for (final (x, y) in [
