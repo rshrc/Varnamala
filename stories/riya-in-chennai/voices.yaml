@@ -1,9 +1,9 @@
-# How Riya in Chennai sounds: read by tool/render_katha_takes.rb and
-# tool/render_katha_audio.rb, never by the app. A line is spoken with its
+# How Riya in Chennai sounds: read by tool/render_story_takes.rb and
+# tool/render_story_audio.rb, never by the app. A line is spoken with its
 # beat's `tags` if it has them (script.yaml), else with the tag for its mood.
 #
 # PROVISIONAL CASTING, not yet heard: ElevenLabs Voice Library ids. Add each
-# to the account (ruby tool/render_katha_audio.rb --add-voice OWNER,VOICE,NAME)
+# to the account (ruby tool/render_story_audio.rb --add-voice OWNER,VOICE,NAME)
 # and record a one-scene sample before recording an episode.
 
 model: eleven_v3
