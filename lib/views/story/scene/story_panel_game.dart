@@ -1,3 +1,5 @@
+import 'story_stage.dart';
+
 import 'dart:async' as async;
 import 'dart:math' as math;
 import 'dart:ui';
@@ -5,58 +7,61 @@ import 'dart:ui';
 import 'package:flame/components.dart';
 import 'package:flame/game.dart';
 import 'package:words625/core/logger.dart';
-import 'package:words625/domain/katha.dart';
-import 'package:words625/views/katha/scene/bubbles/picture_bubble.dart';
-import 'package:words625/views/katha/scene/engine/cutout_rig.dart';
-import 'package:words625/views/katha/scene/engine/katha_actor.dart';
-import 'package:words625/views/katha/scene/engine/katha_palette.dart';
-import 'package:words625/views/katha/scene/engine/paper_grain.dart';
-import 'package:words625/views/katha/scene/staging/katha_backdrops.dart';
-import 'package:words625/views/katha/scene/staging/katha_props.dart';
-import 'package:words625/views/katha/scene/staging/katha_staging.dart';
+import 'package:words625/domain/story.dart';
+import 'package:words625/views/story/scene/bubbles/picture_bubble.dart';
+import 'package:words625/views/story/scene/engine/story_actor.dart';
+import 'package:words625/views/story/scene/engine/story_mouth.dart';
+import 'package:words625/views/story/scene/engine/story_palette.dart';
+import 'package:words625/views/story/scene/engine/story_speaker.dart';
+import 'package:words625/views/story/scene/engine/paper_grain.dart';
+import 'package:words625/views/story/scene/staging/story_backdrops.dart';
+import 'package:words625/views/story/scene/staging/story_props.dart';
+import 'package:words625/views/story/scene/staging/story_staging.dart';
 
-/// One Katha panel, played in Flame.
+/// One story panel, played in Flame.
 ///
 /// **It sleeps when nothing moves.** A Flame game normally ticks at 60fps for
 /// as long as it is on screen, and on the web every tick redraws the whole
 /// screen - the same cost that made the course path janky on iPhones. So the
 /// engine runs only while a move, a glow or a blink is actually in progress
 /// ([wake]), and pauses itself the moment the scene is still.
-class KathaPanelGame extends FlameGame {
-  KathaPanelGame({
+class StoryPanelGame extends FlameGame implements StoryStage {
+  StoryPanelGame({
     required this.scene,
     required this.panel,
     this.reducedMotion = false,
   }) : super(
          camera: CameraComponent.withFixedResolution(
-           width: kathaWorldWidth,
-           height: kathaWorldHeight,
+           width: storyWorldWidth,
+           height: storyWorldHeight,
          ),
        );
 
-  final KathaScene scene;
-  final KathaPanel panel;
+  final StoryScene scene;
+  final StoryPanel panel;
 
   /// Moves become instant poses and idle life stops.
   bool reducedMotion;
 
-  final Map<String, KathaActor> _actors = {};
+  final Map<String, StoryActor> _actors = {};
   PictureBubble? _bubble;
+  @override
+  bool tapScene(Offset point) => false;
 
   double _clock = 0;
   double _awakeUntil = 0;
 
   @override
-  Color backgroundColor() => KathaInk.paper;
+  Color backgroundColor() => StoryInk.paper;
 
   @override
   Future<void> onLoad() async {
     camera.viewfinder.anchor = Anchor.topLeft;
-    for (final piece in kathaBackground(panel.background)) {
+    for (final piece in storyBackground(panel.background)) {
       world.add(piece);
       // A backdrop with a life of its own (the crane, the Deepavali lights)
       // answers to cues like any prop.
-      if (piece is KathaActor) _register(piece);
+      if (piece is StoryActor) _register(piece);
     }
     for (final placement in panel.characters) {
       world.addAll(_staging.place(placement));
@@ -78,6 +83,7 @@ class KathaPanelGame extends FlameGame {
   /// pending in this one (blinks, idle bits) see it and stop rescheduling.
   bool closed = false;
 
+  @override
   void close() {
     closed = true;
     pauseEngine();
@@ -94,8 +100,13 @@ class KathaPanelGame extends FlameGame {
   void update(double dt) {
     super.update(dt);
     _clock += dt;
-    if (_clock > _awakeUntil) pauseEngine();
+    if (_clock > _awakeUntil && !_alive) pauseEngine();
   }
+
+  /// Whether anyone here breathes and blinks. Such a panel never sleeps while
+  /// it is open, except under reduced motion.
+  bool get _alive =>
+      !reducedMotion && _actors.values.any((actor) => actor.isAlive);
 
   @override
   void onGameResize(Vector2 size) {
@@ -115,13 +126,17 @@ class KathaPanelGame extends FlameGame {
     }
   }
 
+  @override
+  void beginBeat(StoryBeat beat) {}
+
   /// Plays a named cue from the scene: `raju.shrug`, `meter.tap`.
+  @override
   void fireCue(String cueId, {bool glow = false}) {
     if (!isLoaded) return _whenReady(() => fireCue(cueId, glow: glow));
     final cue = scene.cues[cueId];
     final actor = cue == null ? null : _actors[cue.target];
     if (cue == null || actor == null) {
-      logger.w('Katha: cue $cueId has nothing to act on in ${panel.id}');
+      logger.w('Story: cue $cueId has nothing to act on in ${panel.id}');
       return;
     }
     if (glow) actor.glow();
@@ -134,22 +149,37 @@ class KathaPanelGame extends FlameGame {
   }
 
   /// Moves [speaker]'s lips for up to [seconds], and stills everyone else's.
+  @override
   void talk(String speaker, double seconds) {
     if (!isLoaded) return _whenReady(() => talk(speaker, seconds));
     hush();
-    final actor = _actors[speaker];
-    if (actor is CutoutRig && !reducedMotion) actor.face.talk(seconds);
+    if (!reducedMotion) _speaker(speaker)?.talk(seconds);
+  }
+
+  /// Gives [speaker]'s mouth the shape of the sound being said, until the
+  /// next one, or [hush]. Without it a talking mouth moves by itself.
+  @override
+  void shapeMouth(String speaker, StoryMouth mouth) {
+    if (!isLoaded || reducedMotion) return;
+    _speaker(speaker)?.shapeMouth(mouth);
   }
 
   /// Closes every mouth: nobody is speaking.
+  @override
   void hush() {
-    for (final actor in _actors.values) {
-      if (actor is CutoutRig) actor.face.hush();
+    for (final speaker in _actors.values.whereType<StorySpeaker>()) {
+      speaker.hush();
     }
   }
 
+  StorySpeaker? _speaker(String id) => switch (_actors[id]) {
+    final StorySpeaker speaker => speaker,
+    _ => null,
+  };
+
   /// Shows [beat]'s picture bubble over its speaker, or clears it.
-  void showBubble(KathaBeat? beat) {
+  @override
+  void showBubble(StoryBeat? beat) {
     if (!isLoaded) return _whenReady(() => showBubble(beat));
     _bubble?.removeFromParent();
     _bubble = null;
@@ -161,7 +191,7 @@ class KathaPanelGame extends FlameGame {
           speaker.position +
           (speaker.bubbleAnchor..multiply(speaker.scale)) -
           Vector2(0, 4);
-      final lean = anchor.x < kathaWorldWidth / 2 ? -1.0 : 1.0;
+      final lean = anchor.x < storyWorldWidth / 2 ? -1.0 : 1.0;
       _bubble = PictureBubble(bubble: bubble, speaker: anchor, lean: lean)
         ..popIn(reducedMotion: reducedMotion);
       world.add(_bubble!);
@@ -169,13 +199,13 @@ class KathaPanelGame extends FlameGame {
     wake(0.3);
   }
 
-  late final _staging = KathaStaging(
+  late final _staging = StoryStaging(
     panel: panel,
     register: _register,
     actors: _actors,
   );
 
-  T _register<T extends KathaActor>(T actor) {
+  T _register<T extends StoryActor>(T actor) {
     _actors[actor.actorId] = actor;
     return actor;
   }
