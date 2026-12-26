@@ -5,8 +5,8 @@ import 'package:http/http.dart' as http;
 
 /// The recorded words on a language's site: a word to its recording's
 /// address. Fetched once per site and shared by every episode.
-class KathaWordIndex {
-  KathaWordIndex({http.Client? client}) : _client = client ?? http.Client();
+class StoryWordIndex {
+  StoryWordIndex({http.Client? client}) : _client = client ?? http.Client();
 
   final http.Client _client;
   final Map<String, Future<Map<String, String>>> _bySite = {};
