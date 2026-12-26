@@ -40,11 +40,11 @@ enum Breakpoint {
 
   /// Breathing room between the content column and the window edge.
   double get gutter => switch (this) {
-        Breakpoint.compact => 0,
-        Breakpoint.medium => 24,
-        Breakpoint.expanded => 32,
-        Breakpoint.large => 40,
-      };
+    Breakpoint.compact => 0,
+    Breakpoint.medium => 24,
+    Breakpoint.expanded => 32,
+    Breakpoint.large => 40,
+  };
 }
 
 /// How wide a column of each kind of content is allowed to get.
@@ -76,8 +76,9 @@ extension ResponsiveContext on BuildContext {
 /// Keeps a modal bottom sheet a panel instead of a band stretched across a
 /// desktop window. Flutter centres a sheet whose width is constrained, so
 /// passing this to `showModalBottomSheet` is all a sheet needs.
-const BoxConstraints kSheetConstraints =
-    BoxConstraints(maxWidth: ContentWidth.column);
+const BoxConstraints kSheetConstraints = BoxConstraints(
+  maxWidth: ContentWidth.column,
+);
 
 /// Centres [child] in a column no wider than [maxWidth].
 ///
@@ -110,10 +111,7 @@ class ContentBounds extends StatelessWidget {
         final available = constraints.maxWidth - padding * 2;
         return Align(
           alignment: Alignment.topCenter,
-          child: SizedBox(
-            width: math.min(available, maxWidth),
-            child: child,
-          ),
+          child: SizedBox(width: math.min(available, maxWidth), child: child),
         );
       },
     );
