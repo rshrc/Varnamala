@@ -11,15 +11,15 @@
 # sentences), and a sentence's words share its stretch by their length.
 # Close enough for a highlight that moves three words at a time.
 #
-#   ruby tool/katha_estimate_timings.rb            # every line with no timings
-#   ruby tool/katha_estimate_timings.rb --dry-run  # say which, change nothing
+#   ruby tool/story_estimate_timings.rb            # every line with no timings
+#   ruby tool/story_estimate_timings.rb --dry-run  # say which, change nothing
 #
-# Needs ffmpeg, and the MP3s (ruby tool/katha_cdn.rb pull). Estimated rows are
+# Needs ffmpeg, and the MP3s (ruby tool/story_audio_site.rb pull). Estimated rows are
 # marked "estimated" in stories/<series>/recordings/<lang>/<episode>.yaml;
 # re-recording a line replaces its row with real timings.
 
 require 'open3'
-require_relative 'lib/katha_story'
+require_relative 'lib/stories'
 
 SERIES = 'dev-in-the-city'
 GAP_MS = 40 # breath left between two words in one stretch
@@ -76,24 +76,24 @@ def sentences(native, tokens)
     at = native.index(token['n'], cursor) || cursor
     cursor = at + token['n'].length
     groups.last << i
-    groups << [] if native[cursor..].to_s.match?(KathaStory::SENTENCE_END) && i < tokens.size - 1
+    groups << [] if native[cursor..].to_s.match?(Stories::SENTENCE_END) && i < tokens.size - 1
   end
   groups
 end
 
 dry = ARGV.delete('--dry-run')
-series = KathaStory::Series.load(SERIES)
+series = Stories::Series.load(SERIES)
 fixed = 0
 series.languages.each do |lang|
   book = series.recordings[lang]
   book.episodes.each do |episode, beats|
-    telling = File.join(KathaStory::OUTPUT, SERIES, episode, 'tellings', "#{lang}.telling.json")
+    telling = File.join(Stories::OUTPUT, SERIES, episode, 'tellings', "#{lang}.telling.json")
     lines = JSON.parse(File.read(telling))['beats']
     beats.each do |beat, line|
       next unless line.timings.all? { |t| t.nil? || t[1].zero? }
 
-      mp3 = File.join(KathaStory::OUTPUT, SERIES, 'audio', lang, KathaStory::Recordings.line_file(episode, beat))
-      abort "#{mp3} is missing: ruby tool/katha_cdn.rb pull #{lang}" unless File.exist?(mp3)
+      mp3 = File.join(Stories::OUTPUT, SERIES, 'audio', lang, Stories::Recordings.line_file(episode, beat))
+      abort "#{mp3} is missing: ruby tool/story_audio_site.rb pull #{lang}" unless File.exist?(mp3)
 
       tokens = lines.fetch(beat)['tokens']
       groups = sentences(lines[beat]['n'], tokens)
@@ -111,4 +111,4 @@ series.languages.each do |lang|
   end
   book.save unless dry
 end
-puts dry ? "#{fixed} lines would be estimated" : "#{fixed} lines estimated; now ruby tool/katha_build.rb"
+puts dry ? "#{fixed} lines would be estimated" : "#{fixed} lines estimated; now ruby tool/story_build.rb"
