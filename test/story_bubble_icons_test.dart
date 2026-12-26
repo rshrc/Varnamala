@@ -2,19 +2,19 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:words625/views/katha/scene/bubbles/bubble_icons.dart';
+import 'package:words625/views/story/scene/bubbles/bubble_icons.dart';
 
 /// Every picture-bubble icon draws something.
 ///
-/// With `KATHA_SNAPSHOTS=<dir>` each is also saved as
+/// With `STORY_SNAPSHOTS=<dir>` each is also saved as
 /// `<dir>/icon-<name>.png`, to compare a refactor pixel for pixel.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  final out = Platform.environment['KATHA_SNAPSHOTS'];
+  final out = Platform.environment['STORY_SNAPSHOTS'];
 
   testWidgets('every bubble icon draws', (tester) async {
     await tester.runAsync(() async {
-      for (final icon in kathaBubbleIcons) {
+      for (final icon in storyBubbleIcons) {
         final recorder = ui.PictureRecorder();
         drawBubbleIcon(
           ui.Canvas(recorder),
