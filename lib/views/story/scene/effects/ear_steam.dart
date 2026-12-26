@@ -1,8 +1,8 @@
 import 'dart:ui';
 
 import 'package:flame/components.dart';
-import 'package:words625/views/katha/scene/engine/katha_palette.dart';
-import 'package:words625/views/katha/scene/engine/paint_kit.dart';
+import 'package:words625/views/story/scene/engine/story_palette.dart';
+import 'package:words625/views/story/scene/engine/paint_kit.dart';
 
 /// Cartoon steam, from the ears of someone who just ate a green chilli.
 class EarSteam extends PositionComponent {
@@ -30,8 +30,8 @@ class EarSteam extends PositionComponent {
           2 + phase * 3.4,
           fillOf(
             Color.lerp(
-              KathaInk.paper,
-              KathaInk.ink,
+              StoryInk.paper,
+              StoryInk.ink,
               0.25,
             )!.withValues(alpha: 0.9 * (1 - phase)),
           ),
