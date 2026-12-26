@@ -1,5 +1,8 @@
 // Flutter imports:
+import 'package:words625/views/widgets/app_back_button.dart';
+import 'package:words625/views/widgets/maya.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 // Package imports:
 import 'package:auto_route/auto_route.dart';
@@ -14,6 +17,8 @@ import 'package:words625/service/locator.dart';
 import 'package:words625/service/speech_service.dart';
 import 'package:words625/views/theme.dart';
 import 'package:words625/views/widgets/beta_badge.dart';
+import 'package:words625/views/widgets/scene_panel.dart';
+import 'package:words625/views/widgets/stat_tile.dart';
 
 @RoutePage()
 class FlashcardsPage extends StatefulWidget {
@@ -115,11 +120,11 @@ class _FlashcardsPageState extends State<FlashcardsPage> {
         actions: [
           TextButton(
             onPressed: () => dialogContext.router.pop(false),
-            child: const Text('CANCEL'),
+            child: const Text('Cancel'),
           ),
           FilledButton(
             onPressed: () => dialogContext.router.pop(true),
-            child: const Text('RESET'),
+            child: const Text('Reset'),
           ),
         ],
       ),
@@ -136,6 +141,7 @@ class _FlashcardsPageState extends State<FlashcardsPage> {
       length: 2,
       child: Scaffold(
         appBar: AppBar(
+          leading: const AppBackButton(),
           title: const Row(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -190,7 +196,7 @@ class _FlashcardsPageState extends State<FlashcardsPage> {
                 const SizedBox(height: 12),
                 OutlinedButton(
                   onPressed: _load,
-                  child: const Text('TRY AGAIN'),
+                  child: const Text('Try again'),
                 ),
               ],
             ),
@@ -229,131 +235,218 @@ class _FlashcardsPageState extends State<FlashcardsPage> {
     final back = _reverse ? card.term : card.meaning;
     final progress = (_index + (_revealed ? 0.5 : 0)) / _queue.length;
 
-    return ListView(
-      physics: const BouncingScrollPhysics(),
-      padding: const EdgeInsets.fromLTRB(20, 18, 20, 30),
-      children: [
-        Row(
-          children: [
-            Expanded(
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(VarnamalaTheme.radiusRound),
-                child: LinearProgressIndicator(
-                  value: progress,
-                  minHeight: 9,
-                  backgroundColor: context.appBorder,
-                ),
-              ),
-            ),
-            const SizedBox(width: 12),
-            Text(
-              '${_index + 1}/${_queue.length}',
-              style: Theme.of(context).textTheme.labelLarge,
-            ),
-          ],
-        ),
-        const SizedBox(height: 20),
-        Semantics(
-          button: !_revealed,
-          label: _revealed ? 'Flashcard answer: $back' : 'Flashcard: $front',
-          child: GestureDetector(
-            onTap: _revealed ? null : () => setState(() => _revealed = true),
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 220),
-              constraints: const BoxConstraints(minHeight: 330),
-              padding: const EdgeInsets.all(28),
-              decoration: BoxDecoration(
-                color: _revealed
-                    ? Theme.of(context).colorScheme.primaryContainer
-                    : context.appSurface,
-                borderRadius: BorderRadius.circular(
-                  VarnamalaTheme.radiusXLarge,
-                ),
-                border: Border.all(
-                  color: _revealed ? context.appAccent : context.appBorder,
-                  width: 2,
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: context.appAccent.withValues(alpha: 0.12),
-                    blurRadius: 28,
-                    offset: const Offset(0, 10),
-                  ),
-                ],
-              ),
+    // The card takes whatever height the window leaves, so a phone is filled
+    // and the buttons sit at the bottom under the thumb. Both button states
+    // share one slot of fixed height: the rating row lands exactly where
+    // "Show answer" was, and nothing above it moves when the answer appears.
+    const actionsHeight = 104.0;
+    const chrome = 16 + 22 + 18 + 18 + actionsHeight + 20;
+    return CallbackShortcuts(
+      bindings: {
+        const SingleActivator(LogicalKeyboardKey.space): _reveal,
+        const SingleActivator(LogicalKeyboardKey.enter): _reveal,
+        const SingleActivator(LogicalKeyboardKey.digit1): () =>
+            _rateIfRevealed(FlashcardRating.again),
+        const SingleActivator(LogicalKeyboardKey.digit2): () =>
+            _rateIfRevealed(FlashcardRating.hard),
+        const SingleActivator(LogicalKeyboardKey.digit3): () =>
+            _rateIfRevealed(FlashcardRating.good),
+        const SingleActivator(LogicalKeyboardKey.digit4): () =>
+            _rateIfRevealed(FlashcardRating.easy),
+      },
+      child: Focus(
+        autofocus: true,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final slot = (constraints.maxHeight - chrome).clamp(
+              300.0,
+              double.infinity,
+            );
+            return SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text(
-                    _reverse ? 'ENGLISH' : info.englishName.toUpperCase(),
-                    style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                      color: _revealed
-                          ? Theme.of(context).colorScheme.onPrimaryContainer
-                          : context.appTextSecondary,
-                      letterSpacing: 1.2,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    front,
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                      color: _revealed
-                          ? Theme.of(context).colorScheme.onPrimaryContainer
-                          : context.appTextPrimary,
-                      fontWeight: FontWeight.w800,
-                      height: 1.25,
-                    ),
-                  ),
-                  const SizedBox(height: 14),
-                  IconButton.filledTonal(
-                    tooltip: 'Hear ${card.term}',
-                    onPressed: () => getIt<SpeechService>().speak(card.term),
-                    icon: const Icon(Icons.volume_up_rounded),
-                  ),
-                  AnimatedSize(
-                    duration: const Duration(milliseconds: 220),
-                    child: _revealed
-                        ? Column(
-                            children: [
-                              const Padding(
-                                padding: EdgeInsets.symmetric(vertical: 20),
-                                child: Divider(),
-                              ),
-                              Text(
-                                back,
-                                textAlign: TextAlign.center,
-                                style: Theme.of(context).textTheme.headlineSmall
-                                    ?.copyWith(
-                                      color: Theme.of(context)
-                                          .colorScheme
-                                          .onPrimaryContainer,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                              ),
-                            ],
-                          )
-                        : const Padding(
-                            padding: EdgeInsets.only(top: 28),
-                            child: Text('Tap the card to reveal the answer'),
+                  SizedBox(
+                    height: 22,
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: LinearProgressIndicator(
+                            value: progress,
+                            minHeight: 10,
                           ),
+                        ),
+                        const SizedBox(width: 12),
+                        Text(
+                          '${_index + 1}/${_queue.length}',
+                          style: Theme.of(context).textTheme.labelLarge,
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 18),
+                  SizedBox(
+                    height: slot,
+                    child: Center(
+                      child: SizedBox(
+                        // A desktop window is tall; a card twice the
+                        // height of a phone's reads as empty, not grand.
+                        height: slot.clamp(300.0, 600.0),
+                        width: double.infinity,
+                        child: _flashcard(info, card, front, back),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 18),
+                  SizedBox(
+                    height: actionsHeight,
+                    child: Align(
+                      alignment: Alignment.bottomCenter,
+                      child: _revealed ? _ratingButtons() : _showAnswerButton(),
+                    ),
                   ),
                 ],
               ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  void _reveal() {
+    if (!_revealed) setState(() => _revealed = true);
+  }
+
+  void _rateIfRevealed(FlashcardRating rating) {
+    if (_revealed) _rate(rating);
+  }
+
+  Widget _showAnswerButton() {
+    return SizedBox(
+      width: double.infinity,
+      height: 64,
+      child: FilledButton.icon(
+        onPressed: _reveal,
+        icon: const Icon(Icons.visibility_rounded),
+        label: const Text('Show answer'),
+      ),
+    );
+  }
+
+  Widget _flashcard(
+    LanguageInfo info,
+    Flashcard card,
+    String front,
+    String back,
+  ) {
+    final scheme = Theme.of(context).colorScheme;
+    final text = Theme.of(context).textTheme;
+    final ink = _revealed ? scheme.onPrimaryContainer : context.appTextPrimary;
+    return Semantics(
+      button: !_revealed,
+      label: _revealed ? 'Flashcard answer: $back' : 'Flashcard: $front',
+      child: GestureDetector(
+        onTap: _revealed ? null : _reveal,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 220),
+          padding: const EdgeInsets.fromLTRB(24, 22, 24, 24),
+          decoration: ShapeDecoration(
+            color: _revealed ? scheme.primaryContainer : context.appSurface,
+            shape: context.appCardShape(
+              accent: _revealed ? context.appAccent : null,
+              depth: 6,
             ),
           ),
+          child: Column(
+            children: [
+              Text(
+                _reverse ? 'ENGLISH' : info.englishName.toUpperCase(),
+                style: text.labelMedium?.copyWith(
+                  color: _revealed
+                      ? scheme.onPrimaryContainer
+                      : context.appTextSecondary,
+                  letterSpacing: 1.2,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              // The prompt keeps the upper half to itself, so revealing the
+              // answer below it never pushes it around.
+              Expanded(
+                child: Center(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          front,
+                          textAlign: TextAlign.center,
+                          style: text.headlineLarge?.copyWith(
+                            color: ink,
+                            fontWeight: FontWeight.w800,
+                            height: 1.2,
+                          ),
+                        ),
+                        const SizedBox(height: 14),
+                        IconButton.filledTonal(
+                          tooltip: 'Hear ${card.term}',
+                          onPressed: () => getIt<SpeechService>().speak(
+                            card.term,
+                            language: widget.language,
+                          ),
+                          icon: const Icon(Icons.volume_up_rounded),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              Divider(
+                color: _revealed
+                    ? scheme.onPrimaryContainer.withValues(alpha: 0.18)
+                    : Colors.transparent,
+              ),
+              Expanded(
+                child: Center(
+                  child: AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 220),
+                    child: _revealed
+                        ? SingleChildScrollView(
+                            key: const ValueKey('answer'),
+                            child: Text(
+                              back,
+                              textAlign: TextAlign.center,
+                              style: text.headlineSmall?.copyWith(
+                                color: scheme.onPrimaryContainer,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          )
+                        : Row(
+                            key: const ValueKey('hint'),
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                Icons.touch_app_rounded,
+                                size: 18,
+                                color: context.appTextSecondary,
+                              ),
+                              const SizedBox(width: 6),
+                              Text(
+                                'Tap to reveal',
+                                style: text.bodyMedium?.copyWith(
+                                  color: context.appTextSecondary,
+                                ),
+                              ),
+                            ],
+                          ),
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
-        const SizedBox(height: 20),
-        if (!_revealed)
-          FilledButton.icon(
-            onPressed: () => setState(() => _revealed = true),
-            icon: const Icon(Icons.visibility_rounded),
-            label: const Text('SHOW ANSWER'),
-          )
-        else
-          _ratingButtons(),
-      ],
+      ),
     );
   }
 
@@ -363,35 +456,19 @@ class _FlashcardsPageState extends State<FlashcardsPage> {
       physics: const BouncingScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
       children: [
-        Container(
-          padding: const EdgeInsets.all(22),
-          decoration: BoxDecoration(
-            color: Theme.of(context).colorScheme.primaryContainer,
-            borderRadius: BorderRadius.circular(VarnamalaTheme.radiusXLarge),
-          ),
+        ScenePanel(
+          art: const Maya('weights', size: 80),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(
-                Icons.auto_awesome_rounded,
-                color: Theme.of(context).colorScheme.onPrimaryContainer,
-              ),
-              const SizedBox(height: 12),
               Text(
                 '${info.englishName} · ${info.nativeName}',
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  color: Theme.of(context).colorScheme.onPrimaryContainer,
-                  fontWeight: FontWeight.w800,
-                ),
+                style: Theme.of(context).textTheme.titleLarge,
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: 4),
               Text(
-                'Spaced repetition brings difficult words back sooner and '
-                'lets familiar words rest longer.',
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Theme.of(context).colorScheme.onPrimaryContainer,
-                  height: 1.4,
-                ),
+                'Hard words come back sooner. Easy ones rest longer.',
+                style: Theme.of(context).textTheme.bodyMedium,
               ),
             ],
           ),
@@ -438,7 +515,7 @@ class _FlashcardsPageState extends State<FlashcardsPage> {
           onPressed: _startSession,
           icon: const Icon(Icons.play_arrow_rounded),
           label: Text(
-            stats.due > 0 ? 'REVIEW ${stats.due} DUE CARDS' : 'LEARN NEW CARDS',
+            stats.due > 0 ? 'Review ${stats.due} due cards' : 'Learn new cards',
           ),
         ),
         const SizedBox(height: 12),
@@ -458,25 +535,35 @@ class _FlashcardsPageState extends State<FlashcardsPage> {
   }
 
   Widget _statsGrid(FlashcardStats stats) {
-    // Exactly four tiles, so the column count is chosen rather than derived:
-    // a max-extent delegate lands on three and orphans the fourth.
-    return LayoutBuilder(
-      builder: (context, constraints) => GridView(
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: constraints.maxWidth >= 440 ? 4 : 2,
-          crossAxisSpacing: 10,
-          mainAxisSpacing: 10,
-          childAspectRatio: constraints.maxWidth >= 440 ? 1.5 : 2.1,
-        ),
-        children: [
-          _StatTile('New', stats.newCards, context.appInfo),
-          _StatTile('Due', stats.due, context.appDanger),
-          _StatTile('Learning', stats.learning, context.appWarning),
-          _StatTile('Mastered', stats.mastered, context.appSuccess),
-        ],
+    final tiles = [
+      StatTile(
+        icon: const Icon(Icons.auto_awesome_rounded),
+        accent: context.appInfo,
+        value: '${stats.newCards}',
+        label: 'New',
       ),
+      StatTile(
+        icon: const Icon(Icons.schedule_rounded),
+        accent: context.appDanger,
+        value: '${stats.due}',
+        label: 'Due',
+      ),
+      StatTile(
+        icon: const Icon(Icons.trending_up_rounded),
+        accent: context.appWarning,
+        value: '${stats.learning}',
+        label: 'Learning',
+      ),
+      StatTile(
+        icon: const Icon(Icons.verified_rounded),
+        accent: context.appSuccess,
+        value: '${stats.mastered}',
+        label: 'Mastered',
+      ),
+    ];
+    return Column(
+      spacing: 10,
+      children: [StatRow(tiles.sublist(0, 2)), StatRow(tiles.sublist(2))],
     );
   }
 
@@ -487,7 +574,7 @@ class _FlashcardsPageState extends State<FlashcardsPage> {
           'How well did you remember?',
           style: Theme.of(context).textTheme.titleSmall,
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 12),
         Row(
           children: [
             _RatingButton(
@@ -497,7 +584,7 @@ class _FlashcardsPageState extends State<FlashcardsPage> {
               onTap: () => _rate(FlashcardRating.again),
               enabled: !_saving,
             ),
-            const SizedBox(width: 7),
+            const SizedBox(width: 8),
             _RatingButton(
               label: 'Hard',
               interval: '1d',
@@ -505,7 +592,7 @@ class _FlashcardsPageState extends State<FlashcardsPage> {
               onTap: () => _rate(FlashcardRating.hard),
               enabled: !_saving,
             ),
-            const SizedBox(width: 7),
+            const SizedBox(width: 8),
             _RatingButton(
               label: 'Good',
               interval: '1–3d',
@@ -513,7 +600,7 @@ class _FlashcardsPageState extends State<FlashcardsPage> {
               onTap: () => _rate(FlashcardRating.good),
               enabled: !_saving,
             ),
-            const SizedBox(width: 7),
+            const SizedBox(width: 8),
             _RatingButton(
               label: 'Easy',
               interval: '4d+',
@@ -533,7 +620,7 @@ class _FlashcardsPageState extends State<FlashcardsPage> {
       color: context.appSuccess,
       title: 'You are caught up',
       message: 'No cards are due and there are no new cards in this deck.',
-      actionLabel: 'BACK TO DECK',
+      actionLabel: 'Back to deck',
       onAction: () => setState(() => _sessionStarted = false),
     );
   }
@@ -548,7 +635,7 @@ class _FlashcardsPageState extends State<FlashcardsPage> {
           '${_ratings[FlashcardRating.again]} again · '
           '${_ratings[FlashcardRating.good]} good · '
           '${_ratings[FlashcardRating.easy]} easy',
-      actionLabel: 'REVIEW MORE',
+      actionLabel: 'Review more',
       onAction: _startSession,
     );
   }
@@ -593,14 +680,8 @@ class _FlashcardsPageState extends State<FlashcardsPage> {
                   separatorBuilder: (_, __) => const SizedBox(height: 8),
                   itemBuilder: (context, index) {
                     final card = filtered[index];
-                    return Container(
-                      decoration: BoxDecoration(
-                        color: context.appSurface,
-                        borderRadius: BorderRadius.circular(
-                          VarnamalaTheme.radiusMedium,
-                        ),
-                        border: Border.all(color: context.appBorder),
-                      ),
+                    return Card(
+                      margin: EdgeInsets.zero,
                       child: ListTile(
                         title: Text(
                           card.term,
@@ -609,8 +690,10 @@ class _FlashcardsPageState extends State<FlashcardsPage> {
                         subtitle: Text(card.meaning),
                         trailing: IconButton(
                           tooltip: 'Hear ${card.term}',
-                          onPressed: () =>
-                              getIt<SpeechService>().speak(card.term),
+                          onPressed: () => getIt<SpeechService>().speak(
+                            card.term,
+                            language: widget.language,
+                          ),
                           icon: Icon(
                             Icons.volume_up_rounded,
                             color: context.appInfo,
@@ -622,51 +705,6 @@ class _FlashcardsPageState extends State<FlashcardsPage> {
                 ),
         ),
       ],
-    );
-  }
-}
-
-class _StatTile extends StatelessWidget {
-  const _StatTile(this.label, this.value, this.color);
-
-  final String label;
-  final int value;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(VarnamalaTheme.radiusMedium),
-        border: Border.all(color: color.withValues(alpha: 0.35)),
-      ),
-      // Both halves give way: the count grows with the deck and the tile
-      // narrows as the grid gains columns, so neither can take its natural
-      // width and assume it fits.
-      child: Row(
-        children: [
-          Flexible(
-            child: Text(
-              '$value',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.titleLarge
-                  ?.copyWith(color: color, fontWeight: FontWeight.w800),
-            ),
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(color: context.appTextSecondary),
-            ),
-          ),
-        ],
-      ),
     );
   }
 }
@@ -691,19 +729,25 @@ class _RatingButton extends StatelessWidget {
     return Expanded(
       child: OutlinedButton(
         onPressed: enabled ? onTap : null,
-        style: OutlinedButton.styleFrom(
-          foregroundColor: color,
-          side: BorderSide(color: color.withValues(alpha: 0.7)),
-          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 2),
+        style: ButtonStyle(
+          foregroundColor: WidgetStatePropertyAll(color),
+          minimumSize: const WidgetStatePropertyAll(Size.fromHeight(64)),
+          padding: const WidgetStatePropertyAll(
+            EdgeInsets.symmetric(horizontal: 2, vertical: 8),
+          ),
         ),
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
             Text(
               label,
-              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: 2),
-            Text(interval, style: const TextStyle(fontSize: 10)),
+            Text(
+              interval,
+              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+            ),
           ],
         ),
       ),
@@ -740,8 +784,9 @@ class _CenteredMessage extends StatelessWidget {
             const SizedBox(height: 18),
             Text(
               title,
-              style: Theme.of(context).textTheme.headlineSmall
-                  ?.copyWith(fontWeight: FontWeight.w800),
+              style: Theme.of(
+                context,
+              ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: 8),
             Text(
