@@ -1,56 +1,102 @@
-// Dart imports:
-import 'dart:math';
-
-// Package imports:
-import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
-
-// Project imports:
-import 'package:words625/gen/assets.gen.dart';
+import 'package:words625/di/injection.dart';
+import 'package:words625/service/locator.dart';
+import 'package:words625/service/sound_player.dart'
+    if (dart.library.js_interop) 'package:words625/service/sound_player_web.dart';
 
 @injectable
 class AudioController {
-  final AudioPlayer _audioPlayer = AudioPlayer();
-  final Random _random = Random();
+  static const preferenceKey = 'soundEffects';
+  static final _player = SoundPlayer();
+  static final _callTimer = Stopwatch();
 
-  // List of error sound assets
-  final List<String> _errorSounds = [
-    Assets.sounds.error1,
-    Assets.sounds.error2,
-    Assets.sounds.error3,
-    Assets.sounds.error4,
-  ];
+  static bool get enabled =>
+      !getIt.isRegistered<AppPrefs>() ||
+      getIt<AppPrefs>().preferences
+          .getBool(preferenceKey, defaultValue: true)
+          .getValue();
 
-  // List of level-up sound assets
-  final List<String> _levelUpSounds = [
-    Assets.sounds.levelUp1,
-    Assets.sounds.levelUp2,
-    Assets.sounds.levelUp3,
-    Assets.sounds.levelUp4,
-  ];
+  // The DI factory can return a new controller for each verdict.
+  static final _answers = AnswerSounds();
 
-  Future<void> playRandomErrorSound() async {
-    int index = _random.nextInt(_errorSounds.length);
-    String selectedErrorSound = _errorSounds[index];
-    await _playSound(selectedErrorSound);
+  void prepare({int consecutive = 1}) {
+    if (!enabled) return;
+    _player.prepare(_answers.peek(consecutive: consecutive));
   }
 
-  Future<void> playRandomLevelUpSound() async {
-    int index = _random.nextInt(_levelUpSounds.length);
-    String selectedLevelUpSound = _levelUpSounds[index];
-    await _playSound(selectedLevelUpSound);
+  Future<void> playCorrect({int consecutive = 1}) async {
+    if (!enabled) return;
+    await _play(_answers.next(consecutive: consecutive));
+    // Matches always pass 1. The fifth-answer flourish is lesson-only.
+    prepare(consecutive: consecutive + 1);
   }
 
-  Future<void> _playSound(String assetPath) async {
-    try {
-      // need to remove the assets/ prefix from the asset path
-      final String path = assetPath.replaceFirst('assets/', '');
-      await _audioPlayer.play(
-        AssetSource(path),
-        mode: PlayerMode.lowLatency,
-      );
-    } catch (e) {
-      print('Error playing sound: $e');
+  Future<void> playRetry() async {
+    await _play('retry');
+    prepare();
+  }
+
+  void prepareMayaAction(String action) {
+    if (enabled) _player.prepareEffect('maya_$action');
+  }
+
+  Future<void> playMayaAction(String action) => _play('maya_$action');
+
+  Future<void> playMayaCall() async {
+    if (!enabled ||
+        (_callTimer.isRunning && _callTimer.elapsedMilliseconds < 1600)) {
+      return;
     }
+    _callTimer
+      ..reset()
+      ..start();
+    await _play('maya_call');
+  }
+
+  Future<void> _play(String name) async {
+    if (!enabled) return;
+    try {
+      await _player.play(name);
+    } catch (error) {
+      debugPrint('Sound effect $name failed: $error');
+    }
+  }
+}
+
+/// Match Madness always draws short cues. Lesson milestones rotate separately.
+class AnswerSounds {
+  final _short = _SoundBag('correct_', 16);
+  final _long = _SoundBag('streak_', 8);
+
+  _SoundBag _bag(int consecutive) =>
+      consecutive > 0 && consecutive % 5 == 0 ? _long : _short;
+  String peek({int consecutive = 1}) => _bag(consecutive).peek();
+  String next({int consecutive = 1}) => _bag(consecutive).draw();
+}
+
+class _SoundBag {
+  _SoundBag(this.prefix, this.count);
+
+  final String prefix;
+  final int count;
+  final _remaining = <int>[];
+  int? _last;
+
+  String peek() {
+    if (_remaining.isEmpty) {
+      _remaining.addAll(List.generate(count, (i) => i + 1));
+      _remaining.shuffle();
+      if (_remaining.last == _last) {
+        _remaining.insert(0, _remaining.removeLast());
+      }
+    }
+    return '$prefix${_remaining.last}';
+  }
+
+  String draw() {
+    final name = peek();
+    _last = _remaining.removeLast();
+    return name;
   }
 }
