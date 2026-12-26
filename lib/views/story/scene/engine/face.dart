@@ -3,8 +3,9 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flame/components.dart';
-import 'package:words625/views/katha/scene/engine/katha_palette.dart';
-import 'package:words625/views/katha/scene/katha_panel_game.dart';
+import 'package:words625/views/story/scene/engine/story_mouth.dart';
+import 'package:words625/views/story/scene/engine/story_palette.dart';
+import 'package:words625/views/story/scene/story_panel_game.dart';
 
 enum FaceExpression {
   neutral,
@@ -26,7 +27,7 @@ enum FaceExpression {
 /// Eyes, brows, nose and mouth, drawn on the head. Shared by every character:
 /// the face set is one set, so a new character costs a hairstyle, not a new
 /// face.
-class Face extends PositionComponent with HasGameReference<KathaPanelGame> {
+class Face extends PositionComponent with HasGameReference<StoryPanelGame> {
   Face({
     required this.facing,
     required this.radius,
@@ -56,6 +57,10 @@ class Face extends PositionComponent with HasGameReference<KathaPanelGame> {
 
   double _talkLeft = 0;
   double _talkClock = 0;
+
+  /// The sound being said, when the recording says which.
+  StoryMouth? _mouth;
+  double _parted = 0;
 
   /// Shows [next] for [seconds], then returns to neutral.
   void show(FaceExpression next, double seconds) {
@@ -94,20 +99,28 @@ class Face extends PositionComponent with HasGameReference<KathaPanelGame> {
   void talk(double seconds) {
     _talkLeft = seconds;
     _talkClock = 0;
+    _mouth = null;
+    _parted = 0;
     game.wake(seconds + 0.1);
   }
 
+  /// Opens the mouth as far as [mouth] does, while the character speaks.
+  void shapeMouth(StoryMouth mouth) => _mouth = mouth;
+
   /// Closes the mouth: the line is over.
   void hush() {
+    _mouth = null;
     if (_talkLeft <= 0) return;
     _talkLeft = 0;
     game.wake(0.05);
   }
 
-  /// How far the mouth is open right now, 0 to 1. Two sine waves at unrelated
-  /// speeds, so the lips do not tick like a metronome.
+  /// How far the mouth is open right now, 0 to 1: the shape of the sound being
+  /// said, or two sine waves at unrelated speeds when that is not known, so
+  /// the lips do not tick like a metronome.
   double get _openness {
     if (_talkLeft <= 0) return 0;
+    if (_mouth != null) return _parted;
     final beat = math.sin(_talkClock * 15).abs();
     final swell = 0.62 + 0.38 * math.sin(_talkClock * 5.3 + 1);
     return (0.12 + 0.88 * beat * swell).clamp(0.0, 1.0);
@@ -119,6 +132,11 @@ class Face extends PositionComponent with HasGameReference<KathaPanelGame> {
     if (_talkLeft > 0) {
       _talkLeft -= dt;
       _talkClock += dt;
+      final mouth = _mouth;
+      if (mouth != null) {
+        // Lips take about a twentieth of a second to get there.
+        _parted += (mouth.openness - _parted) * math.min(1, dt * 35);
+      }
     }
   }
 
@@ -128,10 +146,10 @@ class Face extends PositionComponent with HasGameReference<KathaPanelGame> {
     super.onRemove();
   }
 
-  static final _ink = Paint()..color = KathaInk.ink;
-  static final _paper = Paint()..color = KathaInk.paper;
+  static final _ink = Paint()..color = StoryInk.ink;
+  static final _paper = Paint()..color = StoryInk.paper;
   static final _stroke = Paint()
-    ..color = KathaInk.ink
+    ..color = StoryInk.ink
     ..style = PaintingStyle.stroke
     ..strokeCap = StrokeCap.round;
 
@@ -144,19 +162,19 @@ class Face extends PositionComponent with HasGameReference<KathaPanelGame> {
       Offset(-4.6 * s + fx, -1.2 * s),
       Offset(4.6 * s + fx, -1.2 * s),
     ];
-    final shade = Paint()..color = Color.lerp(skin, KathaInk.ink, 0.2)!;
+    final shade = Paint()..color = Color.lerp(skin, StoryInk.ink, 0.2)!;
 
     // A touch of colour in the cheeks.
     final burning = expression == FaceExpression.spicy;
     final blush = Paint()
-      ..color = KathaInk.brick.withValues(alpha: burning ? 0.55 : 0.2);
+      ..color = StoryInk.brick.withValues(alpha: burning ? 0.55 : 0.2);
     final cheek = (burning ? 3.4 : 2.3) * s;
     canvas.drawCircle(Offset(-7.2 * s + fx * 0.5, 3.4 * s), cheek, blush);
     canvas.drawCircle(Offset(7.2 * s + fx * 0.5, 3.4 * s), cheek, blush);
 
     // Brows first: they carry as much of the expression as the mouth does.
     final brow = Paint()
-      ..color = KathaInk.ink
+      ..color = StoryInk.ink
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
       ..strokeWidth = browWeight * s;
@@ -307,7 +325,7 @@ class Face extends PositionComponent with HasGameReference<KathaPanelGame> {
             width: box.width * 0.6,
             height: box.height * 0.42,
           ),
-          Paint()..color = KathaInk.brick,
+          Paint()..color = StoryInk.brick,
         );
       }
       return;
@@ -337,7 +355,7 @@ class Face extends PositionComponent with HasGameReference<KathaPanelGame> {
             width: 3.6 * s,
             height: 2.6 * s,
           ),
-          Paint()..color = KathaInk.brick,
+          Paint()..color = StoryInk.brick,
         );
       case FaceExpression.happy:
         canvas.drawArc(
