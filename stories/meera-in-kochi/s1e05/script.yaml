@@ -1,0 +1,81 @@
+# s1e05: The phone call. Forty years of silence, and a letter that never arrived.
+# Format: stories/README.md
+
+p4:
+  set: chai_stall
+  cast:
+    meera:   standing @ 0.25
+    basheer: standing @ 0.73
+  beats:
+    b25: { who: meera, mood: calling, icons: [phone, bolt], tags: [out of breath], start: [meera.wave] }
+    b26: { who: basheer, mood: amused, icons: [tea, "no"], tags: [puzzled, cheerful], start: [basheer.smile] }
+    b27: { who: meera, mood: wary, icons: [phone, question], tags: [desperate], start: [meera.think] }
+    b28: { who: basheer, mood: proud, icons: [phone, ok], tags: [proudly, smugly], start: [basheer.smile] }
+    b29: { who: basheer, mood: sheepish, icons: [rupee, "no"], tags: [sheepish], start: [basheer.nod] }
+    b30: { who: meera, mood: annoyed, icons: [phone, bolt], tags: [groaning], start: [meera.fume] }
+    b31: { who: basheer, mood: curious, icons: [phone, question], tags: [trying to help], start: [basheer.think] }
+    b32: { who: meera, mood: shocked, icons: [phone, "no"], tags: [confidently, horrified, panicking], start: [meera.shock] }
+    b33: { who: basheer, mood: curious, icons: [suitcase, question], tags: [gently], start: [basheer.think] }
+    b34: { who: meera, mood: happy, icons: [suitcase, ok], tags: [gasping, overjoyed], start: [meera.smile] }
+    b35: { who: basheer, mood: proud, icons: [heart], tags: [wisely], start: [basheer.smile] }
+
+p1:
+  set: kochi_printshop
+  cast:
+    meera: standing @ 0.25
+    anu:   standing @ 0.72
+  beats:
+    b01: narrator
+    b02: { who: meera, mood: shocked, icons: [phone, "no"], tags: [flustered], start: [meera.shock] }
+    b03: { who: anu, mood: happy, icons: [phone, ok], tags: [casually], start: [anu.nod] }
+    b04: { who: meera, mood: wary, icons: [phone, question], tags: [nervous], start: [meera.think] }
+    b05: { who: anu, mood: curious, icons: [person, question], tags: [teasing], start: [anu.smile] }
+    b06: { who: meera, mood: wary, icons: [person, bolt], tags: ["quietly, uneasy"] }
+
+p5:
+  set: kochi_lane
+  cast:
+    meera: standing @ 0.3
+    anu:   standing @ 0.68
+  beats:
+    b36: { who: meera, mood: wary, icons: [phone, speech], tags: [anxious, pleading], start: [meera.think] }
+    b37: { who: anu, mood: amused, icons: [phone, plate], tags: [playing a sweet old lady, playing a sweet old lady], start: [anu.smile] }
+    b38: { who: meera, mood: amused, icons: [heart], tags: [delighted], start: [meera.smile] }
+    b39: { who: anu, mood: firm, icons: [speech, go], tags: ["in her own voice, bossy"], start: [anu.point] }
+    b40: { who: meera, mood: wary, icons: [person, question], tags: [clearing her throat, carefully], start: [meera.think] }
+    b41: { who: anu, mood: stern, icons: ["no", bolt], tags: ["overdramatic, shocked old lady", thundering], start: [anu.head_shake] }
+    b42: { who: meera, mood: shocked, icons: [question], tags: [frightened], start: [meera.shock] }
+    b43: { who: anu, mood: breezy, icons: [ok], tags: [giggling, reassuring], start: [anu.nod] }
+    b44: { who: narrator, tags: [ominously] }
+
+p2:
+  set: kochi_blue_door
+  cast:
+    meera:   standing @ 0.25
+    naseema: standing @ 0.72
+  beats:
+    b07: narrator
+    b08: { who: meera, mood: calling, icons: [phone, speech], tags: ["nervous, trying to sound cheerful"] }
+    b09: { who: kalyani, mood: happy, icons: [phone, heart], tags: [delighted, warmly] }
+    b10: { who: meera, mood: wary, icons: [house, person], tags: [hesitant] }
+    b11: { who: narrator, tags: [hushed] }
+    b12: { who: kalyani, mood: stern, icons: [person, "no"], tags: [coldly, "coldly, cutting"] }
+    b13: { who: meera, mood: wary, icons: [phone, heart], tags: [pleading], start: [meera.shock] }
+    b14: { who: naseema, mood: firm, icons: [phone, person], tags: ["firm, hurt"], start: [naseema.point] }
+
+p3:
+  set: kochi_blue_door
+  cast:
+    meera:   standing @ 0.25
+    naseema: standing @ 0.72
+  beats:
+    b15: { who: naseema, mood: wary, icons: [phone, person], tags: [voice trembling, softly] }
+    b16: { who: kalyani, mood: annoyed, icons: [calendar, question], digits: "40", tags: [bitterly, angry] }
+    b17: { who: naseema, mood: annoyed, icons: [person, go], tags: ["stung, raising her voice"], start: [naseema.point] }
+    b18: { who: kalyani, mood: annoyed, icons: [boat, rain, moon], tags: [outraged, shouting angrily, "voice cracking with anger"] }
+    b19: { who: naseema, mood: annoyed, icons: [speech, "no"], tags: ["shouting back, defensive"] }
+    b20: { who: kalyani, mood: weary, icons: [letter, person], tags: ["angry, close to tears", "crying, hurt"] }
+    b21: { who: naseema, mood: weary, icons: [letter, calendar], tags: ["voice breaking", "quietly, tearful"] }
+    b22: { who: kalyani, mood: shocked, icons: [letter, question], tags: ["stunned, almost whispering"] }
+    b23: { who: naseema, mood: happy, icons: [boat, question], tags: ["gently, through tears", softly] }
+    b24: { who: kalyani, mood: happy, icons: [boat, clock], tags: ["crying and laughing softly", "tender, teasing"], cliffhanger: true }
