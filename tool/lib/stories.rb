@@ -3,23 +3,23 @@
 require 'fileutils'
 require 'json'
 require 'yaml'
-require_relative 'katha_recordings'
-require_relative 'katha_takes'
+require_relative 'story_recordings'
+require_relative 'story_takes'
 
-# Katha stories as people write them, and as the app reads them.
+# Stories as people write them, and as the app reads them.
 #
 #   stories/<series>/            what you edit (YAML, in git)
-#   assets/katha/<series>/       what the app loads (compact JSON, generated, not in git)
+#   assets/stories/<series>/       what the app loads (compact JSON, generated, not in git)
 #
 # The format is described in stories/README.md. In short, everything the
 # app needs that can be worked out is worked out here instead of written
 # down: recording paths and word timings come from the recorder's index,
 # a word's native spelling from its sentence, a line's chunks from its
 # sentences, a panel's ambience from its set, a cue from the series library.
-module KathaStory
+module Stories
   ROOT = File.expand_path('../..', __dir__)
   SOURCE = File.join(ROOT, 'stories')
-  OUTPUT = File.join(ROOT, 'assets', 'katha')
+  OUTPUT = File.join(ROOT, 'assets', 'stories')
 
   # ISO 15924 script per telling language.
   SCRIPTS = {
@@ -29,7 +29,7 @@ module KathaStory
   }.freeze
 
   # Stripped from a sentence's words to get each word's native spelling.
-  # Must match kathaWordKey in lib/courses/katha/katha_repository.dart.
+  # Must match storyWordKey in lib/courses/story/story_repository.dart.
   PUNCTUATION = /[.,!?;:।॥۔،؟…"“”‘’]/
   SENTENCE_END = /\A['"]?[.!?।॥]/
   REVIEW = { 'status' => 'beta', 'reviewers' => [] }.freeze
@@ -68,15 +68,15 @@ module KathaStory
     def self.load(name)
       dir = File.join(SOURCE, name)
       file = File.join(dir, 'series.yaml')
-      yaml = KathaStory.load_yaml(file)
-      cues = (yaml['cues'] || {}).to_h { |id, text| [id, KathaStory.parse_cue(text, file, id)] }
+      yaml = Stories.load_yaml(file)
+      cues = (yaml['cues'] || {}).to_h { |id, text| [id, Stories.parse_cue(text, file, id)] }
       names = {}
       Dir[File.join(dir, '*.yaml')].each do |path|
         lang = File.basename(path, '.yaml')
         next unless SCRIPTS.key?(lang)
 
-        names[lang] = (KathaStory.load_yaml(path)['names'] || {}).to_h do |id, text|
-          ["name.#{id}", KathaStory.parse_string(text, path, "names.#{id}")]
+        names[lang] = (Stories.load_yaml(path)['names'] || {}).to_h do |id, text|
+          ["name.#{id}", Stories.parse_string(text, path, "names.#{id}")]
         end
       end
       recordings = Hash.new { |h, lang| h[lang] = Recordings.load(name, lang) }
@@ -245,7 +245,7 @@ module KathaStory
 
       panels << compile_panel(panel_id, spec, script_file)
       (spec['beats'] || {}).each do |beat_id, beat|
-        beats << compile_beat(beat_id, panel_id, beat, script_file, series)
+        beats << compile_beat(beat_id, panel_id, beat, script_file, series, warnings)
       end
     end
     raise Error.new(script_file, nil, 'no beats') if beats.empty?
@@ -327,7 +327,7 @@ module KathaStory
 
   def number(text) = text.match?(/\A-?\d+\z/) ? text.to_i : Float(text)
 
-  def compile_beat(id, panel, spec, file, series)
+  def compile_beat(id, panel, spec, file, series, warnings = [])
     spec = { 'who' => spec } if spec.is_a?(String)
     unknown = spec.keys - BEAT_KEYS
     raise Error.new(file, id, "unknown #{unknown.join(', ')} (known: #{BEAT_KEYS.join(', ')})") unless unknown.empty?
@@ -339,6 +339,19 @@ module KathaStory
 
     beat = { 'id' => id, 'panel' => panel, 'speaker' => who, 'on_start' => spec['start'] || [] }
     beat['delivery'] = spec['mood'] if spec['mood']
+    Array(spec['icons']).each do |icon|
+      next if icon.is_a?(String)
+
+      raise Error.new(file, id, "icon #{icon.inspect} is not a name: YAML reads a bare no, yes, on or off " \
+                                'as true/false, so write "no" in quotes')
+    end
+    # A character's line with no tone tag is recorded flat: an argument read
+    # like a list. Narration may be plain.
+    tagged = spec['tags'] || series.voices.config.fetch('delivery_tags', {}).key?(spec['mood'])
+    unless who == 'narrator' || tagged
+      warnings << "#{file} #{id}: no tone (#{spec['mood'] ? "mood #{spec['mood']} has no delivery_tag" : 'no mood or tags'}); " \
+                  'it would be recorded flat'
+    end
     if spec['icons'] || spec['digits']
       beat['bubble'] = { 'icons' => spec['icons'], 'digits' => spec['digits'] }.compact
     end
@@ -362,10 +375,17 @@ module KathaStory
 
     recordings = series.recordings[lang]
     takes = takes_for(series.name, lang)
+    if takes
+      natives = beats.to_h { |b| [b['id'], yaml.dig(b['id'], 'say').to_s] }
+      plan = Takes.plan(episode, beats, natives, series.voices, lang)
+      takes.stale(plan).each do |take|
+        warnings << "#{episode}/#{lang} #{take[:id]}: the scene changed since it was recorded; record it again"
+      end
+    end
     lines = beats.to_h do |beat|
       id = beat['id']
       spec = yaml[id] or raise Error.new(file, id, 'missing: every beat in script.yaml needs a line here')
-      taken = takes&.line(episode, id)
+      taken = takes&.line(plan, id)
       if taken
         # Played from inside its scene's take: the line's stretch of it, and
         # word timings measured from the line's start.
@@ -399,11 +419,11 @@ module KathaStory
     }
   end
 
-  # Scenes recorded in one take (tool/render_katha_takes.rb). A line in a take
+  # Scenes recorded in one take (tool/render_story_takes.rb). A line in a take
   # plays from it; one without falls back to its own recording, then to the
-  # device voice. KATHA_TAKES=0 builds without them.
+  # device voice. STORY_TAKES=0 builds without them.
   def takes_for(series, lang)
-    return nil if ENV['KATHA_TAKES'] == '0'
+    return nil if ENV['STORY_TAKES'] == '0'
 
     (@takes ||= {})[[series, lang]] ||= Takes.load(series, lang)
   end
@@ -462,23 +482,51 @@ module KathaStory
   def build(series_name, only = nil, check: false, warnings: [])
     series = Series.load(series_name)
     stale = []
+    files = {}
+    tellings = {}
     (only || episodes(series_name)).each do |episode|
       compiled = compile(series, episode, warnings)
+      tellings[episode] = compiled[:tellings]
       out = File.join(OUTPUT, series_name, episode)
-      files = { File.join(out, "#{episode}.scene.json") => compiled[:scene] }
+      files[File.join(out, "#{episode}.scene.json")] = compiled[:scene]
       compiled[:tellings].each { |lang, telling| files[File.join(out, 'tellings', "#{lang}.telling.json")] = telling }
-      files.each do |path, data|
-        text = "#{JSON.generate(data)}\n"
-        next if File.exist?(path) && File.read(path) == text
+    end
+    shelves(series_name, tellings).each { |lang, shelf| files[File.join(OUTPUT, series_name, "shelf.#{lang}.json")] = shelf }
+    files.each do |path, data|
+      text = "#{JSON.generate(data)}\n"
+      next if File.exist?(path) && File.read(path) == text
 
-        stale << path
-        next if check
+      stale << path
+      next if check
 
-        FileUtils.mkdir_p(File.dirname(path))
-        File.write(path, text)
-      end
+      FileUtils.mkdir_p(File.dirname(path))
+      File.write(path, text)
     end
     stale
+  end
+
+  # The Stories tab's list, one file per language: each episode's title, how
+  # many lines it has, and whether a native speaker has checked it. The tab
+  # reads this instead of decoding every scene and telling (about 30 KB of
+  # JSON an episode) to show a column of titles.
+  #
+  # [compiled] holds the tellings this run compiled; an episode it skipped
+  # (`story_build.rb s2e03`) is read back from its JSON.
+  def shelves(series_name, compiled)
+    by_lang = Hash.new { |hash, lang| hash[lang] = [] }
+    episodes(series_name).each do |episode|
+      tellings = compiled[episode] || Dir[File.join(OUTPUT, series_name, episode, 'tellings', '*.telling.json')]
+                                      .to_h { |path| [File.basename(path, '.telling.json'), JSON.parse(File.read(path))] }
+      tellings.sort.each do |lang, telling|
+        by_lang[lang] << {
+          'id' => episode,
+          'title' => telling['strings']["#{episode}.title"],
+          'lines' => telling['beats'].size,
+          'beta' => telling.dig('review', 'status') != 'approved'
+        }
+      end
+    end
+    by_lang.transform_values { |entries| { 'episodes' => entries } }
   end
 
   # ================================================================ YAML writing
