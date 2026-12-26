@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 
 import 'package:flutter/painting.dart';
-import 'package:words625/views/katha/scene/bubbles/bubble_icon_pen.dart';
-import 'package:words625/views/katha/scene/engine/katha_palette.dart';
+import 'package:words625/views/story/scene/bubbles/bubble_icon_pen.dart';
+import 'package:words625/views/story/scene/engine/story_palette.dart';
 
 /// Work, money and getting about.
 const workIcons = <String, BubbleIconPainter>{
@@ -39,7 +39,7 @@ void _laptop(BubbleIconPen pen) {
   );
   canvas.drawRect(
     Rect.fromLTRB(c.dx - 9, c.dy - 8, c.dx + 9, c.dy + 2),
-    Paint()..color = Color.lerp(KathaInk.teal, KathaInk.paper, 0.5)!,
+    Paint()..color = Color.lerp(StoryInk.teal, StoryInk.paper, 0.5)!,
   );
   canvas.drawRRect(
     RRect.fromLTRBR(
@@ -63,7 +63,7 @@ void _chart(BubbleIconPen pen) {
         c.dx - 5 + i * 8.0,
         c.dy + 10,
       ),
-      Paint()..color = i == 2 ? KathaInk.marigold : KathaInk.teal,
+      Paint()..color = i == 2 ? StoryInk.marigold : StoryInk.teal,
     );
   }
   canvas.drawLine(
@@ -84,7 +84,7 @@ void _briefcase(BubbleIconPen pen) {
       c.dy + 8,
       const Radius.circular(2),
     ),
-    Paint()..color = KathaInk.brickShade,
+    Paint()..color = StoryInk.brickShade,
   );
   canvas.drawRRect(
     RRect.fromLTRBR(
@@ -94,11 +94,11 @@ void _briefcase(BubbleIconPen pen) {
       c.dy - 3,
       const Radius.circular(1.5),
     ),
-    stroke..color = KathaInk.brickShade,
+    stroke..color = StoryInk.brickShade,
   );
   canvas.drawRect(
     Rect.fromLTRB(c.dx - 10, c.dy, c.dx + 10, c.dy + 1.4),
-    Paint()..color = KathaInk.marigold,
+    Paint()..color = StoryInk.marigold,
   );
 }
 
@@ -116,16 +116,16 @@ void _phone(BubbleIconPen pen) {
   );
   canvas.drawRect(
     Rect.fromLTRB(c.dx - 4.4, c.dy - 7.6, c.dx + 4.4, c.dy + 6.6),
-    Paint()..color = Color.lerp(KathaInk.teal, KathaInk.paper, 0.4)!,
+    Paint()..color = Color.lerp(StoryInk.teal, StoryInk.paper, 0.4)!,
   );
   // A forwarded sunrise.
-  canvas.drawCircle(c.translate(0, 0), 2.6, Paint()..color = KathaInk.marigold);
+  canvas.drawCircle(c.translate(0, 0), 2.6, Paint()..color = StoryInk.marigold);
 }
 
 void _wifi(BubbleIconPen pen) {
   final BubbleIconPen(:canvas, :c) = pen;
   final arc = Paint()
-    ..color = KathaInk.teal
+    ..color = StoryInk.teal
     ..style = PaintingStyle.stroke
     ..strokeWidth = 2.2
     ..strokeCap = StrokeCap.round;
@@ -138,7 +138,7 @@ void _wifi(BubbleIconPen pen) {
       arc,
     );
   }
-  canvas.drawCircle(c.translate(0, 7), 1.8, Paint()..color = KathaInk.teal);
+  canvas.drawCircle(c.translate(0, 7), 1.8, Paint()..color = StoryInk.teal);
 }
 
 void _calendar(BubbleIconPen pen) {
@@ -152,7 +152,7 @@ void _calendar(BubbleIconPen pen) {
       c.dy + 9,
       const Radius.circular(2),
     ),
-    Paint()..color = KathaInk.paper,
+    Paint()..color = StoryInk.paper,
   );
   canvas.drawRRect(
     RRect.fromLTRBR(
@@ -166,7 +166,7 @@ void _calendar(BubbleIconPen pen) {
   );
   canvas.drawRect(
     Rect.fromLTRB(c.dx - 9, c.dy - 7, c.dx + 9, c.dy - 2),
-    Paint()..color = KathaInk.brick,
+    Paint()..color = StoryInk.brick,
   );
   for (final x in [-4.0, 4.0]) {
     canvas.drawLine(
@@ -179,7 +179,7 @@ void _calendar(BubbleIconPen pen) {
     for (var col = 0; col < 3; col++) {
       canvas.drawRect(
         Rect.fromLTWH(c.dx - 6 + col * 4.5, c.dy + 0.5 + row * 4, 2.4, 2),
-        Paint()..color = KathaInk.ink.withValues(alpha: 0.5),
+        Paint()..color = StoryInk.ink.withValues(alpha: 0.5),
       );
     }
   }
@@ -187,7 +187,7 @@ void _calendar(BubbleIconPen pen) {
 
 void _clock(BubbleIconPen pen) {
   final BubbleIconPen(:canvas, :c, :stroke) = pen;
-  final red = Paint()..color = KathaInk.brick;
+  final red = Paint()..color = StoryInk.brick;
   canvas.drawCircle(c.translate(-6, -7), 3, red);
   canvas.drawCircle(c.translate(6, -7), 3, red);
   canvas.drawCircle(c, 8, red);
@@ -207,7 +207,7 @@ void _rupee(BubbleIconPen pen) {
       c.dy + 6.5,
       const Radius.circular(2),
     ),
-    Paint()..color = Color.lerp(KathaInk.leaf, KathaInk.paper, 0.45)!,
+    Paint()..color = Color.lerp(StoryInk.leaf, StoryInk.paper, 0.45)!,
   );
   canvas.drawRRect(
     RRect.fromLTRBR(
@@ -217,9 +217,9 @@ void _rupee(BubbleIconPen pen) {
       c.dy + 6.5,
       const Radius.circular(2),
     ),
-    stroke..color = KathaInk.leaf,
+    stroke..color = StoryInk.leaf,
   );
-  drawGlyph(canvas, '₹', c, KathaInk.ink, size: 11);
+  drawGlyph(canvas, '₹', c, StoryInk.ink, size: 11);
 }
 
 void _meter(BubbleIconPen pen) => _meterFace(pen, broken: false);
@@ -241,13 +241,13 @@ void _meterFace(BubbleIconPen pen, {required bool broken}) {
   );
   canvas.drawRect(
     Rect.fromLTRB(c.dx - 7, c.dy - 4, c.dx + 7, c.dy + 4),
-    Paint()..color = KathaInk.paper,
+    Paint()..color = StoryInk.paper,
   );
   final mark = Paint()
     ..strokeWidth = 1.6
     ..strokeCap = StrokeCap.round;
   if (broken) {
-    mark.color = KathaInk.brick;
+    mark.color = StoryInk.brick;
     canvas.drawLine(
       Offset(c.dx - 3, c.dy - 2.5),
       Offset(c.dx + 3, c.dy + 2.5),
@@ -259,7 +259,7 @@ void _meterFace(BubbleIconPen pen, {required bool broken}) {
       mark,
     );
   } else {
-    mark.color = KathaInk.teal;
+    mark.color = StoryInk.teal;
     canvas.drawLine(Offset(c.dx - 5, c.dy), Offset(c.dx - 1, c.dy), mark);
     canvas.drawLine(Offset(c.dx + 1, c.dy), Offset(c.dx + 5, c.dy), mark);
   }
@@ -286,7 +286,7 @@ void _auto(BubbleIconPen pen) {
       c.dy + 6,
       const Radius.circular(2),
     ),
-    Paint()..color = KathaInk.marigold,
+    Paint()..color = StoryInk.marigold,
   );
   canvas.drawCircle(Offset(c.dx - 6, c.dy + 7), 3, ink);
   canvas.drawCircle(Offset(c.dx + 6, c.dy + 7), 3, ink);
@@ -296,9 +296,9 @@ void _traffic(BubbleIconPen pen) {
   final BubbleIconPen(:canvas, :c) = pen;
   // Three cars nose to tail.
   for (final (x, y, color) in [
-    (-6.0, -5.0, KathaInk.teal),
-    (4.0, -1.0, KathaInk.brick),
-    (-4.0, 6.0, KathaInk.marigold),
+    (-6.0, -5.0, StoryInk.teal),
+    (4.0, -1.0, StoryInk.brick),
+    (-4.0, 6.0, StoryInk.marigold),
   ]) {
     canvas.drawRRect(
       RRect.fromLTRBR(
@@ -353,7 +353,7 @@ void _suitcase(BubbleIconPen pen) {
       c.dy + 11,
       const Radius.circular(3),
     ),
-    Paint()..color = KathaInk.teal,
+    Paint()..color = StoryInk.teal,
   );
   canvas.drawLine(
     c.translate(0, -6),
@@ -370,7 +370,7 @@ void _poster(BubbleIconPen pen) {
   final BubbleIconPen(:canvas, :c, :stroke) = pen;
   canvas.drawRect(
     Rect.fromLTRB(c.dx - 13, c.dy - 10, c.dx + 13, c.dy + 8),
-    Paint()..color = KathaInk.paper,
+    Paint()..color = StoryInk.paper,
   );
   canvas.drawRect(
     Rect.fromLTRB(c.dx - 13, c.dy - 10, c.dx + 13, c.dy + 8),
@@ -379,12 +379,12 @@ void _poster(BubbleIconPen pen) {
   canvas.drawCircle(
     c.translate(-5, -2),
     4.4,
-    Paint()..color = KathaInk.skinDeep,
+    Paint()..color = StoryInk.skinDeep,
   );
-  canvas.drawCircle(c.translate(6, -2), 4, Paint()..color = KathaInk.skinWarm);
+  canvas.drawCircle(c.translate(6, -2), 4, Paint()..color = StoryInk.skinWarm);
   canvas.drawRect(
     Rect.fromLTRB(c.dx - 13, c.dy + 4, c.dx + 13, c.dy + 8),
-    Paint()..color = KathaInk.teal,
+    Paint()..color = StoryInk.teal,
   );
   canvas.drawLine(c.translate(-9, 8), c.translate(-9, 13), stroke);
   canvas.drawLine(c.translate(9, 8), c.translate(9, 13), stroke);
@@ -422,7 +422,7 @@ void _pin(BubbleIconPen pen) {
       ..cubicTo(c.dx - 12, c.dy - 2, c.dx - 7, c.dy - 10, c.dx, c.dy - 10)
       ..cubicTo(c.dx + 7, c.dy - 10, c.dx + 12, c.dy - 2, c.dx, c.dy + 10)
       ..close(),
-    Paint()..color = KathaInk.brick,
+    Paint()..color = StoryInk.brick,
   );
-  canvas.drawCircle(c.translate(0, -3), 3, Paint()..color = KathaInk.paper);
+  canvas.drawCircle(c.translate(0, -3), 3, Paint()..color = StoryInk.paper);
 }
