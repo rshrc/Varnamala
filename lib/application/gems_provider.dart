@@ -4,6 +4,9 @@ import 'package:flutter/material.dart';
 // Package imports:
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:words625/core/shared_latest.dart';
+import 'package:words625/di/injection.dart';
+import 'package:words625/service/user_document.dart';
 import 'package:injectable/injectable.dart';
 
 enum GemEvent {
@@ -32,27 +35,24 @@ class GemsProvider extends ChangeNotifier {
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
-  Stream<int> getGemsStream() {
-    final userId = _auth.currentUser?.uid;
-    if (userId == null) {
-      return Stream.value(0);
-    }
+  /// The learner's gems, live. Shared and kept (see [UserDocument]).
+  SharedLatest<int> get gems =>
+      getIt<UserDocument>().select('gems', (data) => _readGems(data['gems']));
 
-    return _firestore
-        .collection('users')
-        .doc(userId)
-        .snapshots()
-        .map((snapshot) => _readInt(snapshot.data()?['gems'], 0));
-  }
+  Stream<int> getGemsStream() => gems.stream;
+
+  static int _readGems(Object? value) => value is num ? value.toInt() : 0;
 
   Future<void> ensureGemsInitialized() async {
     final userId = _auth.currentUser?.uid;
     if (userId == null) return;
 
-    await _firestore.collection('users').doc(userId).set(
-      {'gems': 0},
-      SetOptions(merge: true),
-    );
+    // Only a missing field is set. Writing 0 unconditionally, as this once
+    // did, wiped every learner's gems each time the home page opened.
+    final docRef = _firestore.collection('users').doc(userId);
+    final doc = await docRef.get();
+    if (doc.data()?['gems'] is num) return;
+    await docRef.set({'gems': 0}, SetOptions(merge: true));
   }
 
   Future<void> earnGems(GemEvent event) async {
