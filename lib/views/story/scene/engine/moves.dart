@@ -5,11 +5,11 @@ import 'package:flame/components.dart';
 import 'package:flame/effects.dart';
 import 'package:flutter/animation.dart';
 import 'package:words625/core/logger.dart';
-import 'package:words625/views/katha/scene/effects/ear_steam.dart';
-import 'package:words625/views/katha/scene/engine/cutout_rig.dart';
-import 'package:words625/views/katha/scene/engine/face.dart';
-import 'package:words625/views/katha/scene/engine/limb.dart';
-import 'package:words625/views/katha/scene/engine/rig_part.dart';
+import 'package:words625/views/story/scene/effects/ear_steam.dart';
+import 'package:words625/views/story/scene/engine/cutout_rig.dart';
+import 'package:words625/views/story/scene/engine/face.dart';
+import 'package:words625/views/story/scene/engine/limb.dart';
+import 'package:words625/views/story/scene/engine/rig_part.dart';
 
 /// The shared move library: small named moves written once and used by every
 /// character, so a story file says `raju.shrug` and never touches code.
@@ -30,7 +30,7 @@ double performMove(
 }) {
   final move = _moves[anim];
   if (move == null) {
-    logger.w('Katha: no move called "$anim" yet');
+    logger.w('Story: no move called "$anim" yet');
     return 0;
   }
   return move(rig, seconds, reducedMotion);
@@ -49,6 +49,8 @@ const Map<String, _Move> _moves = {
   'sheepish': _sheepish,
   'hold_up_ten': _holdUpTen,
   'look_over_glasses': _lookOverGlasses,
+  'look_around': _lookAround,
+  'bag_heft': _bagHeft,
   'bag_drop': _bagDrop,
   'head_shake': _headShake,
   'smug': _smug,
@@ -77,8 +79,32 @@ const Map<String, _Move> _moves = {
   'giggle': _giggle,
 };
 
+double _lookAround(CutoutRig rig, double seconds, bool reduced) {
+  if (reduced) return 0.05;
+  rig.head.settle();
+  final turn = math.max(0.3, seconds / 2);
+  rig.head.add(
+    SequenceEffect([
+      RotateEffect.by(-0.16, _ease(turn, alternate: true, atMax: 0.18)),
+      RotateEffect.by(0.13, _ease(turn, alternate: true, atMax: 0.18)),
+    ]),
+  );
+  return turn * 4 + 0.4;
+}
+
+double _bagHeft(CutoutRig rig, double seconds, bool reduced) {
+  final arm = rig.leftArm;
+  if (reduced || arm.held == null) return 0.05;
+  arm.settle();
+  final lift = math.max(0.22, seconds / 2);
+  arm.add(
+    MoveByEffect(Vector2(-3, -9), _ease(lift, alternate: true, atMax: 0.3)),
+  );
+  return lift * 2 + 0.35;
+}
+
 /// Names of every move the library knows, for validating scene files.
-Iterable<String> get kathaMoveNames => _moves.keys;
+Iterable<String> get storyMoveNames => _moves.keys;
 
 EffectController _ease(
   double duration, {
