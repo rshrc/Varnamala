@@ -1,10 +1,11 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:words625/core/responsive.dart';
 import 'package:words625/views/theme.dart';
+import 'package:words625/views/widgets/icon_tile.dart';
+import 'package:words625/views/widgets/maya.dart';
 
-Future<void> showKathaInfoSheet(BuildContext context) {
+Future<void> showStoryInfoSheet(BuildContext context) {
   return showModalBottomSheet<void>(
     context: context,
     constraints: kSheetConstraints,
@@ -17,13 +18,13 @@ Future<void> showKathaInfoSheet(BuildContext context) {
       maxChildSize: 0.94,
       expand: false,
       builder: (context, scrollController) =>
-          KathaInfoSheet(scrollController: scrollController),
+          StoryInfoSheet(scrollController: scrollController),
     ),
   );
 }
 
-class KathaInfoSheet extends StatelessWidget {
-  const KathaInfoSheet({super.key, required this.scrollController});
+class StoryInfoSheet extends StatelessWidget {
+  const StoryInfoSheet({super.key, required this.scrollController});
 
   final ScrollController scrollController;
 
@@ -51,31 +52,17 @@ class KathaInfoSheet extends StatelessWidget {
                 ),
               ),
             ),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: Container(
-                width: 58,
-                height: 58,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: context.appAccent.withValues(alpha: 0.12),
-                  shape: BoxShape.circle,
+            Row(
+              children: [
+                const Maya('glasses', size: 72),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Text(
+                    'A story you can learn from',
+                    style: theme.textTheme.headlineSmall,
+                  ),
                 ),
-                child: Icon(
-                  Icons.auto_stories_rounded,
-                  color: context.appAccent,
-                  size: 30,
-                ),
-              ),
-            ),
-            const SizedBox(height: 16),
-            Text(
-              'A story you can learn from',
-              style: GoogleFonts.literata(
-                fontSize: 25,
-                fontWeight: FontWeight.w700,
-                color: context.appTextPrimary,
-              ),
+              ],
             ),
             const SizedBox(height: 10),
             Text(
@@ -121,11 +108,11 @@ class KathaInfoSheet extends StatelessWidget {
                   'what makes them easier to recall later.',
             ),
             Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: context.appAccent.withValues(alpha: 0.08),
-                borderRadius: BorderRadius.circular(
-                  VarnamalaTheme.radiusMedium,
+              padding: const EdgeInsets.all(14),
+              decoration: ShapeDecoration(
+                color: context.appTint(context.appAccent, .08),
+                shape: context.appCardShape(
+                  accent: context.appAccent.withValues(alpha: .4),
                 ),
               ),
               child: Text(
@@ -169,16 +156,7 @@ class _LearningPoint extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            width: 42,
-            height: 42,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: context.appAccent.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Icon(icon, color: context.appAccent, size: 22),
-          ),
+          IconTile(icon, accent: context.appAccent),
           const SizedBox(width: 14),
           Expanded(
             child: Column(
