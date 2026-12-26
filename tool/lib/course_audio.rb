@@ -57,11 +57,23 @@ module CourseAudio
             .select { |id| File.exist?(File.join(COURSES, language, "#{id}.json")) }
   end
 
+  # The letters the app teaches, in its own order, from the alphabet table in
+  # lib/courses/alphabets/<language>.dart (`<language>Sounds`): what Letter
+  # Match and letter practice show. Empty for a language with no table.
+  def letters(language)
+    path = File.join(ROOT, 'lib', 'courses', 'alphabets', "#{language}.dart")
+    return [] unless File.exist?(path)
+
+    table = File.read(path)[/#{language}Sounds\s*=\s*\{(.*?)\};/m, 1] or return []
+    table.scan(/'([^']+)'\s*:/).flatten.map { |letter| key(letter) }.uniq
+  end
+
   # Every line the lessons read aloud, as { key => course }: each word of
-  # First words, and each question's sentence. A line in several courses
+  # First words, each question's sentence, and each letter of the alphabet
+  # (course "alphabet", script in alphabet.yaml). A line in several courses
   # belongs to the first.
   def spoken(language)
-    lines = {}
+    lines = letters(language).to_h { |letter| [letter, 'alphabet'] }
     courses(language).each do |course|
       data = JSON.parse(File.read(File.join(COURSES, language, "#{course}.json")))
       data.fetch('levels').each do |level|
@@ -98,16 +110,30 @@ module CourseAudio
   # word so it is said as a word and not trailed off.
   def utterance(native) = native.match?(FINAL) ? native : "#{native}."
 
+  # The model and settings a line is recorded with. Letters use the top-level
+  # ones; lesson lines use `lessons:` when voices.yaml has it. A bare letter is
+  # the hardest thing to send a voice and costs almost nothing, so it keeps the
+  # stronger model while the long lines go to a cheaper one.
+def model_for(course, language = nil)
+  lessons = voices['lessons']
+  return lessons if lessons && course != 'alphabet'
+
+  # A language the default model cannot speak (Odia: v4 only) names its own
+  # model for letters, as `alphabet: { model:, settings: }` on its row.
+  (language && voices.dig('languages', language, 'alphabet')) || voices
+end
+
   # Names the recording: the same text, voice, model and settings make the
   # same file, so a changed script or voice makes a new one, and a browser can
   # keep a file forever.
-  def fingerprint(language, native)
-    v = voices
+  def fingerprint(language, native, course)
+    m = model_for(course, language)
     Digest::SHA1.hexdigest(JSON.generate([utterance(native), language!(language).fetch('voice'),
-                                          v.fetch('model'), v.fetch('output_format'), v.fetch('settings')]))[0, 12]
+                                          m.fetch('model'), voices.fetch('output_format'),
+                                          m.fetch('settings')]))[0, 12]
   end
 
-  def file_for(language, native) = "#{fingerprint(language, native)}.mp3"
+  def file_for(language, native, course) = "#{fingerprint(language, native, course)}.mp3"
 
   # ------------------------------------------------------------ the ledger
 
