@@ -8,11 +8,5 @@ String normalizeWord(String word) => word
 /// Removes sentence punctuation from the edge of a generated draggable tile.
 /// Internal apostrophes and hyphens remain part of the word.
 String exerciseTokenText(String value) => value
-    .replaceAll(
-      RegExp(r'''^[\s.,!?;:…।॥،؛؟"“”‘’()\[\]{}]+'''),
-      '',
-    )
-    .replaceAll(
-      RegExp(r'''[\s.,!?;:…।॥،؛؟"“”‘’()\[\]{}]+$'''),
-      '',
-    );
+    .replaceAll(RegExp(r'''^[\s.,!?;:…।॥،؛؟"“”‘’()\[\]{}]+'''), '')
+    .replaceAll(RegExp(r'''[\s.,!?;:…।॥،؛؟"“”‘’()\[\]{}]+$'''), '');
