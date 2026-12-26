@@ -1,12 +1,12 @@
 import 'dart:ui';
 
 import 'package:flame/components.dart';
-import 'package:words625/views/katha/scene/characters/shared_parts.dart';
-import 'package:words625/views/katha/scene/engine/cutout_rig.dart';
-import 'package:words625/views/katha/scene/engine/face.dart';
-import 'package:words625/views/katha/scene/engine/katha_palette.dart';
-import 'package:words625/views/katha/scene/engine/limb.dart';
-import 'package:words625/views/katha/scene/engine/rig_part.dart';
+import 'package:words625/views/story/scene/characters/shared_parts.dart';
+import 'package:words625/views/story/scene/engine/cutout_rig.dart';
+import 'package:words625/views/story/scene/engine/face.dart';
+import 'package:words625/views/story/scene/engine/story_palette.dart';
+import 'package:words625/views/story/scene/engine/limb.dart';
+import 'package:words625/views/story/scene/engine/rig_part.dart';
 
 /// Raju's daughter, second year of environmental engineering: a green top,
 /// a long braid, reading glasses she pushes up when she is thinking, and the
@@ -17,7 +17,7 @@ CutoutRig buildDaughter({
   double facing = 1,
 }) {
   const headRadius = 13.0;
-  final skin = Color.lerp(KathaInk.skinWarm, KathaInk.skinDeep, 0.3)!;
+  final skin = Color.lerp(StoryInk.skinWarm, StoryInk.skinDeep, 0.3)!;
   final face = Face(facing: facing, radius: headRadius, skin: skin);
   final head = RigPart(
     position: Vector2(0, -100),
@@ -38,7 +38,7 @@ CutoutRig buildDaughter({
     upper: 17,
     fore: 16,
     sleeveLength: 12,
-    sleeve: KathaInk.leaf,
+    sleeve: StoryInk.leaf,
     skin: skin,
     priority: priority,
   );
@@ -46,7 +46,7 @@ CutoutRig buildDaughter({
   final rightArm = arm(1, 3);
   return CutoutRig(
     actorId: id,
-    linkColor: KathaInk.leafShade,
+    linkColor: StoryInk.leafShade,
     position: feet,
     headRadius: headRadius,
     legs: RigPart(draw: (canvas, _) => drawJeans(canvas)),
@@ -64,7 +64,7 @@ CutoutRig buildDaughter({
 
 /// Pulled back tight, a long braid down the back.
 void _braidHair(Canvas canvas, double r) {
-  final hair = Paint()..color = KathaInk.ink;
+  final hair = Paint()..color = StoryInk.ink;
   canvas.drawPath(
     Path()
       ..moveTo(-r * 1.02, r * 0.1)
@@ -88,7 +88,7 @@ void _braidHair(Canvas canvas, double r) {
   canvas.drawCircle(
     Offset(-r * 0.9, r * 2.4),
     r * 0.16,
-    Paint()..color = KathaInk.brick,
+    Paint()..color = StoryInk.brick,
   );
 }
 
@@ -102,7 +102,7 @@ void _drawStudentTop(Canvas canvas, Color skin) {
     ..lineTo(17, -75)
     ..quadraticBezierTo(17, -83, 10, -84)
     ..close();
-  canvas.drawPath(top, Paint()..color = KathaInk.leaf);
+  canvas.drawPath(top, Paint()..color = StoryInk.leaf);
   canvas.drawPath(
     Path()
       ..moveTo(-5, -84)
@@ -116,11 +116,11 @@ void _drawStudentTop(Canvas canvas, Color skin) {
     const Offset(-14, -82),
     const Offset(13, -50),
     Paint()
-      ..color = KathaInk.brickShade
+      ..color = StoryInk.brickShade
       ..strokeWidth = 3,
   );
   canvas.drawRect(
     const Rect.fromLTRB(-3, -66, 4, -57),
-    Paint()..color = KathaInk.paper,
+    Paint()..color = StoryInk.paper,
   );
 }
