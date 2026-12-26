@@ -1,5 +1,5 @@
 import 'package:flutter/painting.dart';
-import 'package:words625/domain/katha.dart';
+import 'package:words625/domain/story.dart';
 
 /// What a word means and how it is built, for its tooltip:
 ///
@@ -9,7 +9,7 @@ import 'package:words625/domain/katha.dart';
 ///
 /// The grammar codes are shared by every language, so "ige (to)" in Kannada
 /// and "ko (to)" in Hindi read the same way.
-TextSpan kathaGloss(KathaToken token, KathaSpelling spelling) {
+TextSpan storyGloss(StoryToken token, StorySpelling spelling) {
   final word = spelling.show(token.roman);
   final lemma = spelling.show(token.lemma);
   final parts = token.morphemes;
@@ -27,7 +27,7 @@ TextSpan kathaGloss(KathaToken token, KathaSpelling spelling) {
           text: '\n${parts.map((part) => _part(part, spelling)).join(' · ')}',
         )
       else if (function != null)
-        TextSpan(text: '\n(${kathaFunctionName(function)})'),
+        TextSpan(text: '\n(${storyFunctionName(function)})'),
       if (!token.isName && lemma != word)
         TextSpan(text: '\nfrom: $lemma', style: _aside),
       if (token.isLoan)
@@ -37,16 +37,16 @@ TextSpan kathaGloss(KathaToken token, KathaSpelling spelling) {
 }
 
 /// A part of a word, with what its grammar does: `ige (to)`.
-String _part(KathaMorpheme part, KathaSpelling spelling) {
+String _part(StoryMorpheme part, StorySpelling spelling) {
   final roman = spelling.show(part.roman);
   final function = part.function;
-  return function == null ? roman : '$roman (${kathaFunctionName(function)})';
+  return function == null ? roman : '$roman (${storyFunctionName(function)})';
 }
 
 const _aside = TextStyle(fontStyle: FontStyle.italic);
 
 /// A grammar function code (`DIR`, `PRES.1SG`) in plain words.
-String kathaFunctionName(String code) {
+String storyFunctionName(String code) {
   if (code.startsWith('PRES')) return 'now / habit';
   return switch (code) {
     'DIR' => 'to',
