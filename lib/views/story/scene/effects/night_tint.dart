@@ -1,7 +1,7 @@
 import 'dart:ui';
 
 import 'package:flame/components.dart';
-import 'package:words625/views/katha/scene/engine/katha_palette.dart';
+import 'package:words625/views/story/scene/engine/story_palette.dart';
 
 /// Evening falling over everything, people included, so a night scene does
 /// not have daylit characters standing in it.
@@ -11,11 +11,11 @@ class NightTint extends PositionComponent {
   @override
   void render(Canvas canvas) {
     canvas.drawRect(
-      const Rect.fromLTWH(0, 0, kathaWorldWidth, kathaWorldHeight),
+      const Rect.fromLTWH(0, 0, storyWorldWidth, storyWorldHeight),
       Paint()
         ..color = Color.lerp(
-          KathaInk.ink,
-          KathaInk.teal,
+          StoryInk.ink,
+          StoryInk.teal,
           0.35,
         )!.withValues(alpha: 0.22),
     );
