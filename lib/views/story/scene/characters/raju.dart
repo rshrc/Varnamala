@@ -1,12 +1,12 @@
 import 'dart:ui';
 
 import 'package:flame/components.dart';
-import 'package:words625/views/katha/scene/characters/shared_parts.dart';
-import 'package:words625/views/katha/scene/engine/cutout_rig.dart';
-import 'package:words625/views/katha/scene/engine/face.dart';
-import 'package:words625/views/katha/scene/engine/katha_palette.dart';
-import 'package:words625/views/katha/scene/engine/limb.dart';
-import 'package:words625/views/katha/scene/engine/rig_part.dart';
+import 'package:words625/views/story/scene/characters/shared_parts.dart';
+import 'package:words625/views/story/scene/engine/cutout_rig.dart';
+import 'package:words625/views/story/scene/engine/face.dart';
+import 'package:words625/views/story/scene/engine/story_palette.dart';
+import 'package:words625/views/story/scene/engine/limb.dart';
+import 'package:words625/views/story/scene/engine/rig_part.dart';
 
 /// Which auto driver: the same body and the same auto, a different man.
 enum AutoDriver {
@@ -32,7 +32,7 @@ CutoutRig buildRaju({
   AutoDriver driver = AutoDriver.raju,
 }) {
   const headRadius = 13.0;
-  const skin = KathaInk.skinDeep;
+  const skin = StoryInk.skinDeep;
   final face = Face(
     facing: facing,
     radius: headRadius,
@@ -61,8 +61,8 @@ CutoutRig buildRaju({
     upper: 15,
     fore: 15,
     sleeveLength: 11,
-    sleeve: KathaInk.khaki,
-    cuff: KathaInk.khakiShade,
+    sleeve: StoryInk.khaki,
+    cuff: StoryInk.khakiShade,
     skin: skin,
     priority: 3,
   );
@@ -74,14 +74,14 @@ CutoutRig buildRaju({
     upper: 15,
     fore: 15,
     sleeveLength: 11,
-    sleeve: KathaInk.khaki,
-    cuff: KathaInk.khakiShade,
+    sleeve: StoryInk.khaki,
+    cuff: StoryInk.khakiShade,
     skin: skin,
     priority: 0,
   );
   return CutoutRig(
     actorId: id,
-    linkColor: KathaInk.brick,
+    linkColor: StoryInk.brick,
     position: seat,
     headRadius: headRadius,
     legs: standing ? RigPart(draw: (canvas, _) => _drawRajuLegs(canvas)) : null,
@@ -89,7 +89,7 @@ CutoutRig buildRaju({
       priority: 1,
       draw: (canvas, _) => _drawRajuTorso(
         canvas,
-        towel: driver == AutoDriver.selvam ? KathaInk.teal : KathaInk.brick,
+        towel: driver == AutoDriver.selvam ? StoryInk.teal : StoryInk.brick,
       ),
     ),
     head: head,
@@ -102,7 +102,7 @@ CutoutRig buildRaju({
 
 /// Khaki trousers and chappals, for when Raju is out of his auto.
 void _drawRajuLegs(Canvas canvas) {
-  final trousers = Paint()..color = KathaInk.khakiShade;
+  final trousers = Paint()..color = StoryInk.khakiShade;
   canvas.drawPath(
     Path()
       ..moveTo(-14, 2)
@@ -115,8 +115,8 @@ void _drawRajuLegs(Canvas canvas) {
       ..close(),
     trousers,
   );
-  final sole = Paint()..color = KathaInk.brickShade;
-  final strap = Paint()..color = KathaInk.ink;
+  final sole = Paint()..color = StoryInk.brickShade;
+  final strap = Paint()..color = StoryInk.ink;
   for (final x in [-7.0, 7.0]) {
     canvas.drawRRect(
       RRect.fromLTRBR(x - 6.5, 43, x + 6.5, 46.5, const Radius.circular(1.8)),
@@ -125,7 +125,7 @@ void _drawRajuLegs(Canvas canvas) {
     canvas.drawRect(Rect.fromLTRB(x - 3, 42, x + 3, 44), strap);
     canvas.drawOval(
       Rect.fromCenter(center: Offset(x, 43.4), width: 8, height: 3.4),
-      Paint()..color = KathaInk.skinDeep,
+      Paint()..color = StoryInk.skinDeep,
     );
   }
 }
@@ -141,12 +141,12 @@ void _rajuHair(Canvas canvas, double r) {
     ..cubicTo(r * 0.4, -r * 0.5, -r * 0.2, -r * 0.44, -r * 0.6, -r * 0.72)
     ..cubicTo(-r * 0.76, -r * 0.5, -r * 0.84, -r * 0.3, -r * 0.86, r * 0.22)
     ..close();
-  canvas.drawPath(path, Paint()..color = KathaInk.ink);
-  final grey = Paint()..color = KathaInk.paper.withValues(alpha: 0.4);
+  canvas.drawPath(path, Paint()..color = StoryInk.ink);
+  final grey = Paint()..color = StoryInk.paper.withValues(alpha: 0.4);
   canvas.drawRect(Rect.fromLTWH(r * 0.84, -r * 0.2, r * 0.16, r * 0.4), grey);
   canvas.drawRect(Rect.fromLTWH(-r * 1.0, -r * 0.16, r * 0.14, r * 0.4), grey);
   // Sunglasses pushed up into the hair: he has been driving since dawn.
-  final lens = Paint()..color = KathaInk.teal;
+  final lens = Paint()..color = StoryInk.teal;
   for (final x in [-r * 0.62, r * 0.02]) {
     canvas.drawRRect(
       RRect.fromLTRBR(
@@ -162,7 +162,7 @@ void _rajuHair(Canvas canvas, double r) {
       Offset(x + r * 0.1, -r * 0.9),
       Offset(x + r * 0.26, -r * 0.9),
       Paint()
-        ..color = KathaInk.paper.withValues(alpha: 0.7)
+        ..color = StoryInk.paper.withValues(alpha: 0.7)
         ..strokeWidth = r * 0.06
         ..strokeCap = StrokeCap.round,
     );
@@ -171,17 +171,17 @@ void _rajuHair(Canvas canvas, double r) {
     Offset(-r * 0.12, -r * 0.84),
     Offset(r * 0.02, -r * 0.84),
     Paint()
-      ..color = KathaInk.teal
+      ..color = StoryInk.teal
       ..strokeWidth = r * 0.08,
   );
 }
 
 void _drawRajuTorso(Canvas canvas, {required Color towel}) {
-  const skin = KathaInk.skinDeep;
+  const skin = StoryInk.skinDeep;
   canvas.drawRect(const Rect.fromLTRB(-4, -37, 4, -29), Paint()..color = skin);
   canvas.drawOval(
     const Rect.fromLTRB(-4, -36.5, 4, -32),
-    Paint()..color = Color.lerp(skin, KathaInk.ink, 0.25)!,
+    Paint()..color = Color.lerp(skin, StoryInk.ink, 0.25)!,
   );
   final shirt = Path()
     ..moveTo(-10, -32)
@@ -191,16 +191,16 @@ void _drawRajuTorso(Canvas canvas, {required Color towel}) {
     ..lineTo(17.5, -24)
     ..quadraticBezierTo(17, -31, 10, -32)
     ..close();
-  canvas.drawPath(shirt, Paint()..color = KathaInk.khaki);
+  canvas.drawPath(shirt, Paint()..color = StoryInk.khaki);
   canvas.save();
   canvas.clipPath(shirt);
   canvas.drawRect(
     const Rect.fromLTRB(8, -32, 18, 5),
-    Paint()..color = KathaInk.ink.withValues(alpha: 0.12),
+    Paint()..color = StoryInk.ink.withValues(alpha: 0.12),
   );
   canvas.restore();
 
-  final dark = Paint()..color = KathaInk.khakiShade;
+  final dark = Paint()..color = StoryInk.khakiShade;
   // Open collar.
   canvas.drawPath(
     Path()
@@ -239,16 +239,16 @@ void _drawRajuTorso(Canvas canvas, {required Color towel}) {
     );
     canvas.drawRect(
       Rect.fromLTRB(left, -19, left + 8, -16.4),
-      Paint()..color = Color.lerp(KathaInk.khakiShade, KathaInk.ink, 0.15)!,
+      Paint()..color = Color.lerp(StoryInk.khakiShade, StoryInk.ink, 0.15)!,
     );
     canvas.drawCircle(
       Offset(left + 4, -16.2),
       0.9,
-      Paint()..color = KathaInk.paper,
+      Paint()..color = StoryInk.paper,
     );
   }
   final seam = Paint()
-    ..color = KathaInk.ink.withValues(alpha: 0.28)
+    ..color = StoryInk.ink.withValues(alpha: 0.28)
     ..strokeWidth = 1;
   canvas.drawLine(const Offset(0, -23.5), const Offset(0, 5), seam);
 
@@ -262,7 +262,7 @@ void _drawRajuTorso(Canvas canvas, {required Color towel}) {
     Paint()..color = towel,
   );
   final check = Paint()
-    ..color = KathaInk.paper.withValues(alpha: 0.75)
+    ..color = StoryInk.paper.withValues(alpha: 0.75)
     ..strokeWidth = 0.9;
   for (var y = 3.0; y < 21; y += 4.5) {
     canvas.drawLine(Offset(-3.6, y), Offset(3.6, y), check);
@@ -274,7 +274,7 @@ void _drawRajuTorso(Canvas canvas, {required Color towel}) {
 /// Thick curly hair, grey coming in at the temples, and a forehead marked
 /// for the day: three lines of vibhuti, a kumkum dot.
 void _selvamHair(Canvas canvas, double r) {
-  final ink = Paint()..color = KathaInk.ink;
+  final ink = Paint()..color = StoryInk.ink;
   canvas.drawPath(
     Path()
       ..moveTo(-r * 1.02, r * 0.24)
@@ -297,12 +297,12 @@ void _selvamHair(Canvas canvas, double r) {
   ]) {
     canvas.drawCircle(Offset(r * x, r * y), r * c, ink);
   }
-  final grey = Paint()..color = KathaInk.paper.withValues(alpha: 0.38);
+  final grey = Paint()..color = StoryInk.paper.withValues(alpha: 0.38);
   canvas.drawRect(Rect.fromLTWH(r * 0.86, -r * 0.24, r * 0.14, r * 0.4), grey);
   canvas.drawRect(Rect.fromLTWH(-r * 1.0, -r * 0.2, r * 0.14, r * 0.4), grey);
   // Vibhuti: three soft white lines across the forehead.
   final ash = Paint()
-    ..color = KathaInk.paper.withValues(alpha: 0.9)
+    ..color = StoryInk.paper.withValues(alpha: 0.9)
     ..strokeWidth = r * 0.07
     ..strokeCap = StrokeCap.round;
   for (final y in [-0.58, -0.47, -0.36]) {
@@ -311,6 +311,6 @@ void _selvamHair(Canvas canvas, double r) {
   canvas.drawCircle(
     Offset(0, -r * 0.47),
     r * 0.09,
-    Paint()..color = KathaInk.brick,
+    Paint()..color = StoryInk.brick,
   );
 }
