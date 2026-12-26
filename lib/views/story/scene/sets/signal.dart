@@ -4,9 +4,9 @@ import 'dart:ui';
 import 'package:flame/components.dart';
 import 'package:flame/effects.dart';
 import 'package:flutter/animation.dart';
-import 'package:words625/views/katha/scene/engine/idle_bit.dart';
-import 'package:words625/views/katha/scene/engine/katha_actor.dart';
-import 'package:words625/views/katha/scene/engine/katha_palette.dart';
+import 'package:words625/views/story/scene/engine/idle_bit.dart';
+import 'package:words625/views/story/scene/engine/story_actor.dart';
+import 'package:words625/views/story/scene/engine/story_palette.dart';
 
 /// `bg.signal`: stuck at a red light. A banyan with a roadside shrine at its
 /// foot, a sugarcane juice cart, a chemist's green cross, and a zebra
@@ -25,8 +25,8 @@ class SignalBackdrop extends PositionComponent {
 
   static void _paint(Canvas canvas) {
     canvas.drawRect(
-      const Rect.fromLTWH(0, 0, kathaWorldWidth, kathaWorldHeight),
-      Paint()..color = KathaInk.paper,
+      const Rect.fromLTWH(0, 0, storyWorldWidth, storyWorldHeight),
+      Paint()..color = StoryInk.paper,
     );
     final cloud = Paint()
       ..color = const Color(0xFFFFFFFF).withValues(alpha: 0.8);
@@ -40,8 +40,8 @@ class SignalBackdrop extends PositionComponent {
     }
 
     // Skyline.
-    final building = Paint()..color = KathaInk.skyline;
-    final window = Paint()..color = KathaInk.skylineWindow;
+    final building = Paint()..color = StoryInk.skyline;
+    final window = Paint()..color = StoryInk.skylineWindow;
     const blocks = [
       (100.0, 50.0, 104.0),
       (148.0, 44.0, 132.0),
@@ -65,7 +65,7 @@ class SignalBackdrop extends PositionComponent {
     }
     // A mobile tower on a roof.
     final mast = Paint()
-      ..color = KathaInk.skyline
+      ..color = StoryInk.skyline
       ..strokeWidth = 1.6;
     canvas.drawLine(const Offset(168, 50), const Offset(168, 14), mast);
     canvas.drawLine(const Offset(162, 26), const Offset(174, 26), mast);
@@ -77,25 +77,25 @@ class SignalBackdrop extends PositionComponent {
 
     // Footpath, kerb, road.
     canvas.drawRect(
-      const Rect.fromLTRB(0, 202, kathaWorldWidth, 222),
-      Paint()..color = KathaInk.footpath,
+      const Rect.fromLTRB(0, 202, storyWorldWidth, 222),
+      Paint()..color = StoryInk.footpath,
     );
-    for (var x = 0.0; x < kathaWorldWidth; x += 16) {
+    for (var x = 0.0; x < storyWorldWidth; x += 16) {
       canvas.drawRect(
         Rect.fromLTWH(x, 220, 8, 5),
-        Paint()..color = KathaInk.ink,
+        Paint()..color = StoryInk.ink,
       );
       canvas.drawRect(
         Rect.fromLTWH(x + 8, 220, 8, 5),
-        Paint()..color = KathaInk.paper,
+        Paint()..color = StoryInk.paper,
       );
     }
     canvas.drawRect(
-      const Rect.fromLTRB(0, 225, kathaWorldWidth, kathaWorldHeight),
-      Paint()..color = KathaInk.road,
+      const Rect.fromLTRB(0, 225, storyWorldWidth, storyWorldHeight),
+      Paint()..color = StoryInk.road,
     );
     // Zebra crossing, ahead of the stop line.
-    final stripe = Paint()..color = KathaInk.paper.withValues(alpha: 0.8);
+    final stripe = Paint()..color = StoryInk.paper.withValues(alpha: 0.8);
     for (var x = 160.0; x < 204; x += 9) {
       canvas.drawRect(Rect.fromLTWH(x, 228, 5, 30), stripe);
     }
@@ -105,7 +105,7 @@ class SignalBackdrop extends PositionComponent {
   /// A banyan, roots hanging from its branches, with a small painted stone
   /// shrine at its foot that someone has given fresh marigolds today.
   static void _banyan(Canvas canvas) {
-    final bark = Paint()..color = KathaInk.brickShade;
+    final bark = Paint()..color = StoryInk.brickShade;
     canvas.drawPath(
       Path()
         ..moveTo(42, 204)
@@ -116,11 +116,11 @@ class SignalBackdrop extends PositionComponent {
       bark,
     );
     final root = Paint()
-      ..color = KathaInk.brickShade.withValues(alpha: 0.8)
+      ..color = StoryInk.brickShade.withValues(alpha: 0.8)
       ..strokeWidth = 1.2;
-    final leaf = Paint()..color = KathaInk.leaf;
+    final leaf = Paint()..color = StoryInk.leaf;
     final leafLight = Paint()
-      ..color = Color.lerp(KathaInk.leaf, KathaInk.paper, 0.25)!;
+      ..color = Color.lerp(StoryInk.leaf, StoryInk.paper, 0.25)!;
     for (final (x, y, r) in [
       (20.0, 92.0, 30.0),
       (60.0, 70.0, 36.0),
@@ -143,17 +143,17 @@ class SignalBackdrop extends PositionComponent {
     // The shrine: a stone daubed in vermilion and white, a few flowers.
     canvas.drawRRect(
       RRect.fromLTRBR(82, 190, 98, 204, const Radius.circular(5)),
-      Paint()..color = KathaInk.brick,
+      Paint()..color = StoryInk.brick,
     );
     canvas.drawRect(
       const Rect.fromLTRB(82, 195, 98, 197.6),
-      Paint()..color = KathaInk.paper,
+      Paint()..color = StoryInk.paper,
     );
     for (final x in [84.0, 90.0, 96.0]) {
       canvas.drawCircle(
         Offset(x, 205),
         2.2,
-        Paint()..color = KathaInk.marigold,
+        Paint()..color = StoryInk.marigold,
       );
     }
   }
@@ -167,20 +167,20 @@ class SignalBackdrop extends PositionComponent {
         ..lineTo(166, 140)
         ..lineTo(120, 140)
         ..close(),
-      Paint()..color = KathaInk.leaf,
+      Paint()..color = StoryInk.leaf,
     );
     final pole = Paint()
-      ..color = KathaInk.ink
+      ..color = StoryInk.ink
       ..strokeWidth = 1.6;
     canvas.drawLine(const Offset(120, 150), const Offset(120, 184), pole);
     canvas.drawLine(const Offset(166, 150), const Offset(166, 184), pole);
     canvas.drawRect(
       const Rect.fromLTRB(112, 182, 174, 196),
-      Paint()..color = KathaInk.marigold,
+      Paint()..color = StoryInk.marigold,
     );
     // Sugarcane stacked against the cart.
     final cane = Paint()
-      ..color = Color.lerp(KathaInk.leaf, KathaInk.marigold, 0.4)!
+      ..color = Color.lerp(StoryInk.leaf, StoryInk.marigold, 0.4)!
       ..strokeWidth = 2.2
       ..strokeCap = StrokeCap.round;
     for (var i = 0; i < 5; i++) {
@@ -195,39 +195,39 @@ class SignalBackdrop extends PositionComponent {
       const Offset(132, 172),
       9,
       Paint()
-        ..color = KathaInk.ink
+        ..color = StoryInk.ink
         ..style = PaintingStyle.stroke
         ..strokeWidth = 2,
     );
     canvas.drawLine(const Offset(123, 172), const Offset(141, 172), pole);
     canvas.drawRect(
       const Rect.fromLTRB(152, 172, 157, 182),
-      Paint()..color = Color.lerp(KathaInk.leaf, KathaInk.paper, 0.5)!,
+      Paint()..color = Color.lerp(StoryInk.leaf, StoryInk.paper, 0.5)!,
     );
-    canvas.drawCircle(const Offset(124, 200), 5, Paint()..color = KathaInk.ink);
-    canvas.drawCircle(const Offset(162, 200), 5, Paint()..color = KathaInk.ink);
+    canvas.drawCircle(const Offset(124, 200), 5, Paint()..color = StoryInk.ink);
+    canvas.drawCircle(const Offset(162, 200), 5, Paint()..color = StoryInk.ink);
   }
 
   static void _chemist(Canvas canvas) {
     canvas.drawRect(
       const Rect.fromLTRB(340, 130, 400, 204),
-      Paint()..color = KathaInk.shopWall,
+      Paint()..color = StoryInk.shopWall,
     );
     canvas.drawRect(
       const Rect.fromLTRB(346, 156, 394, 204),
-      Paint()..color = KathaInk.shutter,
+      Paint()..color = StoryInk.shutter,
     );
     // The green cross every chemist hangs out.
-    final cross = Paint()..color = KathaInk.leaf;
+    final cross = Paint()..color = StoryInk.leaf;
     canvas.drawRect(const Rect.fromLTRB(362, 134, 372, 152), cross);
     canvas.drawRect(const Rect.fromLTRB(358, 138, 376, 148), cross);
   }
 }
 
 /// The traffic light. Red until a cue turns it green.
-class TrafficSignal extends KathaActor {
+class TrafficSignal extends StoryActor {
   TrafficSignal({required super.actorId})
-    : super(linkColor: KathaInk.leaf, position: Vector2(28, 118), priority: 1);
+    : super(linkColor: StoryInk.leaf, position: Vector2(28, 118), priority: 1);
 
   bool green = false;
 
@@ -252,23 +252,23 @@ class TrafficSignal extends KathaActor {
   void render(Canvas canvas) {
     canvas.drawRect(
       const Rect.fromLTRB(5.5, 34, 8.5, 98),
-      Paint()..color = KathaInk.ink,
+      Paint()..color = StoryInk.ink,
     );
     canvas.drawRRect(
       RRect.fromLTRBR(0, -2, 14, 36, const Radius.circular(3)),
-      Paint()..color = KathaInk.ink,
+      Paint()..color = StoryInk.ink,
     );
-    final off = Paint()..color = KathaInk.ink.withValues(alpha: 0.6);
+    final off = Paint()..color = StoryInk.ink.withValues(alpha: 0.6);
     canvas.drawCircle(
       const Offset(7, 6),
       4,
-      green ? off : (Paint()..color = KathaInk.brick),
+      green ? off : (Paint()..color = StoryInk.brick),
     );
     canvas.drawCircle(const Offset(7, 17), 4, off);
     canvas.drawCircle(
       const Offset(7, 28),
       4,
-      green ? (Paint()..color = KathaInk.leaf) : off,
+      green ? (Paint()..color = StoryInk.leaf) : off,
     );
     super.render(canvas);
   }
@@ -277,14 +277,14 @@ class TrafficSignal extends KathaActor {
 /// The cow that has decided the middle of the road is where she lives now.
 /// Painted horns and a bell, chewing, entirely unbothered by horns. Leaves
 /// when she is ready, which is after the light has already turned.
-class RoadCow extends KathaActor {
+class RoadCow extends StoryActor {
   RoadCow({required super.actorId, required super.position})
-    : super(linkColor: KathaInk.brick, priority: 1);
+    : super(linkColor: StoryInk.brick, priority: 1);
 
-  static final _hide = Color.lerp(KathaInk.paper, KathaInk.khaki, 0.3)!;
-  static final _hideShade = Color.lerp(_hide, KathaInk.ink, 0.12)!;
-  static final _patch = Color.lerp(KathaInk.khakiShade, KathaInk.ink, 0.25)!;
-  static final _muzzle = Color.lerp(KathaInk.brick, KathaInk.paper, 0.5)!;
+  static final _hide = Color.lerp(StoryInk.paper, StoryInk.khaki, 0.3)!;
+  static final _hideShade = Color.lerp(_hide, StoryInk.ink, 0.12)!;
+  static final _patch = Color.lerp(StoryInk.khakiShade, StoryInk.ink, 0.25)!;
+  static final _muzzle = Color.lerp(StoryInk.brick, StoryInk.paper, 0.5)!;
 
   double _chewLeft = 0;
   double _walkLeft = 0;
@@ -351,7 +351,7 @@ class RoadCow extends KathaActor {
     final walking = _walkLeft > 0 && !game.reducedMotion;
     final step = walking ? math.sin(_clock * 12) * 3 : 0.0;
     final bob = walking ? math.sin(_clock * 24).abs() * 1.2 : 0.0;
-    final hoof = Paint()..color = KathaInk.ink;
+    final hoof = Paint()..color = StoryInk.ink;
 
     // Far legs, then near legs.
     for (final (x, swing, near) in [
@@ -391,7 +391,7 @@ class RoadCow extends KathaActor {
     );
     canvas.drawOval(
       const Rect.fromLTRB(-6, 20, 0, 28),
-      Paint()..color = KathaInk.ink,
+      Paint()..color = StoryInk.ink,
     );
     canvas.restore();
 
@@ -422,13 +422,13 @@ class RoadCow extends KathaActor {
       const Offset(22, -34),
       const Offset(27, -26),
       Paint()
-        ..color = KathaInk.marigold
+        ..color = StoryInk.marigold
         ..strokeWidth = 1.4,
     );
     canvas.drawCircle(
       const Offset(27.5, -24),
       2.6,
-      Paint()..color = KathaInk.marigoldShade,
+      Paint()..color = StoryInk.marigoldShade,
     );
 
     // Head, pivoting at the neck.
@@ -467,7 +467,7 @@ class RoadCow extends KathaActor {
     canvas.drawLine(
       const Offset(5.6, -16),
       const Offset(7, -18),
-      horn..color = KathaInk.brick,
+      horn..color = StoryInk.brick,
     );
     // An eye with lashes, half-closed in perfect calm.
     canvas.drawCircle(const Offset(10, -3), 1.8, hoof);
@@ -482,7 +482,7 @@ class RoadCow extends KathaActor {
       const Offset(8, -3.6),
       const Offset(12.2, -3.6),
       Paint()
-        ..color = KathaInk.ink
+        ..color = StoryInk.ink
         ..strokeWidth = 0.9,
     );
     canvas.restore();
@@ -495,8 +495,8 @@ class BanyanMonkey extends IdleBit {
   BanyanMonkey()
     : super(seconds: 1.4, chance: 0.6, position: Vector2(104, 108));
 
-  static final _fur = Color.lerp(KathaInk.khakiShade, KathaInk.ink, 0.15)!;
-  static final _face = Color.lerp(KathaInk.brick, KathaInk.paper, 0.45)!;
+  static final _fur = Color.lerp(StoryInk.khakiShade, StoryInk.ink, 0.15)!;
+  static final _face = Color.lerp(StoryInk.brick, StoryInk.paper, 0.45)!;
 
   @override
   void render(Canvas canvas) {
@@ -506,7 +506,7 @@ class BanyanMonkey extends IdleBit {
       const Offset(-26, 6),
       const Offset(22, 2),
       Paint()
-        ..color = KathaInk.brickShade
+        ..color = StoryInk.brickShade
         ..strokeWidth = 3.4
         ..strokeCap = StrokeCap.round,
     );
@@ -527,7 +527,7 @@ class BanyanMonkey extends IdleBit {
       const Rect.fromLTRB(-3.4, -16, 3.4, -10),
       Paint()..color = _face,
     );
-    final eye = Paint()..color = KathaInk.ink;
+    final eye = Paint()..color = StoryInk.ink;
     canvas.drawCircle(const Offset(-1.4, -14.2), 0.7, eye);
     canvas.drawCircle(const Offset(1.4, -14.2), 0.7, eye);
     // The scratching arm: up to the head and back while it plays.
