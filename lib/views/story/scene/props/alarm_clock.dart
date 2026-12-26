@@ -2,14 +2,14 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flame/components.dart';
-import 'package:words625/views/katha/scene/engine/katha_actor.dart';
-import 'package:words625/views/katha/scene/engine/katha_palette.dart';
+import 'package:words625/views/story/scene/engine/story_actor.dart';
+import 'package:words625/views/story/scene/engine/story_palette.dart';
 
 /// The alarm clock on the floor. Rings: it shakes, and shows the time.
-class AlarmClock extends KathaActor {
+class AlarmClock extends StoryActor {
   AlarmClock({required super.actorId})
     : super(
-        linkColor: KathaInk.brick,
+        linkColor: StoryInk.brick,
         position: Vector2(262, 212),
         priority: 2,
       );
@@ -50,13 +50,13 @@ class AlarmClock extends KathaActor {
     final shake = _ringLeft > 0 ? math.sin(_clock * 60) * 0.18 : 0.0;
     canvas.save();
     canvas.rotate(shake);
-    final body = Paint()..color = KathaInk.brick;
+    final body = Paint()..color = StoryInk.brick;
     canvas.drawCircle(const Offset(-6, -10), 4, body);
     canvas.drawCircle(const Offset(6, -10), 4, body);
     canvas.drawCircle(Offset.zero, 9, body);
     canvas.drawCircle(Offset.zero, 7, Paint()..color = const Color(0xFFFFFFFF));
     final hand = Paint()
-      ..color = KathaInk.ink
+      ..color = StoryInk.ink
       ..strokeWidth = 1.2
       ..strokeCap = StrokeCap.round;
     // Five past seven.
@@ -64,11 +64,11 @@ class AlarmClock extends KathaActor {
     canvas.drawLine(Offset.zero, const Offset(2.4, -4.6), hand);
     canvas.drawRect(
       const Rect.fromLTRB(-6, 8, -3, 11),
-      Paint()..color = KathaInk.ink,
+      Paint()..color = StoryInk.ink,
     );
     canvas.drawRect(
       const Rect.fromLTRB(3, 8, 6, 11),
-      Paint()..color = KathaInk.ink,
+      Paint()..color = StoryInk.ink,
     );
     canvas.restore();
   }
