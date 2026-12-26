@@ -9,7 +9,6 @@ import 'package:share_plus/share_plus.dart';
 // Project imports:
 import 'package:words625/core/responsive.dart';
 import 'package:words625/routing/routing.gr.dart';
-import 'package:words625/views/theme.dart';
 
 class ProfileAppBar extends StatelessWidget implements PreferredSizeWidget {
   const ProfileAppBar({Key? key}) : super(key: key);
@@ -21,14 +20,10 @@ class ProfileAppBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     return AppBar(
       centerTitle: true,
-      title: Text(
-        'Profile',
-        style: Theme.of(context).textTheme.titleLarge
-            ?.copyWith(fontWeight: FontWeight.w700),
-      ),
+      title: const Text('Profile'),
       actions: <Widget>[
         IconButton(
-          icon: Icon(Icons.share_rounded, color: context.appInfo, size: 22),
+          icon: const Icon(Icons.share_rounded, size: 22),
           tooltip: 'Share',
           onPressed: () => _shareApp(context),
         ),
@@ -37,11 +32,7 @@ class ProfileAppBar extends StatelessWidget implements PreferredSizeWidget {
         // same page, so it stays only where there is no rail.
         if (!context.breakpoint.hasSideNavigation)
           IconButton(
-            icon: Icon(
-              Icons.settings_rounded,
-              color: context.appWarning,
-              size: 22,
-            ),
+            icon: const Icon(Icons.settings_rounded, size: 22),
             tooltip: 'Settings',
             onPressed: () => context.router.push(const SettingsRoute()),
           ),
@@ -51,8 +42,7 @@ class ProfileAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   Future<void> _shareApp(BuildContext context) async {
     const text =
-        'Learn Indian languages for free with Varnamala — no hearts, '
-        'no energy limits. https://github.com/rshrc/Varnamala';
+        'Learn languages for free with Varnamala. https://github.com/rshrc/Varnamala';
     final box = context.findRenderObject() as RenderBox?;
 
     try {
