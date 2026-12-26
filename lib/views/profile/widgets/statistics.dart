@@ -7,7 +7,13 @@ import 'package:firebase_auth/firebase_auth.dart';
 
 // Project imports:
 import 'package:words625/core/extensions.dart';
+import 'package:words625/core/logger.dart';
+import 'package:words625/views/leaderboard/components/league_shield.dart';
 import 'package:words625/views/theme.dart';
+import 'package:words625/views/widgets/action_card.dart';
+import 'package:words625/views/widgets/section_title.dart';
+import 'package:words625/views/widgets/stat_art.dart';
+import 'package:words625/views/widgets/stat_tile.dart';
 
 class Statistics extends StatefulWidget {
   const Statistics({Key? key}) : super(key: key);
@@ -21,7 +27,6 @@ class _StatisticsState extends State<Statistics> {
   String totalXp = '0';
   String gems = '0';
   String league = 'Bronze';
-  bool isLoading = true;
   List<String> languages = [];
 
   @override
@@ -40,177 +45,64 @@ class _StatisticsState extends State<Statistics> {
           .doc(currentUser.uid)
           .get();
 
-      if (userDoc.exists) {
+      if (mounted && userDoc.exists) {
         final userData = userDoc.data() as Map<String, dynamic>;
         setState(() {
           streak = userData['streak']?.toString() ?? '0';
           totalXp = userData['score']?.toString() ?? '0';
           gems = userData['gems']?.toString() ?? '0';
           league = (userData['league'] as String? ?? 'bronze').toTitleCase;
-          isLoading = false;
           languages = userData['languages']?.cast<String>() ?? [];
         });
-      } else {
-        setState(() => isLoading = false);
       }
     } catch (e) {
-      setState(() => isLoading = false);
+      logger.w('Could not load the profile statistics: $e');
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _sectionTitle(context, 'Statistics', Icons.bar_chart_rounded),
-          if (languages.isNotEmpty) ...[
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 8,
-              runSpacing: 6,
-              children: languages
-                  .map(
-                    (lang) => Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 6,
-                      ),
-                      decoration: BoxDecoration(
-                        color: Theme.of(context).colorScheme.primaryContainer,
-                        borderRadius: BorderRadius.circular(
-                          VarnamalaTheme.radiusRound,
-                        ),
-                      ),
-                      child: Text(
-                        lang.toTitleCase,
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
-                          color: Theme.of(context)
-                              .colorScheme
-                              .onPrimaryContainer,
-                        ),
-                      ),
-                    ),
-                  )
-                  .toList(),
-            ),
-          ],
-          const SizedBox(height: 12),
-          GridView.count(
-            primary: false,
-            shrinkWrap: true,
-            crossAxisCount: 2,
-            crossAxisSpacing: 10,
-            mainAxisSpacing: 10,
-            childAspectRatio: 2.2,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SectionTitle('Progress'),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Column(
+            spacing: 10,
             children: [
-              _StatCard(
-                icon: Icons.local_fire_department_rounded,
-                iconColor: const Color(0xFFFF9500),
-                value: streak,
-                label: 'Day Streak',
-              ),
-              _StatCard(
-                icon: Icons.bolt_rounded,
-                iconColor: context.appAccent,
-                value: totalXp,
-                label: 'Total XP',
-              ),
-              _StatCard(
-                icon: Icons.shield_rounded,
-                iconColor: context.appViolet,
-                value: league,
-                label: 'Current League',
-              ),
-              _StatCard(
-                icon: Icons.diamond_rounded,
-                iconColor: context.appDanger,
-                value: gems,
-                label: 'Gems',
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _sectionTitle(BuildContext context, String text, IconData icon) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 20, bottom: 8),
-      child: Row(
-        children: [
-          Icon(icon, color: context.appInfo, size: 22),
-          const SizedBox(width: 8),
-          Text(
-            text,
-            style: Theme.of(context).textTheme.titleLarge
-                ?.copyWith(fontWeight: FontWeight.w700),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _StatCard extends StatelessWidget {
-  final IconData icon;
-  final Color iconColor;
-  final String value;
-  final String label;
-
-  const _StatCard({
-    required this.icon,
-    required this.iconColor,
-    required this.value,
-    required this.label,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final accent = VarnamalaTheme.adaptiveAccent(context, iconColor);
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: context.appSurface,
-        borderRadius: BorderRadius.circular(VarnamalaTheme.radiusMedium),
-        border: Border.all(color: context.appBorder),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Row(
-            children: [
-              Icon(icon, color: accent, size: 20),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  value,
-                  style: Theme.of(context).textTheme.titleMedium
-                      ?.copyWith(fontWeight: FontWeight.w700),
-                  overflow: TextOverflow.ellipsis,
+              StatRow([
+                StatTile.art(
+                  StatArt.streak,
+                  value: streak,
+                  label: 'Day streak',
                 ),
-              ),
+                StatTile.art(StatArt.xp, value: totalXp, label: 'Total XP'),
+              ]),
+              StatRow([
+                StatTile(
+                  icon: LeagueShield(league.toLowerCase(), size: 36),
+                  accent: LeagueShield.colorOf(league.toLowerCase()),
+                  value: league,
+                  label: 'League',
+                ),
+                StatTile.art(StatArt.gem, value: gems, label: 'Gems'),
+              ]),
             ],
           ),
-          const SizedBox(height: 4),
-          Padding(
-            padding: const EdgeInsets.only(left: 28),
-            child: Text(
-              label,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: context.appTextSecondary,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
+        ),
+        if (languages.isNotEmpty) ...[
+          const SizedBox(height: 5),
+          ActionCard(
+            icon: Icons.translate_rounded,
+            accent: context.appSuccess,
+            title: languages.length == 1
+                ? '1 language'
+                : '${languages.length} languages',
+            subtitle: languages.map((lang) => lang.toTitleCase).join(' · '),
           ),
         ],
-      ),
+      ],
     );
   }
 }
