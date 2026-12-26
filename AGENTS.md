@@ -1,8 +1,8 @@
 # Agent rules for Varnamala
 
-Read `CLAUDE.md` first: it is the project guide (architecture, courses, Katha
+Read `CLAUDE.md` first: it is the project guide (architecture, courses, story
 stories, audio, deploys). This file adds the rules any coding agent must keep.
-The most important are the Katha animation rules below. The stories are drawn
+The most important are the story animation rules below. The stories are drawn
 and animated entirely in code, and a "harmless" refactor breaks them in ways
 no compiler notices.
 
@@ -15,18 +15,18 @@ no compiler notices.
 - A full copy of the tree as of 2026-12-08 is at
   `~/Work/Varnamala-snapshots/2026-12-08-before-codex/repo/`.
 
-## Katha animations: do not break them
+## Story animations: do not break them
 
-The animated stories live under `lib/views/katha/`. Treat these as **frozen**
+The animated stories live under `lib/views/story/`. Treat these as **frozen**
 unless your task is explicitly about that piece of art or playback:
 
 | Path | What it is | Why it is fragile |
 |---|---|---|
 | `scene/engine/**` | rig, limbs, face, moves, actors, idle bits | every character and move in every episode depends on it |
-| `scene/katha_panel_game.dart` | runs a panel: cues, lips, bubbles, sleep/wake | timing of everything on screen |
+| `scene/story_panel_game.dart` | runs a panel: cues, lips, bubbles, sleep/wake | timing of everything on screen |
 | `scene/staging/**` | who stands where, which prop goes where | positions tuned by eye, panel by panel |
 | `scene/characters/**`, `sets/**`, `props/**`, `effects/**`, `bubbles/**` | the drawings | coordinates are hand-tuned art |
-| `reader/katha_line_performance.dart`, `reader/katha_reader_controller.dart`, `voice/**` | plays a scene's single audio take, line by line, with speed, word-tap pause and resume | sync depends on the audio element's own `currentTime`, never on timers |
+| `reader/story_line_performance.dart`, `reader/story_reader_controller.dart`, `voice/**` | plays a scene's single audio take, line by line, with speed, word-tap pause and resume | sync depends on the audio element's own `currentTime`, never on timers |
 
 Rules:
 
@@ -39,14 +39,14 @@ Rules:
    Render every panel and compare with the baseline, byte for byte:
 
    ```bash
-   KATHA_SNAPSHOTS=/tmp/katha-after flutter test test/katha_panels_render_test.dart
-   diff -rq ~/Work/Varnamala-snapshots/2026-12-08-before-codex/panels /tmp/katha-after
+   STORY_SNAPSHOTS=/tmp/story-after flutter test test/story_panels_render_test.dart
+   diff -rq ~/Work/Varnamala-snapshots/2026-12-08-before-codex/panels /tmp/story-after
    ```
 
    Rendering is deterministic, so any difference is a real change. Only the
    panels your task meant to change may differ. Say which, and why.
 4. Never edit generated or recorded data by hand:
-   - `assets/katha/**` JSON: run `ruby tool/katha_build.rb`.
+   - `assets/stories/**` JSON: run `ruby tool/story_build.rb`.
    - `stories/*/takes/**` and `stories/*/recordings/**`: written by the recorders.
    - `*.g.dart` / `*.freezed.dart`: run
      `flutter pub run build_runner build --delete-conflicting-outputs`.
@@ -55,9 +55,9 @@ Rules:
 ## Checks before you say you are done
 
 ```bash
-ruby tool/katha_build.rb --check
-flutter test test/katha_content_test.dart test/katha_panels_render_test.dart \
-  test/katha_beats_play_test.dart test/katha_bubble_icons_test.dart test/katha_shelf_test.dart
+ruby tool/story_build.rb --check
+flutter test test/story_content_test.dart test/story_panels_render_test.dart \
+  test/story_beats_play_test.dart test/story_bubble_icons_test.dart test/story_shelf_test.dart
 flutter test                     # whole suite
 ```
 
@@ -68,10 +68,10 @@ else that fails is yours.
 
 ## Money, keys, and the outside world
 
-- **ElevenLabs costs real credits.** Never run a recorder (`render_katha_takes.rb`,
-  `render_katha_audio.rb`, `render_course_audio.rb`) without `--dry-run` unless
+- **ElevenLabs costs real credits.** Never run a recorder (`render_story_takes.rb`,
+  `render_story_audio.rb`, `render_course_audio.rb`) without `--dry-run` unless
   the user has asked for that recording and its cost in this session.
-- **Never deploy or push audio** (`tool/katha_cdn.rb push`, `tool/course_audio_cdn.rb push`,
+- **Never deploy or push audio** (`tool/story_audio_site.rb push`, `tool/course_audio_cdn.rb push`,
   `./deploy`, `firebase deploy`) unless the user asks. When asked, the order is
   always audio first, then the app. Otherwise stories point at files that do
   not exist yet, and fall back to the robot voice.
@@ -91,4 +91,4 @@ else that fails is yours.
 - Data the user edits is **YAML**, small files, one line per record.
 - Dart: freezed models, one class per file, controllers kept apart from widgets.
 - Never hardcode a colour in an app widget (see "Colour Themes" in `CLAUDE.md`).
-  The Katha drawings use the fixed `KathaInk` palette instead.
+  The story drawings use the fixed `StoryInk` palette instead.
