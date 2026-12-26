@@ -2,9 +2,9 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flame/components.dart';
-import 'package:words625/views/katha/scene/engine/idle_bit.dart';
-import 'package:words625/views/katha/scene/engine/katha_palette.dart';
-import 'package:words625/views/katha/scene/engine/limb.dart';
+import 'package:words625/views/story/scene/engine/idle_bit.dart';
+import 'package:words625/views/story/scene/engine/story_palette.dart';
+import 'package:words625/views/story/scene/engine/limb.dart';
 
 /// A paper kite high over the roofs, its line running down to the hand that
 /// flies it. Every so often it dips and recovers on a gust.
@@ -40,7 +40,7 @@ class KiteInSky extends IdleBit {
         ..moveTo(held.dx, held.dy)
         ..quadraticBezierTo(mid.dx, mid.dy, bridle.dx, bridle.dy),
       Paint()
-        ..color = KathaInk.ink.withValues(alpha: 0.55)
+        ..color = StoryInk.ink.withValues(alpha: 0.55)
         ..strokeWidth = 0.7
         ..style = PaintingStyle.stroke,
     );
@@ -61,10 +61,10 @@ class KiteInSky extends IdleBit {
       ..lineTo(w, 0)
       ..lineTo(0, h * 0.8)
       ..close();
-    canvas.drawPath(top, Paint()..color = KathaInk.marigold);
-    canvas.drawPath(bottom, Paint()..color = KathaInk.brick);
+    canvas.drawPath(top, Paint()..color = StoryInk.marigold);
+    canvas.drawPath(bottom, Paint()..color = StoryInk.brick);
     final stick = Paint()
-      ..color = KathaInk.brickShade
+      ..color = StoryInk.brickShade
       ..strokeWidth = 0.8
       ..style = PaintingStyle.stroke;
     canvas.drawLine(const Offset(0, -h), Offset(0, h * 0.8), stick);
@@ -76,7 +76,7 @@ class KiteInSky extends IdleBit {
     );
     // The tail: three paper bows down a string, flicking in the gust.
     final tail = Paint()
-      ..color = KathaInk.ink.withValues(alpha: 0.5)
+      ..color = StoryInk.ink.withValues(alpha: 0.5)
       ..strokeWidth = 0.6
       ..style = PaintingStyle.stroke;
     final flick = math.sin(t * math.pi * 4) * 5 * gust;
@@ -87,7 +87,7 @@ class KiteInSky extends IdleBit {
         ..quadraticBezierTo(6 - flick, h * 0.8 + 12, end.dx, end.dy),
       tail,
     );
-    final bow = Paint()..color = KathaInk.teal;
+    final bow = Paint()..color = StoryInk.teal;
     for (final f in [0.35, 0.65, 1.0]) {
       final p = Offset.lerp(Offset(0, h * 0.8), end, f)!;
       canvas.drawPath(
