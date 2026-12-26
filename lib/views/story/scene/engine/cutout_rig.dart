@@ -4,17 +4,19 @@ import 'dart:ui';
 
 import 'package:flame/components.dart';
 import 'package:flame/effects.dart';
-import 'package:words625/views/katha/scene/engine/face.dart';
-import 'package:words625/views/katha/scene/engine/katha_actor.dart';
-import 'package:words625/views/katha/scene/engine/katha_palette.dart';
-import 'package:words625/views/katha/scene/engine/limb.dart';
-import 'package:words625/views/katha/scene/engine/moves.dart';
-import 'package:words625/views/katha/scene/engine/rig_part.dart';
+import 'package:words625/views/story/scene/engine/face.dart';
+import 'package:words625/views/story/scene/engine/story_actor.dart';
+import 'package:words625/views/story/scene/engine/story_mouth.dart';
+import 'package:words625/views/story/scene/engine/story_palette.dart';
+import 'package:words625/views/story/scene/engine/story_speaker.dart';
+import 'package:words625/views/story/scene/engine/limb.dart';
+import 'package:words625/views/story/scene/engine/moves.dart';
+import 'package:words625/views/story/scene/engine/rig_part.dart';
 
 /// A cut-out character: legs, a torso carrying the head and both arms, and a
 /// face. Every character is built from these same parts, so the move library
 /// in `moves.dart` works on all of them.
-class CutoutRig extends KathaActor {
+class CutoutRig extends StoryActor implements StorySpeaker {
   CutoutRig({
     required super.actorId,
     required super.linkColor,
@@ -56,6 +58,15 @@ class CutoutRig extends KathaActor {
 
   @override
   Vector2 get bubbleAnchor => head.position + Vector2(0, -headRadius - 3);
+
+  @override
+  void talk(double seconds) => face.talk(seconds);
+
+  @override
+  void shapeMouth(StoryMouth mouth) => face.shapeMouth(mouth);
+
+  @override
+  void hush() => face.hush();
 
   @override
   Future<void> onLoad() async {
@@ -128,7 +139,7 @@ class CutoutRig extends KathaActor {
       from,
       to,
       Paint()
-        ..color = KathaInk.khakiShade
+        ..color = StoryInk.khakiShade
         ..strokeWidth = 1.8
         ..strokeCap = StrokeCap.round,
     );
