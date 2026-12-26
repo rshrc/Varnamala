@@ -27,7 +27,7 @@ Sanskrit. Display names and regions are in `lib/core/language_info.dart`.
 - The enum uses English names, not BCP-47 codes. Speech locales (`kn-IN`,
   `hi-IN` ...) are in `TargetLanguageSpeech`. Katha tellings use BCP-47
   (`kn`, `hi`); the one mapping lives in
-  `lib/courses/katha/katha_repository.dart` (`kathaLanguages`).
+  `lib/courses/story/story_repository.dart` (`storyLanguages`).
 - **Lessons are romanized today.** Native script appears only in alphabet
   practice. Katha's "English letters only" rule matches the app.
 - The vision doc lists Punjabi; Varnamala does not teach it. It does teach
@@ -98,11 +98,11 @@ Flame was not a dependency; Slice 1 added `flame ^1.38.2`. SVGs load through
 
 | Where | What |
 |---|---|
-| `assets/katha/dev-in-the-city/s1e01/` | The sample scene and the Kannada and Hindi tellings |
-| `lib/domain/katha/` | `KathaScene`, `KathaTelling`: plain models, a light fit check, punctuation and casual spelling derived from the data |
-| `lib/courses/katha/katha_repository.dart` | Minimal loader |
-| `lib/views/katha/scene/` | The Flame scene: palette, cut-out rig, face set, move library, street, auto, meter, picture bubbles |
-| `lib/views/katha/` | The lab page and the spotlight text |
+| `assets/stories/dev-in-the-city/s1e01/` | The sample scene and the Kannada and Hindi tellings |
+| `lib/domain/story/` | `StoryScene`, `StoryTelling`: plain models, a light fit check, punctuation and casual spelling derived from the data |
+| `lib/courses/story/story_repository.dart` | Minimal loader |
+| `lib/views/story/scene/` | The Flame scene: palette, cut-out rig, face set, move library, street, auto, meter, picture bubbles |
+| `lib/views/story/` | The lab page and the spotlight text |
 | `/katha-lab` | Hidden route; `?lang=hi` reads the Hindi telling |
 
 Decisions taken in Slice 1 that later phases inherit:
@@ -110,7 +110,7 @@ Decisions taken in Slice 1 that later phases inherit:
 - **All art is drawn in code.** kenney.nl refuses automated downloads (HTTP
   403), so the plan's fallback applied: characters, street, auto and meter are
   Dart canvas drawing in one flat style. No third-party art is in the repo.
-- **The engine sleeps.** `KathaPanelGame` pauses itself whenever no move,
+- **The engine sleeps.** `StoryPanelGame` pauses itself whenever no move,
   glow or blink is running, and wakes for exactly as long as one lasts. Idle
   blinks are a timer plus two frames, not a loop.
 - **Picture bubbles live in the scene file** (`beats[].bubble`), because they
