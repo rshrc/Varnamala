@@ -3,7 +3,7 @@
 require 'fileutils'
 require 'open3'
 
-# ElevenLabs pads a short recording with silence: a one-word Katha recording
+# ElevenLabs pads a short recording with silence: a one-word story recording
 # can run 2.7 s for one second of speech. A tapped word pauses the story
 # until it ends, so the padding is dead air before the story carries on.
 #
@@ -17,6 +17,11 @@ module AudioTail
   KEEP = 0.06
   # A tail shorter than this is left alone: there is nothing worth cutting.
   WORTH_CUTTING = 0.12
+  # ElevenLabs sometimes ends a file with a click: a blip of sound after a
+  # long silence. A last sound this short, after at least CLICK_GAP of
+  # silence, is that artifact rather than speech, and is cut with the tail.
+  CLICK = 0.1
+  CLICK_GAP = 0.3
 
   module_function
 
@@ -35,7 +40,12 @@ module AudioTail
     # or one within an MP3 frame or two of the end (ffmpeg stops counting
     # before the encoder's padding).
     trailing = starts.any? && (ends.size < starts.size || ends.last >= length - 0.1)
-    [length, trailing ? starts.last : length]
+    return [length, starts.last] if trailing
+
+    # Sound to the very end: speech, unless it is a click after a long gap.
+    click = starts.any? && ends.size == starts.size && length - ends.last < CLICK &&
+            ends.last - starts.last >= CLICK_GAP
+    [length, click ? starts.last : length]
   end
 
   # Cuts [path]'s trailing silence in place. Returns the seconds removed (0
