@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:words625/application/achievements_provider.dart';
 import 'package:words625/application/game_provider.dart';
 import 'package:words625/application/gems_provider.dart';
 import 'package:words625/application/lesson/course_exercise_factory.dart';
 import 'package:words625/application/lesson/interactive_course_progress.dart';
+import 'package:words625/core/logger.dart';
 import 'package:words625/domain/course/course.dart';
 
 /// Owns lesson progression and reward side effects.
@@ -62,6 +65,41 @@ class LessonCompletionService {
       LessonStageKind.build => 0.3,
       LessonStageKind.recall => 0.4,
     };
+    final perfectBonus = advance.unitCompleted && advance.unitWasPerfect;
+    // The complete screen shows what the lesson was worth, which is plain
+    // arithmetic: it is counted now, and saved behind the screen.
+    gameProvider.creditRecentXp(
+      GameProvider.xpFor(XPEvent.lessonComplete, multiplier: multiplier) +
+          (perfectBonus ? GameProvider.xpFor(XPEvent.perfectLesson) : 0),
+    );
+    // Not awaited. The screen used to wait for every write below, one after
+    // another - two XP transactions, the lesson count, gems, stats, then a
+    // fresh read for achievements - up to ten round trips to Firestore with
+    // the lesson frozen on its last answer. Progress is already saved, so a
+    // retry cannot farm these, and they still run in this order.
+    unawaited(
+      _grantRewards(
+        course: course,
+        multiplier: multiplier,
+        wasPerfect: wasPerfect,
+        advance: advance,
+      ).catchError((Object error, StackTrace stackTrace) {
+        logger.e(
+          'Lesson rewards not saved',
+          error: error,
+          stackTrace: stackTrace,
+        );
+      }),
+    );
+    return advance;
+  }
+
+  Future<void> _grantRewards({
+    required Course course,
+    required double multiplier,
+    required bool wasPerfect,
+    required InteractiveProgressAdvance advance,
+  }) async {
     await gameProvider.awardXP(
       XPEvent.lessonComplete,
       multiplier: multiplier,
@@ -69,6 +107,8 @@ class LessonCompletionService {
       // belongs to. The course knows; the provider would otherwise have to
       // guess from the learner's stored preference.
       language: course.language,
+      // Already counted for the complete screen.
+      recent: false,
     );
     await gameProvider.recordLessonCompletion(wasPerfect: wasPerfect);
 
@@ -79,6 +119,7 @@ class LessonCompletionService {
         await gameProvider.awardXP(
           XPEvent.perfectLesson,
           language: course.language,
+          recent: false,
         );
         await gemsProvider.earnGems(GemEvent.perfectLesson);
       }
@@ -88,7 +129,6 @@ class LessonCompletionService {
     }
 
     await checkLessonMilestones();
-    return advance;
   }
 
   Future<void> checkLessonMilestones() async {
