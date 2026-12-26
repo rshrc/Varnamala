@@ -6,7 +6,7 @@ import 'package:words625/service/speech_service.dart';
 /// and that carries more than it sounds like it should: "a hundred rupees?"
 /// said high and fast is a different line from the same words said flat.
 /// Kept as data so a new mood is one entry here, not code in the reader.
-const Map<String, SpeechTone> kathaTones = {
+const Map<String, SpeechTone> storyTones = {
   'calling': SpeechTone(pitch: 1.15, rate: 1.02),
   'breezy': SpeechTone(pitch: 1.05, rate: 1.08),
   'wary': SpeechTone(pitch: 1.0, rate: 0.92),
@@ -24,9 +24,9 @@ const Map<String, SpeechTone> kathaTones = {
 };
 
 /// The breath between two sentences of one line.
-const Duration kathaSentencePause = Duration(milliseconds: 480);
+const Duration storySentencePause = Duration(milliseconds: 480);
 
 /// With autoplay on, the breath between one line and the next: a reply
 /// follows quickly, and a cut to a new picture gets a moment to land.
-const Duration kathaLineBreath = Duration(milliseconds: 650);
-const Duration kathaPanelBreath = Duration(milliseconds: 1100);
+const Duration storyLineBreath = Duration(milliseconds: 650);
+const Duration storyPanelBreath = Duration(milliseconds: 1100);
