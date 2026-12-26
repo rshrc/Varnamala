@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:words625/application/game_provider.dart';
 import 'package:words625/courses/word_dictionary.dart';
 import 'package:words625/di/injection.dart';
-import 'package:words625/views/theme.dart';
+import 'package:words625/views/lesson/exercises/widgets/gloss_word.dart';
 
 typedef WordMeaningLookup = String? Function(String word);
 
@@ -40,45 +40,12 @@ class TappableGlossText extends StatelessWidget {
           for (var index = 0; index < words.length; index++) ...[
             WidgetSpan(
               alignment: PlaceholderAlignment.middle,
-              child: Tooltip(
+              child: GlossWord(
                 key: ValueKey('gloss-$index-${words[index]}'),
-                message: lookup(words[index]) ?? 'No meaning yet',
-                triggerMode: TooltipTriggerMode.tap,
-                enableFeedback: true,
-                onTriggered: recordMeaningOpened,
-                textStyle: TextStyle(
-                  color: Theme.of(context).colorScheme.onPrimaryContainer,
-                  fontSize: 15,
-                  fontWeight: FontWeight.w600,
-                  height: 1.3,
-                ),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 10,
-                ),
-                margin: const EdgeInsets.symmetric(horizontal: 16),
-                decoration: BoxDecoration(
-                  color: lookup(words[index]) == null
-                      ? Theme.of(context).colorScheme.surfaceContainerHighest
-                      : Theme.of(context).colorScheme.primaryContainer,
-                  borderRadius: BorderRadius.circular(12),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.18),
-                      blurRadius: 12,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
-                ),
-                child: Text(
-                  words[index],
-                  style: style?.copyWith(
-                    decoration: TextDecoration.underline,
-                    decorationStyle: TextDecorationStyle.dotted,
-                    decorationThickness: 2,
-                    decorationColor: context.appAccent.withValues(alpha: 0.75),
-                  ),
-                ),
+                word: words[index],
+                meaning: lookup(words[index]),
+                style: style,
+                onOpened: recordMeaningOpened,
               ),
             ),
             if (index < words.length - 1) const TextSpan(text: ' '),
