@@ -1,23 +1,24 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:words625/courses/katha.dart';
-import 'package:words625/domain/katha.dart';
-import 'package:words625/views/katha/reader/widgets/katha_word_gloss.dart';
-import 'package:words625/views/katha/scene/engine/moves.dart';
-import 'package:words625/views/katha/scene/staging/katha_backdrops.dart';
+import 'package:words625/courses/story.dart';
+import 'package:words625/domain/story.dart';
+import 'package:words625/views/story/reader/widgets/story_word_gloss.dart';
+import 'package:words625/views/story/scene/bubbles/bubble_icons.dart';
+import 'package:words625/views/story/scene/engine/moves.dart';
+import 'package:words625/views/story/scene/staging/story_backdrops.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  Future<KathaEpisode> load(String lang, [String episode = 's1e01']) =>
-      KathaRepository().load(
-        series: KathaCatalogue.forTelling(lang).id,
+  Future<StoryEpisode> load(String lang, [String episode = 's1e01']) =>
+      StoryRepository().load(
+        series: StoryCatalogue.forTelling(lang).id,
         episode: episode,
         lang: lang,
       );
 
   /// Every telling of every episode, across every series.
   final tellings = [
-    for (final series in KathaCatalogue.all)
+    for (final series in StoryCatalogue.all)
       for (final episode in series.episodes)
         for (final lang in series.tellings) (episode, lang),
   ];
@@ -25,17 +26,17 @@ void main() {
   /// Every episode once, in the first language its series is told in: for
   /// checks on the scene, which all of an episode's tellings share.
   final scenes = [
-    for (final series in KathaCatalogue.all)
+    for (final series in StoryCatalogue.all)
       for (final episode in series.episodes) (episode, series.tellings.first),
   ];
 
   /// Panels the reader actually shows: those set somewhere already drawn.
-  List<String> drawn(KathaEpisode story) => [
+  List<String> drawn(StoryEpisode story) => [
     for (final panel in story.scene.panels)
-      if (kathaDrawnBackdrops.contains(panel.background)) panel.id,
+      if (storyDrawnBackdrops.contains(panel.background)) panel.id,
   ];
 
-  group('Katha sample episode', () {
+  group('Story sample episode', () {
     for (final (episode, lang) in tellings) {
       test('$episode: the $lang telling fits the scene', () async {
         final story = await load(lang, episode);
@@ -50,7 +51,7 @@ void main() {
       () async {
         final kannada = await load('kn');
         final hindi = await load('hi');
-        String shrugWord(KathaEpisode story) => story
+        String shrugWord(StoryEpisode story) => story
             .telling
             .lines['b09']!
             .tokens
@@ -87,7 +88,7 @@ void main() {
                   people.contains(cue.target) ||
                   panel.props.any((p) => p.id == cue.target) ||
                   panel.characters.any((c) => c.id == cue.target) ||
-                  (kathaBackdropActors[panel.background]?.contains(
+                  (storyBackdropActors[panel.background]?.contains(
                         cue.target,
                       ) ??
                       false);
@@ -97,7 +98,7 @@ void main() {
                 reason: '$lang $panelId: $id targets nobody in the scene',
               );
               if (people.contains(cue.target)) {
-                expect(kathaMoveNames, contains(cue.anim), reason: '$lang $id');
+                expect(storyMoveNames, contains(cue.anim), reason: '$lang $id');
               }
             }
           }
@@ -161,7 +162,31 @@ void main() {
             isNotNull,
             reason: '$episode ${beat.id} fails the mute test',
           );
+          expect(
+            beat.bubble!.icons.where(
+              (icon) => !storyBubbleIcons.contains(icon),
+            ),
+            isEmpty,
+            reason: '$lang $episode ${beat.id} names an undrawn icon',
+          );
         }
+      }
+    });
+
+    test('all new Tamil and Malayalam panels have drawn sets', () async {
+      final additions = [
+        for (final episode in StoryCatalogue.riyaInChennai.seasons[1])
+          (episode, 'ta'),
+        for (final episode in StoryCatalogue.meeraInKochi.episodes)
+          (episode, 'ml'),
+      ];
+      for (final (episode, lang) in additions) {
+        final story = await load(lang, episode);
+        expect(
+          drawn(story),
+          hasLength(story.scene.panels.length),
+          reason: '$lang $episode has an undrawn set',
+        );
       }
     });
 
@@ -176,7 +201,7 @@ void main() {
   group('the meaning shown on a long press', () {
     test('gives the gloss, the parts and where the word comes from', () async {
       final token = (await load('kn')).telling.lines['b11']!.tokens[2];
-      final text = kathaGloss(token, KathaSpelling.casual).toPlainText();
+      final text = storyGloss(token, StorySpelling.casual).toPlainText();
       expect(text, contains('uurige'));
       expect(text, contains('to (this) town'));
       expect(text, contains('uur · ige (to)'));
@@ -186,7 +211,7 @@ void main() {
     test('says when a word is borrowed from English', () async {
       final token = (await load('kn')).telling.lines['b09']!.tokens[0];
       expect(
-        kathaGloss(token, KathaSpelling.casual).toPlainText(),
+        storyGloss(token, StorySpelling.casual).toPlainText(),
         contains('borrowed from English'),
       );
     });
@@ -230,9 +255,9 @@ void main() {
     });
 
     test('casual spelling drops capitals and spells out nasals', () {
-      expect(KathaSpelling.casual.show('miiTar'), 'miitar');
-      expect(KathaSpelling.casual.show('chale~ge'), 'chalenge');
-      expect(KathaSpelling.precise.show('miiTar'), 'miiTar');
+      expect(StorySpelling.casual.show('miiTar'), 'miitar');
+      expect(StorySpelling.casual.show('chale~ge'), 'chalenge');
+      expect(StorySpelling.precise.show('miiTar'), 'miiTar');
     });
   });
 
@@ -271,7 +296,7 @@ void main() {
             if (clip == null) {
               expect(file, '$episode-${entry.key}.mp3', reason: where);
             } else {
-              // A line inside its scene's take (tool/render_katha_takes.rb).
+              // A line inside its scene's take (tool/render_story_takes.rb).
               final panel = story.scene.beats
                   .firstWhere((b) => b.id == entry.key)
                   .panel;
@@ -290,7 +315,7 @@ void main() {
             }
             expect(
               story.audioFor(entry.value),
-              '${KathaAudio.baseFor(lang)}$file',
+              '${StoryAudio.baseFor(lang)}$file',
               reason: where,
             );
             var last = 0;
@@ -345,9 +370,9 @@ void main() {
     });
 
     test('the app and the recorder agree on how a word is keyed', () {
-      expect(KathaAudio.wordKey('ಮಾಡ್ತಿಲ್ಲ,'), 'ಮಾಡ್ತಿಲ್ಲ');
-      expect(KathaAudio.wordKey('ನೂರೈವತ್ತಾ?!'), 'ನೂರೈವತ್ತಾ');
-      expect(KathaAudio.wordKey('है।'), 'है');
+      expect(StoryAudio.wordKey('ಮಾಡ್ತಿಲ್ಲ,'), 'ಮಾಡ್ತಿಲ್ಲ');
+      expect(StoryAudio.wordKey('ನೂರೈವತ್ತಾ?!'), 'ನೂರೈವತ್ತಾ');
+      expect(StoryAudio.wordKey('है।'), 'है');
     });
   });
 }
