@@ -1,0 +1,81 @@
+# s2e10: This is the way.
+# Format: stories/README.md
+
+p1:
+  set: kochi_blue_door_open
+  cast:
+    meera:   standing @ 0.24
+    kalyani: standing @ 0.73
+  beats:
+    b01: narrator
+    b02: { who: kalyani, mood: proud, icons: [poster, "no"], tags: ["brisk, cheerful"], start: [kalyani.smile] }
+    b03: { who: meera, mood: wary, icons: [person, question], tags: [nervous], start: [meera.think] }
+    b04: { who: kalyani, mood: happy, icons: [person, heart], tags: [tenderly, smiling], start: [kalyani.smile] }
+    b05: { who: meera, mood: happy, icons: [person, heart], tags: ["moved, softly"], start: [meera.smile] }
+    b06: { who: kalyani, mood: amused, icons: [person, ok], tags: [warmly, teasing], start: [kalyani.smile] }
+
+p2:
+  set: kochi_lane
+  cast:
+    meera:   standing @ 0.25
+    kalyani: standing @ 0.72
+  props:
+    sign: kochi_notice
+  beats:
+    b07: narrator
+    b08: { who: kalyani, mood: proud, icons: [poster, go], tags: ["reading aloud, delighted", triumphant], start: [kalyani.smile] }
+    b09: { who: meera, mood: shocked, icons: [poster, question], tags: [astonished], start: [meera.shock] }
+    b10: { who: kalyani, mood: amused, icons: [poster, person], tags: [chuckling], start: [kalyani.smile] }
+    b11: { who: narrator, tags: [warmly] }
+    b12: { who: meera, mood: happy, icons: [speech, ok], tags: [whispering in wonder], start: [meera.smile] }
+
+p4:
+  set: kochi_jetty_empty
+  cast:
+    meera:   standing @ 0.3
+    kalyani: standing @ 0.66
+  beats:
+    b25: { who: narrator, tags: [softly, softly] }
+    b26: { who: meera, mood: curious, icons: [rain, question], tags: [gently], start: [meera.think] }
+    b27: { who: kalyani, mood: weary, icons: [rain, clock], tags: [quietly, remembering], start: [kalyani.sigh] }
+    b28: { who: meera, mood: wary, icons: [heart, question], tags: [softly], start: [meera.think] }
+    b29: { who: kalyani, mood: happy, icons: [heart], tags: [at peace, tenderly], start: [kalyani.smile] }
+    b30: { who: narrator, tags: [hushed] }
+    b31: { who: kalyani, mood: happy, icons: [tea, go], tags: ["brightening, brisk"], start: [kalyani.smile] }
+
+p5:
+  set: kochi_new_jetty
+  cast:
+    anu:     standing @ 0.3
+    naseema: standing @ 0.7
+  beats:
+    b32: narrator
+    b33: { who: naseema, mood: breezy, icons: [box], tags: [gruffly], start: [naseema.nod] }
+    b34: { who: anu, mood: shocked, icons: [tree, heart], tags: [gasping, overjoyed], start: [anu.shock] }
+    b35: { who: anu, mood: shocked, icons: [tree, question], tags: [alarmed], start: [anu.shock] }
+    b36: { who: naseema, mood: sly, icons: [speech, "no"], tags: [with dignity, whispering], start: [naseema.nod] }
+    b37: { who: anu, mood: sheepish, icons: [calendar, speech], tags: [sheepish], start: [anu.nod] }
+    b38: { who: naseema, mood: firm, icons: [speech, heart], tags: ["gently, meaning more than the kite"], start: [naseema.point] }
+    b39: { who: narrator, tags: [warmly] }
+
+p3:
+  set: kochi_new_jetty
+  cast:
+    meera:   standing @ 0.07
+    anu:     standing @ 0.22
+    basheer: standing @ 0.54
+    kalyani: standing @ 0.8
+    naseema: standing @ 0.93
+  beats:
+    b13: { who: basheer, mood: calling, icons: [tea, ok], tags: [calling out joyfully, calling out joyfully, "proud, joyful"], start: [basheer.wave] }
+    b14: { who: meera, mood: shocked, icons: [tea, heart], tags: [overjoyed, amazed], start: [meera.shock] }
+    b15: { who: basheer, mood: proud, icons: [person, tea], tags: ["proud, a little emotional"], start: [basheer.smile] }
+    b16: { who: anu, mood: proud, icons: [poster, ok], tags: [gleeful, laughing], start: [anu.smile] }
+    b17: { who: naseema, mood: happy, icons: [person, heart], tags: [softly], start: [naseema.smile] }
+    b18: { who: narrator, tags: [softly] }
+    b19: { who: kalyani, mood: shocked, icons: [key, question], tags: [breath catching], start: [kalyani.shock] }
+    b20: { who: naseema, mood: happy, icons: [house, heart], tags: [warmly, voice breaking with love], start: [naseema.smile] }
+    b21: narrator
+    b22: { who: kalyani, mood: happy, icons: [boat, heart], tags: ["joyful, playful"], start: [kalyani.smile] }
+    b23: { who: meera, mood: happy, icons: [boat, tea], tags: ["contented, laughing"], start: [meera.smile] }
+    b24: { who: basheer, mood: annoyed, icons: [tea, bolt], tags: [mock outrage], start: [basheer.fume], cliffhanger: true }
