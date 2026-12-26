@@ -105,8 +105,9 @@ class FillBlankTextExerciseViewState extends State<FillBlankTextExerciseView> {
           children: [
             TappableGlossText(
               text: widget.exercise.beforeBlank,
-              style: Theme.of(context).textTheme.titleLarge
-                  ?.copyWith(fontWeight: FontWeight.w700),
+              style: Theme.of(
+                context,
+              ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
             ),
             AnimatedContainer(
               duration: const Duration(milliseconds: 140),
@@ -157,8 +158,9 @@ class FillBlankTextExerciseViewState extends State<FillBlankTextExerciseView> {
             ),
             TappableGlossText(
               text: widget.exercise.afterBlank,
-              style: Theme.of(context).textTheme.titleLarge
-                  ?.copyWith(fontWeight: FontWeight.w700),
+              style: Theme.of(
+                context,
+              ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
             ),
           ],
         ),
