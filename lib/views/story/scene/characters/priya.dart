@@ -1,12 +1,12 @@
 import 'dart:ui';
 
 import 'package:flame/components.dart';
-import 'package:words625/views/katha/scene/characters/shared_parts.dart';
-import 'package:words625/views/katha/scene/engine/cutout_rig.dart';
-import 'package:words625/views/katha/scene/engine/face.dart';
-import 'package:words625/views/katha/scene/engine/katha_palette.dart';
-import 'package:words625/views/katha/scene/engine/limb.dart';
-import 'package:words625/views/katha/scene/engine/rig_part.dart';
+import 'package:words625/views/story/scene/characters/shared_parts.dart';
+import 'package:words625/views/story/scene/engine/cutout_rig.dart';
+import 'package:words625/views/story/scene/engine/face.dart';
+import 'package:words625/views/story/scene/engine/story_palette.dart';
+import 'package:words625/views/story/scene/engine/limb.dart';
+import 'package:words625/views/story/scene/engine/rig_part.dart';
 
 /// Priya: Dev's colleague, quick, kind, and unimpressed by the boss. A
 /// marigold kurti over jeans, a ponytail, an office lanyard.
@@ -16,7 +16,7 @@ CutoutRig buildPriya({
   double facing = -1,
 }) {
   const headRadius = 13.5;
-  const skin = KathaInk.skinWarm;
+  const skin = StoryInk.skinWarm;
   final face = Face(facing: facing, radius: headRadius, skin: skin);
   final head = RigPart(
     position: Vector2(0, -102),
@@ -36,7 +36,7 @@ CutoutRig buildPriya({
     upper: 18,
     fore: 17,
     sleeveLength: 22,
-    sleeve: KathaInk.marigold,
+    sleeve: StoryInk.marigold,
     skin: skin,
     priority: 2,
   );
@@ -48,13 +48,13 @@ CutoutRig buildPriya({
     upper: 18,
     fore: 17,
     sleeveLength: 22,
-    sleeve: KathaInk.marigold,
+    sleeve: StoryInk.marigold,
     skin: skin,
     priority: 3,
   );
   return CutoutRig(
     actorId: id,
-    linkColor: KathaInk.marigoldShade,
+    linkColor: StoryInk.marigoldShade,
     position: feet,
     headRadius: headRadius,
     legs: RigPart(draw: (canvas, _) => drawJeans(canvas)),
@@ -68,7 +68,7 @@ CutoutRig buildPriya({
 }
 
 void _priyaHair(Canvas canvas, double r, double facing) {
-  final ink = Paint()..color = KathaInk.ink;
+  final ink = Paint()..color = StoryInk.ink;
   // The ponytail, swinging out behind her.
   canvas.drawPath(
     Path()
@@ -109,12 +109,12 @@ void _priyaHair(Canvas canvas, double r, double facing) {
   canvas.drawCircle(
     Offset(-facing * r * 0.78, -r * 0.48),
     r * 0.14,
-    Paint()..color = KathaInk.brick,
+    Paint()..color = StoryInk.brick,
   );
 }
 
 void _drawKurti(Canvas canvas) {
-  const skin = KathaInk.skinWarm;
+  const skin = StoryInk.skinWarm;
   canvas.drawRect(const Rect.fromLTRB(-4, -91, 4, -82), Paint()..color = skin);
   // A long kurti, flaring a little below the waist.
   canvas.drawPath(
@@ -128,7 +128,7 @@ void _drawKurti(Canvas canvas) {
       ..lineTo(17, -78)
       ..quadraticBezierTo(17, -86, 10, -87)
       ..close(),
-    Paint()..color = KathaInk.marigold,
+    Paint()..color = StoryInk.marigold,
   );
   // Embroidered neckline and a hem border.
   canvas.drawPath(
@@ -139,7 +139,7 @@ void _drawKurti(Canvas canvas) {
     Paint()..color = skin,
   );
   final trim = Paint()
-    ..color = KathaInk.brick
+    ..color = StoryInk.brick
     ..strokeWidth = 1.6
     ..style = PaintingStyle.stroke;
   canvas.drawPath(
@@ -157,7 +157,7 @@ void _drawKurti(Canvas canvas) {
       ..lineTo(1, -66)
       ..lineTo(5, -86),
     Paint()
-      ..color = KathaInk.teal
+      ..color = StoryInk.teal
       ..strokeWidth = 1.1
       ..style = PaintingStyle.stroke,
   );
@@ -167,6 +167,6 @@ void _drawKurti(Canvas canvas) {
   );
   canvas.drawRect(
     const Rect.fromLTRB(-2.6, -64, 2.6, -60.6),
-    Paint()..color = KathaInk.teal,
+    Paint()..color = StoryInk.teal,
   );
 }
