@@ -2,9 +2,9 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flame/components.dart';
-import 'package:words625/views/katha/scene/engine/katha_actor.dart';
-import 'package:words625/views/katha/scene/engine/katha_palette.dart';
-import 'package:words625/views/katha/scene/engine/paint_kit.dart';
+import 'package:words625/views/story/scene/engine/story_actor.dart';
+import 'package:words625/views/story/scene/engine/story_palette.dart';
+import 'package:words625/views/story/scene/engine/paint_kit.dart';
 
 /// The bed, behind whoever is on it: headboard, frame, mattress, pillow.
 /// [left] is the headboard's x; the bed runs 190 to the right of it.
@@ -22,7 +22,7 @@ class BedBack extends PositionComponent {
   void render(Canvas canvas) {
     canvas.save();
     canvas.translate(0, drop);
-    final wood = fillOf(Color.lerp(KathaInk.brickShade, KathaInk.ink, 0.2)!);
+    final wood = fillOf(Color.lerp(StoryInk.brickShade, StoryInk.ink, 0.2)!);
     // Headboard, with a carved scallop.
     canvas.drawRRect(
       RRect.fromLTRBR(-4, 136, 14, 222, const Radius.circular(3)),
@@ -35,22 +35,22 @@ class BedBack extends PositionComponent {
     // Mattress, a thin cotton one with a stripe.
     canvas.drawRRect(
       RRect.fromLTRBR(10, mattressTop, span - 4, 206, const Radius.circular(4)),
-      fillOf(Color.lerp(KathaInk.paper, KathaInk.teal, 0.12)!),
+      fillOf(Color.lerp(StoryInk.paper, StoryInk.teal, 0.12)!),
     );
-    final stripe = fillOf(KathaInk.teal.withValues(alpha: 0.25));
+    final stripe = fillOf(StoryInk.teal.withValues(alpha: 0.25));
     for (var x = 18.0; x < span - 10; x += 14) {
       canvas.drawRect(Rect.fromLTRB(x, mattressTop + 3, x + 4, 205), stripe);
     }
     // Pillow, a bit flat.
     canvas.drawRRect(
       RRect.fromLTRBR(16, 170, 58, 188, const Radius.circular(8)),
-      fillOf(KathaInk.paper),
+      fillOf(StoryInk.paper),
     );
     canvas.drawLine(
       const Offset(22, 179),
       const Offset(52, 180),
       Paint()
-        ..color = KathaInk.ink.withValues(alpha: 0.12)
+        ..color = StoryInk.ink.withValues(alpha: 0.12)
         ..strokeWidth = 1,
     );
     canvas.restore();
@@ -74,10 +74,10 @@ class Blanket extends PositionComponent {
       ..quadraticBezierTo(150, 162, 176, 162)
       ..quadraticBezierTo(190, 170, 188, 206)
       ..close();
-    canvas.drawPath(quilt, fillOf(KathaInk.marigold));
+    canvas.drawPath(quilt, fillOf(StoryInk.marigold));
     canvas.save();
     canvas.clipPath(quilt);
-    final check = fillOf(KathaInk.marigoldShade.withValues(alpha: 0.5));
+    final check = fillOf(StoryInk.marigoldShade.withValues(alpha: 0.5));
     for (var x = 50.0; x < 190; x += 12) {
       canvas.drawRect(Rect.fromLTRB(x, 150, x + 4, 210), check);
     }
@@ -88,7 +88,7 @@ class Blanket extends PositionComponent {
     // The folded edge at the chest, clear of his chin.
     canvas.drawRRect(
       RRect.fromLTRBR(56, 162, 68, 207, const Radius.circular(4)),
-      fillOf(KathaInk.paper),
+      fillOf(StoryInk.paper),
     );
     canvas.restore();
   }
@@ -115,7 +115,7 @@ class BedFront extends PositionComponent {
         214,
         const Radius.circular(4),
       ),
-      fillOf(Color.lerp(KathaInk.paper, KathaInk.teal, 0.12)!),
+      fillOf(Color.lerp(StoryInk.paper, StoryInk.teal, 0.12)!),
     );
     canvas.drawPath(
       Path()
@@ -124,18 +124,18 @@ class BedFront extends PositionComponent {
         ..lineTo(184, 214)
         ..lineTo(118, 214)
         ..close(),
-      fillOf(KathaInk.marigold),
+      fillOf(StoryInk.marigold),
     );
     canvas.drawRect(
       const Rect.fromLTRB(10, 210, BedBack.span - 6, 216),
-      fillOf(Color.lerp(KathaInk.brickShade, KathaInk.ink, 0.2)!),
+      fillOf(Color.lerp(StoryInk.brickShade, StoryInk.ink, 0.2)!),
     );
     canvas.restore();
     final legs = legsAt;
     if (legs == null) return;
     // Knees at the mattress edge, shins down to the floor, bare feet.
     final x = legs - position.x;
-    final denim = fillOf(KathaInk.denim);
+    final denim = fillOf(StoryInk.denim);
     for (final dx in [-9.0, 5.0]) {
       canvas.drawOval(Rect.fromLTRB(x + dx - 8, 192, x + dx + 8, 206), denim);
       canvas.drawRRect(
@@ -150,7 +150,7 @@ class BedFront extends PositionComponent {
       );
       canvas.drawOval(
         Rect.fromLTRB(x + dx - 7, 226, x + dx + 9, 233),
-        fillOf(KathaInk.skinWarm),
+        fillOf(StoryInk.skinWarm),
       );
     }
   }
@@ -170,7 +170,7 @@ class NightWindow extends PositionComponent {
       canvas.drawCircle(o, 1, fillOf(const Color(0xFFFFF2C4)));
     }
     final grille = Paint()
-      ..color = KathaInk.ink
+      ..color = StoryInk.ink
       ..strokeWidth = 1.4;
     for (var x = 28.0; x < 92; x += 9) {
       canvas.drawLine(Offset(x, 54), Offset(x, 124), grille);
@@ -194,41 +194,41 @@ class PgRoomBackdrop extends PositionComponent {
   void render(Canvas canvas) => canvas.drawPicture(_picture);
 
   static void _paint(Canvas canvas) {
-    final wall = Color.lerp(KathaInk.paper, KathaInk.marigold, 0.18)!;
+    final wall = Color.lerp(StoryInk.paper, StoryInk.marigold, 0.18)!;
     canvas.drawRect(
-      const Rect.fromLTWH(0, 0, kathaWorldWidth, 200),
+      const Rect.fromLTWH(0, 0, storyWorldWidth, 200),
       Paint()..color = wall,
     );
     canvas.drawRect(
-      const Rect.fromLTRB(0, 0, kathaWorldWidth, 8),
-      Paint()..color = KathaInk.paper,
+      const Rect.fromLTRB(0, 0, storyWorldWidth, 8),
+      Paint()..color = StoryInk.paper,
     );
     // Red-oxide floor, polished in squares.
-    final floor = Color.lerp(KathaInk.brick, KathaInk.ink, 0.15)!;
+    final floor = Color.lerp(StoryInk.brick, StoryInk.ink, 0.15)!;
     canvas.drawRect(
-      const Rect.fromLTRB(0, 200, kathaWorldWidth, kathaWorldHeight),
+      const Rect.fromLTRB(0, 200, storyWorldWidth, storyWorldHeight),
       Paint()..color = floor,
     );
     final seam = Paint()
-      ..color = KathaInk.ink.withValues(alpha: 0.12)
+      ..color = StoryInk.ink.withValues(alpha: 0.12)
       ..strokeWidth = 1;
-    for (var x = 0.0; x < kathaWorldWidth; x += 40) {
-      canvas.drawLine(Offset(x, 200), Offset(x - 20, kathaWorldHeight), seam);
+    for (var x = 0.0; x < storyWorldWidth; x += 40) {
+      canvas.drawLine(Offset(x, 200), Offset(x - 20, storyWorldHeight), seam);
     }
     canvas.drawLine(
       const Offset(0, 228),
-      const Offset(kathaWorldWidth, 228),
+      const Offset(storyWorldWidth, 228),
       seam,
     );
     canvas.drawRect(
-      const Rect.fromLTRB(0, 196, kathaWorldWidth, 202),
-      Paint()..color = Color.lerp(wall, KathaInk.ink, 0.15)!,
+      const Rect.fromLTRB(0, 196, storyWorldWidth, 202),
+      Paint()..color = Color.lerp(wall, StoryInk.ink, 0.15)!,
     );
 
     // The damp patch, and a crack running from it.
     canvas.drawOval(
       const Rect.fromLTRB(250, 22, 312, 60),
-      Paint()..color = KathaInk.ink.withValues(alpha: 0.06),
+      Paint()..color = StoryInk.ink.withValues(alpha: 0.06),
     );
     canvas.drawPath(
       Path()
@@ -237,7 +237,7 @@ class PgRoomBackdrop extends PositionComponent {
         ..lineTo(296, 82)
         ..lineTo(302, 96),
       Paint()
-        ..color = KathaInk.ink.withValues(alpha: 0.3)
+        ..color = StoryInk.ink.withValues(alpha: 0.3)
         ..strokeWidth = 0.8
         ..style = PaintingStyle.stroke,
     );
@@ -245,10 +245,10 @@ class PgRoomBackdrop extends PositionComponent {
     // Window with a grille, sky beyond, a curtain on a string.
     canvas.drawRect(
       const Rect.fromLTRB(20, 54, 92, 124),
-      Paint()..color = Color.lerp(KathaInk.paper, KathaInk.teal, 0.3)!,
+      Paint()..color = Color.lerp(StoryInk.paper, StoryInk.teal, 0.3)!,
     );
     final grille = Paint()
-      ..color = KathaInk.ink
+      ..color = StoryInk.ink
       ..strokeWidth = 1.4;
     for (var x = 28.0; x < 92; x += 9) {
       canvas.drawLine(Offset(x, 54), Offset(x, 124), grille);
@@ -256,7 +256,7 @@ class PgRoomBackdrop extends PositionComponent {
     canvas.drawRect(
       const Rect.fromLTRB(20, 54, 92, 124),
       Paint()
-        ..color = KathaInk.brickShade
+        ..color = StoryInk.brickShade
         ..style = PaintingStyle.stroke
         ..strokeWidth = 3,
     );
@@ -264,7 +264,7 @@ class PgRoomBackdrop extends PositionComponent {
       const Offset(14, 50),
       const Offset(98, 50),
       Paint()
-        ..color = KathaInk.ink
+        ..color = StoryInk.ink
         ..strokeWidth = 1,
     );
     canvas.drawPath(
@@ -274,25 +274,25 @@ class PgRoomBackdrop extends PositionComponent {
         ..quadraticBezierTo(36, 90, 42, 128)
         ..lineTo(14, 128)
         ..close(),
-      Paint()..color = KathaInk.leaf,
+      Paint()..color = StoryInk.leaf,
     );
 
     // Calendar with a god on it: a halo, a garland, the month below.
     canvas.drawRect(
       const Rect.fromLTRB(176, 58, 208, 104),
-      Paint()..color = KathaInk.paper,
+      Paint()..color = StoryInk.paper,
     );
     canvas.drawCircle(
       const Offset(192, 72),
       10,
-      Paint()..color = KathaInk.marigold.withValues(alpha: 0.6),
+      Paint()..color = StoryInk.marigold.withValues(alpha: 0.6),
     );
-    canvas.drawCircle(const Offset(192, 72), 5, Paint()..color = KathaInk.teal);
+    canvas.drawCircle(const Offset(192, 72), 5, Paint()..color = StoryInk.teal);
     for (var r = 0; r < 3; r++) {
       for (var c = 0; c < 5; c++) {
         canvas.drawRect(
           Rect.fromLTWH(179 + c * 5.6, 88 + r * 4.6, 3, 2.4),
-          Paint()..color = KathaInk.ink.withValues(alpha: 0.4),
+          Paint()..color = StoryInk.ink.withValues(alpha: 0.4),
         );
       }
     }
@@ -300,24 +300,24 @@ class PgRoomBackdrop extends PositionComponent {
       const Offset(192, 58),
       const Offset(192, 50),
       Paint()
-        ..color = KathaInk.ink
+        ..color = StoryInk.ink
         ..strokeWidth = 0.8,
     );
 
     // Switchboard with a plug hanging out of it.
     canvas.drawRect(
       const Rect.fromLTRB(140, 112, 164, 128),
-      Paint()..color = KathaInk.paper,
+      Paint()..color = StoryInk.paper,
     );
     for (var i = 0; i < 3; i++) {
       canvas.drawRect(
         Rect.fromLTWH(143 + i * 7.0, 115, 4, 5),
-        Paint()..color = KathaInk.ink.withValues(alpha: 0.6),
+        Paint()..color = StoryInk.ink.withValues(alpha: 0.6),
       );
     }
 
     // Steel almirah, one door not quite shut.
-    final steel = Color.lerp(KathaInk.paper, KathaInk.ink, 0.32)!;
+    final steel = Color.lerp(StoryInk.paper, StoryInk.ink, 0.32)!;
     canvas.drawRect(
       const Rect.fromLTRB(326, 86, 386, 200),
       Paint()..color = steel,
@@ -326,16 +326,16 @@ class PgRoomBackdrop extends PositionComponent {
       const Offset(356, 86),
       const Offset(356, 200),
       Paint()
-        ..color = KathaInk.ink.withValues(alpha: 0.4)
+        ..color = StoryInk.ink.withValues(alpha: 0.4)
         ..strokeWidth = 1.2,
     );
     canvas.drawRect(
       const Rect.fromLTRB(358, 132, 361, 148),
-      Paint()..color = KathaInk.ink,
+      Paint()..color = StoryInk.ink,
     );
     canvas.drawRect(
       const Rect.fromLTRB(351, 132, 354, 148),
-      Paint()..color = KathaInk.ink,
+      Paint()..color = StoryInk.ink,
     );
     canvas.drawPath(
       Path()
@@ -344,7 +344,7 @@ class PgRoomBackdrop extends PositionComponent {
         ..lineTo(362, 198)
         ..lineTo(356, 200)
         ..close(),
-      Paint()..color = Color.lerp(steel, KathaInk.ink, 0.2)!,
+      Paint()..color = Color.lerp(steel, StoryInk.ink, 0.2)!,
     );
 
     // Bucket and mug, ready for the morning water.
@@ -355,7 +355,7 @@ class PgRoomBackdrop extends PositionComponent {
         ..lineTo(314, 230)
         ..lineTo(296, 230)
         ..close(),
-      Paint()..color = KathaInk.teal,
+      Paint()..color = StoryInk.teal,
     );
     canvas.drawArc(
       const Rect.fromLTRB(294, 196, 316, 214),
@@ -363,13 +363,13 @@ class PgRoomBackdrop extends PositionComponent {
       math.pi,
       false,
       Paint()
-        ..color = KathaInk.ink
+        ..color = StoryInk.ink
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1,
     );
     canvas.drawRect(
       const Rect.fromLTRB(320, 220, 330, 230),
-      Paint()..color = KathaInk.marigold,
+      Paint()..color = StoryInk.marigold,
     );
 
     // A bare bulb on its flex.
@@ -377,22 +377,22 @@ class PgRoomBackdrop extends PositionComponent {
       const Offset(120, 8),
       const Offset(120, 34),
       Paint()
-        ..color = KathaInk.ink
+        ..color = StoryInk.ink
         ..strokeWidth = 0.8,
     );
     canvas.drawCircle(
       const Offset(120, 38),
       4,
-      Paint()..color = KathaInk.marigold.withValues(alpha: 0.85),
+      Paint()..color = StoryInk.marigold.withValues(alpha: 0.85),
     );
   }
 }
 
 /// The ceiling fan. Asked to spin, it wobbles round slowly, ticking, and
 /// then gives up.
-class CeilingFan extends KathaActor {
+class CeilingFan extends StoryActor {
   CeilingFan({required super.actorId})
-    : super(linkColor: KathaInk.teal, position: Vector2(214, 8), priority: 2);
+    : super(linkColor: StoryInk.teal, position: Vector2(214, 8), priority: 2);
 
   double _spinLeft = 0;
   double _spinFor = 0;
@@ -446,10 +446,10 @@ class CeilingFan extends KathaActor {
     canvas.rotate(wobble);
     canvas.drawRect(
       const Rect.fromLTRB(-1.4, 0, 1.4, 16),
-      Paint()..color = KathaInk.ink,
+      Paint()..color = StoryInk.ink,
     );
     final blade = Paint()
-      ..color = Color.lerp(KathaInk.paper, KathaInk.ink, 0.42)!;
+      ..color = Color.lerp(StoryInk.paper, StoryInk.ink, 0.42)!;
     // Three blades seen from slightly below: a squashed circle of travel.
     for (var i = 0; i < 3; i++) {
       final a = _angle + i * 2 * math.pi / 3;
@@ -466,7 +466,7 @@ class CeilingFan extends KathaActor {
     }
     canvas.drawOval(
       const Rect.fromLTRB(-9, 15, 9, 27),
-      Paint()..color = KathaInk.teal,
+      Paint()..color = StoryInk.teal,
     );
     canvas.restore();
   }
