@@ -1,17 +1,17 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-# Records Katha lines and words with ElevenLabs.
+# Records story lines and words with ElevenLabs.
 #
 #   export ELEVENLABS_API_KEY=...            # never commit it
-#   ruby tool/render_katha_audio.rb --dry-run            # what it would send, and the cost
-#   ruby tool/render_katha_audio.rb                      # every episode, kn + hi, lines + words
-#   ruby tool/render_katha_audio.rb --lang kn --episode s1e01 --beats b04-b14
-#   ruby tool/render_katha_audio.rb --voices kn          # browse Voice Library voices for casting
-#   ruby tool/render_katha_audio.rb --add-voice OWNER_ID VOICE_ID "Raju kn"
+#   ruby tool/render_story_audio.rb --dry-run            # what it would send, and the cost
+#   ruby tool/render_story_audio.rb                      # every episode, kn + hi, lines + words
+#   ruby tool/render_story_audio.rb --lang kn --episode s1e01 --beats b04-b14
+#   ruby tool/render_story_audio.rb --voices kn          # browse Voice Library voices for casting
+#   ruby tool/render_story_audio.rb --add-voice OWNER_ID VOICE_ID "Raju kn"
 #
 # It reads the stories from stories/<series>/ (compiling them first), and
-# writes, under assets/katha/<series>/audio/<lang>/:
+# writes, under assets/stories/<series>/audio/<lang>/:
 #   <episode>-<beat>.mp3    one file per line, every sentence of it   (not in git)
 #   words/<hash>.mp3        one file per distinct word form           (not in git)
 # and, in git, under stories/<series>/recordings/<lang>/:
@@ -20,7 +20,7 @@
 #   words.yaml              the words recorded on their own
 # then compiles again, which puts each line's recording and timings into the
 # app's JSON. The MP3s are served from Cloudflare: push them afterwards with
-#   ruby tool/katha_cdn.rb push
+#   ruby tool/story_audio_site.rb push
 #
 # Emotion never reaches the screen. A line is sent as its native text with v3
 # audio tags in front of its sentences: the scene beat's `tags`, or the default
@@ -38,7 +38,7 @@ require 'optparse'
 require 'uri'
 require_relative 'lib/audio_tail'
 require_relative 'lib/eleven_labs'
-require_relative 'lib/katha_story'
+require_relative 'lib/stories'
 
 ROOT = File.expand_path('..', __dir__)
 SENTENCE_END = /(?<=[.!?।॥۔؟])\s+/
@@ -53,7 +53,7 @@ mode = :render
 voice_query = nil
 add_voice = nil
 OptionParser.new do |o|
-  o.banner = 'usage: ruby tool/render_katha_audio.rb [options]'
+  o.banner = 'usage: ruby tool/render_story_audio.rb [options]'
   o.on('--series NAME') { |v| opts[:series] = v }
   o.on('--lang LIST', 'kn,hi') { |v| opts[:langs] = v.split(',') }
   o.on('--episode LIST', 's1e01,s1e02') { |v| opts[:episodes] = v.split(',') }
@@ -99,14 +99,14 @@ end
 
 # Record what the stories say now, not what was last compiled.
 begin
-  KathaStory.build(opts[:series])
-rescue KathaStory::Error => e
+  Stories.build(opts[:series])
+rescue Stories::Error => e
   abort e.message
 end
-series_dir = File.join(ROOT, 'assets/katha', opts[:series])
-voices = KathaStory::Voices.load(opts[:series])
-recordings = Hash.new { |h, lang| h[lang] = KathaStory::Recordings.load(opts[:series], lang) }
-episodes = opts[:episodes] || KathaStory.episodes(opts[:series])
+series_dir = File.join(ROOT, 'assets/stories', opts[:series])
+voices = Stories::Voices.load(opts[:series])
+recordings = Hash.new { |h, lang| h[lang] = Stories::Recordings.load(opts[:series], lang) }
+episodes = opts[:episodes] || Stories.episodes(opts[:series])
 
 def beat_filter(spec)
   return nil unless spec
@@ -135,7 +135,7 @@ episodes.each do |episode|
       jobs << {
         kind: :line, lang: lang, episode: episode, beat: beat['id'],
         voice: voices.voice(lang, beat['speaker']), text: voices.spoken(line['n'], voices.tags(beat)),
-        tokens: line['tokens'], file: KathaStory::Recordings.line_file(episode, beat['id']),
+        tokens: line['tokens'], file: Stories::Recordings.line_file(episode, beat['id']),
         hash: voices.line_fingerprint(lang, beat, line['n'])
       }
     end
@@ -153,7 +153,7 @@ if opts[:words]
       text = "#{form}."
       jobs << {
         kind: :word, lang: lang, form: form, voice: voice, text: text,
-        file: KathaStory::Recordings.word_file(form), hash: settings
+        file: Stories::Recordings.word_file(form), hash: settings
       }
     end
   end
@@ -171,7 +171,7 @@ def recorded?(recordings, job)
 end
 
 # A matching fingerprint means it is recorded, whether or not this checkout
-# has the MP3: the file lives on Cloudflare, and `katha_cdn.rb pull` fetches it.
+# has the MP3: the file lives on Cloudflare, and `story_audio_site.rb pull` fetches it.
 todo = jobs.reject { |job| !opts[:force] && recorded?(recordings, job) }
 
 # A line whose exact recording already exists under another beat - it moved,
@@ -182,7 +182,7 @@ unless opts[:force]
   opts[:langs].each do |lang|
     recordings[lang].episodes.each do |episode, beats|
       beats.each do |beat, line|
-        path = File.join(audio_dir(series_dir, lang, :line), KathaStory::Recordings.line_file(episode, beat))
+        path = File.join(audio_dir(series_dir, lang, :line), Stories::Recordings.line_file(episode, beat))
         earlier[lang][line.fingerprint] = { 'path' => path, 't' => line.timings } if File.exist?(path)
       end
     end
@@ -252,8 +252,9 @@ workers = Array.new(opts[:concurrency]) do
       begin
         res = request(:post, "/v1/text-to-speech/#{job[:voice]}/with-timestamps",
                       query: { output_format: voices.output_format },
-                      body: { text: job[:text], model_id: voices.model, language_code: job[:lang],
-                              voice_settings: voices.settings })
+                      body: { text: job[:text], language_code: job[:lang],
+                              model_id: job[:kind] == :word ? voices.word_model : voices.model,
+                              voice_settings: job[:kind] == :word ? voices.word_voice_settings : voices.settings })
         body = JSON.parse(res.body)
         dir = audio_dir(series_dir, job[:lang], job[:kind])
         FileUtils.mkdir_p(dir)
@@ -285,8 +286,8 @@ recordings.each_value(&:save)
 # Compile again: each line picks up its recording and word timings from the
 # index just written. A line with no recording reads with the device voice.
 begin
-  KathaStory.build(opts[:series])
-rescue KathaStory::Error => e
+  Stories.build(opts[:series])
+rescue Stories::Error => e
   warn e.message
 end
 
