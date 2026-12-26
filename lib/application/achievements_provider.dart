@@ -4,6 +4,9 @@ import 'package:flutter/material.dart';
 // Package imports:
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
+import 'package:words625/di/injection.dart';
+import 'package:words625/service/user_document.dart';
 import 'package:injectable/injectable.dart';
 
 // Project imports:
@@ -22,17 +25,15 @@ class AchievementsProvider extends ChangeNotifier {
     for (final achievement in allAchievements) achievement.id: achievement,
   };
 
-  Stream<List<String>> getUnlockedAchievements() {
-    final userId = _auth.currentUser?.uid;
-    if (userId == null) return Stream.value(const <String>[]);
-
-    return _firestore.collection('users').doc(userId).snapshots().map((doc) {
-      final data = doc.data() ?? <String, dynamic>{};
-      return (data['achievements'] as List<dynamic>? ?? const <dynamic>[])
-          .whereType<String>()
-          .toList(growable: false);
-    });
-  }
+  Stream<List<String>> getUnlockedAchievements() => getIt<UserDocument>()
+      .select(
+        'achievements',
+        (data) => (data['achievements'] as List<dynamic>? ?? const [])
+            .whereType<String>()
+            .toList(growable: false),
+        equals: listEquals,
+      )
+      .stream;
 
   Future<bool> checkAndUnlock(String achievementId) async {
     final achievement = _achievementById[achievementId];

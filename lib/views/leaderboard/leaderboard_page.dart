@@ -1,7 +1,9 @@
 // Flutter imports:
+import 'package:words625/views/widgets/maya.dart';
 import 'package:flutter/material.dart';
 
 // Package imports:
+import 'package:auto_route/annotations.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:provider/provider.dart';
 
@@ -12,9 +14,15 @@ import 'package:words625/core/enums.dart';
 import 'package:words625/core/extensions.dart';
 import 'package:words625/core/responsive.dart';
 import 'package:words625/domain/league.dart';
+import 'package:words625/views/app_motion.dart';
 import 'package:words625/views/leaderboard/components/league_board.dart';
+import 'package:words625/views/leaderboard/components/league_podium.dart';
+import 'package:words625/views/leaderboard/components/podium.dart';
+import 'package:words625/views/leaderboard/components/league_shield.dart';
 import 'package:words625/views/theme.dart';
+import 'package:words625/views/widgets/scene_panel.dart';
 
+@RoutePage()
 class LeaderboardPage extends StatefulWidget {
   const LeaderboardPage({Key? key}) : super(key: key);
 
@@ -59,6 +67,7 @@ class _LeaderboardPageState extends State<LeaderboardPage>
               children: LeagueProvider.leagues
                   .map(
                     (league) => _LeagueLeaderboardList(
+                      key: ValueKey('$league/${language.name}'),
                       league: league,
                       language: language,
                     ),
@@ -76,7 +85,11 @@ class _LeagueLeaderboardList extends StatefulWidget {
   final String league;
   final TargetLanguage language;
 
-  const _LeagueLeaderboardList({required this.league, required this.language});
+  const _LeagueLeaderboardList({
+    required this.league,
+    required this.language,
+    super.key,
+  });
 
   @override
   State<_LeagueLeaderboardList> createState() => _LeagueLeaderboardListState();
@@ -116,13 +129,17 @@ class _LeagueLeaderboardListState extends State<_LeagueLeaderboardList> {
 
   @override
   Widget build(BuildContext context) {
+    final leagues = context.read<LeagueProvider>();
     return StreamBuilder<List<LeaderboardEntry>>(
-      stream: context.read<LeagueProvider>().getLeagueLeaderboard(
+      // Shared and kept: the last standings draw at once, then refresh.
+      initialData: leagues.latestLeaderboard(
         widget.league,
         widget.language.name,
       ),
+      stream: leagues.getLeagueLeaderboard(widget.league, widget.language.name),
       builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
+        if (snapshot.connectionState == ConnectionState.waiting &&
+            !snapshot.hasData) {
           return Center(
             child: CircularProgressIndicator(
               color: context.appAccent,
@@ -159,23 +176,29 @@ class _LeagueLeaderboardListState extends State<_LeagueLeaderboardList> {
                 _YourHandleNote(
                   handle: myIndex == -1 ? null : users[myIndex].name,
                 ),
-                // The board lays itself out so a change of standing is a
-                // move, not a redraw.
-                LeagueBoard(
+                LeaguePodium(
                   users: visible,
                   language: widget.language,
                   myUserId: uid,
                 ),
-                if (showPinnedSelf)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 8),
-                    child: LeagueRow(
-                      rank: myIndex + 1,
-                      user: users[myIndex],
-                      language: widget.language,
-                      isMe: true,
-                    ),
+                // The board lays itself out so a change of standing is a
+                // move, not a redraw.
+                if (visible.length > Podium.values.length)
+                  LeagueBoard(
+                    users: visible.sublist(Podium.values.length),
+                    firstRank: Podium.values.length + 1,
+                    language: widget.language,
+                    myUserId: uid,
                   ),
+                if (showPinnedSelf) ...[
+                  const SizedBox(height: 10),
+                  LeagueBoard(
+                    users: [users[myIndex]],
+                    firstRank: myIndex + 1,
+                    language: widget.language,
+                    myUserId: uid,
+                  ),
+                ],
               ],
             ),
             Align(
@@ -208,22 +231,14 @@ class _RankClimbCard extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(top: 8),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      decoration: BoxDecoration(
+      decoration: ShapeDecoration(
         color: context.appSurface,
-        borderRadius: BorderRadius.circular(VarnamalaTheme.radiusLarge),
-        border: Border.all(color: context.appWarning.withValues(alpha: 0.65)),
-        boxShadow: [
-          BoxShadow(
-            color: context.appShadowTint.withValues(alpha: 0.08),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        shape: context.appCardShape(accent: context.appWarning),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.trending_up_rounded, color: context.appWarning),
+          const Maya('league_up', size: 44),
           const SizedBox(width: 8),
           Text(
             'You climbed to #$rank',
@@ -248,53 +263,38 @@ class _LeagueHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16),
-      padding: const EdgeInsets.fromLTRB(14, 12, 14, 10),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color(0xFF7B2FBE), Color(0xFF9B59B6)],
-        ),
-        borderRadius: BorderRadius.circular(VarnamalaTheme.radiusXLarge),
-        boxShadow: [
-          BoxShadow(
-            color: context.appViolet.withValues(alpha: 0.25),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
       child: Column(
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Icon(Icons.shield_rounded, color: Colors.white, size: 24),
-              const SizedBox(width: 8),
-              // Naming the language matters: without it the board looks like
-              // it lost everyone the moment it stopped being one global list.
-              Flexible(
-                child: Text(
-                  '${language.name.toTitleCase} League XP',
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 17,
-                    fontWeight: FontWeight.w700,
-                  ),
+          AnimatedBuilder(
+            animation: controller,
+            builder: (context, _) {
+              final league = LeagueProvider.leagues[controller.index];
+              return ScenePanel(
+                art: LeagueShield(league)
+                    .emphasize(context, key: ValueKey(league)),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '${league.toTitleCase} League',
+                      style: Theme.of(context).textTheme.headlineSmall,
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      '${language.name.toTitleCase} · Ranked by XP',
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                  ],
                 ),
-              ),
-            ],
+              );
+            },
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 4),
           TabBar(
             controller: controller,
             isScrollable: true,
-            labelColor: Colors.white,
-            unselectedLabelColor: Colors.white.withValues(alpha: 0.75),
-            indicatorColor: Colors.white,
-            dividerColor: Colors.transparent,
-            labelStyle: const TextStyle(fontWeight: FontWeight.w700),
+            tabAlignment: TabAlignment.start,
+            labelPadding: const EdgeInsets.symmetric(horizontal: 12),
             tabs: LeagueProvider.leagues
                 .map((league) => Tab(text: league.toTitleCase))
                 .toList(growable: false),
@@ -312,45 +312,29 @@ class _YourHandleNote extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      decoration: BoxDecoration(
-        color: context.appInfo.withValues(alpha: 0.10),
-        borderRadius: BorderRadius.circular(VarnamalaTheme.radiusMedium),
-        border: Border.all(color: context.appInfo.withValues(alpha: 0.35)),
-      ),
-      child: Row(
-        children: [
-          Icon(Icons.badge_outlined, size: 18, color: context.appInfo),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Text.rich(
+    final style = Theme.of(context).textTheme.bodySmall;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12, 6, 12, 14),
+      child: Text.rich(
+        TextSpan(
+          children: [
+            const TextSpan(text: 'Public handles only. '),
+            if (handle == null)
+              const TextSpan(text: 'Finish a lesson to join the board.')
+            else ...[
+              const TextSpan(text: 'You appear as '),
               TextSpan(
-                children: [
-                  const TextSpan(
-                    text: 'Everyone here is shown by handle, not by name. ',
-                  ),
-                  if (handle == null)
-                    const TextSpan(text: 'Finish a lesson to join the board.')
-                  else ...[
-                    const TextSpan(text: 'You appear as '),
-                    TextSpan(
-                      text: handle,
-                      style: TextStyle(
-                        fontWeight: FontWeight.w900,
-                        color: context.appInfo,
-                      ),
-                    ),
-                    const TextSpan(text: ' — share that to find each other.'),
-                  ],
-                ],
+                text: handle,
+                style: style?.copyWith(
+                  fontWeight: FontWeight.w800,
+                  color: context.appAccent,
+                ),
               ),
-              style: Theme.of(context).textTheme.bodySmall
-                  ?.copyWith(color: context.appTextSecondary, height: 1.35),
-            ),
-          ),
-        ],
+            ],
+          ],
+        ),
+        textAlign: TextAlign.center,
+        style: style,
       ),
     );
   }

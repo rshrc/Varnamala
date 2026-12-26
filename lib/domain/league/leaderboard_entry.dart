@@ -21,6 +21,9 @@ abstract class LeaderboardEntry with _$LeaderboardEntry {
 
   const LeaderboardEntry._();
 
+  /// What the generated avatar is drawn from.
+  String get avatarSeed => profileImage.isEmpty ? userId : profileImage;
+
   int get effectiveLeagueXp => leagueXp == 0 && score > 0 ? score : leagueXp;
 
   String leagueFor(String language) {

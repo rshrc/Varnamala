@@ -1,0 +1,76 @@
+# s1e07: Fever. Who is where, and what happens, beat by beat.
+# Format: stories/README.md
+
+p1:
+  set: pg_room
+  cast:
+    riya: in_bed @ 0.45
+  beats:
+    b01: { who: narrator, tags: [softly] }
+    b02: { who: riya, mood: weary, icons: [heart], tags: [weakly] }
+    b03: { who: narrator, tags: [softly] }
+    b04: { who: narrator }
+
+p2:
+  set: pg_room
+  cast:
+    riya:    in_bed @ 0.3
+    lakshmi: standing_rasam @ 0.74
+    kavin:   standing_comics @ 0.9
+  beats:
+    b05: { who: lakshmi, mood: curious, icons: [house, person], tags: [concerned] }
+    b06: { who: lakshmi, mood: stern, icons: [flame, question], tags: [scolding gently], start: [lakshmi.shock] }
+    b07: { who: riya, mood: sheepish, icons: [pinch], tags: [weakly] }
+    b08: { who: lakshmi, mood: firm, icons: [plate, ok], tags: [firmly], start: [lakshmi.serve] }
+    b09: { who: kavin, mood: proud, icons: [heart, poster], tags: [proudly], start: [kavin.giggle] }
+    b10: { who: riya, mood: happy, icons: [heart], tags: [weakly smiling] }
+    b11: { who: narrator, tags: [softly] }
+    b12: { who: lakshmi, mood: happy, icons: [person, heart], tags: [fondly] }
+    b13: { who: riya, mood: curious, icons: [person, question], tags: [softly] }
+    b14: { who: lakshmi, mood: happy, icons: [speech, heart], tags: [remembering], start: [lakshmi.smile] }
+    b15: { who: narrator, tags: [softly] }
+    b16: { who: lakshmi, mood: firm, icons: [zzz, ok], tags: [gently], start: [lakshmi.nod] }
+
+p4:
+  set: aunty_house_home
+  cast:
+    riya:    standing @ 0.3
+    lakshmi: standing @ 0.7
+  beats:
+    b19: { who: narrator, tags: [softly, amused, deadpan] }
+    b20: { who: lakshmi, mood: stern, icons: [go, question], tags: [sternly], start: [lakshmi.look] }
+    b21: { who: riya, mood: breezy, icons: [briefcase], tags: [weakly pretending to be fine, weakly], start: [riya.nod] }
+    b22: { who: lakshmi, mood: annoyed, icons: [bed], tags: [outraged, ordering], start: [lakshmi.fume] }
+    b23: { who: riya, mood: annoyed, icons: [person, "no"], tags: ["irritated, weak"], start: [riya.fume] }
+    b24: { who: lakshmi, mood: stern, icons: [go, question], tags: [coolly, daring her], start: [lakshmi.look] }
+    b25: { who: narrator, tags: [slowly, woozily] }
+    b26: { who: lakshmi, mood: shocked, icons: [heart], tags: [alarmed], start: [lakshmi.shock] }
+    b27: { who: narrator, tags: [quickly] }
+    b28: { who: riya, mood: sheepish, icons: [house, question], tags: [dazed], start: [riya.sheepish] }
+    b29: { who: lakshmi, mood: firm, icons: [bed, ok], tags: [gently, gently, firmly], start: [lakshmi.nod] }
+
+p5:
+  set: pg_room
+  cast:
+    riya:    in_bed @ 0.3
+    lakshmi: standing_phone @ 0.74
+  beats:
+    b30: { who: narrator, tags: [hushed, hushed] }
+    b31: { who: riya, mood: shocked, icons: [phone, "no"], tags: [panicked whisper, panicked whisper], start: [riya.shock] }
+    b32: { who: lakshmi, mood: stern, icons: [phone, person], tags: ["quietly, thinking of her own son"], start: [lakshmi.look] }
+    b33: { who: narrator, tags: [softly] }
+    b34: { who: lakshmi, mood: happy, icons: [phone, heart], tags: ["loudly, as if that helps", loudly, reassuring], start: [lakshmi.smile] }
+    b35: { who: narrator, tags: [amused, amused] }
+    b36: { who: lakshmi, mood: curious, icons: [speech, question], tags: [puzzled], start: [lakshmi.nod] }
+    b37: { who: riya, mood: amused, icons: [plate], tags: [giggling weakly], start: [riya.laugh] }
+    b38: { who: lakshmi, mood: proud, icons: [plate, ok], tags: [proudly shouting into the phone, even louder, beaming], start: [lakshmi.smug] }
+    b39: { who: narrator, tags: [warmly, tenderly] }
+    b40: { who: riya, mood: happy, icons: [phone, heart], tags: [teary and smiling, sincerely], start: [riya.happy] }
+
+p3:
+  set: pg_room
+  cast:
+    riya: on_bed_phone @ 0.45
+  beats:
+    b17: { who: narrator, start: [riya.happy] }
+    b18: { who: karthik, mood: happy, icons: [phone, clock], digits: "6", tags: [excited], cliffhanger: true }

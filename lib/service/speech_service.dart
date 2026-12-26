@@ -1,12 +1,16 @@
 // Flutter imports:
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 
 // Package imports:
 import 'package:flutter_tts/flutter_tts.dart';
 
 // Project imports:
 import 'package:words625/core/enums.dart';
+import 'package:words625/core/speakable_text.dart';
 import 'package:words625/core/logger.dart';
+import 'package:words625/service/recorded_speech.dart';
+import 'package:words625/service/word_scripts.dart';
 
 /// How fast a phrase is read.
 enum SpeechPace {
@@ -71,10 +75,22 @@ class SpeechCasting {
 /// studying - so Kannada, Tamil and Hindi were all read by the same English
 /// reader. An English voice applies English vowels to romanized text, which is
 /// why everything sounded English no matter which course was open.
+///
+/// A lesson line with a recording (`course_audio/`) plays that instead: a
+/// real voice reading the line's own script, not a device voice guessing at
+/// romanized text. Story characters ([SpeechCasting]) are never looked up
+/// there; the stories have recordings of their own.
 class SpeechService {
-  SpeechService(this._tts);
+  SpeechService(this._tts, {RecordedSpeech? recordings})
+    : _recordings = recordings ?? RecordedSpeech();
 
   final FlutterTts _tts;
+  final RecordedSpeech _recordings;
+
+  /// How much the slow button slows a recording. Gentler than the device
+  /// voice's slow rate: a recording is already measured, and stretched too
+  /// far it smears.
+  static const _slowRecording = 0.72;
   Future<List<Map<String, String>>>? _voiceList;
 
   /// The voice already resolved for a locale, so the list is searched once.
@@ -95,7 +111,24 @@ class SpeechService {
     bool waitUntilSpoken = false,
   }) async {
     if (text.trim().isEmpty) return;
+    final recordable = language != null && casting == null;
+    // Before any await: this is still the tap, which iPhone Safari requires.
+    if (recordable) _recordings.unlock();
     try {
+      if (recordable) {
+        await _tts.stop();
+        final played = await _recordings.play(
+          text,
+          language,
+          rate: pace == SpeechPace.slow ? _slowRecording : 1,
+          untilDone: waitUntilSpoken,
+        );
+        if (played) return;
+        if (!text.trim().contains(' ')) {
+          final words = await loadWordScripts(rootBundle, language);
+          text = words?[text.trim()] as String? ?? text;
+        }
+      }
       final voice = casting == null
           ? await _voiceFor(language)
           : await _castVoice(language, casting);
@@ -107,7 +140,7 @@ class SpeechService {
       // When asked, the future completes as the voice falls silent, so a
       // caller can leave a pause before the next sentence.
       await _tts.awaitSpeakCompletion(waitUntilSpoken);
-      await _tts.speak(text);
+      await _tts.speak(speakableText(text));
     } catch (error, stackTrace) {
       // A silent button is bad; a crashed lesson is worse.
       logger.e('Could not speak', error: error, stackTrace: stackTrace);
@@ -116,11 +149,18 @@ class SpeechService {
 
   Future<void> stop() async {
     try {
+      await _recordings.stop();
       await _tts.stop();
     } catch (_) {
       // Nothing was playing.
     }
   }
+
+  /// Fetches [language]'s list of recorded lines ahead of the first tap.
+  void prepare(TargetLanguage language) => _recordings.prepare(language);
+
+  void prepareWords(TargetLanguage language, Iterable<String> words) =>
+      _recordings.prepareWords(language, words);
 
   /// Whether [language] can actually be read in its own voice on this device.
   ///
@@ -129,8 +169,9 @@ class SpeechService {
   Future<bool> hasNativeVoice(TargetLanguage language) async {
     final voice = await _voiceFor(language);
     if (voice == null) return false;
-    return language.speechLocaleFallbacks
-        .any((locale) => _matches(voice, locale));
+    return language.speechLocaleFallbacks.any(
+      (locale) => _matches(voice, locale),
+    );
   }
 
   Future<Map<String, String>?> _voiceFor(TargetLanguage? language) async {
@@ -150,7 +191,8 @@ class SpeechService {
     // No native voice on this device. An Indian English reader is the least
     // wrong of what is left: it at least keeps the vowels closer than a US
     // voice does.
-    chosen ??= _firstMatching(voices, 'en-in') ??
+    chosen ??=
+        _firstMatching(voices, 'en-in') ??
         _firstMatching(voices, 'en') ??
         (voices.isEmpty ? null : voices.first);
 
@@ -161,7 +203,7 @@ class SpeechService {
     return chosen;
   }
 
-/// A voice for [casting]: one of the right gender when the device has it,
+  /// A voice for [casting]: one of the right gender when the device has it,
   /// otherwise any native voice, spread across characters by
   /// [SpeechCasting.variant] so different people get different voices where
   /// there is more than one to go round.
@@ -174,11 +216,17 @@ class SpeechService {
     final voices = await (_voiceList ??= _loadVoices());
     var native = <Map<String, String>>[];
     for (final locale in language?.speechLocaleFallbacks ?? const <String>[]) {
-      native = [for (final v in voices) if (_matches(v, locale)) v];
+      native = [
+        for (final v in voices)
+          if (_matches(v, locale)) v,
+      ];
       if (native.isNotEmpty) break;
     }
     final wanted = casting.male ? 'male' : 'female';
-    final gendered = [for (final v in native) if (_genderOf(v) == wanted) v];
+    final gendered = [
+      for (final v in native)
+        if (_genderOf(v) == wanted) v,
+    ];
     final pool = gendered.isNotEmpty ? gendered : native;
     final chosen = pool.isEmpty
         ? await _voiceFor(language)
@@ -228,7 +276,14 @@ class SpeechService {
     return null;
   }
 
-  static const _femaleVoices = ['soumya', 'lekha', 'veena', 'kanya', 'tara', 'kiyara'];
+  static const _femaleVoices = [
+    'soumya',
+    'lekha',
+    'veena',
+    'kanya',
+    'tara',
+    'kiyara',
+  ];
   static const _maleVoices = ['rishi', 'aman', 'neel'];
 
   bool _matches(Map<String, String> voice, String locale) =>

@@ -6,10 +6,8 @@ import 'package:words625/core/logger.dart';
 import 'package:words625/service/locator.dart';
 
 class LanguagePreferenceService {
-  LanguagePreferenceService(
-    this.appPrefs, {
-    FirebaseFirestore? firestore,
-  }) : _firestoreOverride = firestore;
+  LanguagePreferenceService(this.appPrefs, {FirebaseFirestore? firestore})
+    : _firestoreOverride = firestore;
 
   final AppPrefs appPrefs;
   final FirebaseFirestore? _firestoreOverride;
@@ -81,28 +79,19 @@ class LanguagePreferenceService {
   }
 
   Future<void> saveLocally(TargetLanguage language) async {
-    await appPrefs.setString(
-      PrefsConstants.currentLanguage,
-      language.name,
-    );
+    await appPrefs.setString(PrefsConstants.currentLanguage, language.name);
     await appPrefs.setBool(
       PrefsConstants.languageSelectionComplete,
       value: true,
     );
   }
 
-  Future<void> _syncToAccount(
-    String userId,
-    TargetLanguage language,
-  ) async {
+  Future<void> _syncToAccount(String userId, TargetLanguage language) async {
     try {
-      await firestore.collection('users').doc(userId).set(
-        {
-          'preferredLanguage': language.name,
-          'languages': FieldValue.arrayUnion([language.name]),
-        },
-        SetOptions(merge: true),
-      );
+      await firestore.collection('users').doc(userId).set({
+        'preferredLanguage': language.name,
+        'languages': FieldValue.arrayUnion([language.name]),
+      }, SetOptions(merge: true));
     } catch (error, stackTrace) {
       logger.w(
         'Could not sync the preferred language',

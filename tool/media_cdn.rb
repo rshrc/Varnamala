@@ -10,7 +10,7 @@
 #   ruby tool/media_cdn.rb pull      # download listed files this checkout lacks
 #
 # media/index.yaml (in git) lists the files; the files themselves are not in
-# git. Credentials as for tool/katha_cdn.rb: CLOUDFLARE_API_TOKEN and
+# git. Credentials as for tool/story_audio_site.rb: CLOUDFLARE_API_TOKEN and
 # CLOUDFLARE_ACCOUNT_ID in the environment.
 
 require 'fileutils'

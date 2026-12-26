@@ -9,6 +9,7 @@ import 'package:streaming_shared_preferences/streaming_shared_preferences.dart';
 
 // Project imports:
 import 'package:words625/application/theme_notifier.dart';
+import 'package:words625/application/theme_provider.dart';
 import 'package:words625/di/injection.dart';
 import 'package:words625/service/locator.dart';
 import 'package:words625/views/theme.dart';
@@ -36,6 +37,26 @@ void main() {
     if (getIt.isRegistered<AppPrefs>()) {
       await getIt.unregister<AppPrefs>();
     }
+  });
+
+  test('both theme adapters persist the same illustrated presets', () async {
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    final notifier = container.read(themeModeProvider.notifier);
+    notifier.applyPreset(paletteById('orbit'));
+    await Future<void>.delayed(Duration.zero);
+    final legacy = ThemeProvider();
+    addTearDown(legacy.dispose);
+    expect(legacy.palette.scene, AppScene.orbit);
+    expect(legacy.themeMode, ThemeMode.dark);
+    legacy.applyPreset(paletteById('lagoon'));
+    await Future<void>.delayed(Duration.zero);
+    final restored = ProviderContainer();
+    addTearDown(restored.dispose);
+    expect(restored.read(themeModeProvider), ThemeMode.light);
+    expect(restored.read(paletteProvider).scene, AppScene.lagoon);
+    restored.read(themeModeProvider.notifier).setDarkMode();
+    expect(restored.read(paletteProvider).scene, AppScene.lagoon);
   });
 
   test('defaults to system mode on a fresh install', () {
@@ -149,13 +170,13 @@ void main() {
   });
 
   test('restores a previously saved palette on startup', () async {
-    final marigold = appPalettes.firstWhere((p) => p.id == 'marigold');
-    await getIt<AppPrefs>().setString(PrefsConstants.themePalette, marigold.id);
+    final orbit = appPalettes.firstWhere((p) => p.id == 'orbit');
+    await getIt<AppPrefs>().setString(PrefsConstants.themePalette, orbit.id);
 
     final container = ProviderContainer();
     addTearDown(container.dispose);
 
-    expect(container.read(paletteProvider).id, 'marigold');
+    expect(container.read(paletteProvider).id, 'orbit');
   });
 
   test('an unrecognised stored palette falls back to the first', () async {
@@ -173,30 +194,30 @@ void main() {
   test('setPalette updates state and persists the choice', () async {
     final container = ProviderContainer();
     addTearDown(container.dispose);
-    final marigold = appPalettes.firstWhere((p) => p.id == 'marigold');
+    final orbit = appPalettes.firstWhere((p) => p.id == 'orbit');
 
-    container.read(paletteProvider.notifier).setPalette(marigold);
+    container.read(paletteProvider.notifier).setPalette(orbit);
 
-    expect(container.read(paletteProvider).id, 'marigold');
+    expect(container.read(paletteProvider).id, 'orbit');
     expect(
       getIt<AppPrefs>().preferences
           .getString(PrefsConstants.themePalette, defaultValue: '')
           .getValue(),
-      'marigold',
+      'orbit',
     );
   });
 
   test('setting the same palette again does not notify listeners', () {
     final container = ProviderContainer();
     addTearDown(container.dispose);
-    final marigold = appPalettes.firstWhere((p) => p.id == 'marigold');
+    final orbit = appPalettes.firstWhere((p) => p.id == 'orbit');
 
-    container.read(paletteProvider.notifier).setPalette(marigold);
+    container.read(paletteProvider.notifier).setPalette(orbit);
 
     var notifications = 0;
     container.listen(paletteProvider, (_, __) => notifications++);
 
-    container.read(paletteProvider.notifier).setPalette(marigold);
+    container.read(paletteProvider.notifier).setPalette(orbit);
 
     expect(notifications, 0);
   });
@@ -204,24 +225,24 @@ void main() {
   test('theme mode and palette are independent axes', () {
     final container = ProviderContainer();
     addTearDown(container.dispose);
-    final marigold = appPalettes.firstWhere((p) => p.id == 'marigold');
+    final orbit = appPalettes.firstWhere((p) => p.id == 'orbit');
 
     container.read(themeModeProvider.notifier).setDarkMode();
-    container.read(paletteProvider.notifier).setPalette(marigold);
+    container.read(paletteProvider.notifier).setPalette(orbit);
 
     expect(container.read(themeModeProvider), ThemeMode.dark);
-    expect(container.read(paletteProvider).id, 'marigold');
+    expect(container.read(paletteProvider).id, 'orbit');
   });
 
   test('ThemeNotifier.palette and setPalette proxy to paletteProvider', () {
     final container = ProviderContainer();
     addTearDown(container.dispose);
-    final marigold = appPalettes.firstWhere((p) => p.id == 'marigold');
+    final orbit = appPalettes.firstWhere((p) => p.id == 'orbit');
     final notifier = container.read(themeModeProvider.notifier);
 
-    notifier.setPalette(marigold);
+    notifier.setPalette(orbit);
 
-    expect(notifier.palette.id, 'marigold');
-    expect(container.read(paletteProvider).id, 'marigold');
+    expect(notifier.palette.id, 'orbit');
+    expect(container.read(paletteProvider).id, 'orbit');
   });
 }

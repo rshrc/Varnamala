@@ -19,9 +19,7 @@ import 'package:words625/application/theme_provider.dart';
 import 'package:words625/di/injection.dart';
 
 final providers = [
-  ChangeNotifierProvider<ThemeProvider>(
-    create: (_) => ThemeProvider(),
-  ),
+  ChangeNotifierProvider<ThemeProvider>(create: (_) => ThemeProvider()),
   ChangeNotifierProvider<LessonProvider>(
     create: (_) => getIt<LessonProvider>(),
   ),
@@ -35,12 +33,8 @@ final providers = [
     create: (_) => getIt<CourseProvider>(),
   ),
   // for GameProvider
-  ChangeNotifierProvider<GameProvider>(
-    create: (_) => getIt<GameProvider>(),
-  ),
-  ChangeNotifierProvider<GemsProvider>(
-    create: (_) => getIt<GemsProvider>(),
-  ),
+  ChangeNotifierProvider<GameProvider>(create: (_) => getIt<GameProvider>()),
+  ChangeNotifierProvider<GemsProvider>(create: (_) => getIt<GemsProvider>()),
   ChangeNotifierProvider<HeartsProvider>(
     create: (_) => getIt<HeartsProvider>(),
   ),
@@ -50,16 +44,8 @@ final providers = [
   ChangeNotifierProvider<AchievementsProvider>(
     create: (_) => getIt<AchievementsProvider>(),
   ),
-  ChangeNotifierProvider<MatchProvider>(
-    create: (_) => getIt<MatchProvider>(),
-  ),
-  ChangeNotifierProvider<IdentityProvider>(
-    create: (_) => IdentityProvider(),
-  ),
-  ChangeNotifierProvider<CommunityProvider>(
-    create: (_) => CommunityProvider(),
-  ),
-  ChangeNotifierProvider<ActivityProvider>(
-    create: (_) => ActivityProvider(),
-  ),
+  ChangeNotifierProvider<MatchProvider>(create: (_) => getIt<MatchProvider>()),
+  ChangeNotifierProvider<IdentityProvider>(create: (_) => IdentityProvider()),
+  ChangeNotifierProvider<CommunityProvider>(create: (_) => CommunityProvider()),
+  ChangeNotifierProvider<ActivityProvider>(create: (_) => ActivityProvider()),
 ];

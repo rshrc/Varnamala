@@ -38,14 +38,13 @@ class DemoQuestion {
 /// may read an active Firestore release. Splash demos must remain local-only.
 class DemoLessonService {
   DemoLessonService({AssetBundle? bundle, Random? random})
-      : _bundle = bundle ?? rootBundle,
-        _random = random ?? Random();
+    : _bundle = bundle ?? rootBundle,
+      _random = random ?? Random();
 
   final AssetBundle _bundle;
   final Random _random;
 
-  int get count => getIt<AppPrefs>()
-      .preferences
+  int get count => getIt<AppPrefs>().preferences
       .getInt(PrefsConstants.demoCount, defaultValue: 0)
       .getValue();
 
@@ -64,11 +63,9 @@ class DemoLessonService {
     final questions = (basicLevel['questions'] as List).cast<Map>();
     final raw = questions[_random.nextInt(questions.length)];
     final rawTranslation = raw['translatedSentence'] as String?;
-    final options = (raw['options'] as List)
-        .cast<String>()
-        .map(_personalise)
-        .toList()
-      ..shuffle(_random);
+    final options =
+        (raw['options'] as List).cast<String>().map(_personalise).toList()
+          ..shuffle(_random);
 
     return DemoQuestion(
       language: info.englishName,

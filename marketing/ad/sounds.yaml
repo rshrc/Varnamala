@@ -1,0 +1,54 @@
+# The ad's music and sound effects, generated with ElevenLabs.
+#
+#   source ./sound_key.sh
+#   ELEVENLABS_API_KEY="$SOUND_KEY" ruby marketing/ad/sounds.rb          # what is missing
+#   ELEVENLABS_API_KEY="$SOUND_KEY" ruby marketing/ad/sounds.rb pop slam # just these, again
+#
+# Files land in marketing/ad/build/sounds/. The app's own sounds (the correct
+# chime, Maya's call, letters, the story take) are used as they are.
+
+music:
+  file: music.mp3
+  # 100 BPM, a bar every 2.4s. The sections follow the storyboard in
+  # composition.js: lessons over the groove, the story over the breakdown.
+  styles: [warm playful pop, 100 BPM, bright plucked marimba and synth hook,
+           tabla-flavoured light percussion, round bass, optimistic, friendly,
+           polished mobile app advert, instrumental]
+  avoid: [vocals, singing, spoken words, aggressive, frantic, dubstep, sad, dark]
+  sections:
+    - name: Intro
+      ms: 6000
+      styles: [sparse plucks, soft pad swelling, gentle build, light riser into the beat]
+      avoid: [full drums]
+    - name: Groove
+      ms: 30000
+      styles: [relaxed groove enters, light kick and claps, the hook stated simply, room to breathe]
+      avoid: [busy, loud lead]
+    - name: Lift
+      ms: 24000
+      styles: [groove fills out, hook doubled an octave up, a little more energy, still friendly]
+      avoid: [frantic]
+    - name: Breakdown
+      ms: 12000
+      styles: [drums drop away, soft pads and gentle plucks, quiet and warm, space for dialogue]
+      avoid: [drums, loud lead, bass drops]
+    - name: Finale
+      ms: 14400
+      styles: [full groove returns, hook at its biggest, uplifting, celebratory]
+      avoid: []
+    - name: Outro
+      ms: 7600
+      styles: [one big final hit, hook resolves warmly, short bright tail, ends cleanly]
+      avoid: [slow fade out]
+
+effects:
+  whoosh:  { seconds: 0.6, text: "fast clean airy whoosh transition, modern UI motion graphics" }
+  swoosh_up: { seconds: 0.8, text: "upward swoosh as a phone flies up onto the screen, smooth and bright" }
+  pop:     { seconds: 0.5, text: "single cartoon bubble pop, short, bright, playful" }
+  slam:    { seconds: 1.0, text: "punchy cinematic text slam impact, tight low boom, no reverb tail" }
+  riser:   { seconds: 3.5, text: "rising synth riser build up, white noise sweep, ends abruptly" }
+  tap:     { seconds: 0.5, text: "soft phone touchscreen tap, tiny plastic click" }
+  sparkle: { seconds: 1.2, text: "magical sparkle shimmer, bright glittering chime" }
+  coins:   { seconds: 1.5, text: "cheerful game reward, rapid coins and points tallying up" }
+  boing:   { seconds: 0.6, text: "cartoon spring boing, bouncy, playful" }
+  tick:    { seconds: 2.0, text: "fast ticking game timer countdown clock, tense but fun" }

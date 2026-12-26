@@ -1,0 +1,89 @@
+# s1e01: Arrival. Who is where, and what happens, beat by beat.
+# Format: stories/README.md
+
+p1:
+  set: chennai_central
+  cast:
+    riya: standing_bag @ 0.3
+  beats:
+    b01: { who: narrator, start: [riya.arrive] }
+    b02: { who: narrator, start: [crowd.bustle] }
+    b03: { who: riya, mood: weary, icons: [sun], tags: [exhausted, groaning], start: [riya.sigh] }
+    b04: { who: narrator, start: [crowd.bustle] }
+
+p2:
+  set: street_auto
+  ambient: traffic
+  cast:
+    riya:   standing_bag @ 0.3
+    selvam: in_auto @ 0.65
+  props:
+    meter: auto_meter on selvam.auto
+  beats:
+    b05: { who: riya, mood: calling, icons: [auto, pin, question], tags: [shouting, hopeful, hopeful], start: [riya.wave] }
+    b06: { who: selvam, mood: breezy, icons: [ok], tags: [casually, warmly] }
+    b07: { who: riya, mood: wary, icons: [rupee, question] }
+    b08: { who: selvam, mood: sly, icons: [rupee], digits: "200", tags: [casually] }
+    b09: { who: riya, mood: shocked, icons: [rupee, question, meter], digits: "200", tags: [shocked, outraged], start: [riya.shock] }
+    b10: { who: selvam, mood: sly, icons: [meter_broken], tags: [innocently, shrugging], start: [selvam.shrug] }
+    b11: { who: riya, mood: firm, icons: [rupee], digits: "100" }
+    b12: { who: selvam, mood: amused, icons: [rupee], digits: "150", tags: [laughs, amused, firmly], start: [selvam.laugh] }
+    b13: { who: riya, mood: weary, icons: [ok], tags: [sighs], start: [riya.sigh] }
+    b14: { who: selvam, mood: breezy, icons: [auto], start: [selvam.happy] }
+
+p3:
+  set: signal
+  ambient: traffic
+  cast:
+    selvam: in_auto_turned @ 0.65
+    riya:   in_auto_back @ 0.8
+    cow:    standing @ 0.32
+  props:
+    signal: traffic_signal
+  beats:
+    b15: { who: selvam, mood: curious, icons: [pin, question] }
+    b16: { who: riya, mood: breezy, icons: [pin] }
+    b17: { who: selvam, mood: curious, icons: [speech, question], tags: [delighted, curious, curious] }
+    b18: { who: riya, mood: sheepish, icons: [pinch], tags: [embarrassed, embarrassed], start: [riya.sheepish] }
+    b19: { who: selvam, mood: happy, icons: [speech, speech, speech], tags: [delighted, excited, rapid-fire], start: [selvam.happy] }
+    b20: { who: riya, mood: sheepish, icons: [speech, "no"], tags: [hesitantly], start: [riya.head_shake] }
+    b21: { who: narrator, start: [selvam.laugh] }
+    b22: { who: narrator, start: [cow.look], end: [signal.green] }
+
+p4:
+  set: pg_door
+  ambient: quiet_lane
+  cast:
+    riya:    standing_bag @ 0.32
+    manager: standing @ 0.68
+  beats:
+    b23: { who: manager, mood: stern, icons: [person, key, rupee], tags: [bored, flatly, flatly], start: [manager.look] }
+    b24: { who: riya, mood: wary, icons: [phone, house], tags: [hopeful, hopeful, hopeful] }
+    b25: { who: manager, mood: sly, icons: [ok], tags: [dryly], start: [manager.shrug] }
+    b26: { who: narrator, tags: [deadpan, deadpan] }
+
+p5:
+  set: pg_room
+  cast:
+    riya: on_bed_phone @ 0.45
+  props:
+    fan: ceiling_fan
+  beats:
+    b27: { who: narrator, start: [fan.creak], tags: [slowly, slowly] }
+    b28: { who: riya, mood: happy, icons: [phone, ok], tags: [brightly, brightly] }
+    b29: { who: riya, mood: sheepish, icons: [sun, "no"], tags: [fibbing cheerfully] }
+    b30: { who: riya, mood: weary, icons: [fan], tags: [sighs], start: [riya.sigh, fan.spin] }
+
+p6:
+  set: terrace
+  cast:
+    riya:  standing @ 0.3
+    kavin: flying_kite @ 0.72
+  beats:
+    b31: { who: narrator, tags: [softly, softly, softly] }
+    b32: { who: kavin, mood: calling, icons: [person, question], tags: [shouting, curious], start: [kavin.wave] }
+    b33: { who: riya, mood: breezy, icons: ["no", person], tags: [friendly, friendly] }
+    b34: { who: kavin, mood: curious, icons: [speech, question] }
+    b35: { who: riya, mood: sheepish, icons: [pinch], tags: [smiling], start: [riya.happy] }
+    b36: { who: kavin, mood: happy, icons: [house, key], tags: [excited, proudly], start: [kavin.point] }
+    b37: { who: lakshmi, mood: stern, icons: [person, question], tags: [sharply, suspicious], cliffhanger: true }

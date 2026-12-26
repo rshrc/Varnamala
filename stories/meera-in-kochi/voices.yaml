@@ -1,0 +1,20 @@
+# Native Malayalam cast from the ElevenLabs Voice Library.
+model: eleven_v4          # chosen by ear over v3, 2026-12-18
+output_format: mp3_44100_64
+settings: { stability: 0.3, similarity_boost: 0.75 }   # lower: more emotional range
+gain_db: 6                # v4 is about 6 dB quieter than the v3 series
+words: { model: eleven_v3, settings: { stability: 0.5, similarity_boost: 0.75 } }   # tapped words, as first recorded
+word_voice: narrator
+delivery_tags:
+  curious: curious
+  happy: warmly
+  shocked: surprised
+  firm: firmly
+voices:
+  ml:
+    narrator: OVkoEbwxsYHiSRMFV9t3  # Samitha, warm narrator
+    meera:    QddF6FE7j4ZjMcrHQ2BK  # Aadhira, young and conversational
+    basheer:  mfYIRn19ZObJ2p1vIQ4U  # Sanjayan, relaxed
+    naseema:  8VTILyp3oibFrXwPpZJQ  # Sunaina, conversational
+    anu:      YC7kIECPG5vM2RiP22Rd  # Namitha, young and clear
+    kalyani:  n4fEDQwxuAjplyp0aJy4  # Solly Rajan, older narrator

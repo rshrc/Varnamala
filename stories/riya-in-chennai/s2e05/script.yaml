@@ -1,0 +1,64 @@
+# s2e05: The rain. A broken window, a dry notebook, and a son who says the wrong thing.
+# Format: stories/README.md
+
+p1:
+  set: aunty_house_rain
+  cast:
+    kavin:   standing @ 0.28
+    lakshmi: standing @ 0.55
+    arun:    standing @ 0.8
+  beats:
+    b01: { who: narrator, tags: [softly], start: [rain.start] }
+    b02: { who: kavin, mood: wary, icons: [window, rain, book], tags: [worried, panicking], start: [kavin.point] }
+    b03: { who: lakshmi, mood: firm, icons: ["no", rain], tags: [calm but firm] }
+    b04: { who: kavin, mood: annoyed, icons: [book], tags: [pleading angrily], start: [kavin.fume] }
+    b05: { who: arun, mood: stern, icons: [rain, house], tags: [firmly, sternly, sternly], start: [arun.head_shake] }
+    b06: { who: kavin, mood: annoyed, icons: [plane, person], tags: [shouting angrily, shouting bitterly], start: [kavin.fume] }
+    b07: { who: narrator, tags: [quietly], start: [arun.sigh] }
+
+p2:
+  set: chennai_library_wet
+  cast:
+    riya:  standing @ 0.3
+    kavin: standing @ 0.64
+  beats:
+    b08: narrator
+    b09: { who: kavin, mood: shocked, icons: [water], tags: [panicked], start: [kavin.shock] }
+    b10: { who: riya, mood: firm, icons: [book], tags: [urgently, urgently], start: [riya.point] }
+    b11: { who: narrator, tags: [briskly] }
+    b12: { who: kavin, mood: weary, icons: [book, water], tags: [sadly, sadly], start: [kavin.sigh] }
+    b13: { who: riya, mood: happy, icons: [book, ok], tags: [relieved, excited], start: [riya.cheer] }
+    b14: { who: kavin, mood: curious, icons: [book, letter], tags: [puzzled, curious] }
+    b15: { who: riya, mood: curious, icons: [person, question], tags: [curious] }
+
+p4:
+  set: chennai_library_wet
+  cast:
+    arun:  standing @ 0.22
+    kavin: standing @ 0.5
+    riya:  standing @ 0.78
+  beats:
+    b24: { who: narrator, tags: [quietly] }
+    b25: { who: kavin, mood: annoyed, icons: [book, rain], tags: [accusing, shouting angrily], start: [kavin.fume] }
+    b26: { who: arun, mood: weary, icons: [bolt, person], tags: [pleading, frightened for him], start: [arun.sigh] }
+    b27: { who: kavin, mood: annoyed, icons: [book, water], tags: [furious], start: [kavin.fume] }
+    b28: { who: arun, mood: firm, icons: [book, rupee], tags: [firmly, voice cracking], start: [arun.nod] }
+    b29: { who: narrator, tags: [quietly, quietly] }
+    b30: { who: kavin, mood: weary, icons: [book, person], tags: [sadly, sadly], start: [kavin.sigh] }
+    b31: { who: riya, mood: firm, icons: [bucket, water], tags: [stepping in, briskly], start: [riya.nod] }
+    b32: { who: narrator, tags: [warmly, warmly] }
+
+p3:
+  set: home_dining
+  cast:
+    arun:    standing @ 0.3
+    lakshmi: standing @ 0.7
+  beats:
+    b16: narrator
+    b17: { who: arun, mood: wary, icons: [house, rupee], tags: [carefully] }
+    b18: { who: lakshmi, mood: shocked, icons: [question], tags: [stunned], start: [lakshmi.shock] }
+    b19: { who: arun, mood: firm, icons: [plane, house], tags: [reasoning, earnestly] }
+    b20: { who: lakshmi, mood: annoyed, icons: [house, person], tags: [angry, furious], start: [lakshmi.fume] }
+    b21: { who: arun, mood: annoyed, icons: [person, calendar], digits: "10", tags: [frustrated, raising his voice], start: [arun.fume] }
+    b22: { who: narrator, tags: [very quietly] }
+    b23: { who: lakshmi, mood: stern, icons: [person], tags: [coldly, quietly], start: [lakshmi.head_shake], cliffhanger: true }

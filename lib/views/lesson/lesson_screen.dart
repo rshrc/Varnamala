@@ -7,12 +7,12 @@ import 'package:flutter/services.dart';
 
 // Package imports:
 import 'package:auto_route/auto_route.dart';
-import 'package:chiclet/chiclet.dart';
 import 'package:provider/provider.dart';
 
 // Project imports:
+import 'package:words625/routing/leave_page.dart';
+import 'package:words625/views/app_motion.dart';
 import 'package:words625/application/audio_controller.dart';
-import 'package:words625/application/game_provider.dart';
 import 'package:words625/application/interactive_lesson_engine.dart';
 import 'package:words625/application/language_provider.dart';
 import 'package:words625/application/level_provider.dart';
@@ -22,14 +22,18 @@ import 'package:words625/application/lesson/vocabulary_exercise_factory.dart';
 import 'package:words625/core/enums.dart';
 import 'package:words625/core/logger.dart';
 import 'package:words625/core/responsive.dart';
+import 'package:words625/core/varnamala_art.dart';
 import 'package:words625/courses/concept_catalogue.dart';
 import 'package:words625/courses/courses.dart';
 import 'package:words625/di/injection.dart';
 import 'package:words625/domain/course/course.dart';
+import 'package:words625/domain/exercise/interactive_exercise.dart';
+import 'package:words625/service/speech_service.dart';
 import 'package:words625/views/courses/components/community_sheet.dart';
 import 'package:words625/views/lesson/components/lesson_app_bar.dart';
 import 'package:words625/views/lesson/components/interactive_completion_view.dart';
 import 'package:words625/views/lesson/components/interactive_feedback_panel.dart';
+import 'package:words625/views/lesson/components/verdict_band.dart';
 import 'package:words625/views/lesson/components/list_lesson.dart';
 import 'package:words625/views/lesson/components/mistake_review_notice.dart';
 import 'package:words625/views/lesson/exercises/exercise_evaluation.dart';
@@ -78,6 +82,7 @@ class LessonPageState extends State<LessonPage> {
   TargetLanguage? _language;
   bool _isReplay = false;
   bool _finishing = false;
+  int _correctRun = 0;
   InteractiveProgressAdvance? _completion;
 
   /// What this stage was worth, for the league panel on the summary.
@@ -86,6 +91,15 @@ class LessonPageState extends State<LessonPage> {
   @override
   void initState() {
     super.initState();
+    if (getIt.isRegistered<AudioController>()) {
+      getIt<AudioController>().prepare();
+    }
+    // Keep the first verdict from also having to fetch the animation runtime.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && !MediaQuery.disableAnimationsOf(context)) {
+        VarnamalaArt.load().ignore();
+      }
+    });
     if (lessonRendererMode == LessonRendererMode.legacy) {
       generateQuestions();
     } else {
@@ -115,11 +129,28 @@ class LessonPageState extends State<LessonPage> {
             .clamp(0, LessonStageKind.values.length - 1)
             .toInt()];
 
+    if (!_isReplay && getIt.isRegistered<AudioController>()) {
+      final lastStage =
+          _stageKind == LessonStageKind.recall &&
+          _unitIndex == levels.length - 1;
+      getIt<AudioController>().prepareMayaAction(
+        InteractiveCompletionView.rewardAction(
+          _stageKind,
+          courseComplete: lastStage,
+        ),
+      );
+    }
+
     final language = TargetLanguage.values.firstWhere(
       (item) => item.name == widget.course.language,
       orElse: () => TargetLanguage.kannada,
     );
     _language = language;
+    // So the first sentence's recording is found the moment it is tapped.
+    // Widget tests build lessons without the speech service.
+    if (getIt.isRegistered<SpeechService>()) {
+      getIt<SpeechService>().prepare(language);
+    }
     final level = levels[_unitIndex];
     final exerciseContext = CourseExerciseContext(
       language: language,
@@ -310,78 +341,115 @@ class LessonPageState extends State<LessonPage> {
         completion: _completion,
         language: _language,
         xpEarned: _xpEarned,
+        accuracy: engine.accuracyPercent,
       );
     }
 
     final generated = _currentGenerated(engine, stage);
     final isFeedback = engine.phase == InteractiveLessonPhase.feedback;
     final buttonEnabled = !_finishing && (isFeedback || engine.canSubmit);
-    final buttonColor = isFeedback
-        ? engine.lastAttempt!.correct
-              ? context.appSuccess
-              : context.appDanger
-        : context.appAccent;
+    final illustrated = context.appColors.illustrated;
+    final exercise = engine.currentExercise;
+    final picturePrompt =
+        exercise is PictureChoiceExercise &&
+        exercise.promptArt != null &&
+        exercise.promptLabel != null;
+    final stepLabel = _isReplay ? 'Practice' : _stageKind.label;
+
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         leading: IconButton(
           tooltip: 'Leave lesson',
-          onPressed: () => context.router.maybePop(),
-          icon: Icon(Icons.close_rounded, color: context.appDanger),
+          onPressed: () => context.router.leave(),
+          icon: Icon(
+            Icons.close_rounded,
+            color: illustrated ? context.appTextSecondary : context.appDanger,
+          ),
         ),
         // The unit label and progress bar line up with the exercise column
         // below them rather than running the width of the window.
         title: ContentBounds(
           gutter: false,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    'UNIT ${_unitIndex + 1} · ${_stageKind.label.toUpperCase()}',
-                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: 0.7,
+          child: illustrated
+              ? Row(
+                  children: [
+                    Expanded(
+                      child: TweenAnimationBuilder<double>(
+                        tween: Tween<double>(
+                          begin: 0,
+                          end: engine.currentNumber / engine.totalSteps,
+                        ),
+                        duration: MediaQuery.disableAnimationsOf(context)
+                            ? Duration.zero
+                            : const Duration(milliseconds: 260),
+                        curve: Curves.easeOutCubic,
+                        builder: (_, value, _) =>
+                            LinearProgressIndicator(value: value, minHeight: 9),
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 7),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 6,
-                      vertical: 2,
+                    const SizedBox(width: 14),
+                    Text(
+                      '${engine.currentNumber} / ${engine.totalSteps}',
+                      style: Theme.of(context).textTheme.labelLarge,
                     ),
-                    decoration: BoxDecoration(
-                      color: context.appViolet.withValues(alpha: 0.14),
+                  ],
+                )
+              : Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+
+                      children: [
+                        Text(
+                          'UNIT ${_unitIndex + 1} · ${_stageKind.label.toUpperCase()}',
+                          style: Theme.of(context).textTheme.labelSmall
+                              ?.copyWith(
+                                fontWeight: FontWeight.w900,
+                                letterSpacing: 0.7,
+                              ),
+                        ),
+                        const SizedBox(width: 7),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 6,
+                            vertical: 2,
+                          ),
+                          decoration: BoxDecoration(
+                            color: context.appViolet.withValues(alpha: 0.14),
+                            borderRadius: BorderRadius.circular(
+                              VarnamalaTheme.radiusRound,
+                            ),
+                          ),
+                          child: Text(
+                            _isReplay ? 'PRACTICE' : 'BETA',
+                            style: TextStyle(
+                              color: context.appViolet,
+                              fontSize: 9,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 0.7,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    ClipRRect(
                       borderRadius: BorderRadius.circular(
                         VarnamalaTheme.radiusRound,
                       ),
-                    ),
-                    child: Text(
-                      _isReplay ? 'PRACTICE' : 'BETA',
-                      style: TextStyle(
-                        color: context.appViolet,
-                        fontSize: 9,
-                        fontWeight: FontWeight.w900,
-                        letterSpacing: 0.7,
+                      child: LinearProgressIndicator(
+                        value: engine.progress,
+                        minHeight: 8,
+                        backgroundColor: context.appBorder,
+                        valueColor: AlwaysStoppedAnimation<Color>(
+                          context.appSuccess,
+                        ),
                       ),
                     ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 6),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(VarnamalaTheme.radiusRound),
-                child: LinearProgressIndicator(
-                  value: engine.progress,
-                  minHeight: 8,
-                  backgroundColor: context.appBorder,
-                  valueColor: AlwaysStoppedAnimation<Color>(context.appSuccess),
+                  ],
                 ),
-              ),
-            ],
-          ),
         ),
         actions: [
           IconButton(
@@ -400,6 +468,7 @@ class LessonPageState extends State<LessonPage> {
       ),
       body: SafeArea(
         top: false,
+        bottom: false,
         child: Column(
           children: [
             Expanded(
@@ -410,6 +479,7 @@ class LessonPageState extends State<LessonPage> {
                 // nobody can read in one glance, so the exercise keeps to a
                 // single column no matter how much room there is.
                 child: ContentBounds(
+                  gutter: !illustrated,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -417,29 +487,39 @@ class LessonPageState extends State<LessonPage> {
                         const MistakeReviewNotice(),
                         const SizedBox(height: 14),
                       ],
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          if (generated.sourceSentence.isNotEmpty) ...[
-                            SpeakButton(
+                      if (illustrated) ...[
+                        Text(
+                          '${widget.course.courseName} · $stepLabel'
+                              .toUpperCase(),
+                          textAlign: TextAlign.center,
+                          style: Theme.of(context).textTheme.labelMedium
+                              ?.copyWith(letterSpacing: 1.3),
+                        ),
+                        const SizedBox(height: 8),
+                      ],
+                      Text(
+                        illustrated && picturePrompt
+                            ? 'Which word means'
+                            : exercise.prompt,
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.headlineSmall
+                            ?.copyWith(fontWeight: FontWeight.w800),
+                      ).arrive(context, key: ValueKey(exercise.id)),
+                      if (generated.sourceSentence.isNotEmpty &&
+                          !(illustrated && picturePrompt) &&
+                          !(exercise is PictureChoiceExercise &&
+                              exercise.promptWord != null))
+                        Padding(
+                          padding: const EdgeInsets.only(top: 12),
+                          child: Center(
+                            child: SpeakButton(
                               sentence: generated.sourceSentence,
                               language: _language,
                             ),
-                            const SizedBox(width: 12),
-                          ],
-                          Expanded(
-                            child: Text(
-                              engine.currentExercise.prompt,
-                              style: Theme.of(context).textTheme.headlineSmall
-                                  ?.copyWith(
-                                    fontWeight: FontWeight.w800,
-                                    height: 1.25,
-                                  ),
-                            ),
                           ),
-                        ],
-                      ),
-                      const SizedBox(height: 18),
+                        ),
+                      SizedBox(height: illustrated && picturePrompt ? 2 : 18),
+
                       // Answering is locked once checked, but the exercise
                       // stays at full strength: the tile the learner tapped is
                       // where the verdict has to land, so fading the whole
@@ -466,47 +546,58 @@ class LessonPageState extends State<LessonPage> {
                 ),
               ),
             ),
-            // Sliding the band in rather than inserting it keeps the footer
-            // from jumping under the learner's thumb the instant they check.
-            AnimatedSize(
-              duration: const Duration(milliseconds: 190),
-              curve: Curves.easeOutCubic,
-              alignment: Alignment.topCenter,
-              child: isFeedback
-                  ? InteractiveFeedbackPanel(engine: engine)
-                  : const SizedBox(width: double.infinity),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 10, 20, 16),
-              child: ContentBounds(
-                gutter: false,
-                // A flat button was a regression from the legacy renderer,
-                // whose chiclet press is a large part of why checking an
-                // answer felt like anything at all.
-                child: ChicletAnimatedButton(
-                  width: double.infinity,
-                  height: 52,
-                  backgroundColor: buttonEnabled
-                      ? buttonColor
-                      : Theme.of(context).disabledColor,
-                  onPressed: buttonEnabled
-                      ? () => _handleInteractiveAction(engine)
-                      : null,
-                  child: Text(
-                    _finishing
-                        ? 'SAVING…'
-                        : isFeedback
-                        ? 'CONTINUE'
-                        : 'CHECK',
-                    style: TextStyle(
-                      fontSize: 17,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: 0.6,
-                      color: buttonEnabled
-                          ? onColorFor(buttonColor)
-                          : context.appTextSecondary,
+            VerdictBand(
+              correct: isFeedback ? engine.lastAttempt!.correct : null,
+              child: SafeArea(
+                top: false,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    // Sliding the verdict in rather than inserting it keeps the
+                    // footer from jumping under the learner's thumb the
+                    // instant they check.
+                    AnimatedSize(
+                      duration: MediaQuery.disableAnimationsOf(context)
+                          ? Duration.zero
+                          : const Duration(milliseconds: 190),
+                      curve: Curves.easeOutCubic,
+                      alignment: Alignment.topCenter,
+                      child: isFeedback
+                          ? InteractiveFeedbackPanel(
+                              engine: engine,
+                              language: _language,
+                            )
+                          : const SizedBox(width: double.infinity),
                     ),
-                  ),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 10, 20, 16),
+                      child: ContentBounds(
+                        gutter: false,
+                        child: SizedBox(
+                          width: double.infinity,
+                          child: FilledButton(
+                            style: isFeedback
+                                ? context.appButton(
+                                    engine.lastAttempt!.correct
+                                        ? context.appSuccess
+                                        : context.appDanger,
+                                  )
+                                : null,
+                            onPressed: buttonEnabled
+                                ? () => _handleInteractiveAction(engine)
+                                : null,
+                            child: Text(
+                              _finishing
+                                  ? 'Saving…'
+                                  : isFeedback
+                                  ? 'Continue'
+                                  : 'Check answer',
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -528,19 +619,14 @@ class LessonPageState extends State<LessonPage> {
     );
   }
 
-  /// The half of feedback that is not on the screen.
-  ///
-  /// [AudioController] and its eight sounds already existed, but were only ever
-  /// wired into the legacy renderer and Match Madness - so the lessons every
-  /// learner actually plays checked answers in total silence, which is most of
-  /// why they felt flat next to Duolingo.
   void _cueVerdict({required bool correct}) {
     if (correct) {
       HapticFeedback.lightImpact();
-      getIt<AudioController>().playRandomLevelUpSound();
+      getIt<AudioController>().playCorrect(consecutive: ++_correctRun);
     } else {
+      _correctRun = 0;
       HapticFeedback.heavyImpact();
-      getIt<AudioController>().playRandomErrorSound();
+      getIt<AudioController>().playRetry();
     }
   }
 
@@ -559,19 +645,23 @@ class LessonPageState extends State<LessonPage> {
       return;
     }
     setState(() => _finishing = true);
-    final game = context.read<GameProvider>()..resetRecentXp();
-    final completion = await context
-        .read<LessonProvider>()
-        .completeInteractiveStage(
-          course: widget.course,
-          unitIndex: _unitIndex,
-          stage: _stageKind,
-          wasPerfect: engine.mistakes == 0,
-        );
+    final lesson = context.read<LessonProvider>();
+    final completion = await lesson.completeInteractiveStage(
+      course: widget.course,
+      unitIndex: _unitIndex,
+      stage: _stageKind,
+      wasPerfect: engine.mistakes == 0,
+    );
     if (!mounted) return;
+    getIt<AudioController>().playMayaAction(
+      InteractiveCompletionView.rewardAction(
+        _stageKind,
+        courseComplete: completion.courseCompleted,
+      ),
+    );
     setState(() {
       _completion = completion;
-      _xpEarned = game.recentXp;
+      _xpEarned = lesson.recentXp;
       _finishing = false;
     });
   }

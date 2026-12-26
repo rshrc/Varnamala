@@ -1,0 +1,78 @@
+# s2e01: The new landing.
+# Format: stories/README.md
+
+p1:
+  set: kochi_jetty
+  cast:
+    meera: standing @ 0.25
+    anu:   standing @ 0.76
+  props:
+    notice: kochi_notice
+  beats:
+    b01: narrator
+    b02: { who: meera, mood: shocked, icons: [boat, "no"], tags: [upset, worried], start: [meera.shock] }
+    b03: { who: anu, mood: firm, icons: [poster, pin], tags: ["reading out, matter-of-fact"], start: [anu.point] }
+    b04: { who: meera, mood: curious, icons: [pin, question], tags: [anxious], start: [meera.think] }
+    b05: { who: anu, mood: wary, icons: [clock, go], tags: [hesitating], start: [anu.think] }
+    b06: { who: meera, mood: wary, icons: [person, bolt], tags: ["worried, trailing off"], start: [meera.think] }
+
+p2:
+  set: chai_stall
+  cast:
+    meera:   standing @ 0.09
+    anu:     standing @ 0.27
+    basheer: standing @ 0.76
+  beats:
+    b07: { who: narrator, tags: [quietly] }
+    b08: { who: meera, mood: curious, icons: [tea, question], tags: [gently], start: [meera.think] }
+    b09: { who: basheer, mood: annoyed, icons: [boat, tea], tags: [bitter, "bitterly, voice rising"], start: [basheer.fume] }
+    b10: { who: anu, mood: firm, icons: [house, go], tags: ["practical, brisk"], start: [anu.point] }
+    b11: { who: basheer, mood: annoyed, icons: [calendar, heart], tags: ["raising his voice, hurt", "angry, emotional"], start: [basheer.fume] }
+    b12: { who: narrator, tags: [hushed] }
+    b13: { who: meera, mood: sheepish, icons: [heart, tea], tags: ["softly, sorry"] }
+    b14: { who: basheer, mood: weary, icons: [tea, ok], tags: [sighing, gruff but kind], start: [basheer.sigh] }
+
+p4:
+  set: kochi_blue_door_open
+  cast:
+    meera:   standing @ 0.2
+    naseema: standing @ 0.5
+    kalyani: standing @ 0.78
+  beats:
+    b22: { who: kalyani, mood: shocked, icons: [boat, "no"], tags: [dismayed, plaintive], start: [kalyani.shock] }
+    b23: { who: naseema, mood: annoyed, icons: [letter, bolt], tags: [fiercely, ordering], start: [naseema.fume] }
+    b24: { who: meera, mood: weary, icons: ["no"], tags: [gently], start: [meera.sigh] }
+    b25: { who: naseema, mood: firm, icons: [speech, bolt], tags: [quietly intense, fiery], start: [naseema.point] }
+    b26: { who: kalyani, mood: firm, icons: [boat, heart], tags: [calmly, warmly], start: [kalyani.point] }
+    b27: { who: narrator, tags: [softly] }
+    b28: { who: meera, mood: proud, icons: [pin, ok], tags: [eager], start: [meera.smile] }
+    b29: { who: naseema, mood: sly, icons: [go, question], tags: [dryly, teasing], start: [naseema.nod] }
+
+p5:
+  set: kochi_printshop
+  cast:
+    meera: standing @ 0.3
+    anu:   standing @ 0.7
+  beats:
+    b30: { who: narrator, tags: [quietly, quietly] }
+    b31: { who: anu, mood: weary, icons: [boat, house], tags: [trying to sound casual, worried], start: [anu.sigh] }
+    b32: { who: meera, mood: shocked, icons: [house, question], tags: [realising], start: [meera.shock] }
+    b33: { who: anu, mood: weary, icons: ["no"], tags: ["quietly, scared"], start: [anu.sigh] }
+    b34: { who: meera, mood: firm, icons: [tea, person], tags: [counting them off, upset], start: [meera.point] }
+    b35: { who: meera, mood: firm, icons: [pin, go], tags: [resolute], start: [meera.point] }
+    b36: { who: anu, mood: curious, icons: [clock, question], tags: [surprised], start: [anu.think] }
+    b37: { who: meera, mood: happy, icons: [go], tags: [already on her way], start: [meera.smile] }
+
+p3:
+  set: kochi_lane
+  cast:
+    meera: standing @ 0.27
+    anu:   standing @ 0.7
+  beats:
+    b15: narrator
+    b16: { who: meera, mood: curious, icons: [go, question], tags: [puzzled], start: [meera.think] }
+    b17: { who: anu, mood: proud, icons: [go, ok], tags: [confident, cocky], start: [anu.smile] }
+    b18: { who: meera, mood: annoyed, icons: [go, "no"], tags: [arguing, insistent], start: [meera.fume] }
+    b19: { who: anu, mood: annoyed, icons: [house, person], tags: [offended], start: [anu.fume] }
+    b20: { who: meera, mood: sly, icons: [tea, rupee], tags: ["challenging, playful", grinning] }
+    b21: { who: anu, mood: amused, icons: [go, clock], tags: [laughing, "laughing, running off"], start: [anu.smile], cliffhanger: true }

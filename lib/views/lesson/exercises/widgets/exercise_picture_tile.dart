@@ -42,8 +42,7 @@ class ExercisePictureTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final marked = mark.color(context);
-    final accent = marked ?? (selected ? context.appInfo : null);
-    final radius = BorderRadius.circular(VarnamalaTheme.radiusMedium);
+    final accent = marked ?? (selected ? context.appAccent : null);
 
     return Semantics(
       button: true,
@@ -52,62 +51,51 @@ class ExercisePictureTile extends StatelessWidget {
       label: mark.semanticLabel == null
           ? label
           : '$label. ${mark.semanticLabel}',
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 160),
-        curve: Curves.easeOut,
-        decoration: BoxDecoration(
-          color: accent == null
-              ? context.appSurface
-              : accent.withValues(alpha: mark.isMarked ? 0.20 : 0.12),
-          borderRadius: radius,
-          border: Border.all(
-            color: accent ?? context.appBorder,
-            width: accent == null ? 1.5 : 2,
-          ),
-        ),
-        child: Material(
-          color: Colors.transparent,
-          borderRadius: radius,
-          child: InkWell(
-            onTap: onTap,
-            borderRadius: radius,
-            child: Padding(
-              padding: const EdgeInsets.all(12),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Expanded(
-                    child: Center(
-                      // The art is flat colour on transparency, so it reads on
-                      // both a light and a dark card without a plate behind it.
-                      child: SvgPicture.asset(
-                        art,
-                        // ExcludeSemantics: the tile above already announces
-                        // the label, and the drawing has nothing to add.
-                        excludeFromSemantics: true,
-                        fit: BoxFit.contain,
-                      ),
+      child: Card(
+        margin: EdgeInsets.zero,
+        clipBehavior: Clip.antiAlias,
+        color: accent == null
+            ? null
+            : context.appTint(accent, mark.isMarked ? .2 : .12),
+        shape: context.appCardShape(accent: accent),
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(12, 12, 12, 15),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Expanded(
+                  child: Center(
+                    // The art is flat colour on transparency, so it reads on
+                    // both a light and a dark card without a plate behind it.
+                    child: SvgPicture.asset(
+                      art,
+                      // ExcludeSemantics: the tile above already announces
+                      // the label, and the drawing has nothing to add.
+                      excludeFromSemantics: true,
+                      fit: BoxFit.contain,
                     ),
                   ),
-                  if (showLabel) ...[
-                    const SizedBox(height: 8),
-                    Text(
-                      label,
-                      textAlign: TextAlign.center,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        color: accent ?? context.appTextSecondary,
-                        fontWeight: FontWeight.w700,
-                      ),
+                ),
+                if (showLabel) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    label,
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                      color: accent ?? context.appTextSecondary,
+                      fontWeight: FontWeight.w700,
                     ),
-                  ],
-                  if (mark.icon case final icon?) ...[
-                    const SizedBox(height: 6),
-                    Icon(icon, color: marked, size: 20),
-                  ],
+                  ),
                 ],
-              ),
+                if (mark.icon case final icon?) ...[
+                  const SizedBox(height: 6),
+                  Icon(icon, color: marked, size: 20),
+                ],
+              ],
             ),
           ),
         ),

@@ -10,8 +10,11 @@ import 'package:words625/service/locator.dart';
 enum FlashcardRating { again, hard, good, easy }
 
 class Flashcard {
-  const Flashcard(
-      {required this.id, required this.term, required this.meaning});
+  const Flashcard({
+    required this.id,
+    required this.term,
+    required this.meaning,
+  });
 
   final String id;
   final String term;
@@ -35,7 +38,8 @@ class FlashcardProgress {
 
   factory FlashcardProgress.fromJson(Map<String, dynamic> json) {
     return FlashcardProgress(
-      dueAt: DateTime.tryParse(json['dueAt'] as String? ?? '')?.toUtc() ??
+      dueAt:
+          DateTime.tryParse(json['dueAt'] as String? ?? '')?.toUtc() ??
           DateTime.fromMillisecondsSinceEpoch(0, isUtc: true),
       intervalDays: (json['intervalDays'] as num? ?? 0).toInt(),
       ease: (json['ease'] as num? ?? 2.5).toDouble(),
@@ -45,12 +49,12 @@ class FlashcardProgress {
   }
 
   Map<String, dynamic> toJson() => {
-        'dueAt': dueAt.toUtc().toIso8601String(),
-        'intervalDays': intervalDays,
-        'ease': ease,
-        'repetitions': repetitions,
-        'lapses': lapses,
-      };
+    'dueAt': dueAt.toUtc().toIso8601String(),
+    'intervalDays': intervalDays,
+    'ease': ease,
+    'repetitions': repetitions,
+    'lapses': lapses,
+  };
 }
 
 class FlashcardStats {
@@ -127,7 +131,7 @@ FlashcardProgress scheduleFlashcardReview({
 
 class FlashcardService {
   FlashcardService(this._prefs, {DateTime Function()? now})
-      : _now = now ?? DateTime.now;
+    : _now = now ?? DateTime.now;
 
   final AppPrefs _prefs;
   final DateTime Function() _now;
@@ -138,18 +142,21 @@ class FlashcardService {
     _language = language;
     _progress = _readProgress(language);
     final dictionary = await courseRepository.dictionary(language);
-    final cards = dictionary.entries
-        .where((entry) =>
-            entry.key.trim().isNotEmpty && entry.value.trim().isNotEmpty)
-        .map(
-          (entry) => Flashcard(
-            id: entry.key,
-            term: entry.key,
-            meaning: entry.value,
-          ),
-        )
-        .toList()
-      ..sort((a, b) => a.term.compareTo(b.term));
+    final cards =
+        dictionary.entries
+            .where(
+              (entry) =>
+                  entry.key.trim().isNotEmpty && entry.value.trim().isNotEmpty,
+            )
+            .map(
+              (entry) => Flashcard(
+                id: entry.key,
+                term: entry.key,
+                meaning: entry.value,
+              ),
+            )
+            .toList()
+          ..sort((a, b) => a.term.compareTo(b.term));
     return cards;
   }
 
@@ -185,25 +192,22 @@ class FlashcardService {
 
   List<Flashcard> queue(List<Flashcard> cards, {required int limit}) {
     final now = _now().toUtc();
-    final due = cards.where((card) {
-      final progress = _progress[card.id];
-      return progress != null && !progress.dueAt.isAfter(now);
-    }).toList()
-      ..sort(
-          (a, b) => _progress[a.id]!.dueAt.compareTo(_progress[b.id]!.dueAt));
+    final due =
+        cards.where((card) {
+          final progress = _progress[card.id];
+          return progress != null && !progress.dueAt.isAfter(now);
+        }).toList()..sort(
+          (a, b) => _progress[a.id]!.dueAt.compareTo(_progress[b.id]!.dueAt),
+        );
 
-    final fresh = cards
-        .where((card) => !_progress.containsKey(card.id))
-        .toList()
-      ..shuffle(math.Random(now.year * 1000 + now.dayOfYear));
+    final fresh =
+        cards.where((card) => !_progress.containsKey(card.id)).toList()
+          ..shuffle(math.Random(now.year * 1000 + now.dayOfYear));
 
     return [...due, ...fresh].take(limit).toList();
   }
 
-  Future<FlashcardProgress> rate(
-    Flashcard card,
-    FlashcardRating rating,
-  ) async {
+  Future<FlashcardProgress> rate(Flashcard card, FlashcardRating rating) async {
     final language = _language;
     if (language == null) throw StateError('Load a flashcard deck first.');
     final next = scheduleFlashcardReview(
@@ -242,7 +246,8 @@ class FlashcardService {
     return _prefs.setString(
       _storageKey(language),
       jsonEncode(
-          _progress.map((id, progress) => MapEntry(id, progress.toJson()))),
+        _progress.map((id, progress) => MapEntry(id, progress.toJson())),
+      ),
     );
   }
 

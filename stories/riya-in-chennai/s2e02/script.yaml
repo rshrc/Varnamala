@@ -1,0 +1,71 @@
+# s2e02: Two suitcases. One full of books, and not one of them Tamil.
+# Format: stories/README.md
+
+p1:
+  set: aunty_house_home
+  cast:
+    arun:    standing_suitcase @ 0.28
+    kavin:   standing @ 0.56
+    lakshmi: standing @ 0.82
+  beats:
+    b01: { who: arun, mood: sly, icons: [suitcase, person], tags: [playfully, playfully], start: [arun.smug] }
+    b02: { who: kavin, mood: shocked, icons: [suitcase, question], tags: [gasping, excited], start: [kavin.cheer] }
+    b03: { who: arun, mood: proud, icons: [book, heart], tags: [proudly, proudly] }
+    b04: narrator
+    b05: { who: kavin, mood: curious, icons: [book], tags: [reading, slower, slower] }
+    b06: { who: kavin, mood: wary, icons: [book, question], tags: [disappointed], start: [kavin.sigh] }
+    b07: { who: arun, mood: sheepish, icons: [book, "no"], tags: [awkwardly], start: [arun.sheepish] }
+    b08: { who: lakshmi, mood: sly, icons: [plane, question], tags: [dryly], start: [lakshmi.look] }
+
+p2:
+  set: home_dining
+  cast:
+    arun:    floor_meal @ 0.2
+    lakshmi: standing_rasam @ 0.46
+    kavin:   standing @ 0.67
+    riya:    standing @ 0.87
+  beats:
+    b09: narrator
+    b10: { who: lakshmi, mood: firm, icons: [plate], digits: "1", tags: [insisting], start: [lakshmi.serve] }
+    b11: { who: arun, mood: weary, icons: ["no", plate], digits: "5", tags: [pleading, groaning], start: [arun.head_shake] }
+    b12: { who: lakshmi, mood: firm, icons: [plane, plate], tags: [stubbornly], start: [lakshmi.serve] }
+    b13: { who: narrator, tags: [deadpan], start: [arun.sigh] }
+    b14: { who: riya, mood: happy, icons: [book, heart], tags: [brightly], start: [riya.wave] }
+    b15: { who: kavin, mood: shocked, icons: [book, question], tags: [excited, excited], start: [kavin.cheer] }
+    b16: { who: riya, mood: sheepish, icons: [book, person], tags: [embarrassed, sheepishly] }
+    b17: { who: kavin, mood: sly, icons: [book, person], tags: [teasing], start: [kavin.giggle] }
+    b18: { who: arun, mood: amused, icons: [book, ok], tags: [laughing, warmly], start: [arun.laugh] }
+
+p4:
+  set: cricket_lane
+  cast:
+    arun:  standing @ 0.3
+    kavin: standing @ 0.68
+  beats:
+    b27: { who: narrator, tags: [lightly, lightly] }
+    b28: { who: arun, mood: happy, icons: [cricket], tags: [eagerly, eagerly], start: [arun.smile] }
+    b29: { who: kavin, mood: weary, icons: [cricket, "no"], tags: [flatly], start: [kavin.sigh] }
+    b30: { who: arun, mood: shocked, icons: [cricket, heart], tags: [taken aback, confused], start: [arun.shock] }
+    b31: { who: kavin, mood: annoyed, icons: [calendar], tags: [hurt, hurt], start: [kavin.fume] }
+    b32: { who: narrator, tags: [quietly, quietly] }
+    b33: { who: arun, mood: sheepish, icons: [question, heart], tags: [swallowing, humbly], start: [arun.sheepish] }
+    b34: { who: kavin, mood: firm, icons: [book, poster], tags: [listing, listing, listing, pointedly], start: [kavin.nod] }
+    b35: { who: arun, mood: weary, icons: [person, speech], tags: [softly], start: [arun.sigh] }
+    b36: { who: kavin, mood: curious, icons: [calendar, question], tags: [guarded], start: [kavin.think] }
+    b37: { who: arun, mood: sheepish, icons: [calendar], tags: [reluctantly], start: [arun.sheepish] }
+    b38: { who: kavin, mood: sly, icons: [clock], tags: ["dryly, a little smile"], start: [kavin.smug] }
+
+p3:
+  set: terrace
+  cast:
+    riya:  standing @ 0.3
+    kavin: standing_comics @ 0.7
+  beats:
+    b19: { who: narrator, tags: [softly] }
+    b20: { who: riya, mood: wary, icons: [book], tags: [reading haltingly] }
+    b21: { who: kavin, mood: firm, icons: [book, speech], tags: [bossy, matter-of-fact], start: [kavin.point] }
+    b22: { who: riya, mood: amused, icons: [ok], tags: [laughing], start: [riya.laugh] }
+    b23: { who: kavin, mood: curious, icons: [book, house, question], tags: [thoughtfully], start: [kavin.think] }
+    b24: { who: riya, mood: wary, icons: [question], tags: [curious, curious] }
+    b25: { who: kavin, mood: proud, icons: [book, heart], tags: [determined, determined] }
+    b26: { who: narrator, tags: [quietly, quietly], cliffhanger: true }

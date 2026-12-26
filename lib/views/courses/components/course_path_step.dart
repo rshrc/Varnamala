@@ -37,6 +37,17 @@ class CoursePathStep extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final islands = context.appColors.illustrated;
+    final left = pathIndex.isEven;
+    final node = CourseNode(
+      course,
+      pathIndex: pathIndex,
+      isCurrent: isCurrent,
+      isLocked: isLocked,
+      unlockedBy: unlockedBy,
+      onReturn: onProgressChanged,
+      onHint: note == null ? null : () => showTrailNote(context, note!, left),
+    );
     return Column(
       children: [
         if (previousDx != null)
@@ -45,55 +56,48 @@ class CoursePathStep extends StatelessWidget {
             width: double.infinity,
             child: CustomPaint(
               painter: CoursePathConnectorPainter(
-                from: previousDx!,
-                to: dx,
+                from: islands ? (left ? .65 : -.65) : previousDx!,
+                to: islands ? (left ? -.65 : .65) : dx,
                 color: context.appAccent.withValues(alpha: 0.35),
               ),
             ),
           ),
-        Stack(
-          alignment: Alignment.center,
-          clipBehavior: Clip.none,
-          children: [
-            // The note goes on whichever side the path is not using, which is
-            // exactly the space that otherwise sits empty. Each one is nudged
-            // off the exact edge and off its node's centre line, so a run of
-            // them wanders alongside the path instead of forming a column.
-            if (note != null)
-              Builder(
-                builder: (context) {
-                  final perch = trailNotePerch(
-                    course.courseId ?? course.courseName,
-                  );
-                  final side = dx > 0 ? -1.0 : 1.0;
-                  return Align(
-                    alignment: Alignment(side * perch.xFactor, perch.yFactor),
-                    child: Transform.rotate(
-                      angle: perch.angle,
-                      child: Transform.scale(
-                        scale: perch.scale,
-                        child: TrailNoteButton(
-                          note: note!,
-                          pointsRight: dx > 0,
+        if (islands)
+          node
+        else
+          Stack(
+            alignment: Alignment.center,
+            clipBehavior: Clip.none,
+            children: [
+              // The note goes on whichever side the path is not using, which is
+              // exactly the space that otherwise sits empty. Each one is nudged
+              // off the exact edge and off its node's centre line, so a run of
+              // them wanders alongside the path instead of forming a column.
+              if (note != null)
+                Builder(
+                  builder: (context) {
+                    final perch = trailNotePerch(
+                      course.courseId ?? course.courseName,
+                    );
+                    final side = dx > 0 ? -1.0 : 1.0;
+                    return Align(
+                      alignment: Alignment(side * perch.xFactor, perch.yFactor),
+                      child: Transform.rotate(
+                        angle: perch.angle,
+                        child: Transform.scale(
+                          scale: perch.scale,
+                          child: TrailNoteButton(
+                            note: note!,
+                            pointsRight: dx > 0,
+                          ),
                         ),
                       ),
-                    ),
-                  );
-                },
-              ),
-            Align(
-              alignment: Alignment(dx, 0),
-              child: CourseNode(
-                course,
-                pathIndex: pathIndex,
-                isCurrent: isCurrent,
-                isLocked: isLocked,
-                unlockedBy: unlockedBy,
-                onReturn: onProgressChanged,
-              ),
-            ),
-          ],
-        ),
+                    );
+                  },
+                ),
+              Align(alignment: Alignment(dx, 0), child: node),
+            ],
+          ),
       ],
     );
   }

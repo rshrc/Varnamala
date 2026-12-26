@@ -1,0 +1,86 @@
+# s1e03: Six o'clock water. Who is where, and what happens, beat by beat.
+# Format: stories/README.md
+
+p1:
+  set: pg_room
+  cast:
+    riya: asleep @ 0.42
+  props:
+    clock: alarm_clock
+  beats:
+    b01: { who: narrator, start: [clock.ring] }
+    b02: { who: narrator }
+    b03: { who: narrator, tags: [ominously] }
+    b04: { who: riya, mood: shocked, icons: [water, clock], tags: [panicking], start: [riya.wake] }
+
+p4:
+  set: aunty_house_home
+  cast:
+    riya:    standing @ 0.24
+    kavin:   standing @ 0.5
+    lakshmi: standing @ 0.76
+  beats:
+    b23: { who: narrator, tags: [wryly] }
+    b24: { who: riya, mood: sheepish, icons: [water, question], tags: [embarrassed], start: [riya.sheepish] }
+    b25: { who: lakshmi, mood: stern, icons: [clock], tags: [sternly, firmly], start: [lakshmi.look] }
+    b26: { who: riya, mood: weary, icons: [clock, zzz], tags: [sheepishly, miserably], start: [riya.sigh] }
+    b27: { who: lakshmi, mood: annoyed, icons: [water, go], tags: [annoyed], start: [lakshmi.fume] }
+    b28: { who: riya, mood: annoyed, icons: [calendar], tags: [defensively], start: [riya.fume] }
+    b29: { who: lakshmi, mood: stern, icons: [water, house], tags: [incredulous, gravely], start: [lakshmi.look] }
+    b30: { who: narrator, tags: [softly] }
+    b31: { who: kavin, mood: sly, icons: [bucket, heart], tags: [whispering, whispering], start: [kavin.smug] }
+    b32: { who: lakshmi, mood: sly, icons: [speech], tags: [dryly, dryly], start: [lakshmi.smug] }
+    b33: { who: kavin, mood: sheepish, icons: ["no"], tags: [mortified], start: [kavin.sheepish] }
+
+p2:
+  set: aunty_house_dawn
+  cast:
+    riya:    standing @ 0.24
+    lakshmi: kolam @ 0.74
+  props:
+    kolam: kolam_blank
+  beats:
+    b05: { who: narrator }
+    b06: { who: narrator, start: [kolam.draw] }
+    b07: { who: riya, mood: shocked, icons: [clock, water], tags: [panicking], start: [riya.shock] }
+    b08: { who: narrator, start: [kolam.smudge] }
+    b09: { who: narrator, tags: [quietly], start: [lakshmi.shock] }
+    b10: { who: lakshmi, mood: stern, icons: ["no", person], tags: [coldly], start: [lakshmi.look] }
+    b11: { who: riya, mood: sheepish, icons: [heart, "no"], tags: [mortified], start: [riya.sheepish] }
+    b12: { who: narrator, start: [kolam.draw] }
+
+p3:
+  set: kitchen
+  cast:
+    riya:    standing @ 0.3
+    lakshmi: standing_coffee @ 0.64
+  beats:
+    b13: { who: narrator }
+    b14: { who: lakshmi, mood: firm, icons: [tea], start: [lakshmi.serve] }
+    b15: { who: riya, mood: sheepish, icons: [tea, heart], tags: [surprised] }
+    b16: { who: narrator }
+    b17: { who: riya, mood: happy, icons: [tea, ok], tags: [delighted], start: [riya.cheer] }
+    b18: { who: lakshmi, mood: firm, icons: [tea, ok], tags: [instructing], start: [lakshmi.point] }
+    b19: { who: riya, mood: curious, icons: [tea, question] }
+    b20: { who: lakshmi, mood: sly, icons: [ok], tags: [hiding a smile], start: [lakshmi.smile] }
+    b21: { who: narrator, tags: [warmly] }
+    b22: { who: lakshmi, mood: stern, icons: [clock], tags: [firmly] }
+
+p5:
+  set: aunty_house_dawn
+  cast:
+    riya:    standing @ 0.26
+    kavin:   standing @ 0.5
+    lakshmi: standing @ 0.76
+  beats:
+    b34: { who: narrator, tags: [softly, softly, proudly] }
+    b35: { who: kavin, mood: shocked, icons: [clock, person], tags: [amazed, amazed], start: [kavin.shock] }
+    b36: { who: riya, mood: proud, icons: [water], tags: [proudly], start: [riya.happy] }
+    b37: { who: narrator, tags: [hushed, hushed, excited] }
+    b38: { who: riya, mood: happy, icons: [water, ok], tags: [overjoyed, overjoyed], start: [riya.happy] }
+    b39: { who: narrator, tags: [warmly, warmly] }
+    b40: { who: lakshmi, mood: curious, icons: [bucket, question], tags: [suspiciously], start: [lakshmi.nod] }
+    b41: { who: riya, mood: sheepish, icons: [heart], tags: [shyly], start: [riya.sheepish] }
+    b42: { who: lakshmi, mood: firm, icons: [tea], tags: ["gruffly, hiding that she's touched", gruffly, gruffly], start: [lakshmi.nod] }
+    b43: { who: lakshmi, mood: curious, icons: [briefcase, question], tags: [casually], start: [lakshmi.nod] }
+    b44: { who: riya, mood: shocked, icons: [briefcase, clock], tags: [horrified, panicking], start: [riya.shock], cliffhanger: true }

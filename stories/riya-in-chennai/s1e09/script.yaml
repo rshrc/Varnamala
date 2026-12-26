@@ -1,0 +1,84 @@
+# s1e09: Deepavali away. Who is where, and what happens, beat by beat.
+# Format: stories/README.md
+
+p1:
+  set: office
+  cast:
+    riya:    standing_phone @ 0.32
+    karthik: standing @ 0.68
+  beats:
+    b01: { who: narrator }
+    b02: { who: karthik, mood: happy, icons: [go, question], start: [karthik.wave] }
+    b03: { who: riya, mood: weary, icons: [calendar, "no"], tags: [sadly] }
+    b04: { who: narrator, tags: [softly] }
+    b05: { who: riya, mood: weary, icons: [heart, "no"], tags: [sadly], start: [riya.sigh] }
+
+p2:
+  set: aunty_house_night
+  cast:
+    riya:    standing @ 0.28
+    lakshmi: standing_phone @ 0.68
+  beats:
+    b06: { who: narrator, tags: [softly] }
+    b07: { who: arun, mood: sheepish, icons: [phone, plane, "no"], tags: [apologetic] }
+    b08: { who: lakshmi, mood: weary, icons: [heart, ok], tags: [hiding sadness], start: [lakshmi.sigh] }
+    b09: { who: narrator, tags: [softly] }
+
+p4:
+  set: kitchen
+  cast:
+    riya:    standing @ 0.2
+    kavin:   standing @ 0.46
+    lakshmi: standing @ 0.74
+  beats:
+    b19: { who: narrator, tags: [softly, softly] }
+    b20: { who: kavin, mood: curious, icons: [sweets, question], tags: [excited], start: [kavin.think] }
+    b21: { who: lakshmi, mood: weary, icons: [sweets, "no"], tags: [tiredly], start: [lakshmi.sigh] }
+    b22: { who: kavin, mood: shocked, icons: [diya, "no"], tags: [dismayed, upset], start: [kavin.shock] }
+    b23: { who: lakshmi, mood: weary, icons: [person, "no"], tags: [sadly, sadly], start: [lakshmi.sigh] }
+    b24: { who: kavin, mood: annoyed, icons: [person], tags: [hurt, "shouting, hurt"], start: [kavin.fume] }
+    b25: { who: narrator, tags: [very quietly, very quietly] }
+    b26: { who: riya, mood: wary, icons: [person, house], tags: [gently], start: [riya.think] }
+    b27: { who: riya, mood: firm, icons: [house, heart], tags: [softly, warmly], start: [riya.nod] }
+    b28: { who: lakshmi, mood: sheepish, icons: [heart, person], tags: ["softly, ashamed"], start: [lakshmi.nod] }
+    b29: { who: kavin, mood: sly, icons: [sweets, heart], tags: [sulkily bargaining], start: [kavin.smug] }
+    b30: { who: lakshmi, mood: amused, icons: [go, sweets], tags: [bursting into a laugh, commanding], start: [lakshmi.laugh] }
+
+p5:
+  set: kitchen
+  cast:
+    riya:    standing @ 0.3
+    lakshmi: standing @ 0.68
+  props:
+    stove: stove_flame
+  beats:
+    b31: { who: narrator, tags: [wryly] }
+    b32: { who: riya, mood: weary, icons: [sweets, "no"], tags: [dismayed], start: [riya.sigh] }
+    b33: { who: lakshmi, mood: amused, icons: [sweets], tags: [laughing, teasing], start: [lakshmi.laugh] }
+    b34: { who: riya, mood: happy, icons: [sweets, ok], tags: [laughing, excited], start: [riya.happy] }
+    b35: { who: lakshmi, mood: wary, icons: [sweets, question], tags: [suspiciously, warily] }
+    b36: { who: riya, mood: firm, icons: [flame, ok], tags: [reassuring, earnestly], start: [riya.nod] }
+    b37: { who: narrator, tags: [warmly, warmly] }
+    b38: { who: lakshmi, mood: weary, icons: [person, sweets], tags: [wistfully], start: [lakshmi.sigh] }
+    b39: { who: riya, mood: happy, icons: [phone], tags: [gently, brightly], start: [riya.happy] }
+    b40: { who: narrator, tags: [softly, softly] }
+
+p3:
+  set: terrace_festival
+  cast:
+    riya:    standing @ 0.3
+    lakshmi: standing @ 0.55
+    kavin:   standing @ 0.8
+  props:
+    diya:      diya
+    fireworks: fireworks
+  beats:
+    b10: { who: kavin, mood: calling, icons: [diya, go], tags: [excited], start: [kavin.cheer] }
+    b11: { who: narrator }
+    b12: { who: kavin, mood: firm, icons: [diya, person], tags: [bossy], start: [kavin.point] }
+    b13: { who: narrator, start: [diya.light] }
+    b14: { who: lakshmi, mood: happy, icons: [heart, person], tags: [tenderly], start: [lakshmi.smile] }
+    b15: { who: riya, mood: happy, icons: [heart, person], tags: [tenderly], start: [riya.happy] }
+    b16: { who: narrator, start: [fireworks.show] }
+    b17: { who: kavin, mood: calling, icons: [firework, heart], tags: [shouting joyfully], start: [kavin.cheer] }
+    b18: { who: lakshmi, mood: sly, icons: [calendar, person], tags: [teasing], start: [lakshmi.point], cliffhanger: true }

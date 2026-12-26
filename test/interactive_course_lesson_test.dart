@@ -42,12 +42,14 @@ void main() {
     );
     await tester.pump();
 
-    expect(find.text('UNIT 1 · DISCOVER'), findsOneWidget);
-    expect(find.text('BETA'), findsOneWidget);
+    expect(find.text('BASICS · DISCOVER'), findsOneWidget);
+    expect(find.byType(LinearProgressIndicator), findsOneWidget);
     expect(find.text('Choose the correct answer'), findsOneWidget);
     expect(find.byType(TappableGlossText), findsOneWidget);
     expect(find.text('Main'), findsOneWidget);
-    expect(find.text('CHECK'), findsOneWidget);
+    expect(find.text('Check answer'), findsOneWidget);
+    // The prompt is readable immediately and settles without a second build.
+    await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
   });
 }

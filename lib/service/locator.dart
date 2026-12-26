@@ -6,6 +6,8 @@ import 'package:flutter_tts/flutter_tts.dart';
 
 // Project imports:
 import 'package:words625/service/speech_service.dart';
+import 'package:words625/service/user_document.dart';
+import 'package:words625/courses/story/story_progress_store.dart';
 import 'package:streaming_shared_preferences/streaming_shared_preferences.dart';
 
 // Project imports:
@@ -17,29 +19,27 @@ import 'package:words625/routing/routing.dart';
 class AppPrefs {
   final StreamingSharedPreferences preferences;
 
-  AppPrefs(
-    this.preferences,
-  )   : fcmToken = preferences.getString(
-          PrefsConstants.fcmToken,
-          defaultValue: "",
+  AppPrefs(this.preferences)
+    : fcmToken = preferences.getString(
+        PrefsConstants.fcmToken,
+        defaultValue: "",
+      ),
+      currentLanguage = preferences.getString(
+        PrefsConstants.currentLanguage,
+        defaultValue: "kannada",
+      ),
+      languageSelectionComplete = preferences.getBool(
+        PrefsConstants.languageSelectionComplete,
+        defaultValue: false,
+      ),
+      authUser = preferences.getCustomValue(
+        PrefsConstants.authUser,
+        defaultValue: null,
+        adapter: JsonAdapter(
+          deserializer: (val) =>
+              SerializableFirebaseUser.fromJson(val as Map<String, dynamic>),
         ),
-        currentLanguage = preferences.getString(
-          PrefsConstants.currentLanguage,
-          defaultValue: "kannada",
-        ),
-        languageSelectionComplete = preferences.getBool(
-          PrefsConstants.languageSelectionComplete,
-          defaultValue: false,
-        ),
-        authUser = preferences.getCustomValue(
-          PrefsConstants.authUser,
-          defaultValue: null,
-          adapter: JsonAdapter(
-            deserializer: (val) => SerializableFirebaseUser.fromJson(
-              val as Map<String, dynamic>,
-            ),
-          ),
-        );
+      );
 
   final Preference<String> fcmToken;
   final Preference<SerializableFirebaseUser?> authUser;
@@ -72,7 +72,10 @@ class AppPrefs {
   }
 
   Future<bool> setCustomValue(
-      String key, value, PreferenceAdapter<dynamic> adapter) async {
+    String key,
+    value,
+    PreferenceAdapter<dynamic> adapter,
+  ) async {
     printBefore(value: value, key: key);
     return preferences.setCustomValue(key, value, adapter: adapter);
   }
@@ -102,6 +105,7 @@ class PrefsConstants {
   static const String themePalette = 'themePalette';
   static const String demoCount = 'demoCount';
   static const String unlockAllLevels = 'unlockAllLevels';
+  static const String strokeGuides = 'strokeGuides';
   static const String flashcardProgressPrefix = 'flashcardProgress_';
 }
 
@@ -115,5 +119,14 @@ Future<void> setupLocator() async {
   // the browser-specific setup that the plugin leaves to the caller.
   getIt.registerLazySingleton<FlutterTts>(FlutterTts.new);
   getIt.registerLazySingleton<SpeechService>(
-      () => SpeechService(getIt<FlutterTts>()));
+    () => SpeechService(getIt<FlutterTts>()),
+  );
+
+  // One listener on the learner's own user document, shared by every screen.
+  getIt.registerLazySingleton<UserDocument>(UserDocument.new);
+
+  // Where the learner is in each story, on this device.
+  getIt.registerLazySingleton<StoryProgressStore>(
+    () => StoryProgressStore(preferences),
+  );
 }

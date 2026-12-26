@@ -1,11 +1,11 @@
 import 'dart:math';
 
-import 'package:chiclet/chiclet.dart';
 import 'package:flutter/material.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:provider/provider.dart';
 import 'package:words625/application/level_provider.dart';
 import 'package:words625/views/theme.dart';
+import 'package:words625/views/widgets/maya.dart';
 
 class CheckButton extends StatelessWidget {
   const CheckButton({super.key});
@@ -21,49 +21,40 @@ class CheckButton extends StatelessWidget {
 
           if (lessonState.answerState == AnswerState.correct ||
               lessonState.answerState == AnswerState.readyForNext) {
-            title = "CONTINUE";
+            title = "Continue";
             backgroundColor = context.appSuccess;
           } else if (lessonState.answerState == AnswerState.incorrect) {
-            title = "GOT IT";
+            title = "Got it";
             backgroundColor = context.appDanger;
           } else {
-            title = "CHECK";
+            title = "Check answer";
             backgroundColor = context.appAccent;
           }
 
           final isEnabled = lessonState.selectedAnswer != null;
-          final disabledColor = Theme.of(context).disabledColor;
 
-          return ChicletAnimatedButton(
-            width: MediaQuery.of(context).size.width - 40,
-            backgroundColor: isEnabled ? backgroundColor : disabledColor,
-            onPressed: isEnabled
-                ? () {
-                    if (lessonState.answerState != AnswerState.readyForNext) {
-                      final checkAnswer = lessonState.checkAnswer();
-                      if (checkAnswer) {
-                        if (lessonState.answerState == AnswerState.correct) {
-                          lessonState.changeAnswerState(
-                            AnswerState.readyForNext,
-                          );
+          return SizedBox(
+            width: double.infinity,
+            child: FilledButton(
+              style: context.appButton(backgroundColor),
+              onPressed: isEnabled
+                  ? () {
+                      if (lessonState.answerState != AnswerState.readyForNext) {
+                        final checkAnswer = lessonState.checkAnswer();
+                        if (checkAnswer) {
+                          if (lessonState.answerState == AnswerState.correct) {
+                            lessonState.changeAnswerState(
+                              AnswerState.readyForNext,
+                            );
+                          }
                         }
+                      } else if (lessonState.answerState ==
+                          AnswerState.readyForNext) {
+                        lessonState.next(context);
                       }
-                    } else if (lessonState.answerState ==
-                        AnswerState.readyForNext) {
-                      lessonState.next(context);
                     }
-                  }
-                : null,
-            child: Text(
-              title,
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w700,
-                color: isEnabled
-                    ? Theme.of(context).colorScheme.onPrimary
-                    : context.appTextSecondary,
-                letterSpacing: 0.5,
-              ),
+                  : null,
+              child: Text(title),
             ),
           );
         },
@@ -79,20 +70,17 @@ class LevelPlayerChoice extends StatelessWidget {
   Widget build(BuildContext context) {
     final styles = [
       _CelebrationStyle(
-        icon: Icons.celebration_rounded,
-        accent: context.appAccent,
+        action: 'xp_spin',
         title: 'Level Complete!',
         subtitle: 'Brilliant focus. You cleared this level.',
       ),
       _CelebrationStyle(
-        icon: Icons.flash_on_rounded,
-        accent: context.appWarning,
+        action: 'fly',
         title: 'That Was Fast!',
         subtitle: 'You are climbing fast. Keep the streak alive.',
       ),
       _CelebrationStyle(
-        icon: Icons.auto_awesome_rounded,
-        accent: context.appViolet,
+        action: 'spin',
         title: 'Excellent Work!',
         subtitle: 'Every lesson gets you closer to mastery.',
       ),
@@ -100,40 +88,26 @@ class LevelPlayerChoice extends StatelessWidget {
     final style = styles[Random().nextInt(styles.length)];
 
     return Dialog(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(VarnamalaTheme.radiusXLarge),
-      ),
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: style.accent.withValues(alpha: 0.12),
-                shape: BoxShape.circle,
-              ),
-              child: Icon(style.icon, color: style.accent, size: 40),
-            ),
+            Maya(style.action, size: 128),
             const SizedBox(height: 20),
             Text(
               style.title,
-              style: Theme.of(context).textTheme.headlineSmall
-                  ?.copyWith(fontWeight: FontWeight.w700),
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.headlineSmall,
             ),
             const SizedBox(height: 8),
             Text(style.subtitle, style: Theme.of(context).textTheme.bodyMedium),
             const SizedBox(height: 28),
             SizedBox(
               width: double.infinity,
-              height: 48,
-              child: ElevatedButton(
+              child: FilledButton(
                 onPressed: () => context.router.maybePop(),
-                child: const Text(
-                  'Continue',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-                ),
+                child: const Text('Continue'),
               ),
             ),
             const SizedBox(height: 12),
@@ -142,13 +116,7 @@ class LevelPlayerChoice extends StatelessWidget {
                 await context.router.maybePop();
                 await context.router.maybePop();
               },
-              child: Text(
-                "Back to Courses",
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: context.appTextSecondary,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
+              child: const Text('Back to path'),
             ),
           ],
         ),
@@ -164,20 +132,17 @@ class CourseCompletionPlayerChoice extends StatelessWidget {
   Widget build(BuildContext context) {
     final styles = [
       _CelebrationStyle(
-        icon: Icons.emoji_events_rounded,
-        accent: context.appSuccess,
+        action: 'league_up',
         title: 'Course Complete!',
         subtitle: "You've mastered all the lessons.",
       ),
       _CelebrationStyle(
-        icon: Icons.workspace_premium_rounded,
-        accent: context.appDanger,
+        action: 'xp_spin',
         title: 'Legendary Finish!',
         subtitle: 'That was a strong finish. Keep practicing.',
       ),
       _CelebrationStyle(
-        icon: Icons.star_rounded,
-        accent: context.appAccent,
+        action: 'fly',
         title: 'Mastery Unlocked!',
         subtitle: 'You completed the course with style.',
       ),
@@ -185,40 +150,26 @@ class CourseCompletionPlayerChoice extends StatelessWidget {
     final style = styles[Random().nextInt(styles.length)];
 
     return Dialog(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(VarnamalaTheme.radiusXLarge),
-      ),
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: style.accent.withValues(alpha: 0.14),
-                shape: BoxShape.circle,
-              ),
-              child: Icon(style.icon, color: style.accent, size: 40),
-            ),
+            Maya(style.action, size: 128),
             const SizedBox(height: 20),
             Text(
               style.title,
-              style: Theme.of(context).textTheme.headlineSmall
-                  ?.copyWith(fontWeight: FontWeight.w700),
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.headlineSmall,
             ),
             const SizedBox(height: 8),
             Text(style.subtitle, style: Theme.of(context).textTheme.bodyMedium),
             const SizedBox(height: 28),
             SizedBox(
               width: double.infinity,
-              height: 48,
-              child: ElevatedButton(
+              child: FilledButton(
                 onPressed: () => context.router.maybePop(),
-                child: const Text(
-                  'Practice Again',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-                ),
+                child: const Text('Practice Again'),
               ),
             ),
             const SizedBox(height: 12),
@@ -227,13 +178,7 @@ class CourseCompletionPlayerChoice extends StatelessWidget {
                 await context.router.maybePop();
                 await context.router.maybePop();
               },
-              child: Text(
-                "Back to Courses",
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: context.appTextSecondary,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
+              child: const Text('Back to path'),
             ),
           ],
         ),
@@ -243,14 +188,12 @@ class CourseCompletionPlayerChoice extends StatelessWidget {
 }
 
 class _CelebrationStyle {
-  final IconData icon;
-  final Color accent;
+  final String action;
   final String title;
   final String subtitle;
 
   const _CelebrationStyle({
-    required this.icon,
-    required this.accent,
+    required this.action,
     required this.title,
     required this.subtitle,
   });

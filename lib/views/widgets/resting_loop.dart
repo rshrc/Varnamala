@@ -18,10 +18,10 @@ import 'package:flutter/animation.dart';
 /// each loop keeping it awake at a different moment.
 class RestingLoop {
   RestingLoop(this.controller, {this.period = defaultPeriod})
-      : assert(
-          controller.duration != null && controller.duration! < period,
-          'The burst has to fit inside the period, or there is no rest.',
-        );
+    : assert(
+        controller.duration != null && controller.duration! < period,
+        'The burst has to fit inside the period, or there is no rest.',
+      );
 
   static const Duration defaultPeriod = Duration(seconds: 6);
 

@@ -1,0 +1,63 @@
+# s2e07: The first reading. Riya practises, paati listens, and a phone call changes the plan.
+# Format: stories/README.md
+
+p1:
+  set: terrace
+  cast:
+    riya:  standing @ 0.3
+    kavin: standing_comics @ 0.7
+  beats:
+    b01: narrator
+    b02: { who: kavin, mood: firm, icons: [speech], tags: [bossy, bossy], start: [kavin.point] }
+    b03: { who: riya, mood: wary, icons: [book], tags: [slowly and carefully] }
+    b04: { who: kavin, mood: proud, icons: [ok], tags: [approvingly, delighted], start: [kavin.nod] }
+    b05: { who: riya, mood: wary, icons: [water], tags: [slowly] }
+    b06: { who: kavin, mood: stern, icons: [speech], tags: [strictly, strictly], start: [kavin.head_shake] }
+    b07: { who: riya, mood: annoyed, icons: [person, heart], tags: [exasperated laughter], start: [riya.fume] }
+    b08: { who: kavin, mood: amused, icons: ["no"], tags: [giggling, bossy], start: [kavin.giggle] }
+
+p2:
+  set: aunty_house_home
+  cast:
+    riya:    standing @ 0.2
+    kavin:   standing @ 0.44
+    lakshmi: standing @ 0.74
+  beats:
+    b09: { who: narrator, tags: [amused] }
+    b10: { who: lakshmi, mood: sly, icons: [water, question], tags: [dryly], start: [lakshmi.look] }
+    b11: { who: riya, mood: sheepish, icons: ["no"], tags: [embarrassed], start: [riya.sheepish] }
+    b12: { who: lakshmi, mood: happy, icons: [person, book], tags: [fondly], start: [lakshmi.smile] }
+    b13: { who: lakshmi, mood: happy, icons: [ok], tags: [gently, gently, gently] }
+    b14: { who: kavin, mood: shocked, icons: [person, heart], tags: [excited whisper], start: [kavin.cheer] }
+    b15: { who: narrator, tags: [softly] }
+
+p4:
+  set: veg_corner
+  cast:
+    riya:     standing @ 0.24
+    muniamma: selling @ 0.75
+  beats:
+    b22: { who: narrator, tags: [lightly, lightly] }
+    b23: { who: riya, mood: proud, icons: [plate], tags: ["brightly, confidently"], start: [riya.happy] }
+    b24: { who: muniamma, mood: shocked, icons: [traffic, question], tags: [baffled, baffled], start: [muniamma.shock] }
+    b25: { who: riya, mood: sheepish, icons: [plate, question], tags: [confused], start: [riya.sheepish] }
+    b26: { who: muniamma, mood: amused, icons: [plate, speech], tags: [roaring with laughter, still laughing], start: [muniamma.laugh] }
+    b27: { who: riya, mood: sheepish, icons: [book, "no"], tags: [horrified, horrified], start: [riya.sheepish] }
+    b28: { who: muniamma, mood: firm, icons: [speech], tags: [patiently, slowly, showing her how], start: [muniamma.nod] }
+    b29: { who: riya, mood: wary, icons: [speech], tags: [trying carefully, "getting it, delighted"], start: [riya.think] }
+    b30: { who: muniamma, mood: proud, icons: [ok, book], tags: [delighted, warmly], start: [muniamma.smile] }
+    b31: { who: riya, mood: wary, icons: [person], tags: [nervously], start: [riya.think] }
+    b32: { who: muniamma, mood: happy, icons: [heart, ok], tags: [warmly, wisely], start: [muniamma.smile] }
+
+p3:
+  set: home_dining
+  cast:
+    arun:  standing_phone @ 0.3
+    kavin: standing @ 0.7
+  beats:
+    b16: narrator
+    b17: { who: arun, mood: wary, icons: [phone, calendar], tags: [quietly, quietly, reluctantly], start: [arun.nod] }
+    b18: { who: kavin, mood: curious, icons: [phone, question], tags: [curious] }
+    b19: { who: arun, mood: sheepish, icons: [briefcase], tags: [evasively, too quickly], start: [arun.sheepish] }
+    b20: { who: narrator, tags: [softly, softly] }
+    b21: { who: kavin, mood: wary, icons: [plane, question], tags: [quietly], cliffhanger: true }

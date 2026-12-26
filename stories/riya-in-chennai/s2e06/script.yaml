@@ -1,0 +1,65 @@
+# s2e06: We can help. The morning after the fight, and the street joins in.
+# Format: stories/README.md
+
+p1:
+  set: aunty_house_dawn
+  cast:
+    arun: standing @ 0.3
+    riya: standing @ 0.68
+  beats:
+    b01: { who: narrator, tags: [softly] }
+    b02: { who: riya, mood: curious, icons: [bed, question], tags: [gently] }
+    b03: { who: arun, mood: weary, icons: [person, speech], tags: [tired, ashamed], start: [arun.head_shake] }
+    b04: { who: arun, mood: weary, icons: [person, house], tags: [quietly, sadly] }
+    b05: { who: riya, mood: firm, icons: [person, heart], tags: [warmly, firmly] }
+    b06: { who: arun, mood: sheepish, icons: [heart], tags: [touched, softly], start: [arun.smile] }
+    b07: { who: riya, mood: proud, icons: [window], tags: [briskly encouraging] }
+    b08: { who: arun, mood: sheepish, icons: [calendar], tags: [with a wry laugh], start: [arun.laugh] }
+
+p4:
+  set: kitchen
+  cast:
+    riya:    standing @ 0.3
+    lakshmi: standing @ 0.68
+  beats:
+    b24: { who: narrator, tags: [softly, softly] }
+    b25: { who: riya, mood: wary, icons: [water, question], tags: [gently], start: [riya.think] }
+    b26: { who: lakshmi, mood: firm, icons: ["no"], tags: [stiffly], start: [lakshmi.nod] }
+    b27: { who: riya, mood: sly, icons: [plate, "no"], tags: [softly teasing] }
+    b28: { who: lakshmi, mood: weary, icons: [plane, person], tags: ["giving in, sadly"], start: [lakshmi.sigh] }
+    b29: { who: lakshmi, mood: firm, icons: [house, heart], tags: [with growing feeling, with growing feeling, firmly], start: [lakshmi.nod] }
+    b30: { who: riya, mood: curious, icons: [speech, question], tags: [gently], start: [riya.think] }
+    b31: { who: lakshmi, mood: annoyed, icons: [speech, "no"], tags: [snapping], start: [lakshmi.fume] }
+    b32: { who: riya, mood: firm, icons: [phone, heart], tags: [quietly, gently reminding her], start: [riya.nod] }
+    b33: { who: narrator, tags: [softly] }
+    b34: { who: lakshmi, mood: sheepish, icons: [plate, speech], tags: [gruffly affectionate, gruffly], start: [lakshmi.nod] }
+
+p2:
+  set: veg_corner
+  cast:
+    riya:     standing @ 0.2
+    kavin:    standing @ 0.42
+    muniamma: selling @ 0.76
+  beats:
+    b09: { who: riya, mood: curious, icons: [book, water, question], tags: [hopefully] }
+    b10: { who: muniamma, mood: happy, icons: [sun, ok], tags: [instantly, proudly], start: [muniamma.smile] }
+    b11: { who: kavin, mood: amused, icons: [book, question], tags: [giggling], start: [kavin.giggle] }
+    b12: { who: muniamma, mood: sly, icons: [book, question], tags: [teasing], start: [muniamma.laugh] }
+    b13: { who: narrator, tags: [amused] }
+
+p3:
+  set: office
+  cast:
+    riya:    standing @ 0.3
+    karthik: standing @ 0.7
+  beats:
+    b14: narrator
+    b15: { who: karthik, mood: curious, icons: [person, question], tags: [teasing], start: [karthik.point] }
+    b16: { who: riya, mood: proud, icons: [book, house], tags: [proudly] }
+    b17: { who: karthik, mood: happy, icons: [box, book], tags: [excited, excited], start: [karthik.cheer] }
+    b18: { who: karthik, mood: sly, icons: [book, poster], digits: "15", tags: [conspiratorially, conspiratorially, proudly] }
+    b19: { who: riya, mood: amused, icons: [book, question], tags: [laughing], start: [riya.laugh] }
+    b20: { who: karthik, mood: curious, icons: [book, person, question], tags: [curious] }
+    b21: { who: riya, mood: wary, icons: [person], tags: [hesitantly] }
+    b22: { who: karthik, mood: amused, icons: [speech, question], tags: [laughing], start: [karthik.laugh] }
+    b23: { who: riya, mood: sheepish, icons: [speech], tags: [nervously], start: [riya.sheepish], cliffhanger: true }

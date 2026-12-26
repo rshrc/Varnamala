@@ -1,0 +1,120 @@
+# Riya in Chennai: who is in it, and the cues every episode draws on.
+# Format: stories/README.md (the same as Dev in the City's).
+#
+# A cue is "target move milliseconds", and can set off more cues after it.
+# An episode that needs a cue timed differently redefines it in its own
+# episode.yaml.
+
+cast:
+  riya:    { gender: female, pitch: 1.08, rate: 1.04 }
+  selvam:  { gender: male, pitch: 0.86, rate: 1.04 }
+  manager: { gender: male, pitch: 0.9, rate: 0.94 }
+  kavin:   { gender: male, pitch: 1.3, rate: 1.1 }
+  lakshmi: { gender: female, pitch: 0.92, rate: 0.92 }
+  karthik: { gender: male, pitch: 1.0, rate: 1.08 }
+  muniamma: { gender: female, pitch: 0.96, rate: 1.06 }
+  broker:  { gender: male, pitch: 0.94, rate: 1.12 }
+  arun:    { gender: male, pitch: 0.98, rate: 1.0 }
+
+cues:
+  broker.nod:      broker nod 350
+  broker.point:    broker point 1200
+  broker.shrug:    broker shrug 600
+  broker.smug:     broker smug 900
+  candle.light:    candle light 2000
+  crowd.cheer:     crowd cheer 3200
+  diya.light:      diya light 1600
+  fireworks.show:  fireworks show 4000
+  karthik.cheer:   karthik cheer 900
+  karthik.giggle:  karthik giggle 1600
+  karthik.laugh:   karthik laugh 800
+  karthik.nod:     karthik nod 350
+  karthik.point:   karthik point 1200
+  karthik.smug:    karthik smug 900
+  karthik.wave:    karthik wave 500
+  kavin.giggle:    kavin giggle 1600
+  kavin.head_shake: kavin head_shake 500
+  kavin.laugh:     kavin laugh 800
+  kavin.nod:       kavin nod 350
+  kavin.sheepish:  kavin sheepish 600
+  kolam.draw:      kolam draw 3200
+  kolam.fix:       kolam fix 900
+  kolam.smudge:    kolam smudge 300
+  lakshmi.fume:    lakshmi fume 2200
+  lakshmi.head_shake: lakshmi head_shake 500
+  lakshmi.laugh:   lakshmi laugh 900
+  lakshmi.look:    lakshmi look_over_glasses 900
+  lakshmi.namaste: lakshmi namaste 1000
+  lakshmi.nod:     lakshmi nod 400
+  lakshmi.point:   lakshmi point 1200
+  lakshmi.serve:   lakshmi serve 1000
+  lakshmi.shock:   lakshmi eyes_wide 300
+  lakshmi.sigh:    lakshmi sigh_nod 900
+  lakshmi.smile:   lakshmi smile 1400
+  lakshmi.smug:    lakshmi smug 900
+  muniamma.fingers: muniamma hold_up_fingers 400
+  muniamma.laugh:  muniamma laugh 1200
+  muniamma.nod:    muniamma nod 350
+  muniamma.shock:  muniamma eyes_wide 300
+  muniamma.smile:  muniamma smile 1200
+  power.cut:       power cut 900
+  rain.start:      rain start 1200
+  riya.cheer:      riya cheer 900
+  riya.eat:        riya eat 2400
+  riya.fingers:    riya hold_up_fingers 400
+  riya.giggle:     riya giggle 1600
+  riya.laugh:      riya laugh 700
+  riya.namaste:    riya namaste 1000
+  riya.point:      riya point 1200
+  riya.spicy:      riya spicy 2800
+  riya.think:      riya think 1400
+  riya.wake:       riya wake 300
+  riya.yawn:       riya yawn 1400
+  selvam.wave:     selvam wave 500
+  clock.ring:      clock ring 1200
+  cow.look:        cow look 900
+  crowd.bustle:    crowd bustle 1600
+  fan.creak:       fan spin 2400
+  fan.spin:        fan spin 3200
+  kavin.cheer:     kavin cheer 900
+  kavin.point:     kavin point 1200
+  kavin.smug:      kavin smug 900
+  kavin.wave:      kavin wave 500
+  manager.look:    manager look_over_glasses 900
+  manager.nod:     manager nod 400
+  manager.shrug:   manager shrug 600
+  manager.smug:    manager smug 900
+  meter.broken:    meter show_broken 400
+  meter.tap:       meter tap_glow 400
+  riya.arrive:     riya approach 900
+  riya.fume:       riya fume 2200
+  riya.happy:      riya smile 1200
+  riya.head_shake: riya head_shake 500
+  riya.nod:        riya nod 350
+  riya.sheepish:   riya sheepish 600
+  riya.shock:      riya eyes_wide 300
+  riya.sigh:       riya sigh_nod 900
+  riya.wave:       riya wave 500
+  selvam.happy:    selvam smile 1200
+  selvam.laugh:    selvam laugh 800
+  selvam.nod:      selvam nod 350
+  selvam.shrug:    selvam shrug 450
+  signal.green:    signal go_green 400
+  arun.nod:        arun nod 400
+  arun.wave:       arun wave 500
+  arun.smile:      arun smile 1200
+  arun.laugh:      arun laugh 800
+  arun.sigh:       arun sigh_nod 900
+  arun.head_shake: arun head_shake 500
+  arun.point:      arun point 1200
+  arun.shock:      arun eyes_wide 300
+  arun.sheepish:   arun sheepish 600
+  arun.fume:       arun fume 2200
+  arun.smug:       arun smug 900
+  arun.think:      arun think 1400
+  kavin.fume:      kavin fume 2200
+  kavin.shock:     kavin eyes_wide 300
+  kavin.sigh:      kavin sigh_nod 900
+  kavin.think:     kavin think 1400
+  selvam.point:    selvam point 1200
+  muniamma.head_shake: muniamma head_shake 500

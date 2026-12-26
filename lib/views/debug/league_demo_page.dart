@@ -1,3 +1,6 @@
+// Dart imports:
+import 'dart:async';
+
 // Flutter imports:
 import 'package:flutter/material.dart';
 
@@ -5,10 +8,12 @@ import 'package:flutter/material.dart';
 import 'package:auto_route/auto_route.dart';
 
 // Project imports:
+import 'package:words625/views/widgets/app_back_button.dart';
 import 'package:words625/core/enums.dart';
 import 'package:words625/core/extensions.dart';
 import 'package:words625/core/responsive.dart';
 import 'package:words625/domain/league.dart';
+import 'package:words625/views/debug/league_film_header.dart';
 import 'package:words625/views/leaderboard/components/league_board.dart';
 import 'package:words625/views/theme.dart';
 import 'package:words625/views/widgets/beta_badge.dart';
@@ -21,7 +26,10 @@ import 'package:words625/views/widgets/beta_badge.dart';
 /// These names are fictional and clearly marked as such.
 @RoutePage()
 class LeagueDemoPage extends StatefulWidget {
-  const LeagueDemoPage({super.key});
+  const LeagueDemoPage({@QueryParam('film') this.film = false, super.key});
+
+  /// For recording the climb: no lab furniture, and the climb plays itself.
+  final bool film;
 
   @override
   State<LeagueDemoPage> createState() => _LeagueDemoPageState();
@@ -86,10 +94,65 @@ class _LeagueDemoPageState extends State<LeagueDemoPage> {
 
   void _reset() => setState(() => _myXp = 40);
 
+  /// The filmed climb: #9 to #6, to #3, to #2, a beat apart so each overtake
+  /// lands before the next begins.
+  static const List<(Duration, int)> _filmedClimb = [
+    (Duration(milliseconds: 900), 190),
+    (Duration(milliseconds: 2100), 310),
+    (Duration(milliseconds: 3300), 385),
+  ];
+
+  final List<Timer> _timers = [];
+
   @override
-  Widget build(BuildContext context) {
+  void initState() {
+    super.initState();
+    if (!widget.film) return;
+    for (final (delay, xp) in _filmedClimb) {
+      _timers.add(Timer(delay, () => setState(() => _myXp = xp)));
+    }
+  }
+
+  @override
+  void dispose() {
+    for (final timer in _timers) {
+      timer.cancel();
+    }
+    super.dispose();
+  }
+
+  Widget _filmed(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        leading: const AppBackButton(),
+        title: const Text('Leagues'),
+      ),
+      body: SafeArea(
+        child: ContentBounds(
+          maxWidth: ContentWidth.feed,
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+            children: [
+              LeagueFilmHeader(
+                language: _language.name,
+                rank: _myRank,
+                xp: _myXp,
+              ),
+              const SizedBox(height: 16),
+              LeagueBoard(users: _board, language: _language, myUserId: _me),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (widget.film) return _filmed(context);
+    return Scaffold(
+      appBar: AppBar(
+        leading: const AppBackButton(),
         title: const Row(
           mainAxisSize: MainAxisSize.min,
           children: [

@@ -1,11 +1,14 @@
+// Dart imports:
+import 'dart:math';
+
 // Flutter imports:
 import 'package:flutter/material.dart';
 
 // Project imports:
 import 'package:words625/core/identity.dart';
 
-/// A GitHub-style identicon: a 5x5 grid, mirrored down the middle, derived
-/// entirely from a seed string.
+/// A small rangoli: petals around a centre, derived entirely from a seed
+/// string.
 ///
 /// Drawn rather than fetched, so a learner's avatar never involves a request to
 /// Google's photo CDN — which would leak both their account and their IP to a
@@ -18,60 +21,133 @@ class Identicon extends StatelessWidget {
   final double size;
 
   @override
-  Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(size * 0.28),
-      child: CustomPaint(
-        size: Size.square(size),
-        painter: _IdenticonPainter(identiconSeed(seed)),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => CustomPaint(
+    size: Size.square(size),
+    painter: _RangoliPainter(identiconSeed(seed)),
+  );
 }
 
-class _IdenticonPainter extends CustomPainter {
-  _IdenticonPainter(this.seed);
+class _RangoliPainter extends CustomPainter {
+  _RangoliPainter(this.seed);
 
   final int seed;
 
-  static const int _grid = 5;
-  static const int _half = 3; // columns 0..2 are drawn, 3..4 are mirrored
+  /// Ground, outer petals, inner petals, centre. Mixed by hand rather than
+  /// from a random hue, so nobody is dealt an ugly one.
+  static const _powders = [
+    [
+      Color(0xFF14A89B),
+      Color(0xFFD2F7F0),
+      Color(0xFFFF8A65),
+      Color(0xFFFFE08A),
+    ],
+    [
+      Color(0xFF4A7BEA),
+      Color(0xFFDCE8FF),
+      Color(0xFFFFC44D),
+      Color(0xFFFF6B81),
+    ],
+    [
+      Color(0xFFE9607E),
+      Color(0xFFFFE3E9),
+      Color(0xFF7D55D8),
+      Color(0xFFFFD670),
+    ],
+    [
+      Color(0xFF8468E6),
+      Color(0xFFEAE3FF),
+      Color(0xFF3CCFB0),
+      Color(0xFFFFE08A),
+    ],
+    [
+      Color(0xFFF28C38),
+      Color(0xFFFFEBD3),
+      Color(0xFFDB4A6E),
+      Color(0xFFFFF0AE),
+    ],
+    [
+      Color(0xFF3A9E6E),
+      Color(0xFFDBF4E5),
+      Color(0xFFFFC44D),
+      Color(0xFFE9607E),
+    ],
+    [
+      Color(0xFF2C96C9),
+      Color(0xFFD8F1FC),
+      Color(0xFFFF8FA3),
+      Color(0xFFFFE08A),
+    ],
+    [
+      Color(0xFFB4559A),
+      Color(0xFFFAE2F2),
+      Color(0xFFFFC44D),
+      Color(0xFF6E8FF0),
+    ],
+  ];
+
+  int _pick(int shift, int count) => (seed >> shift) % count;
 
   @override
   void paint(Canvas canvas, Size size) {
-    // Hue from the seed, but fixed saturation and lightness so every avatar
-    // sits at the same visual weight — the same reasoning as the course
-    // palette. Nobody's avatar glares next to anyone else's.
-    final hue = (seed % 360).toDouble();
-    final foreground = HSLColor.fromAHSL(1, hue, 0.55, 0.48).toColor();
-    final background = HSLColor.fromAHSL(1, hue, 0.32, 0.94).toColor();
+    final r = size.width / 2;
+    final [ground, outer, inner, centre] = _powders[_pick(0, _powders.length)];
+    final petals = const [5, 6, 8][_pick(4, 3)];
+    canvas
+      ..translate(r, r)
+      ..drawCircle(Offset.zero, r, Paint()..color = ground);
 
-    canvas.drawRect(Offset.zero & size, Paint()..color = background);
-
-    final cell = Size(size.width / _grid, size.height / _grid);
-    final paint = Paint()..color = foreground;
-
-    for (var column = 0; column < _half; column++) {
-      for (var row = 0; row < _grid; row++) {
-        // One bit per cell of the left half, taken from the seed.
-        final bit = (seed >> ((column * _grid + row) % 30)) & 1;
-        if (bit == 0) continue;
-
-        for (final x in {column, _grid - 1 - column}) {
-          canvas.drawRect(
-            Rect.fromLTWH(
-              x * cell.width,
-              row * cell.height,
-              cell.width + 0.5, // overlap a hair to avoid seams
-              cell.height + 0.5,
-            ),
-            paint,
-          );
-        }
-      }
+    final slot = 2 * pi / petals;
+    _ring(
+      canvas,
+      petals,
+      0,
+      _petal(_pick(8, 3), r * .84, r * slot * .40),
+      outer,
+    );
+    _ring(
+      canvas,
+      petals,
+      slot / 2,
+      _petal(_pick(12, 3), r * .55, r * slot * .24),
+      inner,
+    );
+    if (_pick(16, 2) == 0) {
+      final dot = Path()
+        ..addOval(
+          Rect.fromCircle(center: Offset(0, -r * .76), radius: r * .07),
+        );
+      _ring(canvas, petals, slot / 2, dot, centre);
     }
+    canvas.drawCircle(Offset.zero, r * .19, Paint()..color = centre);
+  }
+
+  /// One petal pointing up: round, pointed, or wide at the tip.
+  Path _petal(int kind, double length, double width) => switch (kind) {
+    0 => Path()..addOval(Rect.fromLTRB(-width / 2, -length, width / 2, 0)),
+    1 =>
+      Path()
+        ..quadraticBezierTo(-width, -length * .55, 0, -length)
+        ..quadraticBezierTo(width, -length * .55, 0, 0),
+    _ =>
+      Path()
+        ..lineTo(-width / 2, -length + width / 2)
+        ..arcToPoint(
+          Offset(width / 2, -length + width / 2),
+          radius: Radius.circular(width / 2),
+        )
+        ..close(),
+  };
+
+  void _ring(Canvas canvas, int count, double turn, Path petal, Color color) {
+    canvas.save();
+    canvas.rotate(turn);
+    for (var i = 0; i < count; i++) {
+      canvas.drawPath(petal, Paint()..color = color);
+      canvas.rotate(2 * pi / count);
+    }
+    canvas.restore();
   }
 
   @override
-  bool shouldRepaint(_IdenticonPainter old) => old.seed != seed;
+  bool shouldRepaint(_RangoliPainter old) => old.seed != seed;
 }

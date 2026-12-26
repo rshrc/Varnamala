@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:auto_route/auto_route.dart';
 
+import 'package:words625/routing/leave_page.dart';
 import 'package:words625/views/theme.dart';
 
 class LoginAppBar extends StatelessWidget implements PreferredSizeWidget {
@@ -25,7 +26,7 @@ class LoginAppBar extends StatelessWidget implements PreferredSizeWidget {
       centerTitle: true,
       leading: IconButton(
         icon: Icon(Icons.close, color: context.appDanger),
-        onPressed: () => context.router.maybePop(),
+        onPressed: () => context.router.leave(),
       ),
     );
   }

@@ -2,8 +2,10 @@
 import 'package:flutter/material.dart';
 
 // Project imports:
+import 'package:words625/views/raised_border.dart';
 import 'package:words625/views/theme_palette.dart';
 
+export 'package:words625/views/raised_border.dart';
 export 'package:words625/views/theme_palette.dart';
 
 /// Varnamala Peacock Theme
@@ -63,15 +65,17 @@ class VarnamalaTheme {
   static const Color textOnPrimary = Colors.white;
   static const Color textOnSecondary = Colors.white;
 
-  // LEAGUE COLORS (Jewel Tones)
-  static const Color leagueBronze = Color(0xFFCD7F32);
-  static const Color leagueSilver = Color(0xFFC0C0C0);
-  static const Color leagueGold = Color(0xFFFFD700);
-  static const Color leagueAmethyst = Color(0xFF9B59B6);
-  static const Color leaguePearl = Color(0xFFF5F5F5);
-  static const Color leagueRuby = Color(0xFFE74C3C);
-  static const Color leagueEmerald = Color(0xFF27AE60);
-  static const Color leagueDiamond = Color(0xFF3498DB);
+  // LEAGUE COLORS
+  // Metals and stones keep their own colour in every palette. Put ink on them
+  // with `context.appOn`.
+  static const Color leagueBronze = Color(0xFFF3A774);
+  static const Color leagueSilver = Color(0xFFC9D6E6);
+  static const Color leagueGold = Color(0xFFFFC42E);
+  static const Color leagueAmethyst = Color(0xFFA97BFF);
+  static const Color leaguePearl = Color(0xFFF4C9DE);
+  static const Color leagueRuby = Color(0xFFFF5470);
+  static const Color leagueEmerald = Color(0xFF2CC877);
+  static const Color leagueDiamond = Color(0xFF3FBFFF);
 
   // GRADIENTS
   static const LinearGradient peacockGradient = LinearGradient(
@@ -190,6 +194,7 @@ const VarnamalaColors _fallbackColors = VarnamalaColors(
   danger: Color(0xFFE74C3C),
   violet: Color(0xFF9B59B6),
   shadowTint: Color(0xFF1F727E),
+  cardEdge: Color(0xFFC3D9E8),
   coursePalette: [Color(0xFF1D998D), Color(0xFF4E8ADD), Color(0xFFC060E1)],
   pathGradient: LinearGradient(
     begin: Alignment.topCenter,
@@ -214,6 +219,31 @@ extension VarnamalaThemeContext on BuildContext {
   Color get appWarning => appColors.warning;
   Color get appDanger => appColors.danger;
   Color get appViolet => appColors.violet;
+  Color get appCardEdge => appColors.cardEdge;
+
+  /// The theme's card shape, outlined in [accent] when the card is selected
+  /// or carries a verdict.
+  RaisedBorder appCardShape({Color? accent, double depth = 3}) => RaisedBorder(
+    side: BorderSide(
+      color: accent ?? appBorder,
+      width: accent == null ? 1.5 : 2,
+    ),
+    edge: accent ?? appCardEdge,
+    radius: AppRadius.large,
+    depth: depth,
+  );
+
+  /// [accent] as a soft card fill.
+  Color appTint(Color accent, [double strength = .1]) {
+    final tint = Color.alphaBlend(
+      accent.withValues(alpha: strength),
+      appSurface,
+    );
+    if (Theme.of(this).brightness == Brightness.dark) return tint;
+    // Thinning a colour with white greys it, so put the colour back.
+    return HSLColor.fromColor(tint).withSaturation(.85).toColor();
+  }
+
   Color get appShadowTint => appColors.shadowTint;
   LinearGradient get appPathGradient => appColors.pathGradient;
 
@@ -225,4 +255,27 @@ extension VarnamalaThemeContext on BuildContext {
   /// read on *secondary*, and on `appInfo` it measures 2.87:1 in the Emerald
   /// and Crimson light themes - below the readable minimum. See [onColorFor].
   Color appOn(Color background) => onColorFor(background);
+
+  /// [accent] as a solid fill. In light mode it is deepened just enough to
+  /// carry a white label; black on green looks switched off.
+  Color appFill(Color accent) {
+    if (Theme.of(this).brightness == Brightness.dark) return accent;
+    var fill = accent;
+    while (appOn(fill) != Colors.white) {
+      fill = Color.lerp(fill, Colors.black, .04)!;
+    }
+    return fill;
+  }
+
+  /// The main button in another colour, such as a verdict.
+  ButtonStyle appButton(Color accent) {
+    final colors = Theme.of(this).colorScheme;
+    final fill = appFill(accent);
+    return raisedButtonStyle(
+      fill: fill,
+      label: appOn(fill),
+      disabledFill: colors.surfaceContainerHighest,
+      disabledLabel: colors.onSurfaceVariant,
+    );
+  }
 }

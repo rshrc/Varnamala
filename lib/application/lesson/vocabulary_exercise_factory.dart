@@ -123,7 +123,8 @@ class VocabularyExerciseFactory {
     }
 
     return GeneratedLessonStage(
-      id: '${context.language.name}:${context.courseId}:'
+      id:
+          '${context.language.name}:${context.courseId}:'
           'unit-${context.levelNumber}:${stage.name}:'
           'v${context.generationVersion}',
       kind: stage,
@@ -148,35 +149,35 @@ class VocabularyExerciseFactory {
     // it is the one kind that cannot fall back to a picture grid.
     final exercise = switch (kind) {
       VocabularyExerciseKind.typeWord => _typeWord(
-          word: word,
-          label: label,
-          concepts: concepts,
-          pool: pool,
-          id: id,
-          adaptiveRetry: _retry(
-            context: context,
-            word: word,
-            pool: pool,
-            concepts: concepts,
-            sourceId: sourceId,
-          ),
-        ),
-      _ => _pictureChoice(
+        word: word,
+        label: label,
+        concepts: concepts,
+        pool: pool,
+        id: id,
+        adaptiveRetry: _retry(
           context: context,
           word: word,
-          label: label,
           pool: pool,
           concepts: concepts,
-          kind: kind,
-          id: id,
-          adaptiveRetry: _retry(
-            context: context,
-            word: word,
-            pool: pool,
-            concepts: concepts,
-            sourceId: sourceId,
-          ),
+          sourceId: sourceId,
         ),
+      ),
+      _ => _pictureChoice(
+        context: context,
+        word: word,
+        label: label,
+        pool: pool,
+        concepts: concepts,
+        kind: kind,
+        id: id,
+        adaptiveRetry: _retry(
+          context: context,
+          word: word,
+          pool: pool,
+          concepts: concepts,
+          sourceId: sourceId,
+        ),
+      ),
     };
 
     return GeneratedExercise(
@@ -200,17 +201,16 @@ class VocabularyExerciseFactory {
     required List<VocabularyWord> pool,
     required Map<String, Concept> concepts,
     required String sourceId,
-  }) =>
-      _pictureChoice(
-        context: context,
-        word: word,
-        label: _label(word, concepts),
-        pool: pool,
-        concepts: concepts,
-        kind: VocabularyExerciseKind.pictureToWord,
-        id: '$sourceId:retry',
-        adaptiveRetry: null,
-      );
+  }) => _pictureChoice(
+    context: context,
+    word: word,
+    label: _label(word, concepts),
+    pool: pool,
+    concepts: concepts,
+    kind: VocabularyExerciseKind.pictureToWord,
+    id: '$sourceId:retry',
+    adaptiveRetry: null,
+  );
 
   PictureChoiceExercise _pictureChoice({
     required CourseExerciseContext context,
@@ -231,8 +231,9 @@ class VocabularyExerciseFactory {
           text: optionsArePictures
               ? _label(choices[index], concepts)
               : choices[index].word,
-          art:
-              optionsArePictures ? concepts[choices[index].concept]!.art : null,
+          art: optionsArePictures
+              ? concepts[choices[index].concept]!.art
+              : null,
         ),
     ];
     final correctIndex = choices.indexWhere(
@@ -250,8 +251,9 @@ class VocabularyExerciseFactory {
       promptArt: kind == VocabularyExerciseKind.pictureToWord
           ? concepts[word.concept]!.art
           : null,
-      promptWord:
-          kind == VocabularyExerciseKind.wordToPicture ? word.word : null,
+      promptWord: kind == VocabularyExerciseKind.wordToPicture
+          ? word.word
+          : null,
       promptLanguage: context.language.name,
       promptLabel: kind == VocabularyExerciseKind.pictureToWord ? label : null,
       optionsArePictures: optionsArePictures,
@@ -269,25 +271,22 @@ class VocabularyExerciseFactory {
     required List<VocabularyWord> pool,
     required String id,
     required InteractiveExercise? adaptiveRetry,
-  }) =>
-      FillBlankTextExercise(
-        id: id,
-        prompt: 'Type the word',
-        // The picture is the prompt, so there is no sentence to sit either
-        // side of the blank.
-        beforeBlank: '',
-        afterBlank: '',
-        clue: label,
-        clueArt: concepts[word.concept]!.art,
-        acceptedAnswers: [word.word],
-        // Every other word in the level, so a near miss that is really one of
-        // them is refused rather than forgiven.
-        dictionary: {
-          for (final other in pool) other.word: _label(other, concepts),
-        },
-        explanation: '${word.word} - $label',
-        adaptiveRetry: adaptiveRetry,
-      );
+  }) => FillBlankTextExercise(
+    id: id,
+    prompt: 'Type the word',
+    // The picture is the prompt, so there is no sentence to sit either
+    // side of the blank.
+    beforeBlank: '',
+    afterBlank: '',
+    clue: label,
+    clueArt: concepts[word.concept]!.art,
+    acceptedAnswers: [word.word],
+    // Every other word in the level, so a near miss that is really one of
+    // them is refused rather than forgiven.
+    dictionary: {for (final other in pool) other.word: _label(other, concepts)},
+    explanation: '${word.word} - $label',
+    adaptiveRetry: adaptiveRetry,
+  );
 
   /// The answer plus distractors, in a stable shuffled order.
   ///
@@ -301,10 +300,8 @@ class VocabularyExerciseFactory {
     final random = math.Random(stableHash32(id));
     final others = pool.where((other) => other.concept != word.concept).toList()
       ..shuffle(random);
-    return <VocabularyWord>[
-      word,
-      ...others.take(_optionCount - 1),
-    ]..shuffle(math.Random(stableHash32('$id:order')));
+    return <VocabularyWord>[word, ...others.take(_optionCount - 1)]
+      ..shuffle(math.Random(stableHash32('$id:order')));
   }
 
   String _label(VocabularyWord word, Map<String, Concept> concepts) =>
@@ -313,8 +310,8 @@ class VocabularyExerciseFactory {
   /// Stable across reordering of the JSON, like the sentence factory's ids, so
   /// that a reported mistake keeps pointing at the same word.
   String _wordId(CourseExerciseContext context, VocabularyWord word) =>
-      stableContentId(
-        '${context.language.name}-${context.courseId}',
-        [word.concept, word.word],
-      );
+      stableContentId('${context.language.name}-${context.courseId}', [
+        word.concept,
+        word.word,
+      ]);
 }

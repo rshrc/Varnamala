@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://words625-22704.web.app/#/showcase"><img alt="Try it now" src="https://img.shields.io/badge/Try%20it-no%20sign%20up%20needed-12857C?style=for-the-badge"></a>
+  <a href="https://varnamala.org/showcase"><img alt="Try it now" src="https://img.shields.io/badge/Try%20it-no%20sign%20up%20needed-12857C?style=for-the-badge"></a>
 </p>
 
 <p align="center">

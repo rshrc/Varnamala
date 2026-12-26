@@ -1,0 +1,64 @@
+# s2e08: The ticket. Dad leaves sooner than he said, and a father finds the words.
+# Format: stories/README.md
+
+p1:
+  set: aunty_house_night
+  cast:
+    arun:    standing @ 0.24
+    kavin:   standing @ 0.5
+    lakshmi: standing @ 0.78
+  beats:
+    b01: { who: arun, mood: weary, icons: [plane, calendar], tags: [heavily, apologetic], start: [arun.sigh] }
+    b02: { who: kavin, mood: shocked, icons: [calendar, question], digits: "10", tags: [hurt, accusing], start: [kavin.shock] }
+    b03: { who: arun, mood: sheepish, icons: [briefcase], tags: [apologetic, helplessly] }
+    b04: { who: kavin, mood: annoyed, icons: [plane, "no"], tags: [shouting tearfully, shouting tearfully], start: [kavin.fume] }
+    b05: narrator
+    b06: { who: arun, mood: weary, icons: [person, question], tags: [defeated, quietly], start: [arun.head_shake] }
+    b07: { who: lakshmi, mood: firm, icons: [person, heart], tags: [gently, firmly, gently], start: [lakshmi.point] }
+
+p4:
+  set: aunty_house_night
+  cast:
+    arun: standing_phone @ 0.34
+    riya: standing @ 0.7
+  beats:
+    b24: { who: narrator, tags: [softly, softly] }
+    b25: { who: arun, mood: firm, icons: [phone, calendar], tags: [urgently, pleading], start: [arun.nod] }
+    b26: { who: narrator, tags: [flatly] }
+    b27: { who: arun, mood: weary, icons: [phone, "no"], tags: [defeated, flatly], start: [arun.sigh] }
+    b28: { who: riya, mood: wary, icons: [phone, question], tags: [gently], start: [riya.think] }
+    b29: { who: arun, mood: annoyed, icons: [calendar, briefcase], tags: [bitterly, angry with himself], start: [arun.fume] }
+    b30: { who: riya, mood: firm, icons: [speech, person], tags: [firmly, warmly], start: [riya.nod] }
+    b31: { who: arun, mood: sheepish, icons: ["no", question], tags: [hopelessly], start: [arun.sheepish] }
+    b32: { who: riya, mood: happy, icons: [heart, ok], tags: ["softly, sincerely"], start: [riya.happy] }
+
+p2:
+  set: terrace_night
+  cast:
+    arun:  standing @ 0.36
+    kavin: standing @ 0.68
+  beats:
+    b08: { who: narrator, tags: [softly] }
+    b09: { who: narrator, tags: [softly, softly] }
+    b10: { who: arun, mood: wary, icons: [person, plane], tags: [softly] }
+    b11: { who: kavin, mood: curious, icons: [question], tags: [sniffling] }
+    b12: { who: arun, mood: happy, icons: [letter, heart], tags: [fondly, fondly], start: [arun.smile] }
+    b13: { who: kavin, mood: curious, icons: [book, house, question], tags: [hopefully] }
+    b14: { who: arun, mood: firm, icons: [calendar, ok], tags: [promising, promising, warmly], start: [arun.nod] }
+    b15: { who: kavin, mood: firm, icons: [book, person], tags: [bargaining], start: [kavin.point] }
+    b16: { who: arun, mood: curious, icons: [letter, question], tags: [thoughtfully], start: [arun.think] }
+    b17: { who: kavin, mood: shocked, icons: [letter, ok], tags: [excited, excited], start: [kavin.cheer] }
+
+p3:
+  set: home_dining
+  cast:
+    arun:    standing @ 0.3
+    lakshmi: standing @ 0.56
+    kavin:   standing @ 0.8
+  beats:
+    b18: narrator
+    b19: { who: lakshmi, mood: shocked, icons: [letter, person], tags: [catching her breath], start: [lakshmi.shock] }
+    b20: { who: lakshmi, mood: happy, icons: [letter, heart], tags: [tenderly, tenderly], start: [lakshmi.smile] }
+    b21: { who: arun, mood: happy, icons: [letter, heart], tags: [moved] }
+    b22: { who: kavin, mood: curious, icons: [letter, question], tags: [curious], start: [kavin.point] }
+    b23: { who: narrator, tags: [quietly], cliffhanger: true }

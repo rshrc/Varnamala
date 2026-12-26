@@ -26,7 +26,22 @@ lib/
 - **State Management**: Provider + ChangeNotifier
 - **Dependency Injection**: GetIt with Injectable annotations
 - **Routing**: Auto Route with code generation
+  Never use `Navigator.of` or material push routes. The home tabs are child
+  routes of `/home`, listed in `HomeDestination` and `routing.dart`. A page that
+  opens over them uses `AppBackButton`, or `context.router.leave()` on its own
+  close button, so it still has a way out after a refresh or from a shared link.
 - **Models**: Freezed for immutable data classes with JSON serialization
+- **Live data**: never build a stream inside `build`. A new stream object
+  per rebuild makes `StreamBuilder` cancel, resubscribe and draw a spinner (or
+  count up from zero) on every tab switch. The learner's own document is
+  watched once, by `UserDocument` (`lib/service/user_document.dart`); read a
+  field with `getIt<UserDocument>().select('name', read)`, and anything else
+  live through a kept `SharedLatest` (`lib/core/shared_latest.dart`), passing
+  its `latest` as `initialData`. Never stream a whole collection.
+- **Scrolling**: anything that grows with data is a lazy sliver
+  (`SliverList.builder`), not a `Column` in a scroll view. A value that changes
+  many times a second gets its own `ValueNotifier`, listened to by the one
+  widget that draws it, never `notifyListeners()` on a page's controller.
 
 ---
 
@@ -289,6 +304,71 @@ whether the device can actually read the language, because Kannada and Odia
 voices are common on Android and rare in desktop browsers. Native script sent
 to a device with no matching voice is worse than romanization, not better.
 
+### Lesson audio: recorded, one language at a time
+
+Options 1 and 3 above, combined, for Kannada first: every line a lesson reads
+aloud (each First words word and each question's `sentence`) is written out in
+its own script and recorded with ElevenLabs. **Lines are looked up by their
+romanized text**, so the app never needs the script and the course JSON is
+untouched.
+
+```
+course_audio/voices.yaml             model, settings, each language's voice
+course_audio/<language>/<course>.yaml   romanized line -> native script (by hand)
+course_audio/<language>/recordings.yaml romanized line -> MP3 (by the recorder)
+```
+
+```bash
+ruby tool/render_course_audio.rb check kannada          # every spoken line has script?
+ruby tool/render_course_audio.rb kannada --dry-run      # what it would record, and the cost
+ruby tool/render_course_audio.rb kannada --limit 10     # a sample to listen to first
+ruby tool/course_audio_cdn.rb push kannada              # -> course-audio-kn.pages.dev
+```
+
+- `SpeechService.speak` tries `RecordedSpeech` first and falls back to the
+  device voice for anything unrecorded: lines with `{name}`, a language with no
+  site yet, or no network. The slow button plays the same file at 0.72x.
+- The MP3s are on their own Cloudflare Pages site per language
+  (`course-audio-<code>`), separate from the stories'. File names are a fingerprint
+  of script + voice + settings, so they are cached for a year; only
+  `index.json` is short-lived. `./deploy` pushes them alongside the stories'.
+- The script is transcribed **as the course writes the line**, colloquial forms
+  and all, so what is heard matches what is read. A wrong line is fixed in the
+  course first, then in the script; the recorder re-records only what changed.
+- Editing a course sentence orphans its recording until the script entry is
+  updated and the recorder re-run: `check` lists the stale entries.
+- Adding a language: a `languages:` row in `voices.yaml`, then one YAML file
+  per course. `check` holds every line to the script's Unicode block.
+- **Letters are lines too.** Every letter in `lib/courses/alphabets/<language>.dart`
+  is a spoken line keyed by the letter itself, its script in
+  `course_audio/<language>/alphabet.yaml`; Letter Match reads a tapped letter
+  through `SpeechService`. A bare letter is the hardest thing to send the
+  voice: Kannada's ಋ came back as two syllables (now scripted ರು, as it is
+  said) and ಡ was cut off mid-vowel (now `ಡ!`). Listen to every letter.
+- New recordings are trimmed of trailing silence and the end-click ElevenLabs
+  sometimes leaves (`tool/lib/audio_tail.rb`).
+- In a `_headers` file, a later rule for the same path **adds** to an earlier
+  one: without `! Cache-Control`, `index.json` was served with both rules'
+  headers and browsers kept it for a year.
+
+### Letter tracing: stroke paths are YAML
+
+The tracing pad's guided mode reads `assets/alphabets/strokes/<language>.yaml`:
+each letter, then its strokes in writing order, one SVG path per line in a
+100-unit square (`M x y v1` is a dot; a tap completes it). `LetterStrokes`
+(`lib/courses/alphabets/letter_strokes.dart`) loads every file in the folder;
+a letter with no entry falls back to the faint glyph.
+
+- Kannada was drawn by hand. Tamil and Malayalam are **drafts** from
+  `ruby tool/draft_strokes.rb <language> <font.ttf>` (Noto Sans Tamil and Noto
+  Sans Malayalam, weight 500). It thins the rendered letter to a centre line and
+  walks it, so stroke order is a guess until a teacher checks it. Fix a letter
+  by hand in the YAML; re-running the tool overwrites the whole file.
+- `STROKE_PREVIEW=<dir> flutter test test/tracing_pad_test.dart` draws every
+  script's letters, strokes coloured in order (red, blue, green, orange...)
+  with a dot where the pen goes down. The test also requires every letter the
+  app teaches to have a path in the square.
+
 ### Answer feedback sounds
 
 The strike lands instantly and the ring is gone inside half a second - a miss
@@ -472,8 +552,109 @@ ruby tool/generate_manifests.rb           # regenerate every manifest.json (and 
 ruby tool/generate_emblems.rb             # regenerate the language-picker emblems
 ruby tool/find_untranslated_glosses.rb    # entries whose gloss is just the word again
 ruby tool/fetch_vocab_art.rb              # download the 60 First words pictures
+ruby tool/render_course_audio.rb check    # every line lessons speak has native script
+ruby tool/course_audio_cdn.rb status      # recorded lesson audio, per language
 flutter test test/course_repository_test.dart
 ```
+
+### Stories: YAML in, JSON out, audio on Cloudflare
+
+The illustrated story series (learners see it as "Katha") is **written in `stories/<series>/`** as
+YAML: a screenplay per episode (`script.yaml`), one file per language with one
+row per word, and a series file for the cast and the cue library. Format:
+[`stories/README.md`](stories/README.md).
+
+- `ruby tool/story_build.rb` compiles it into `assets/stories/<series>/<episode>/`.
+  That JSON is **gitignored**. Run the build before `flutter test`/`build`
+  (`./deploy` does). Never edit the JSON; the next build overwrites it.
+- Recording paths and word timings are **not in the YAML**. The recorder writes
+  them to `stories/<series>/recordings/<lang>/<episode>.yaml` (one row per line:
+  fingerprint, then each word's start-end ms), and the build merges them in.
+  Voices and model settings are in `stories/<series>/voices.yaml`.
+- **The MP3s are not in git.** Each language has its own Cloudflare Pages site
+  (`katha-audio-<lang>.pages.dev`). `ruby tool/story_audio_site.rb push` uploads what
+  changed, and `pull` restores a checkout. A deploy replaces the whole site, so
+  push refuses to run from a checkout that is missing recordings.
+- Demo videos for the README live on a third Pages project, `varnamala-media`:
+  `media/index.yaml` lists them (in git), the files are not, and
+  `ruby tool/media_cdn.rb push|pull` moves them.
+- The reader streams from the CDN through `StoryVoice`
+  (`lib/views/story/voice/`). It prefetches the next lines into memory and
+  drives highlights, cues and lips from the audio element's own `currentTime`,
+  never from a timer started at `play()`. That way a line that buffers cannot
+  fall out of sync.
+
+### One series per language, recorded a scene at a time
+
+Each language gets **its own city and its own newcomer**, not Dev translated.
+Kannada and Hindi tell *Dev in the City* (`stories/dev-in-the-city/`),
+Tamil tells *Riya in Chennai* (`stories/riya-in-chennai/`), and Malayalam
+tells *Meera in Kochi* (`stories/meera-in-kochi/`). The app maps a
+telling to its series in `lib/courses/story/story_catalogue.dart`. A new
+language means a new `StorySeries` there, plus its folder under `stories/`.
+
+Scenes are recorded **as one continuous take each**, with ElevenLabs
+text-to-dialogue. Recording lines one by one loses the tone between them, and
+an argument stops sounding like one.
+
+```bash
+ruby tool/render_story_takes.rb --series riya-in-chennai --lang ta --episode s1e02 --dry-run
+ruby tool/render_story_takes.rb --lang kn --episode s1e01 --retime   # re-measure, no credits
+```
+
+- A take is never cut. `stories/<series>/takes/<lang>/<episode>.yaml` says where
+  each line starts and ends inside it. The reader plays the take straight
+  through; replay and back seek within it.
+- Word timings come from **forced alignment** (`ElevenLabs.align`), measured on
+  the finished audio. The timings a generation reports about itself can be a
+  second out, or stop partway. Each line boundary goes in the longest real
+  pause between two lines' words.
+- `tool/story_audio_site.rb push` uploads takes beside the line recordings, which stay
+  as the fallback.
+- New series use `eleven_v4` at stability 0.3 (chosen by ear over v3 on
+  2026-12-18) with `gain_db: 6`, because v4 is quieter. Record one argument
+  scene and have a person listen before recording a season.
+- `ruby tool/check_story_takes.rb --series meera-in-kochi --lang ml` transcribes
+  the takes and reports any whose words differ from the script.
+- Tap-to-hear word recordings are trimmed of ElevenLabs' trailing silence
+  (`tool/lib/audio_tail.rb`): a tapped word pauses the story until it ends.
+
+### Story code layout
+
+```
+lib/domain/story/        freezed models, one per file; barrel: domain/story.dart
+lib/courses/story/       catalogue, languages, audio addresses, episode, repository
+lib/views/story/
+  reader/                StoryReaderPage -> StoryReaderController (ChangeNotifier)
+                         -> StoryLinePerformance (plays one line); widgets/ per part
+  shelf/                 the Stories tab
+  voice/                 StoryVoice: CDN audio, prefetch, iOS unlock
+  scene/
+    story_panel_game.dart  runs a panel: cues, lips, bubbles, sleep/wake
+    staging/               placement -> components; poses/ one file per character
+    engine/                rig, limb, face, moves, palette, paint kit
+    rive/                  characters drawn in Rive, episode by episode (StoryRiveCast)
+    characters/ sets/ props/ effects/ bubbles/   the art, one subject per file
+```
+
+**Rive characters.** `assets/rive/story_cast.riv` is exported from
+`~/Work/characters` (`rive . --publish=local --output-dir=<dir>`, needs `rive
+login`; each export counts against the plan's 50 a month). `StoryRiveCast`
+lists the episodes that use it; without the file, or for a pose it lacks, the
+panel falls back to the characters drawn in Dart. `story_rive_turns.dart`
+decides who faces whom on each line, and `StoryRide` moves the street while
+somebody rides in the auto. The recordings play on the
+web only, so check a Rive change in a web build as well as in tests.
+
+**Lip sync.** Anything with a mouth implements `StorySpeaker`. `StoryLipTrack`
+turns a line's word timings and roman spelling into mouth shapes
+(`StoryMouth`), which `StoryLinePerformance` plays on the recording's own
+clock. With no recording the mouth moves by itself.
+
+Two tests guard the art. `test/story_panels_render_test.dart` draws every
+panel of every episode, and `test/story_bubble_icons_test.dart` draws every
+bubble icon. With `STORY_SNAPSHOTS=<dir>` they save PNGs: take a set before a
+refactor and another after, then compare them byte for byte.
 
 `PILOT_COURSES` in `tool/validate_courses.rb` lists courses still rolling out
 language by language — a missing one warns instead of failing the build. Empty

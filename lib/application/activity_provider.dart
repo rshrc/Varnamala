@@ -82,8 +82,10 @@ class ActivityProvider extends ChangeNotifier {
         .orderBy('createdAt', descending: true)
         .limit(limit)
         .snapshots()
-        .map((snapshot) =>
-            snapshot.docs.map(ActivityItem.fromDoc).toList(growable: false));
+        .map(
+          (snapshot) =>
+              snapshot.docs.map(ActivityItem.fromDoc).toList(growable: false),
+        );
   }
 
   /// Publishes an achievement to the feed.
@@ -125,16 +127,12 @@ class ActivityProvider extends ChangeNotifier {
         'hiFives': FieldValue.increment(1),
         'givers': FieldValue.arrayUnion([userId]),
       });
-      batch.set(
-        _firestore.collection('users').doc(userId),
-        {'hiFivesSent': FieldValue.increment(1)},
-        SetOptions(merge: true),
-      );
-      batch.set(
-        _firestore.collection('users').doc(item.userId),
-        {'hiFivesReceived': FieldValue.increment(1)},
-        SetOptions(merge: true),
-      );
+      batch.set(_firestore.collection('users').doc(userId), {
+        'hiFivesSent': FieldValue.increment(1),
+      }, SetOptions(merge: true));
+      batch.set(_firestore.collection('users').doc(item.userId), {
+        'hiFivesReceived': FieldValue.increment(1),
+      }, SetOptions(merge: true));
       await batch.commit();
       notifyListeners();
     } catch (error, stackTrace) {

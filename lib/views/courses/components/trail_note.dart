@@ -1,4 +1,4 @@
-import 'package:chiclet/chiclet.dart';
+import 'package:words625/views/widgets/maya.dart';
 import 'package:flutter/material.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:words625/core/stable_hash.dart';
@@ -113,10 +113,14 @@ class TrailNoteButtonState extends State<TrailNoteButton> {
                     // instead of being contained by it.
                     child: Transform.flip(
                       flipX: widget.pointsRight,
+                      // Reuse one decoded thumbnail across the scrolling path.
+                      // The expanded note plays the full reaction.
                       child: Image.asset(
-                        widget.note.image,
+                        'assets/images/maya_welcome.png',
                         width: 46,
                         height: 46,
+                        cacheWidth: 138,
+                        excludeFromSemantics: true,
                       ),
                     ),
                   ),
@@ -185,52 +189,33 @@ class TrailNoteDialog extends StatelessWidget {
             color: Colors.transparent,
             child: SingleChildScrollView(
               child: Container(
-                padding: const EdgeInsets.fromLTRB(24, 28, 24, 20),
-                decoration: BoxDecoration(
+                padding: const EdgeInsets.fromLTRB(22, 26, 22, 20),
+                decoration: ShapeDecoration(
                   color: context.appSurface,
-                  borderRadius: BorderRadius.circular(
-                    VarnamalaTheme.radiusXLarge,
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.22),
-                      blurRadius: 32,
-                      offset: const Offset(0, 12),
-                    ),
-                  ],
+                  shape: context.appCardShape(depth: 5),
                 ),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Transform.flip(
                       flipX: pointsRight,
-                      child: Image.asset(note.image, width: 86, height: 86),
+                      child: Maya(Maya.trail(note.mood), size: 86),
                     ),
                     const SizedBox(height: 16),
                     Text(
                       note.text,
                       textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 16,
-                        height: 1.45,
-                        fontWeight: FontWeight.w500,
-                        color: context.appTextPrimary,
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                        height: 1.4,
                       ),
                     ),
                     const SizedBox(height: 22),
-                    ChicletAnimatedButton(
+                    SizedBox(
                       width: double.infinity,
-                      height: 46,
-                      backgroundColor: context.appAccent,
-                      onPressed: () => context.router.maybePop(),
-                      child: Text(
-                        'Got it',
-                        style: TextStyle(
-                          color: Theme.of(context).colorScheme.onPrimary,
-                          fontWeight: FontWeight.w800,
-                          fontSize: 15,
-                          letterSpacing: 0.3,
-                        ),
+                      child: FilledButton(
+                        onPressed: () => context.router.maybePop(),
+                        child: const Text('Got it'),
                       ),
                     ),
                   ],

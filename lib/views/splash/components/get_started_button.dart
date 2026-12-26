@@ -8,7 +8,6 @@ import 'package:flutter/material.dart';
 
 // Package imports:
 import 'package:auto_route/auto_route.dart';
-import 'package:chiclet/chiclet.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -20,10 +19,6 @@ import 'package:words625/di/injection.dart';
 import 'package:words625/routing/routing.gr.dart';
 import 'package:words625/service/language_preference_service.dart';
 import 'package:words625/service/locator.dart';
-
-import 'web_wrapper.dart' as web;
-
-// Conditional import for web-only renderButton
 
 enum AuthState { loading, authenticated, unauthenticated }
 
@@ -42,12 +37,35 @@ class GetStartedButton extends StatefulWidget {
 }
 
 class _GetStartedButtonState extends State<GetStartedButton> {
+  // Load the Google SDK once, only when sign-in is actually on screen.
+  static final _googleReady = GoogleSignIn.instance.initialize();
+  bool _ready = false;
+  bool _failed = false;
   AuthState _authState = AuthState.unauthenticated;
   StreamSubscription<GoogleSignInAuthenticationEvent>? _authSubscription;
 
   @override
   void initState() {
     super.initState();
+    _initialize();
+  }
+
+  Future<void> _initialize() async {
+    // The web signs in through Firebase's popup and needs nothing from
+    // Google's script, which is a large download besides.
+    if (kIsWeb) {
+      _ready = true;
+      return;
+    }
+    try {
+      await _googleReady;
+    } catch (error) {
+      debugPrint('Google sign-in unavailable: $error');
+      if (mounted) setState(() => _failed = true);
+      return;
+    }
+    if (!mounted) return;
+    setState(() => _ready = true);
     // Listen to authentication events (works for both web and mobile).
     // On web, Google's renderButton triggers events on this stream.
     _authSubscription = GoogleSignIn.instance.authenticationEvents.listen(
@@ -100,10 +118,54 @@ class _GetStartedButtonState extends State<GetStartedButton> {
         idToken: googleAuth.idToken,
       );
 
-      UserCredential userCredential = await FirebaseAuth.instance
-          .signInWithCredential(credential);
-      User? firebaseUser = userCredential.user;
+      final userCredential = await FirebaseAuth.instance.signInWithCredential(
+        credential,
+      );
+      await _finishSignIn(userCredential.user);
+    } catch (e, stackTrace) {
+      logger.e('Firebase Sign In Error: $e');
+      logger.e('Stack Trace: $stackTrace');
+      _updateAuthState(AuthState.unauthenticated);
+    }
+  }
 
+  /// On the web: Google's account chooser in a popup, run by Firebase.
+  ///
+  /// Not Google's own rendered button: that is an iframe Google sizes for
+  /// itself, and its signed-in "Sign in as ..." form came out cut off.
+  Future<void> _signInWithPopup() async {
+    _updateAuthState(AuthState.loading);
+    try {
+      final userCredential = await FirebaseAuth.instance.signInWithPopup(
+        GoogleAuthProvider()..setCustomParameters({'prompt': 'select_account'}),
+      );
+      await _finishSignIn(userCredential.user);
+    } on FirebaseAuthException catch (e) {
+      _updateAuthState(AuthState.unauthenticated);
+      const dismissed = {'popup-closed-by-user', 'cancelled-popup-request'};
+      if (dismissed.contains(e.code)) return;
+      logger.w('Google sign-in popup failed: ${e.code}');
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            e.code == 'popup-blocked'
+                ? 'Your browser blocked the sign-in window. Allow pop-ups '
+                      'for this site and try again.'
+                : 'Could not sign in. Please try again.',
+          ),
+        ),
+      );
+    } catch (e, stackTrace) {
+      logger.e('Google sign-in popup error: $e');
+      logger.e('Stack Trace: $stackTrace');
+      _updateAuthState(AuthState.unauthenticated);
+    }
+  }
+
+  /// Signed in to Firebase: set the account up and go on to the app.
+  Future<void> _finishSignIn(User? firebaseUser) async {
+    try {
       if (firebaseUser != null) {
         await getIt<AppPrefs>().setFirebaseUser(firebaseUser);
         await _initializeUserDocument(firebaseUser);
@@ -134,8 +196,7 @@ class _GetStartedButtonState extends State<GetStartedButton> {
     }
   }
 
-  /// On mobile: calls authenticate() directly.
-  /// On web: authenticate() is unsupported; the renderButton handles it.
+  /// On a phone: Google's native sign-in sheet.
   Future<void> _handleGoogleLogin() async {
     try {
       _updateAuthState(AuthState.loading);
@@ -154,50 +215,50 @@ class _GetStartedButtonState extends State<GetStartedButton> {
 
   @override
   Widget build(BuildContext context) {
-    // On web, authenticate() is not supported.
-    // Use Google's renderButton instead, which triggers authenticationEvents.
-    if (!GoogleSignIn.instance.supportsAuthenticate()) {
-      if (kIsWeb) {
-        return web.renderButton();
-      }
+    if (_failed) {
+      return const Text(
+        'Google sign-in unavailable. Check your connection and reload.',
+      );
+    }
+    if (!_ready) {
+      return const SizedBox(
+        height: 48,
+        child: Center(
+          child: SizedBox.square(
+            dimension: 20,
+            child: CircularProgressIndicator(strokeWidth: 2),
+          ),
+        ),
+      );
+    }
+    if (!kIsWeb && !GoogleSignIn.instance.supportsAuthenticate()) {
       return const Text('Sign in is not supported on this platform');
     }
 
-    // On mobile, use the custom styled button.
-    return ChicletAnimatedButton(
+    // Secondary to "Try a lesson" above it, and Google's mark says whose
+    // account it asks for. The same button on the web and on a phone.
+    return SizedBox(
       // Wide on a phone, but never wider than the sign-in column it sits in.
       width:
           widget.width ??
           math.min(MediaQuery.sizeOf(context).width * 0.9, ContentWidth.column),
-      onPressed: _handleGoogleLogin,
-      buttonType: ChicletButtonTypes.roundedRectangle,
-      backgroundColor: Theme.of(context).colorScheme.primary,
       child: _authState == AuthState.loading
-          ? SizedBox(
-              height: 22,
-              width: 22,
-              child: CircularProgressIndicator(
-                color: Theme.of(context).colorScheme.onPrimary,
+          ? const OutlinedButton(
+              onPressed: null,
+              child: SizedBox.square(
+                dimension: 22,
+                child: CircularProgressIndicator(strokeWidth: 3),
               ),
             )
-          : Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  widget.label,
-                  style: TextStyle(
-                    color: Theme.of(context).colorScheme.onPrimary,
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Icon(
-                  Icons.login,
-                  color: Theme.of(context).colorScheme.onPrimary,
-                  size: 18,
-                ),
-              ],
+          : OutlinedButton.icon(
+              onPressed: kIsWeb ? _signInWithPopup : _handleGoogleLogin,
+              icon: Image.asset(
+                'assets/icons/google-icon.png',
+                width: 20,
+                height: 20,
+                excludeFromSemantics: true,
+              ),
+              label: Text(widget.label),
             ),
     );
   }

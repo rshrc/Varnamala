@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 
 // Package imports:
 import 'package:auto_route/auto_route.dart';
-import 'package:flutter_animate/flutter_animate.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:words625/routing/leave_page.dart';
+import 'package:words625/views/app_motion.dart';
 
 // Project imports:
 import 'package:words625/views/theme.dart';
@@ -25,19 +25,22 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     _OnboardingPageData(
       eyebrow: 'MEET VARNAMALA',
       title: 'A language app built for everyone',
-      description: 'Varnamala is an open-source Flutter app for Android, iOS, and the web. Learn with short lessons that fit into your day.',
+      description:
+          'Varnamala is an open-source Flutter app for Android, iOS, and the web. Learn with short lessons that fit into your day.',
       icon: Icons.auto_stories_rounded,
     ),
     _OnboardingPageData(
       eyebrow: 'MORE THAN FLASH CARDS',
       title: 'Read, write, listen, and play',
-      description: 'Build everyday vocabulary, practise native scripts, play learning games, follow your progress, and learn alongside a community.',
+      description:
+          'Build everyday vocabulary, practise native scripts, play learning games, follow your progress, and learn alongside a community.',
       icon: Icons.draw_rounded,
     ),
     _OnboardingPageData(
       eyebrow: 'WHY VARNAMALA?',
       title: 'Languages deserve better',
-      description: 'We focus on Tamil, Kannada, Telugu, Malayalam, Hindi, Bengali, Odia, Nepali, Assamese, and more. No pay-to-win—just open, community-driven education.',
+      description:
+          'Learn languages for free. Practise at your own pace, with no hearts to lose or energy to refill.',
       icon: Icons.volunteer_activism_rounded,
     ),
   ];
@@ -49,6 +52,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   void _goToPage(int page) {
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _pageController.jumpToPage(page);
+      return;
+    }
     _pageController.animateToPage(
       page,
       duration: const Duration(milliseconds: 300),
@@ -69,23 +76,29 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
               child: Row(
                 children: [
-                  IconButton(
-                    onPressed: () => context.router.maybePop(),
-                    tooltip: 'Close tour',
-                    icon: const Icon(Icons.close_rounded),
-                  ),
-                  const Spacer(),
-                  Text(
-                    'Varnamala',
-                    style: GoogleFonts.nunito(
-                      color: context.appAccent,
-                      fontSize: 20,
-                      fontWeight: FontWeight.w800,
+                  SizedBox(
+                    width: 72,
+                    child: Center(
+                      child: IconButton(
+                        onPressed: () => context.router.leave(),
+                        tooltip: 'Close tour',
+                        icon: const Icon(Icons.close_rounded),
+                      ),
                     ),
                   ),
-                  const Spacer(),
+                  Expanded(
+                    child: Text(
+                      'Varnamala',
+                      textAlign: TextAlign.center,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                        color: context.appAccent,
+                      ),
+                    ),
+                  ),
                   SizedBox(
-                    width: 48,
+                    width: 72,
                     child: !isLastPage
                         ? TextButton(
                             onPressed: () => _goToPage(_pages.length - 1),
@@ -116,7 +129,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       children: List.generate(
                         _pages.length,
                         (index) => AnimatedContainer(
-                          duration: const Duration(milliseconds: 250),
+                          duration: MediaQuery.disableAnimationsOf(context)
+                              ? Duration.zero
+                              : const Duration(milliseconds: 250),
                           margin: const EdgeInsets.symmetric(horizontal: 4),
                           height: 8,
                           width: _currentPage == index ? 28 : 8,
@@ -133,10 +148,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   const SizedBox(height: 24),
                   SizedBox(
                     width: double.infinity,
-                    height: 56,
-                    child: ElevatedButton.icon(
+                    child: FilledButton.icon(
                       onPressed: isLastPage
-                          ? () => context.router.maybePop()
+                          ? () => context.router.leave()
                           : () => _goToPage(_currentPage + 1),
                       iconAlignment: IconAlignment.end,
                       icon: Icon(
@@ -144,13 +158,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             ? Icons.login_rounded
                             : Icons.arrow_forward_rounded,
                       ),
-                      label: Text(
-                        isLastPage ? 'Back to sign in' : 'Next',
-                        style: const TextStyle(
-                          fontSize: 17,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
+                      label: Text(isLastPage ? 'Back to sign in' : 'Next'),
                     ),
                   ),
                   if (_currentPage > 0 && !isLastPage)
@@ -201,39 +209,31 @@ class _TourPage extends StatelessWidget {
                   border: Border.all(color: accent.withValues(alpha: 0.34)),
                 ),
                 child: Icon(data.icon, size: 70, color: accent),
-              ).animate().scale(duration: 500.ms, curve: Curves.easeOutBack),
+              ).emphasize(context),
               const SizedBox(height: 36),
               Text(
                 data.eyebrow,
                 textAlign: TextAlign.center,
-                style: GoogleFonts.nunito(
+                style: Theme.of(context).textTheme.labelMedium?.copyWith(
                   color: accent,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w800,
                   letterSpacing: 1.4,
                 ),
-              ).animate().fadeIn(delay: 100.ms),
+              ).arrive(context),
               const SizedBox(height: 10),
               Text(
                 data.title,
                 textAlign: TextAlign.center,
-                style: GoogleFonts.nunito(
-                  fontSize: 29,
-                  fontWeight: FontWeight.w800,
-                  color: context.appTextPrimary,
-                  height: 1.15,
-                ),
-              ).animate().fadeIn(delay: 180.ms).slideY(begin: 0.12),
+                style: Theme.of(context).textTheme.headlineMedium,
+              ).arrive(context, delayMs: 40),
               const SizedBox(height: 16),
               Text(
                 data.description,
                 textAlign: TextAlign.center,
-                style: GoogleFonts.nunito(
-                  fontSize: 17,
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                   color: context.appTextSecondary,
                   height: 1.5,
                 ),
-              ).animate().fadeIn(delay: 260.ms).slideY(begin: 0.12),
+              ).arrive(context, delayMs: 80),
             ],
           ),
         ),

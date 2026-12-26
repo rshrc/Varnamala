@@ -1,0 +1,57 @@
+# The trailer's music and sound effects, generated with ElevenLabs.
+#
+#   source ./sound_key.sh
+#   SOUNDS=marketing/trailer/sounds.yaml ELEVENLABS_API_KEY="$SOUND_KEY" ruby marketing/ad/sounds.rb
+#
+# Calm and confident, a product film rather than a game advert. The sections
+# follow the storyboard in src/timeline.ts; the model drifts from them, so
+# measure the result with marketing/ad/beats.rb and move the timeline to fit.
+out: public/audio
+
+music:
+  file: music.mp3
+  styles: [minimal modern piano, soft pulsing synth, cinematic product film,
+           warm, confident, spacious, elegant, felt piano, subtle sub bass,
+           understated, premium technology keynote, instrumental, 84 BPM]
+  avoid: [vocals, singing, spoken words, marimba, ukulele, whistling, cartoon,
+          playful, cheesy, busy drums, dubstep, epic orchestra, trailer braams]
+  sections:
+    - name: Opening
+      ms: 9500
+      styles: [solo felt piano, a few sparse notes, lots of space, quiet and curious]
+      avoid: [drums, bass, pulse]
+    - name: Reveal
+      ms: 3500
+      styles: [soft swell, warm pad opens up, one gentle low hit at the start]
+      avoid: [drums]
+    - name: Tension
+      ms: 5500
+      styles: [held low note, near silence, single soft piano notes, suspense]
+      avoid: [melody, drums, pulse]
+    - name: Pulse
+      ms: 25500
+      styles: [soft synth pulse enters, piano motif over it, light rim clicks, steady and hopeful, room to breathe]
+      avoid: [loud drums, busy lead, big build]
+    - name: Quiet
+      ms: 9000
+      styles: [pulse drops out, solo piano and soft pad, intimate, very quiet, space for dialogue]
+      avoid: [drums, pulse, bass]
+    - name: Build
+      ms: 7000
+      styles: [pulse returns, gradual lift, piano motif an octave higher, growing warmth]
+      avoid: [risers, snare rolls]
+    - name: Peak
+      ms: 11000
+      styles: [fullest moment, warm chords, gentle kick, motif at its brightest, uplifting but restrained]
+      avoid: [epic orchestra, aggressive drums]
+    - name: Resolve
+      ms: 7000
+      styles: [one final warm chord that rings out, piano resolves, clean ending]
+      avoid: [fade out, new ideas]
+
+effects:
+  hit:    { seconds: 1.5, text: "deep soft cinematic low boom, subtle sub bass hit, clean, short tail, premium product film" }
+  strike: { seconds: 0.5, text: "quick marker pen strike through on paper, single clean swipe" }
+  whoosh: { seconds: 0.7, text: "soft airy whoosh, smooth, quiet, modern interface transition" }
+  click:  { seconds: 0.5, text: "tiny soft UI click, crisp, minimal, quiet" }
+  shimmer: { seconds: 1.5, text: "gentle glassy shimmer chime, soft and elegant, short" }

@@ -1,12 +1,12 @@
-# Katha stories
+# Stories
 
 The stories are written here, in YAML. The app reads compact JSON compiled from
-these files into `assets/katha/`. That JSON is not in git.
+these files into `assets/stories/`. That JSON is not in git.
 
 ```bash
-ruby tool/katha_build.rb             # compile every episode (run after editing, and before flutter)
-ruby tool/katha_build.rb s2e03       # just one
-ruby tool/katha_build.rb --check     # exit 1 if the JSON is out of date
+ruby tool/story_build.rb             # compile every episode (run after editing, and before flutter)
+ruby tool/story_build.rb s2e03       # just one
+ruby tool/story_build.rb --check     # exit 1 if the JSON is out of date
 ```
 
 If the build finds a problem, it tells you the file, the beat and what is
@@ -141,22 +141,39 @@ them changes, the line no longer matches and the next recorder run records it
 again. `words.yaml` lists the words recorded on their own, for tap-to-hear.
 
 Now and then ElevenLabs returns a recording without timings, and every word
-reads `0-0`. `ruby tool/katha_estimate_timings.rb` estimates them from the
+reads `0-0`. `ruby tool/story_estimate_timings.rb` estimates them from the
 pauses in the audio and marks the row `estimated`.
 
 ## Recording and publishing
 
 ```bash
 export ELEVENLABS_API_KEY=...                       # never commit it
-ruby tool/render_katha_audio.rb --dry-run           # what changed, and what it would cost
-ruby tool/render_katha_audio.rb --episode s2e03     # record it; compiles before and after
+ruby tool/render_story_audio.rb --dry-run           # what changed, and what it would cost
+ruby tool/render_story_audio.rb --episode s2e03     # record it; compiles before and after
 
 set -a; . ~/.katha/cloudflare.env; set +a           # CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID
-ruby tool/katha_cdn.rb push                         # upload what changed, per language
-ruby tool/katha_cdn.rb verify
+ruby tool/story_audio_site.rb push                         # upload what changed, per language
+ruby tool/story_audio_site.rb verify
 ```
+
+Scenes are recorded whole, with `tool/render_story_takes.rb`. Then check that
+every word was actually said (this says nothing about the acting, which needs
+a person's ear):
+
+```bash
+ruby tool/render_story_takes.rb --series meera-in-kochi --lang ml --episode s1e05 --dry-run
+ruby tool/render_story_takes.rb --series meera-in-kochi --lang ml --episode s1e05
+ruby tool/check_story_takes.rb --series meera-in-kochi --lang ml --episode s1e05
+```
+
+A series' `voices.yaml` can also set:
+
+| key | meaning |
+|---|---|
+| `gain_db` | decibels added to each scene take. `eleven_v4` is about 6 dB quieter than `eleven_v3` |
+| `words: { model, settings }` | a model and settings for tapped words alone, so changing the dialogue's does not re-record every word |
 
 The MP3s are not in git. They live on Cloudflare Pages, one site per language
 (`https://katha-audio-<lang>.pages.dev/`), and the app streams them from there.
-On a fresh checkout, `ruby tool/katha_cdn.rb pull` downloads them. A push pulls
+On a fresh checkout, `ruby tool/story_audio_site.rb pull` downloads them. A push pulls
 any missing files first, because a deployment replaces the whole site.

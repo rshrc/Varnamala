@@ -23,32 +23,32 @@ enum TargetLanguage {
 /// device has not got one.
 extension TargetLanguageSpeech on TargetLanguage {
   String get speechLocale => switch (this) {
-        TargetLanguage.kannada => 'kn-IN',
-        TargetLanguage.tamil => 'ta-IN',
-        TargetLanguage.telugu => 'te-IN',
-        TargetLanguage.malayalam => 'ml-IN',
-        TargetLanguage.hindi => 'hi-IN',
-        TargetLanguage.bengali => 'bn-IN',
-        TargetLanguage.odia => 'or-IN',
-        TargetLanguage.nepali => 'ne-NP',
-        TargetLanguage.assamese => 'as-IN',
-        TargetLanguage.gujarati => 'gu-IN',
-        TargetLanguage.marathi => 'mr-IN',
-        TargetLanguage.urdu => 'ur-PK',
-        // Sanskrit voices barely exist. Hindi shares its script and most of
-        // its sounds, so it is a far better reader than English is.
-        TargetLanguage.sanskrit => 'sa-IN',
-      };
+    TargetLanguage.kannada => 'kn-IN',
+    TargetLanguage.tamil => 'ta-IN',
+    TargetLanguage.telugu => 'te-IN',
+    TargetLanguage.malayalam => 'ml-IN',
+    TargetLanguage.hindi => 'hi-IN',
+    TargetLanguage.bengali => 'bn-IN',
+    TargetLanguage.odia => 'or-IN',
+    TargetLanguage.nepali => 'ne-NP',
+    TargetLanguage.assamese => 'as-IN',
+    TargetLanguage.gujarati => 'gu-IN',
+    TargetLanguage.marathi => 'mr-IN',
+    TargetLanguage.urdu => 'ur-PK',
+    // Sanskrit voices barely exist. Hindi shares its script and most of
+    // its sounds, so it is a far better reader than English is.
+    TargetLanguage.sanskrit => 'sa-IN',
+  };
 
   /// Locales to try, in order, before giving up on a native voice.
   List<String> get speechLocaleFallbacks => switch (this) {
-        TargetLanguage.sanskrit => const ['sa-IN', 'hi-IN'],
-        TargetLanguage.assamese => const ['as-IN', 'bn-IN'],
-        TargetLanguage.nepali => const ['ne-NP', 'ne-IN', 'hi-IN'],
-        TargetLanguage.urdu => const ['ur-PK', 'ur-IN', 'hi-IN'],
-        TargetLanguage.odia => const ['or-IN', 'od-IN'],
-        _ => [speechLocale],
-      };
+    TargetLanguage.sanskrit => const ['sa-IN', 'hi-IN'],
+    TargetLanguage.assamese => const ['as-IN', 'bn-IN'],
+    TargetLanguage.nepali => const ['ne-NP', 'ne-IN', 'hi-IN'],
+    TargetLanguage.urdu => const ['ur-PK', 'ur-IN', 'hi-IN'],
+    TargetLanguage.odia => const ['or-IN', 'od-IN'],
+    _ => [speechLocale],
+  };
 }
 
 /// The [TargetLanguage] for a stored language name, or null when it is absent

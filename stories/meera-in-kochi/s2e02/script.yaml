@@ -1,0 +1,79 @@
+# s2e02: Two ways round.
+# Format: stories/README.md
+
+p1:
+  set: kochi_new_jetty
+  cast:
+    meera: standing @ 0.25
+    anu:   standing @ 0.72
+  beats:
+    b01: { who: narrator, tags: [amused] }
+    b02: { who: anu, mood: shocked, icons: [person, question], tags: ["panting, disbelieving"], start: [anu.shock] }
+    b03: { who: meera, mood: amused, icons: [go, tea], tags: ["panting, laughing", teasing], start: [meera.smile] }
+    b04: { who: anu, mood: weary, icons: [go, bolt], tags: ["out of breath, grumbling", exhausted], start: [anu.sigh] }
+    b05: { who: meera, mood: wary, icons: [person, "no"], tags: [worried], start: [meera.think] }
+    b06: { who: anu, mood: curious, icons: [go, question], tags: [curious], start: [anu.think] }
+    b07: { who: meera, mood: happy, icons: [go, ok], tags: [thoughtful, hopeful], start: [meera.smile] }
+
+p4:
+  set: chai_stall
+  cast:
+    meera:   standing @ 0.09
+    anu:     standing @ 0.27
+    basheer: standing @ 0.76
+  beats:
+    b23: { who: meera, mood: breezy, icons: [tea], tags: [cheerfully, playfully], start: [meera.nod] }
+    b24: { who: basheer, mood: wary, icons: [pin, question], tags: [pretending not to care], start: [basheer.think] }
+    b25: { who: anu, mood: happy, icons: [boat, ok], tags: [enthusiastic, gushing], start: [anu.smile] }
+    b26: { who: meera, mood: annoyed, icons: [speech, "no"], tags: [hissing], start: [meera.fume] }
+    b27: { who: anu, mood: sheepish, icons: [tea, "no"], tags: ["catching on, hastily"], start: [anu.nod] }
+    b28: { who: basheer, mood: curious, icons: [tea, question], tags: ["too quickly, interested"], start: [basheer.think] }
+    b29: { who: meera, mood: sly, icons: [person, tea], tags: [innocently, laying it on thick], start: [meera.nod] }
+    b30: { who: basheer, mood: stern, icons: ["no"], tags: [gruffly], start: [basheer.head_shake] }
+    b31: { who: narrator, tags: [amused] }
+
+p2:
+  set: kochi_blue_door
+  cast:
+    meera:   standing @ 0.23
+    kalyani: standing @ 0.74
+  beats:
+    b08: { who: meera, mood: wary, icons: [person, question], tags: ["carefully, gently"], start: [meera.think] }
+    b09: { who: kalyani, mood: proud, icons: [ok, heart], tags: ["too cheerful, pretending"], start: [kalyani.smile] }
+    b10: { who: narrator, tags: [amused] }
+    b11: { who: meera, mood: firm, icons: [person, boat], tags: [gently insisting], start: [meera.point] }
+    b12: { who: kalyani, mood: annoyed, icons: [person, bolt], tags: [sharply offended, angry], start: [kalyani.fume] }
+    b13: { who: meera, mood: annoyed, icons: [person, question], tags: ["frustrated, raising her voice"], start: [meera.fume] }
+    b14: { who: kalyani, mood: annoyed, icons: [calendar, person], tags: ["angry, proud"], start: [kalyani.fume] }
+    b15: { who: meera, mood: wary, icons: [heart, person], tags: ["hurt, quietly", voice small], start: [meera.think] }
+    b16: { who: kalyani, mood: happy, icons: [pin, heart], tags: [softening, tenderly], start: [kalyani.smile] }
+
+p5:
+  set: kochi_blue_door_open
+  cast:
+    kalyani: standing @ 0.34
+    naseema: standing @ 0.72
+  beats:
+    b32: { who: narrator, tags: [softly] }
+    b33: { who: naseema, mood: stern, icons: [person, question], tags: [gently scolding], start: [naseema.head_shake] }
+    b34: { who: kalyani, mood: annoyed, icons: [person, "no"], tags: [huffy], start: [kalyani.fume] }
+    b35: { who: naseema, mood: sly, icons: [boat, clock], tags: [dryly], start: [naseema.nod] }
+    b36: { who: kalyani, mood: weary, icons: [pin, "no"], tags: ["after a silence, quietly"], start: [kalyani.sigh] }
+    b37: { who: naseema, mood: wary, icons: [heart, question], tags: ["softly, concerned"], start: [naseema.think] }
+    b38: { who: kalyani, mood: weary, icons: [house, question], tags: [admitting it, sadly, lost], start: [kalyani.sigh] }
+    b39: { who: naseema, mood: happy, icons: [house, heart], tags: [tenderly, "firmly, with love"], start: [naseema.smile] }
+    b40: { who: kalyani, mood: sly, icons: [pinch], tags: [mischievous], start: [kalyani.nod] }
+    b41: { who: naseema, mood: shocked, icons: [bolt], tags: [mock outrage], start: [naseema.shock] }
+
+p3:
+  set: kochi_lane
+  cast:
+    meera: standing @ 0.25
+    anu:   standing @ 0.73
+  beats:
+    b17: narrator
+    b18: { who: anu, mood: curious, icons: [pin, ok], tags: [thoughtfully, realising], start: [anu.think] }
+    b19: { who: meera, mood: curious, icons: [question, person], tags: [intrigued], start: [meera.think] }
+    b20: { who: anu, mood: sly, icons: [poster, ok], tags: ["excited, conspiratorial", eager] }
+    b21: { who: meera, mood: shocked, icons: [poster, "no"], tags: [laughing nervously], start: [meera.shock] }
+    b22: { who: anu, mood: proud, icons: [poster, heart], tags: [reassuring, "grandly, boasting"], start: [anu.smile], cliffhanger: true }

@@ -10,7 +10,7 @@
        indicator. Flutter keeps the rest of its viewport settings, carries this
        one over, and reports the safe area to SafeArea and AppBar. -->
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Reclaiming language learning. No hearts, no energy, just pure open-source education for Indian and underrepresented languages.">
+  <meta name="description" content="Learn languages for free with Varnamala. Practise vocabulary, scripts and conversations at your own pace.">
 
   <!-- iOS meta tags & icons -->
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -26,12 +26,12 @@
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://accounts.google.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="apple-touch-icon" href="icons/Icon-maskable-192.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>Varnamala | Reclaiming Language Learning</title>
+  <title>Varnamala | Learn languages for free</title>
   <link rel="manifest" href="manifest.json">
 
   <!-- Preserve old shared/bookmarked hash routes after moving to clean paths.
@@ -42,53 +42,62 @@
     }
   </script>
 
+  <script>
+    // Match the first frame even while the Flutter engine is downloading.
+    try {
+      const saved = key => JSON.parse(localStorage.getItem('flutter.' + key));
+      const mode = saved('themeMode');
+      const root = document.documentElement;
+      root.classList.toggle('night', mode === 'dark' ||
+        (mode !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches));
+      root.classList.toggle('orbit', saved('themePalette') === 'orbit');
+    } catch (_) { /* Private browsing can disable storage. */ }
+  </script>
   <style>
-    /* The colour before the app starts. Once it has, BrowserChromeSync repaints
-       html, body and theme-color in the theme's app-bar colour. */
-    html, body {
-      background-color: #F5FDFB;
-    }
-    body {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 100vh;
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
-    }
+    html { --sky: #effbf9; --ink: #073e49; --accent: #00a796; }
+    html.orbit { --sky: #f4f6ff; --ink: #192f63; --accent: #5365ed; }
+    html.night { --sky: #09262c; --ink: #e4fffa; --accent: #44e0c8; }
+    html.orbit.night { --sky: #111830; --ink: #f0f3ff; --accent: #99aaff; }
+    html, body { margin: 0; background-color: var(--sky); }
     .loading {
-      text-align: center;
-      color: #1F727E; /* Peacock Teal */
+      position: fixed; inset: 0; display: grid; place-content: center;
+      justify-items: center; color: var(--ink);
+      font: 700 34px/1.2 ui-rounded, "Avenir Next", system-ui, sans-serif;
+      letter-spacing: -1px;
     }
-    .spinner {
-      border: 4px solid #E5E5E5;
-      border-radius: 50%;
-      border-top: 4px solid #1F727E;
-      width: 40px;
-      height: 40px;
-      -webkit-animation: spin 1s linear infinite; /* Safari */
-      animation: spin 1s linear infinite;
-      margin: 0 auto 20px auto;
+    .loading picture {
+      position: relative; margin-bottom: 14px;
+      width: min(92vw, 370px, 65vh);
     }
-    /* Safari */
-    @-webkit-keyframes spin {
-      0% { -webkit-transform: rotate(0deg); }
-      100% { -webkit-transform: rotate(360deg); }
+    .loading img { display: block; width: 100%; height: auto; }
+    @media (prefers-reduced-motion: reduce) {
+      .loading picture { width: min(48vw, 168px, 32vh); }
     }
-    @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
+    .loading::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse 76% 23% at 22% 110%, var(--accent) 99%, transparent 100%),
+                  radial-gradient(ellipse 75% 21% at 87% 106%, var(--accent) 99%, transparent 100%);
+      opacity: .1;
     }
-    h1 { margin: 0; font-size: 24px; color: #1F727E; }
-    p { margin-top: 10px; color: #4A5568; }
+    .orbit .loading::before {
+      inset: 50% auto auto 50%; width: min(80vw, 380px); height: 110px;
+      border: 2px solid var(--accent); border-radius: 50%; background: none;
+      transform: translate(-50%, -96%) rotate(-17deg); opacity: .22;
+    }
+    .loading button {
+      margin-top: 24px; padding: 12px 24px; border: 1px solid currentColor;
+      border-radius: 18px; color: inherit; background: transparent; font: 600 16px system-ui;
+    }
   </style>
-
 </head>
 <body>
-  <div class="loading">
-    <div class="spinner"></div>
-    <h1>Varnamala</h1>
-    <p>Reclaiming Language Learning...</p>
+  <div class="loading" role="status" aria-label="Loading Varnamala">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/assets/images/maya_welcome.png" width="740" height="740">
+      <img src="maya-pull.svg" width="360" height="236" alt="">
+    </picture>
+    Varnamala
+    <button hidden onclick="location.reload()">Taking too long? Reload</button>
   </div>
 
   <!-- Start Flutter as soon as its bootstrap is available instead of waiting
@@ -97,7 +106,11 @@
   <!-- The loader sits under Flutter's canvas, so without this it shows through
        every screen that has no background of its own. -->
   <script>
+    const retry = setTimeout(() => {
+      document.querySelector('.loading button').hidden = false;
+    }, 15000);
     window.addEventListener('flutter-first-frame', () => {
+      clearTimeout(retry);
       document.querySelector('.loading')?.remove();
     }, { once: true });
   </script>

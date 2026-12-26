@@ -1,24 +1,25 @@
 // Flutter imports:
 import 'package:flutter/material.dart';
 
+// Package imports:
+import 'package:flutter_svg/flutter_svg.dart';
+
 // Project imports:
 import 'package:words625/core/enums.dart';
 import 'package:words625/core/extensions.dart';
 import 'package:words625/domain/league.dart';
+import 'package:words625/views/leaderboard/components/podium.dart';
 import 'package:words625/views/theme.dart';
 import 'package:words625/views/widgets/identicon.dart';
 
-/// One row's height, including the gap under it.
+/// One row's height, including its divider.
 ///
 /// Fixed on purpose. The board lays its rows out in a [Stack] so that a change
 /// of order *moves* them, and a slide from one place to another needs both
 /// places to be known before the rebuild. A ListView reordering its children
 /// just swaps them between frames, which is exactly the thing that made a
 /// climb invisible.
-const double kLeagueRowHeight = 74;
-
-/// The places that get their own colour and their own entrance.
-const int kPodiumSize = 3;
+const double kLeagueRowHeight = 64;
 
 /// A leaderboard whose rows move when the standings do.
 class LeagueBoard extends StatefulWidget {
@@ -26,6 +27,7 @@ class LeagueBoard extends StatefulWidget {
     required this.users,
     required this.language,
     this.myUserId,
+    this.firstRank = 1,
     this.celebrate = false,
     super.key,
   });
@@ -33,6 +35,9 @@ class LeagueBoard extends StatefulWidget {
   final List<LeaderboardEntry> users;
   final TargetLanguage language;
   final String? myUserId;
+
+  /// The place of the first of [users], when the board shows only a part.
+  final int firstRank;
 
   /// Plays the arrival sequence: rows drop in, then the learner's own row
   /// climbs to its place. For the moment after a lesson, not for every visit
@@ -83,7 +88,7 @@ class _LeagueBoardState extends State<LeagueBoard> {
 
   Map<String, int> _ranksOf(List<LeaderboardEntry> users) => {
     for (var index = 0; index < users.length; index++)
-      users[index].userId: index,
+      users[index].userId: widget.firstRank + index,
   };
 
   @override
@@ -95,63 +100,47 @@ class _LeagueBoardState extends State<LeagueBoard> {
         ? Duration.zero
         : const Duration(milliseconds: 620);
 
-    return SizedBox(
-      height: widget.users.length * kLeagueRowHeight,
-      child: Stack(
-        children: [
-          for (var index = 0; index < widget.users.length; index++)
-            AnimatedPositioned(
-              key: ValueKey(widget.users[index].userId),
-              duration: duration,
-              // Overshoot slightly and settle: a row that eases to a stop
-              // reads as sliding, one that springs reads as overtaking.
-              curve: Curves.easeOutBack,
-              left: 0,
-              right: 0,
-              top: _arrived
-                  ? index * kLeagueRowHeight
-                  // Everything starts one place lower and stacked, so the
-                  // opening move is the board sorting itself out.
-                  : (index + 1) * kLeagueRowHeight,
-              height: kLeagueRowHeight,
-              child: AnimatedOpacity(
+    // One card for the whole board. A card for every row is a wall of boxes.
+    return Card(
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      child: SizedBox(
+        height: widget.users.length * kLeagueRowHeight + 3,
+        child: Stack(
+          children: [
+            for (var index = 0; index < widget.users.length; index++)
+              AnimatedPositioned(
+                key: ValueKey(widget.users[index].userId),
                 duration: duration,
-                opacity: _arrived ? 1 : 0,
-                child: LeagueRow(
-                  rank: index + 1,
-                  user: widget.users[index],
-                  language: widget.language,
-                  isMe: widget.users[index].userId == widget.myUserId,
-                  justClimbed: _climbed.contains(widget.users[index].userId),
+                // Overshoot slightly and settle: a row that eases to a stop
+                // reads as sliding, one that springs reads as overtaking.
+                curve: Curves.easeOutBack,
+                left: 0,
+                right: 0,
+                top: _arrived
+                    ? index * kLeagueRowHeight
+                    // Everything starts one place lower and stacked, so the
+                    // opening move is the board sorting itself out.
+                    : (index + 1) * kLeagueRowHeight,
+                height: kLeagueRowHeight,
+                child: AnimatedOpacity(
+                  duration: duration,
+                  opacity: _arrived ? 1 : 0,
+                  child: LeagueRow(
+                    rank: widget.firstRank + index,
+                    last: index == widget.users.length - 1,
+                    user: widget.users[index],
+                    language: widget.language,
+                    isMe: widget.users[index].userId == widget.myUserId,
+                    justClimbed: _climbed.contains(widget.users[index].userId),
+                  ),
                 ),
               ),
-            ),
-        ],
+          ],
+        ),
       ),
     );
   }
-}
-
-/// The colours of the three places, derived from the palette rather than
-/// hardcoded, so a theme change takes the podium with it.
-class PodiumColors {
-  const PodiumColors._();
-
-  static Color? forRank(BuildContext context, int rank) => switch (rank) {
-    1 => context.appWarning,
-    // Silver has no hue of its own; the palette's own neutral is the
-    // honest version of it.
-    2 => context.appTextSecondary,
-    // Bronze is gold dragged towards red.
-    3 => Color.lerp(context.appWarning, context.appDanger, 0.45),
-    _ => null,
-  };
-
-  static IconData? iconForRank(int rank) => switch (rank) {
-    1 => Icons.workspace_premium_rounded,
-    2 || 3 => Icons.military_tech_rounded,
-    _ => null,
-  };
 }
 
 /// One learner's place on the board.
@@ -160,6 +149,7 @@ class LeagueRow extends StatelessWidget {
     required this.rank,
     required this.user,
     required this.language,
+    required this.last,
     this.isMe = false,
     this.justClimbed = false,
     super.key,
@@ -170,117 +160,95 @@ class LeagueRow extends StatelessWidget {
   final TargetLanguage language;
   final bool isMe;
 
+  /// The last row needs no divider under it.
+  final bool last;
+
   /// Whether this row moved up in the most recent update.
   final bool justClimbed;
 
   @override
   Widget build(BuildContext context) {
-    final podium = PodiumColors.forRank(context, rank);
-    final medal = PodiumColors.iconForRank(rank);
-    final isBottomFive = rank > 25;
+    final place = Podium.forRank(rank);
+    final text = Theme.of(context).textTheme;
+    final ink = isMe ? context.appAccent : context.appTextPrimary;
 
-    final accent = isMe
-        ? context.appAccent
-        : podium ?? (isBottomFive ? context.appDanger : null);
-
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 280),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-        decoration: BoxDecoration(
-          color: isMe
-              ? context.appAccent.withValues(alpha: 0.10)
-              : podium != null
-              ? podium.withValues(alpha: 0.07)
-              : context.appSurface,
-          borderRadius: BorderRadius.circular(VarnamalaTheme.radiusMedium),
-          border: Border.all(
-            width: isMe || podium != null ? 2 : 1,
-            color:
-                accent?.withValues(alpha: isMe ? 1 : 0.55) ?? context.appBorder,
-          ),
-        ),
-        child: Row(
-          children: [
-            SizedBox(
-              width: 32,
-              child: medal != null
-                  ? _Medal(rank: rank, colour: podium!)
-                  : Text(
-                      '$rank',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                        color: isBottomFive
-                            ? context.appDanger
-                            : context.appTextSecondary,
-                      ),
+    // Opaque, because rows slide over each other when the order changes.
+    return Container(
+      padding: const EdgeInsets.fromLTRB(10, 0, 16, 0),
+      decoration: BoxDecoration(
+        color: isMe
+            ? context.appTint(context.appAccent, .12)
+            : context.appSurface,
+        border: last
+            ? null
+            : Border(bottom: BorderSide(color: context.appBorder)),
+      ),
+      child: Row(
+        children: [
+          SizedBox(
+            width: 36,
+            child: place != null
+                ? _Medal(place)
+                : Text(
+                    '$rank',
+                    textAlign: TextAlign.center,
+                    style: text.titleMedium?.copyWith(
+                      color: rank > 25
+                          ? context.appDanger
+                          : isMe
+                          ? ink
+                          : context.appTextSecondary,
                     ),
-            ),
-            const SizedBox(width: 10),
-            // Generated from the avatar seed, so opening the leaderboard never
-            // fetches anyone's Google photo.
-            Identicon(
-              seed: user.profileImage.isEmpty ? user.userId : user.profileImage,
-              size: 36,
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Flexible(
-                        child: Text(
-                          user.name,
-                          style: Theme.of(context).textTheme.titleSmall
-                              ?.copyWith(fontWeight: FontWeight.w600),
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                      if (isMe) ...[
-                        const SizedBox(width: 6),
-                        _Pill(label: 'YOU', colour: context.appAccent),
-                      ],
-                      if (justClimbed) ...[
-                        const SizedBox(width: 6),
-                        _ClimbFlash(colour: context.appSuccess),
-                      ],
-                    ],
                   ),
-                  if (user.languages.isNotEmpty)
-                    Text(
-                      user.languages.join(', ').toTitleCase,
-                      style: Theme.of(context).textTheme.bodySmall
-                          ?.copyWith(color: context.appInfo),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+          ),
+          const SizedBox(width: 8),
+          // Generated from the avatar seed, so opening the leaderboard never
+          // fetches anyone's Google photo.
+          Identicon(seed: user.avatarSeed, size: 40),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Flexible(
+                      child: Text(
+                        user.name,
+                        style: text.titleMedium?.copyWith(color: ink),
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
-                ],
-              ),
-            ),
-            const SizedBox(width: 8),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: BoxDecoration(
-                color: context.appSuccess.withValues(alpha: 0.14),
-                borderRadius: BorderRadius.circular(VarnamalaTheme.radiusRound),
-              ),
-              child: Text(
-                '${user.leagueXpFor(language.name)} XP',
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                  color: context.appSuccess,
+                    if (isMe) ...[
+                      const SizedBox(width: 6),
+                      _Pill(label: 'YOU', colour: context.appAccent),
+                    ],
+                    if (justClimbed) ...[
+                      const SizedBox(width: 6),
+                      _ClimbFlash(colour: context.appSuccess),
+                    ],
+                  ],
                 ),
-              ),
+                if (user.languages.isNotEmpty)
+                  Text(
+                    user.languages.join(', ').toTitleCase,
+                    style: text.bodySmall,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+              ],
             ),
-          ],
-        ),
+          ),
+          const SizedBox(width: 8),
+          Text.rich(
+            TextSpan(
+              text: '${user.leagueXpFor(language.name)}',
+              children: [TextSpan(text: ' XP', style: text.labelMedium)],
+            ),
+            style: text.titleMedium?.copyWith(color: ink),
+          ),
+        ],
       ),
     );
   }
@@ -292,33 +260,34 @@ class LeagueRow extends StatelessWidget {
 /// is the point - three identical medals in three colours is a ranking, not a
 /// podium.
 class _Medal extends StatelessWidget {
-  const _Medal({required this.rank, required this.colour});
+  const _Medal(this.place);
 
-  final int rank;
-  final Color colour;
+  final Podium place;
 
   @override
   Widget build(BuildContext context) {
-    final icon = Icon(
-      PodiumColors.iconForRank(rank),
-      color: colour,
-      size: rank == 1 ? 26 : 22,
-      semanticLabel: switch (rank) {
-        1 => 'First place',
-        2 => 'Second place',
-        _ => 'Third place',
-      },
+    final medal = SvgPicture.asset(
+      'assets/images/medal_${place.name}.svg',
+      width: 34,
+      height: 34,
+      semanticsLabel: place.label,
     );
 
-    if (MediaQuery.disableAnimationsOf(context)) return icon;
+    if (MediaQuery.disableAnimationsOf(context)) return medal;
 
-    return switch (rank) {
+    return switch (place) {
       // Gold rises and keeps a slow shine.
-      1 => _Pulse(child: icon),
+      Podium.gold => _Pulse(child: medal),
       // Silver and bronze pop in once, bronze a beat later, so the podium
       // resolves top-down instead of all at once.
-      2 => _PopIn(delay: const Duration(milliseconds: 90), child: icon),
-      _ => _PopIn(delay: const Duration(milliseconds: 180), child: icon),
+      Podium.silver => _PopIn(
+        delay: const Duration(milliseconds: 90),
+        child: medal,
+      ),
+      Podium.bronze => _PopIn(
+        delay: const Duration(milliseconds: 180),
+        child: medal,
+      ),
     };
   }
 }

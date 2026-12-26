@@ -41,10 +41,9 @@ class CommunityProvider extends ChangeNotifier {
     final uid = currentUserId;
     if (uid == null) return;
     try {
-      await _firestore
-          .collection('users')
-          .doc(uid)
-          .set({field: FieldValue.increment(by)}, SetOptions(merge: true));
+      await _firestore.collection('users').doc(uid).set({
+        field: FieldValue.increment(by),
+      }, SetOptions(merge: true));
     } catch (error) {
       logger.e('Could not bump $field: $error');
     }
@@ -72,9 +71,11 @@ class CommunityProvider extends ChangeNotifier {
     return _comments(thread)
         .orderBy('createdAt', descending: false)
         .snapshots()
-        .map((snapshot) => snapshot.docs
-            .map(CommunityComment.fromDoc)
-            .toList(growable: false));
+        .map(
+          (snapshot) => snapshot.docs
+              .map(CommunityComment.fromDoc)
+              .toList(growable: false),
+        );
   }
 
   /// Loads which way this user already voted in [thread].
@@ -162,17 +163,13 @@ class CommunityProvider extends ChangeNotifier {
         // other people's votes, and only the upward direction.
         final authorId = snapshot.data()?['authorId'] as String?;
         if (authorId != null && authorId != currentUserId && delta != 0) {
-          transaction.set(
-            _firestore.collection('users').doc(authorId),
-            {'helpfulVotes': FieldValue.increment(delta > 0 ? 1 : -1)},
-            SetOptions(merge: true),
-          );
+          transaction.set(_firestore.collection('users').doc(authorId), {
+            'helpfulVotes': FieldValue.increment(delta > 0 ? 1 : -1),
+          }, SetOptions(merge: true));
         }
-        transaction.set(
-          voterDoc,
-          {commentId: next == 0 ? FieldValue.delete() : next},
-          SetOptions(merge: true),
-        );
+        transaction.set(voterDoc, {
+          commentId: next == 0 ? FieldValue.delete() : next,
+        }, SetOptions(merge: true));
       });
     } catch (error, stackTrace) {
       logger.e('Could not vote', error: error, stackTrace: stackTrace);
@@ -198,8 +195,11 @@ class CommunityProvider extends ChangeNotifier {
         'avatarSeed': comment.id,
       });
     } catch (error, stackTrace) {
-      logger.e('Could not delete comment',
-          error: error, stackTrace: stackTrace);
+      logger.e(
+        'Could not delete comment',
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
   }
 

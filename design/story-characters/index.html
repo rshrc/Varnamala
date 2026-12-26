@@ -1,0 +1,350 @@
+ec!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Riya: four looks</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { margin: 0; font: 15px/1.4 system-ui, sans-serif; background: #f4efe6; color: #2b2420; }
+  header { padding: 20px 28px 4px; }
+  h1 { margin: 0 0 4px; font-size: 22px; }
+  header p { margin: 0; color: #6b5f55; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; padding: 20px 28px 40px; }
+  .card { background: #fff; border-radius: 20px; box-shadow: 0 2px 10px rgba(60,40,20,.08); overflow: hidden; cursor: pointer; }
+  .card svg { display: block; width: 100%; height: auto; }
+  .card .label { padding: 12px 16px 16px; }
+  .card .label b { display: block; font-size: 16px; }
+  .card .label span { color: #6b5f55; font-size: 13px; }
+
+  /* Idle life. transform-box makes each origin relative to the part itself. */
+  .rig * { transform-box: view-box; }
+  .breath { animation: breath 3.6s ease-in-out infinite; }
+  .head   { animation: head 7s ease-in-out infinite; }
+  .pony   { animation: pony 2.8s ease-in-out infinite; }
+  .armL   { animation: armL 3.6s ease-in-out infinite; }
+  .armR   { animation: armR 3.6s ease-in-out infinite; }
+  .eyes   { animation: blink 4.6s infinite; }
+  .bag    { animation: bag 3.6s ease-in-out infinite; }
+  @keyframes breath { 50% { transform: translateY(-2px); } }
+  @keyframes head   { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(2.5deg); } }
+  @keyframes pony   { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(6deg); } }
+  @keyframes armL   { 50% { transform: rotate(3deg); } }
+  @keyframes armR   { 50% { transform: rotate(-3deg); } }
+  @keyframes bag    { 50% { transform: rotate(-3deg); } }
+  @keyframes blink  { 0%, 93%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.08); } 97% { transform: scaleY(1); } }
+  /* Click a card: she waves. */
+  .waving .armR { animation: wave 1.6s ease-in-out; }
+  @keyframes wave {
+    0%   { transform: rotate(0); }
+    20%  { transform: rotate(-150deg); }
+    35%  { transform: rotate(-130deg); }
+    50%  { transform: rotate(-155deg); }
+    65%  { transform: rotate(-130deg); }
+    80%  { transform: rotate(-150deg); }
+    100% { transform: rotate(0); }
+  }
+  /* The paper puppet moves on twelves, like stop motion. */
+  .stepped * { animation-timing-function: steps(8) !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Riya, four ways</h1>
+  <p>Same girl, same clothes, four looks. Each one breathes, blinks and sways. Click a card to make her wave.</p>
+</header>
+<div class="grid" id="grid"></div>
+
+<script>
+// One generator, four looks. Everything is placed from a few proportions, so
+// a look is mostly "how big is the head, how long are the legs, how is it inked".
+function riya(o, id) {
+  const cx = 150, G = 425;
+  const H = o.head, fx = H, fy = H * 1.12;
+  const shoeH = o.shoe, leg = o.leg, torso = o.torso, sh = o.shoulder;
+  const hipY = G - shoeH - leg;
+  const shY = hipY - torso;
+  const headCY = shY - o.neck - fy * 0.86;
+  const hem = hipY + leg * 0.3;
+  const hipHalf = sh * 0.86, hemHalf = sh * 1.12;
+  const lw = o.limb, line = o.line, ink = o.ink;
+  const L = line ? `stroke="${ink}" stroke-width="${line}" stroke-linejoin="round"` : '';
+  const c = o.colors;
+  const fill = (name) => o.gradients ? `url(#${id}-${name})` : c[name];
+
+  // A limb with an optional ink edge: a fat round line, drawn twice if inked.
+  const limb = (x1, y1, x2, y2, w, col) =>
+    (line ? `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${ink}" stroke-width="${w + line * 2}" stroke-linecap="round"/>` : '') +
+    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
+
+  const defs = `
+    <defs>
+      <pattern id="${id}-motif" width="14" height="14" patternUnits="userSpaceOnUse">
+        <rect width="14" height="14" fill="${c.kurta}"/>
+        <g fill="${c.motif}" opacity=".9">
+          <circle cx="7" cy="4.5" r="1.3"/><circle cx="7" cy="9.5" r="1.3"/>
+          <circle cx="4.5" cy="7" r="1.3"/><circle cx="9.5" cy="7" r="1.3"/>
+        </g>
+        <circle cx="7" cy="7" r="1" fill="${c.accent}"/>
+      </pattern>
+      <pattern id="${id}-dots" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+        <circle cx="2.5" cy="2.5" r="1.25" fill="${ink}" opacity=".35"/>
+      </pattern>
+      <radialGradient id="${id}-skin" cx="40%" cy="35%" r="75%">
+        <stop offset="0" stop-color="${c.skinLight || c.skin}"/><stop offset=".7" stop-color="${c.skin}"/><stop offset="1" stop-color="${c.skinShade}"/>
+      </radialGradient>
+      <radialGradient id="${id}-hair" cx="38%" cy="25%" r="80%">
+        <stop offset="0" stop-color="${c.hairLight}"/><stop offset=".55" stop-color="${c.hair}"/><stop offset="1" stop-color="${c.hairDark || c.hair}"/>
+      </radialGradient>
+      <linearGradient id="${id}-kurtaG" x1="0" x2="1">
+        <stop offset="0" stop-color="${c.kurtaLight || c.kurta}"/><stop offset=".6" stop-color="${c.kurta}"/><stop offset="1" stop-color="${c.kurtaShade}"/>
+      </linearGradient>
+      <linearGradient id="${id}-jeans" x1="0" x2="1">
+        <stop offset="0" stop-color="${c.jeansLight || c.jeans}"/><stop offset="1" stop-color="${c.jeans}"/>
+      </linearGradient>
+      <filter id="${id}-grain" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/>
+        <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+        <feComponentTransfer in="g" result="g2"><feFuncA type="linear" slope=".35"/></feComponentTransfer>
+        <feComposite in="g2" in2="SourceGraphic" operator="in" result="gr"/>
+        <feBlend in="SourceGraphic" in2="gr" mode="multiply"/>
+      </filter>
+      <filter id="${id}-paper" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="7" result="w"/>
+        <feDisplacementMap in="SourceGraphic" in2="w" scale="4" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+        <feDropShadow in="rough" dx="1.5" dy="2.5" stdDeviation="1.2" flood-color="#3b2a1a" flood-opacity=".35"/>
+      </filter>
+      <clipPath id="${id}-face"><ellipse cx="${cx}" cy="${headCY}" rx="${fx}" ry="${fy}"/></clipPath>
+    </defs>`;
+
+  // Ponytail: high, tied with a scrunchie, swinging out to her left.
+  const tx = cx + fx * 0.5, ty = headCY - fy * 0.92;
+  const pony = `
+    <g class="pony" style="transform-origin:${tx}px ${ty}px">
+      <path d="M${tx - 6},${ty - 2} C${tx + H * 1.5},${ty - H * .5} ${tx + H * 1.7},${ty + H * .9} ${tx + H * 1.05},${ty + H * 1.8}
+               C${tx + H * 1.2},${ty + H * 1.0} ${tx + H * .75},${ty + H * .35} ${tx - 2},${ty + H * .3} Z"
+            fill="${fill('hair')}" ${L}/>
+      ${o.shading !== 'flat-plain' ? `<path d="M${tx + H * .2},${ty + H * .05} C${tx + H * 1.1},${ty + H * .0} ${tx + H * 1.3},${ty + H * .7} ${tx + H * 1.0},${ty + H * 1.35}"
+            fill="none" stroke="${c.hairLight}" stroke-width="${H * .07}" stroke-linecap="round" opacity=".55"/>` : ''}
+    </g>`;
+
+  // Legs, cuffed jeans, white sneakers.
+  const legX = hipHalf * 0.48, ankleY = G - shoeH;
+  const legs = [-1, 1].map(s => `
+      ${limb(cx + s * legX, hipY - 6, cx + s * (legX + 2), ankleY - lw * .3, lw, o.gradients ? c.jeans : c.jeans)}
+      ${o.shading === 'cel' ? `<line x1="${cx + s * legX + lw * .25}" y1="${hipY}" x2="${cx + s * (legX + 2) + lw * .25}" y2="${ankleY - 8}" stroke="url(#${id}-dots)" stroke-width="${lw * .45}"/>` : ''}
+      <rect x="${cx + s * (legX + 2) - lw * .55}" y="${ankleY - lw * .9}" width="${lw * 1.1}" height="${lw * .45}" rx="${lw * .2}" fill="${c.cuff}" ${L}/>
+      <ellipse cx="${cx + s * (legX + 2 + lw * .35)}" cy="${G - shoeH * .55}" rx="${lw * .95}" ry="${shoeH * .62}" fill="${c.shoe}" ${L}/>
+      <path d="M${cx + s * (legX + 2) - lw * .6},${G - shoeH * .55} q${lw * .5},-${shoeH * .5} ${lw * 1.2},0" fill="none" stroke="${c.sole}" stroke-width="1.6" stroke-linecap="round" transform="${s < 0 ? `translate(${2 * (cx + s * (legX + 2 + lw * .35))},0) scale(-1,1)` : ''}"/>
+      <rect x="${cx + s * (legX + 2 + lw * .35) - lw * .95}" y="${G - shoeH * .3}" width="${lw * 1.9}" height="${shoeH * .3}" rx="2" fill="${c.sole}" ${L}/>`).join('');
+
+  // Arms: rolled sleeve to the elbow, then forearm, hand. Each swings from its shoulder.
+  const up = o.arm * .5, fore = o.arm * .47;
+  const arm = (s, cls) => {
+    const x = cx + s * sh, y = shY + lw * .5;
+    const out = s * 9;
+    const ex = x + s * up * Math.sin(Math.PI / 180 * 9), ey = y + up;
+    const hx = ex + s * fore * .12, hy = ey + fore;
+    return `
+      <g class="${cls}" style="transform-origin:${x}px ${y}px">
+        ${limb(ex, ey, hx, hy, lw * .82, fill('skin') === `url(#${id}-skin)` ? c.skin : c.skin)}
+        <circle cx="${hx + s * 1}" cy="${hy + lw * .25}" r="${lw * .55}" fill="${c.skin}" ${L}/>
+        ${limb(x, y, ex, ey + lw * .15, lw * 1.05, c.kurta)}
+        <path d="M${ex - lw * .58},${ey - 1} l${lw * 1.16},0" stroke="${c.kurtaShade}" stroke-width="${lw * .38}" stroke-linecap="round"/>
+      </g>`;
+  };
+
+  // The kurta: shoulders to mid-thigh, flaring a little, with a printed hem band.
+  const kurtaPath = `M${cx - sh * .45},${shY - 3}
+      L${cx - sh},${shY + 4} Q${cx - sh - 5},${shY + torso * .45} ${cx - hipHalf},${hipY}
+      L${cx - hemHalf},${hem} Q${cx},${hem + 5} ${cx + hemHalf},${hem}
+      L${cx + hipHalf},${hipY} Q${cx + sh + 5},${shY + torso * .45} ${cx + sh},${shY + 4}
+      L${cx + sh * .45},${shY - 3} Z`;
+  const kurta = `
+    <path d="${kurtaPath}" fill="${o.gradients ? `url(#${id}-kurtaG)` : `url(#${id}-motif)`}" ${L}/>
+    ${o.gradients ? `<path d="${kurtaPath}" fill="url(#${id}-motif)" opacity=".35"/>` : ''}
+    <path d="M${cx - hemHalf + 1},${hem - 9} Q${cx},${hem - 4} ${cx + hemHalf - 1},${hem - 9} L${cx + hemHalf},${hem} Q${cx},${hem + 5} ${cx - hemHalf},${hem} Z"
+          fill="${c.kurtaShade}" ${L}/>
+    <path d="M${cx - hemHalf + 6},${hem - 3.5} Q${cx},${hem + 1} ${cx + hemHalf - 6},${hem - 3.5}" fill="none" stroke="${c.motif}" stroke-width="1.6" stroke-dasharray="1 4" stroke-linecap="round"/>
+    ${o.shading === 'cel' ? `<path d="M${cx + sh * .35},${shY + 2} Q${cx + sh + 4},${shY + torso * .45} ${cx + hipHalf - 2},${hipY} L${cx + hemHalf - 2},${hem - 2} L${cx + hemHalf * .55},${hem} Q${cx + sh * .55},${shY + torso * .5} ${cx + sh * .35},${shY + 2}Z" fill="url(#${id}-dots)"/>` : ''}
+    ${o.shading === 'flat' || o.shading === 'paper' ? `<path d="M${cx + sh * .5},${shY + 4} Q${cx + sh + 3},${shY + torso * .45} ${cx + hipHalf - 1},${hipY} L${cx + hemHalf - 1},${hem - 1} L${cx + hemHalf * .7},${hem} Q${cx + sh * .65},${shY + torso * .5} ${cx + sh * .5},${shY + 4}Z" fill="${c.kurtaShade}" opacity=".35"/>` : ''}
+    <path d="M${cx - sh * .45},${shY - 3} L${cx},${shY + torso * .3} L${cx + sh * .45},${shY - 3} Z" fill="${c.skin}" ${L}/>
+    <path d="M${cx - sh * .45},${shY - 3} L${cx},${shY + torso * .3} L${cx + sh * .45},${shY - 3}" fill="none" stroke="${c.kurtaShade}" stroke-width="${Math.max(2.5, lw * .22)}" stroke-linejoin="round"/>`;
+
+  // Crossbody bag: strap over her right shoulder, bag at her left hip.
+  const bagW = sh * .95, bagH = sh * .72, bx = cx - hemHalf - bagW * .35, by = hipY - bagH * .55;
+  const bag = `
+    <path d="M${cx + sh * .62},${shY - 1} L${bx + bagW * .55},${by + 2}" stroke="${ink && line ? ink : c.bagShade}" stroke-width="${line ? 5 + line : 0}" stroke-linecap="round"/>
+    <path d="M${cx + sh * .62},${shY - 1} L${bx + bagW * .55},${by + 2}" stroke="${c.bag}" stroke-width="5" stroke-linecap="round"/>
+    <g class="bag" style="transform-origin:${bx + bagW * .55}px ${by}px">
+      <rect x="${bx}" y="${by}" width="${bagW}" height="${bagH}" rx="${bagW * .18}" fill="${c.bag}" ${L}/>
+      <path d="M${bx},${by + bagH * .12} q0,-${bagH * .12} ${bagW * .18},-${bagH * .12} h${bagW * .64} q${bagW * .18},0 ${bagW * .18},${bagH * .12} v${bagH * .3} q-${bagW * .5},${bagH * .22} -${bagW},0 z" fill="${c.bagShade}" ${L}/>
+      <circle cx="${bx + bagW * .5}" cy="${by + bagH * .46}" r="${bagW * .06}" fill="${c.accent2}"/>
+    </g>`;
+
+  // The head.
+  const eyeY = headCY + fy * .14, eyeDX = fx * .4;
+  const eyeW = o.eyes === 'big' ? fx * .25 : fx * .25, eyeH = o.eyes === 'big' ? fx * .3 : fx * .17;
+  const eye = (s) => {
+    const ex = cx + s * eyeDX;
+    if (o.eyes === 'folk') {
+      return `<ellipse cx="${ex}" cy="${eyeY}" rx="${eyeW * .8}" ry="${eyeW * .55}" fill="#fff"/>
+              <circle cx="${ex + 1}" cy="${eyeY}" r="${eyeW * .48}" fill="${c.iris}"/>
+              <circle cx="${ex + 2}" cy="${eyeY - 2}" r="${eyeW * .14}" fill="#fff"/>
+              <path d="M${ex - eyeW * .95},${eyeY - eyeW * .1} Q${ex},${eyeY - eyeW * .95} ${ex + eyeW * 1.05},${eyeY - eyeW * .25}" fill="none" stroke="${c.lash}" stroke-width="${eyeW * .22}" stroke-linecap="round"/>`;
+    }
+    const big = o.eyes === 'big';
+    const almond = big
+      ? `M${ex - eyeW},${eyeY} C${ex - eyeW},${eyeY - eyeH * 1.3} ${ex + eyeW},${eyeY - eyeH * 1.3} ${ex + eyeW},${eyeY} C${ex + eyeW},${eyeY + eyeH * 1.1} ${ex - eyeW},${eyeY + eyeH * 1.1} ${ex - eyeW},${eyeY}Z`
+      : `M${ex - eyeW},${eyeY + eyeH * .1} Q${ex - eyeW * .1},${eyeY - eyeH * 1.35} ${ex + eyeW},${eyeY - eyeH * .15} Q${ex + eyeW * .1},${eyeY + eyeH * 1.15} ${ex - eyeW},${eyeY + eyeH * .1}Z`;
+    const ir = big ? eyeW * .72 : eyeH * .98;
+    const ix = ex + (big ? 1 : 1.5);
+    return `
+      <clipPath id="${id}-eye${s}"><path d="${almond}"/></clipPath>
+      <path d="${almond}" fill="#fff"/>
+      <g clip-path="url(#${id}-eye${s})">
+        <circle cx="${ix}" cy="${eyeY + (big ? 1 : .5)}" r="${ir}" fill="${c.iris}"/>
+        <circle cx="${ix}" cy="${eyeY + (big ? 1 : .5)}" r="${ir * .55}" fill="#120a07"/>
+        <circle cx="${ix + ir * .38}" cy="${eyeY - ir * .35}" r="${ir * .28}" fill="#fff"/>
+        ${big ? `<circle cx="${ix - ir * .35}" cy="${eyeY + ir * .4}" r="${ir * .13}" fill="#fff" opacity=".8"/>` : ''}
+      </g>
+      <path d="${big
+        ? `M${ex - eyeW * 1.05},${eyeY - eyeH * .05} C${ex - eyeW},${eyeY - eyeH * 1.38} ${ex + eyeW},${eyeY - eyeH * 1.38} ${ex + eyeW * 1.08},${eyeY - eyeH * .1}`
+        : `M${ex - eyeW * 1.05},${eyeY + eyeH * .1} Q${ex - eyeW * .1},${eyeY - eyeH * 1.38} ${ex + eyeW * 1.05},${eyeY - eyeH * .2}`}
+        ${s > 0 ? `l${eyeW * .3},-${eyeH * .35}` : ''}"
+        fill="none" stroke="${c.lash}" stroke-width="${o.lash}" stroke-linecap="round" stroke-linejoin="round"
+        ${s < 0 ? `transform="translate(${2 * ex},0) scale(-1,1)"` : ''}/>
+      ${line ? `<path d="${almond}" fill="none" stroke="${ink}" stroke-width="${line * .6}"/>` : ''}`;
+  };
+  const brow = (s) => {
+    const bx0 = cx + s * eyeDX * .45, bx1 = cx + s * eyeDX * 1.45, byy = eyeY - eyeH - fx * .2;
+    return `<path d="M${bx0},${byy + 1} Q${(bx0 + bx1) / 2},${byy - fx * .1} ${bx1},${byy + fx * .04}"
+                  fill="none" stroke="${c.brow}" stroke-width="${o.brow}" stroke-linecap="round"/>`;
+  };
+  const mouthY = headCY + fy * .6, mw = fx * .27;
+  const mouth = o.eyes === 'big'
+    ? `<path d="M${cx - mw},${mouthY - 2} Q${cx},${mouthY + mw * .95} ${cx + mw},${mouthY - 2} Q${cx},${mouthY + 2} ${cx - mw},${mouthY - 2}Z" fill="${c.mouth}"/>
+       <path d="M${cx - mw * .45},${mouthY + mw * .5} Q${cx},${mouthY + mw * .2} ${cx + mw * .45},${mouthY + mw * .5} Q${cx},${mouthY + mw * .75} ${cx - mw * .45},${mouthY + mw * .5}Z" fill="${c.tongue}"/>`
+    : `<path d="M${cx - mw},${mouthY - 1.5} Q${cx},${mouthY + mw * .55} ${cx + mw},${mouthY - 2.5}" fill="none" stroke="${c.lip}" stroke-width="${o.lipW}" stroke-linecap="round"/>
+       <path d="M${cx - mw * .45},${mouthY + mw * .5} Q${cx},${mouthY + mw * .72} ${cx + mw * .45},${mouthY + mw * .5}" fill="none" stroke="${c.skinShade}" stroke-width="${o.lipW * .7}" stroke-linecap="round" opacity=".6"/>`;
+  const nose = o.eyes === 'big'
+    ? `<ellipse cx="${cx + 1}" cy="${headCY + fy * .38}" rx="${fx * .07}" ry="${fx * .045}" fill="${c.skinShade}"/>`
+    : `<path d="M${cx + fx * .02},${headCY + fy * .22} Q${cx + fx * .1},${headCY + fy * .38} ${cx - fx * .05},${headCY + fy * .42}" fill="none" stroke="${c.skinShade}" stroke-width="${o.lipW * .8}" stroke-linecap="round"/>
+       <circle cx="${cx + fx * .1}" cy="${headCY + fy * .4}" r="${fx * .028}" fill="${c.stud}"/>`;
+
+  const hairFront = `M${cx - fx * 1.04},${headCY + fy * .05}
+      C${cx - fx * 1.08},${headCY - fy * 1.12} ${cx + fx * .95},${headCY - fy * 1.32} ${cx + fx * 1.05},${headCY - fy * .05}
+      C${cx + fx * .88},${headCY - fy * .55} ${cx + fx * .3},${headCY - fy * .66} ${cx - fx * .12},${headCY - fy * .52}
+      C${cx - fx * .55},${headCY - fy * .42} ${cx - fx * .8},${headCY - fy * .2} ${cx - fx * .9},${headCY + fy * .2} Z`;
+  const strand = `M${cx - fx * .88},${headCY - fy * .15} C${cx - fx * .98},${headCY + fy * .2} ${cx - fx * .82},${headCY + fy * .45} ${cx - fx * .9},${headCY + fy * .7}`;
+
+  const ear = (s) => `
+    <ellipse cx="${cx + s * fx * .98}" cy="${headCY + fy * .14}" rx="${fx * .15}" ry="${fx * .2}" fill="${c.skin}" ${L}/>
+    <circle cx="${cx + s * fx * 1}" cy="${headCY + fy * .4}" r="${fx * .13}" fill="none" stroke="${c.gold}" stroke-width="${Math.max(1.8, fx * .045)}"/>`;
+
+  const head = `
+    <g class="head" style="transform-origin:${cx}px ${shY}px">
+      ${pony}
+      <ellipse cx="${cx}" cy="${headCY - fy * .12}" rx="${fx * 1.08}" ry="${fy * 1.02}" fill="${fill('hair')}" ${L}/>
+      <rect x="${cx - fx * .27}" y="${headCY + fy * .6}" width="${fx * .54}" height="${shY - headCY - fy * .55 + 4}" fill="${c.skin}" ${L}/>
+      <ellipse cx="${cx}" cy="${headCY + fy * .9}" rx="${fx * .3}" ry="${fx * .1}" fill="${c.skinShade}" opacity=".55"/>
+      ${ear(-1)}${ear(1)}
+      <ellipse cx="${cx}" cy="${headCY}" rx="${fx}" ry="${fy}" fill="${fill('skin')}" ${L}/>
+      ${o.shading === 'cel' ? `<g clip-path="url(#${id}-face)"><path d="M${cx + fx * .55},${headCY - fy} Q${cx + fx * .35},${headCY} ${cx + fx * .6},${headCY + fy} L${cx + fx * 1.2},${headCY + fy} L${cx + fx * 1.2},${headCY - fy}Z" fill="${c.skinShade}" opacity=".45"/></g>` : ''}
+      <ellipse cx="${cx - fx * .58}" cy="${headCY + fy * .4}" rx="${fx * .17}" ry="${fx * .1}" fill="${c.blush}" opacity="${o.blush}"/>
+      <ellipse cx="${cx + fx * .58}" cy="${headCY + fy * .4}" rx="${fx * .17}" ry="${fx * .1}" fill="${c.blush}" opacity="${o.blush}"/>
+      <g class="eyes" style="transform-origin:${cx}px ${eyeY}px">${eye(-1)}${eye(1)}</g>
+      ${brow(-1)}${brow(1)}
+      ${nose}
+      ${mouth}
+      <circle cx="${cx + eyeDX + eyeW * .7}" cy="${eyeY + eyeH * 2.1}" r="${Math.max(1.1, fx * .025)}" fill="${c.mole}"/>
+      <circle cx="${cx}" cy="${eyeY - eyeH - fx * .26}" r="${Math.max(1.4, fx * .035)}" fill="${c.bindi}"/>
+      <path d="${hairFront}" fill="${fill('hair')}" ${L}/>
+      ${o.shading !== 'flat-plain' ? `<path d="M${cx - fx * .55},${headCY - fy * .78} Q${cx + fx * .05},${headCY - fy * 1.05} ${cx + fx * .55},${headCY - fy * .82}" fill="none" stroke="${c.hairLight}" stroke-width="${fx * .08}" stroke-linecap="round" opacity=".5"/>` : ''}
+      <path d="${strand}" fill="none" stroke="${c.hair}" stroke-width="${Math.max(2, fx * .06)}" stroke-linecap="round"/>
+      <ellipse cx="${tx}" cy="${ty}" rx="${fx * .2}" ry="${fx * .13}" fill="${c.accent2}" ${L} transform="rotate(-25 ${tx} ${ty})"/>
+    </g>`;
+
+  // Pins at the joints, for the paper puppet.
+  const pins = o.pins ? [[cx - sh, shY + lw * .5], [cx + sh, shY + lw * .5], [cx, shY - 2], [tx, ty]]
+    .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.4" fill="#c9a23a" stroke="#6b5313" stroke-width=".8"/>`).join('') : '';
+
+  return `
+    <svg viewBox="0 0 300 450" class="rig ${o.stepped ? 'stepped' : ''}" xmlns="http://www.w3.org/2000/svg">
+      ${defs}
+      <rect width="300" height="450" fill="${o.bg}"/>
+      ${o.bgArt || ''}
+      <ellipse cx="${cx}" cy="${G + 2}" rx="${hemHalf * 1.5}" ry="7" fill="#000" opacity=".1"/>
+      <g ${o.filter ? `filter="url(#${id}-${o.filter})"` : ''}>
+        ${legs}
+        <g class="breath">
+          ${arm(1, 'armL')}
+          ${kurta}
+          ${bag}
+          ${head}
+          ${arm(-1, 'armR')}
+          ${pins}
+        </g>
+      </g>
+    </svg>`;
+}
+
+const base = {
+  skin: '#b8774f', skinLight: '#cf9068', skinShade: '#94583a',
+  hair: '#2a1a14', hairLight: '#5a3a2c', hairDark: '#140c09',
+  kurta: '#3f8a5e', kurtaLight: '#56a374', kurtaShade: '#2c6745', motif: '#f6efdd', accent: '#e6a83a',
+  jeans: '#34476e', jeansLight: '#45598a', cuff: '#7f93bd', shoe: '#f7f3ea', sole: '#d9cfbf',
+  bag: '#e2a23b', bagShade: '#bf8322', accent2: '#e2643f',
+  iris: '#4a2a18', lash: '#1b100c', brow: '#24150f', lip: '#7a3b2c', mouth: '#5a1e1a', tongue: '#d9776b',
+  blush: '#e0745e', gold: '#e2b44a', mole: '#4a2a1c', bindi: '#9b2a2a', thread: '#1d1d1d', stud: '#f4e3a1',
+};
+
+const looks = [
+  {
+    name: 'Picture book',
+    note: 'Flat gouache shapes, no outlines, paper grain. Warm and soft, like an Indian children\'s book.',
+    o: { head: 40, neck: 10, torso: 92, leg: 118, shoe: 14, shoulder: 31, arm: 104, limb: 17, line: 0, ink: '',
+         eyes: 'almond', lash: 3.2, brow: 4.2, lipW: 2.6, blush: .35, shading: 'flat', filter: 'grain',
+         bg: '#f2e3c9', colors: base,
+         bgArt: '<circle cx="250" cy="70" r="26" fill="#f6c86b" opacity=".7"/><path d="M0,425 H300 V450 H0Z" fill="#e3cfa9"/>' },
+  },
+  {
+    name: 'Comic ink',
+    note: 'Bold outlines, hard shadows in halftone dots. Longer and leaner, closer to a Tinkle-style comic.',
+    o: { head: 34, neck: 12, torso: 100, leg: 142, shoe: 14, shoulder: 29, arm: 116, limb: 15, line: 2.6, ink: '#2a1a15',
+         eyes: 'almond', lash: 3, brow: 4.8, lipW: 2.4, blush: .2, shading: 'cel',
+         bg: '#f7f1e3', colors: { ...base, kurta: '#2f9a63', kurtaShade: '#1f6e45', skin: '#b5714a', skinShade: '#8a5235' },
+         bgArt: '<path d="M0,425 H300 V450 H0Z" fill="#efe2c4"/><g stroke="#e8d9b8" stroke-width="2">' +
+                Array.from({ length: 14 }, (_, i) => `<line x1="${i * 24}" y1="0" x2="${i * 24 - 120}" y2="425"/>`).join('') + '</g>' },
+  },
+  {
+    name: 'Chunky toy',
+    note: 'Big head, big eyes, soft gradient volume. Bouncy and cute, closest to a mobile game or Duolingo feel.',
+    o: { head: 60, neck: 4, torso: 70, leg: 68, shoe: 16, shoulder: 34, arm: 74, limb: 22, line: 0, ink: '',
+         eyes: 'big', lash: 3.4, brow: 5.5, lipW: 3, blush: .5, shading: 'gradient', gradients: true,
+         bg: '#d8eef0', colors: base,
+         bgArt: '<circle cx="60" cy="80" r="40" fill="#fff" opacity=".45"/><circle cx="250" cy="130" r="28" fill="#fff" opacity=".4"/><path d="M0,425 H300 V450 H0Z" fill="#bfe0e2"/>' },
+  },
+  {
+    name: 'Paper puppet',
+    note: 'Cut paper with torn edges, brass pins at the joints, moves in steps like stop motion. Folk-art eyes.',
+    o: { head: 42, neck: 8, torso: 90, leg: 112, shoe: 14, shoulder: 32, arm: 102, limb: 18, line: 0, ink: '',
+         eyes: 'folk', lash: 3, brow: 4.5, lipW: 2.8, blush: .4, shading: 'paper', filter: 'paper', pins: true, stepped: true,
+         bg: '#e9dcc3', colors: { ...base, kurta: '#2f7f73', kurtaShade: '#1f5a51', motif: '#f3d9a0', bag: '#c8442f', bagShade: '#9c3221', accent2: '#e7b13c', skin: '#a86a45', skinShade: '#7d4a2e' },
+         bgArt: '<rect x="18" y="18" width="264" height="400" rx="6" fill="none" stroke="#cdb894" stroke-width="2" stroke-dasharray="6 5"/><path d="M0,425 H300 V450 H0Z" fill="#d6c3a0"/>' },
+  },
+];
+
+const grid = document.getElementById('grid');
+looks.forEach((look, i) => {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = riya(look.o, 'r' + i) + `<div class="label"><b>${i + 1}. ${look.name}</b><span>${look.note}</span></div>`;
+  card.addEventListener('click', () => {
+    card.classList.remove('waving'); void card.offsetWidth; card.classList.add('waving');
+    setTimeout(() => card.classList.remove('waving'), 1700);
+  });
+  grid.appendChild(card);
+});
+</script>
+</body>
+</html>

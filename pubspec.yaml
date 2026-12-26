@@ -8,11 +8,11 @@ description: Varnamala - A Duolingo Alternative for Learning Indian Languages
 dependencies:
   animated_text_kit: ^4.2.2
   audioplayers: any
+  web: ^1.1.1
+  path_parsing: ^1.1.0
   auto_route: ^11.2.0
   characters: any
-  chiclet: any
   cloud_firestore: any
-  contained_tab_bar_view: ^0.8.0
   countup: any
   cupertino_icons: ^1.0.2
   equatable: any
@@ -21,6 +21,7 @@ dependencies:
   firebase_core: any
   firebase_crashlytics: any
   flame: ^1.38.2
+  rive: ^0.14.11
   flutter:
     sdk: flutter
   flutter_animate: any
@@ -48,6 +49,7 @@ dependencies:
   shimmer: any
   streaming_shared_preferences: any
   url_launcher: ^6.3.2
+  yaml: ^3.1.0
 dev_dependencies:
   auto_route_generator: ^10.6.0
   # flutter_gen_runner 5.15 still uses package:build 4.x.
@@ -68,6 +70,18 @@ dev_dependencies:
   shared_preferences: any
 flutter:
   uses-material-design: true
+  # The app's typeface (SIL Open Font License, see assets/fonts/Nunito-OFL.txt).
+  fonts:
+    - family: Nunito
+      fonts:
+        - asset: assets/fonts/Nunito-500.ttf
+          weight: 500
+        - asset: assets/fonts/Nunito-700.ttf
+          weight: 700
+        - asset: assets/fonts/Nunito-800.ttf
+          weight: 800
+        - asset: assets/fonts/Nunito-900.ttf
+          weight: 900
   assets:
     - assets/sounds/
     - assets/icons/
@@ -76,8 +90,13 @@ flutter:
     # One picture per concept taught by the First words course, shared by every
     # language: an apple is an apple in all thirteen.
     - assets/images/vocab/
+    # What changed, release by release, for the Settings page.
+    - assets/changelog.yaml
     - assets/screens/
     - assets/emblems/
+    - assets/alphabets/strokes/
+    # The Rive cast of the stories, built from ~/Work/characters.
+    - assets/rive/
     # The concepts those pictures illustrate, and their English labels.
     - assets/courses/concepts.json
     # Course content, one directory of hand-editable JSON per language.
@@ -94,49 +113,134 @@ flutter:
     - assets/courses/tamil/
     - assets/courses/telugu/
     - assets/courses/urdu/
-    # Katha stories, compiled from stories/ by `ruby tool/katha_build.rb`
+    # Stories, compiled from stories/ by `ruby tool/story_build.rb`
     # (not in git: run it before flutter). Recordings stream from Cloudflare.
-    - assets/katha/dev-in-the-city/s1e01/
-    - assets/katha/dev-in-the-city/s1e01/tellings/
-    - assets/katha/dev-in-the-city/s1e02/
-    - assets/katha/dev-in-the-city/s1e02/tellings/
-    - assets/katha/dev-in-the-city/s1e03/
-    - assets/katha/dev-in-the-city/s1e03/tellings/
-    - assets/katha/dev-in-the-city/s1e04/
-    - assets/katha/dev-in-the-city/s1e04/tellings/
-    - assets/katha/dev-in-the-city/s1e05/
-    - assets/katha/dev-in-the-city/s1e05/tellings/
-    - assets/katha/dev-in-the-city/s1e06/
-    - assets/katha/dev-in-the-city/s1e06/tellings/
-    - assets/katha/dev-in-the-city/s1e07/
-    - assets/katha/dev-in-the-city/s1e07/tellings/
-    - assets/katha/dev-in-the-city/s1e08/
-    - assets/katha/dev-in-the-city/s1e08/tellings/
-    - assets/katha/dev-in-the-city/s1e09/
-    - assets/katha/dev-in-the-city/s1e09/tellings/
-    - assets/katha/dev-in-the-city/s1e10/
-    - assets/katha/dev-in-the-city/s1e10/tellings/
-    - assets/katha/dev-in-the-city/s2e01/
-    - assets/katha/dev-in-the-city/s2e01/tellings/
-    - assets/katha/dev-in-the-city/s2e02/
-    - assets/katha/dev-in-the-city/s2e02/tellings/
-    - assets/katha/dev-in-the-city/s2e03/
-    - assets/katha/dev-in-the-city/s2e03/tellings/
-    - assets/katha/dev-in-the-city/s2e04/
-    - assets/katha/dev-in-the-city/s2e04/tellings/
-    - assets/katha/dev-in-the-city/s2e05/
-    - assets/katha/dev-in-the-city/s2e05/tellings/
-    - assets/katha/dev-in-the-city/s2e06/
-    - assets/katha/dev-in-the-city/s2e06/tellings/
-    - assets/katha/dev-in-the-city/s2e07/
-    - assets/katha/dev-in-the-city/s2e07/tellings/
-    - assets/katha/dev-in-the-city/s2e08/
-    - assets/katha/dev-in-the-city/s2e08/tellings/
-    - assets/katha/dev-in-the-city/s2e09/
-    - assets/katha/dev-in-the-city/s2e09/tellings/
-    - assets/katha/dev-in-the-city/s2e10/
-    - assets/katha/dev-in-the-city/s2e10/tellings/
+    - assets/stories/dev-in-the-city/
+    - assets/stories/dev-in-the-city/s1e01/
+    - assets/stories/dev-in-the-city/s1e01/tellings/
+    - assets/stories/dev-in-the-city/s1e02/
+    - assets/stories/dev-in-the-city/s1e02/tellings/
+    - assets/stories/dev-in-the-city/s1e03/
+    - assets/stories/dev-in-the-city/s1e03/tellings/
+    - assets/stories/dev-in-the-city/s1e04/
+    - assets/stories/dev-in-the-city/s1e04/tellings/
+    - assets/stories/dev-in-the-city/s1e05/
+    - assets/stories/dev-in-the-city/s1e05/tellings/
+    - assets/stories/dev-in-the-city/s1e06/
+    - assets/stories/dev-in-the-city/s1e06/tellings/
+    - assets/stories/dev-in-the-city/s1e07/
+    - assets/stories/dev-in-the-city/s1e07/tellings/
+    - assets/stories/dev-in-the-city/s1e08/
+    - assets/stories/dev-in-the-city/s1e08/tellings/
+    - assets/stories/dev-in-the-city/s1e09/
+    - assets/stories/dev-in-the-city/s1e09/tellings/
+    - assets/stories/dev-in-the-city/s1e10/
+    - assets/stories/dev-in-the-city/s1e10/tellings/
+    - assets/stories/dev-in-the-city/s2e01/
+    - assets/stories/dev-in-the-city/s2e01/tellings/
+    - assets/stories/dev-in-the-city/s2e02/
+    - assets/stories/dev-in-the-city/s2e02/tellings/
+    - assets/stories/dev-in-the-city/s2e03/
+    - assets/stories/dev-in-the-city/s2e03/tellings/
+    - assets/stories/dev-in-the-city/s2e04/
+    - assets/stories/dev-in-the-city/s2e04/tellings/
+    - assets/stories/dev-in-the-city/s2e05/
+    - assets/stories/dev-in-the-city/s2e05/tellings/
+    - assets/stories/dev-in-the-city/s2e06/
+    - assets/stories/dev-in-the-city/s2e06/tellings/
+    - assets/stories/dev-in-the-city/s2e07/
+    - assets/stories/dev-in-the-city/s2e07/tellings/
+    - assets/stories/dev-in-the-city/s2e08/
+    - assets/stories/dev-in-the-city/s2e08/tellings/
+    - assets/stories/dev-in-the-city/s2e09/
+    - assets/stories/dev-in-the-city/s2e09/tellings/
+    - assets/stories/dev-in-the-city/s2e10/
+    - assets/stories/dev-in-the-city/s2e10/tellings/
+    - assets/stories/riya-in-chennai/
+    - assets/stories/riya-in-chennai/s1e01/
+    - assets/stories/riya-in-chennai/s1e01/tellings/
+    - assets/stories/riya-in-chennai/s1e02/
+    - assets/stories/riya-in-chennai/s1e02/tellings/
+    - assets/stories/riya-in-chennai/s1e03/
+    - assets/stories/riya-in-chennai/s1e03/tellings/
+    - assets/stories/riya-in-chennai/s1e04/
+    - assets/stories/riya-in-chennai/s1e04/tellings/
+    - assets/stories/riya-in-chennai/s1e05/
+    - assets/stories/riya-in-chennai/s1e05/tellings/
+    - assets/stories/riya-in-chennai/s1e06/
+    - assets/stories/riya-in-chennai/s1e06/tellings/
+    - assets/stories/riya-in-chennai/s1e07/
+    - assets/stories/riya-in-chennai/s1e07/tellings/
+    - assets/stories/riya-in-chennai/s1e08/
+    - assets/stories/riya-in-chennai/s1e08/tellings/
+    - assets/stories/riya-in-chennai/s1e09/
+    - assets/stories/riya-in-chennai/s1e09/tellings/
+    - assets/stories/riya-in-chennai/s1e10/
+    - assets/stories/riya-in-chennai/s1e10/tellings/
+    - assets/stories/riya-in-chennai/s2e01/
+    - assets/stories/riya-in-chennai/s2e01/tellings/
+    - assets/stories/riya-in-chennai/s2e02/
+    - assets/stories/riya-in-chennai/s2e02/tellings/
+    - assets/stories/riya-in-chennai/s2e03/
+    - assets/stories/riya-in-chennai/s2e03/tellings/
+    - assets/stories/riya-in-chennai/s2e04/
+    - assets/stories/riya-in-chennai/s2e04/tellings/
+    - assets/stories/riya-in-chennai/s2e05/
+    - assets/stories/riya-in-chennai/s2e05/tellings/
+    - assets/stories/riya-in-chennai/s2e06/
+    - assets/stories/riya-in-chennai/s2e06/tellings/
+    - assets/stories/riya-in-chennai/s2e07/
+    - assets/stories/riya-in-chennai/s2e07/tellings/
+    - assets/stories/riya-in-chennai/s2e08/
+    - assets/stories/riya-in-chennai/s2e08/tellings/
+    - assets/stories/riya-in-chennai/s2e09/
+    - assets/stories/riya-in-chennai/s2e09/tellings/
+    - assets/stories/riya-in-chennai/s2e10/
+    - assets/stories/riya-in-chennai/s2e10/tellings/
+    - assets/stories/meera-in-kochi/
+    - assets/stories/meera-in-kochi/s1e01/
+    - assets/stories/meera-in-kochi/s1e01/tellings/
+    - assets/stories/meera-in-kochi/s1e02/
+    - assets/stories/meera-in-kochi/s1e02/tellings/
+    - assets/stories/meera-in-kochi/s1e03/
+    - assets/stories/meera-in-kochi/s1e03/tellings/
+    - assets/stories/meera-in-kochi/s1e04/
+    - assets/stories/meera-in-kochi/s1e04/tellings/
+    - assets/stories/meera-in-kochi/s1e05/
+    - assets/stories/meera-in-kochi/s1e05/tellings/
+    - assets/stories/meera-in-kochi/s1e06/
+    - assets/stories/meera-in-kochi/s1e06/tellings/
+    - assets/stories/meera-in-kochi/s1e07/
+    - assets/stories/meera-in-kochi/s1e07/tellings/
+    - assets/stories/meera-in-kochi/s1e08/
+    - assets/stories/meera-in-kochi/s1e08/tellings/
+    - assets/stories/meera-in-kochi/s1e09/
+    - assets/stories/meera-in-kochi/s1e09/tellings/
+    - assets/stories/meera-in-kochi/s1e10/
+    - assets/stories/meera-in-kochi/s1e10/tellings/
+    - assets/stories/meera-in-kochi/s2e01/
+    - assets/stories/meera-in-kochi/s2e01/tellings/
+    - assets/stories/meera-in-kochi/s2e02/
+    - assets/stories/meera-in-kochi/s2e02/tellings/
+    - assets/stories/meera-in-kochi/s2e03/
+    - assets/stories/meera-in-kochi/s2e03/tellings/
+    - assets/stories/meera-in-kochi/s2e04/
+    - assets/stories/meera-in-kochi/s2e04/tellings/
+    - assets/stories/meera-in-kochi/s2e05/
+    - assets/stories/meera-in-kochi/s2e05/tellings/
+    - assets/stories/meera-in-kochi/s2e06/
+    - assets/stories/meera-in-kochi/s2e06/tellings/
+    - assets/stories/meera-in-kochi/s2e07/
+    - assets/stories/meera-in-kochi/s2e07/tellings/
+    - assets/stories/meera-in-kochi/s2e08/
+    - assets/stories/meera-in-kochi/s2e08/tellings/
+    - assets/stories/meera-in-kochi/s2e09/
+    - assets/stories/meera-in-kochi/s2e09/tellings/
+    - assets/stories/meera-in-kochi/s2e10/
+    - assets/stories/meera-in-kochi/s2e10/tellings/
 flutter_launcher_icons:
+  # After generation, run flutter test tool/export_maya_icons.dart for
+  # transparent web and Android foregrounds from the Rive source.
   android: launcher_icon
   ios: true
   image_path: assets/images/app_logo.png
@@ -144,8 +248,8 @@ flutter_launcher_icons:
   web:
     generate: true
     image_path: assets/images/app_logo.png
-    background_color: "#hexcode"
-    theme_color: "#hexcode"
+    background_color: "#F5FDFB"
+    theme_color: "#1F727E"
   windows:
     generate: true
     image_path: assets/images/app_logo.png

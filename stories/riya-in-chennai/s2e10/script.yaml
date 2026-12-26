@@ -1,0 +1,84 @@
+# s2e10: The door is open. The whole street comes, the story turns out to be paati's,
+# and Arun leaves knowing where home is.
+# Format: stories/README.md
+
+p1:
+  set: chennai_library
+  cast:
+    riya:   standing @ 0.2
+    kavin:  standing @ 0.45
+    selvam: standing @ 0.76
+  beats:
+    b01: { who: narrator, tags: [warmly] }
+    b02: { who: selvam, mood: happy, icons: [auto, person], tags: [beaming, proudly], start: [selvam.wave] }
+    b03: { who: kavin, mood: shocked, icons: [person, heart], tags: [delighted], start: [kavin.cheer] }
+    b04: { who: narrator, tags: [warmly, warmly, joyfully] }
+    b05: { who: riya, mood: happy, icons: [person, ok], tags: [warmly, laughing], start: [riya.point] }
+
+p2:
+  set: chennai_library
+  cast:
+    arun:    standing @ 0.24
+    lakshmi: standing @ 0.5
+    kavin:   standing @ 0.77
+  beats:
+    b06: { who: kavin, mood: proud, icons: [book, person], tags: [importantly, proudly], start: [kavin.point] }
+    b07: { who: arun, mood: wary, icons: [tree], tags: [nervous] }
+    b08: { who: arun, mood: happy, icons: [tree, person], tags: [reading aloud] }
+    b09: { who: arun, mood: happy, icons: [person, heart], tags: [reading softly] }
+    b10: { who: kavin, mood: curious, icons: [question], tags: [eagerly] }
+    b11: { who: narrator, tags: [softly] }
+    b12: { who: arun, mood: shocked, icons: [person, person, question], tags: [realizing, softly], start: [arun.shock] }
+    b13: { who: lakshmi, mood: sheepish, icons: [book], tags: [shy laugh, flustered], start: [lakshmi.laugh] }
+    b14: { who: narrator, tags: [warmly, amused] }
+
+p4:
+  set: chennai_library
+  cast:
+    riya:   standing @ 0.2
+    kavin:  standing @ 0.48
+    selvam: standing @ 0.78
+  beats:
+    b24: { who: narrator, tags: [warmly, warmly] }
+    b25: { who: kavin, mood: firm, icons: [book, person], tags: [importantly, importantly], start: [kavin.nod] }
+    b26: { who: selvam, mood: curious, icons: [book], tags: [playfully formal], start: [selvam.nod] }
+    b27: { who: kavin, mood: proud, icons: [book, question], tags: [importantly], start: [kavin.smug] }
+    b28: { who: selvam, mood: sheepish, icons: [book, calendar], tags: [shyly, softly], start: [selvam.nod] }
+    b29: { who: narrator, tags: [softly, in wonder] }
+    b30: { who: selvam, mood: shocked, icons: [book, heart], tags: [overjoyed, choked up] }
+    b31: { who: riya, mood: amused, icons: [book, ok], tags: [laughing], start: [riya.laugh] }
+    b32: { who: selvam, mood: proud, icons: [meter, book], tags: [grandly], start: [selvam.happy] }
+
+p5:
+  set: aunty_house_night
+  cast:
+    riya:    standing @ 0.3
+    lakshmi: standing @ 0.68
+  beats:
+    b33: { who: narrator, tags: [softly, softly] }
+    b34: { who: lakshmi, mood: wary, icons: [letter, speech], tags: [in a whisper, in a whisper] }
+    b35: { who: narrator, tags: [hushed, hushed] }
+    b36: { who: riya, mood: shocked, icons: [book, question], tags: [gasping, "whispering, amazed", "whispering, amazed"], start: [riya.shock] }
+    b37: { who: lakshmi, mood: sheepish, icons: [heart, letter], tags: [very softly, very softly], start: [lakshmi.nod] }
+    b38: { who: riya, mood: curious, icons: [letter, question], tags: [gently], start: [riya.think] }
+    b39: { who: lakshmi, mood: happy, icons: [letter, heart], tags: [shyly, with a wet laugh], start: [lakshmi.smile] }
+    b40: { who: narrator, tags: [tenderly, tenderly] }
+    b41: { who: lakshmi, mood: firm, icons: [book, lock], tags: [deciding, "firmly, at peace"], start: [lakshmi.nod] }
+
+p3:
+  set: aunty_house_dawn
+  cast:
+    arun:    standing_suitcase @ 0.18
+    kavin:   standing @ 0.4
+    lakshmi: standing @ 0.62
+    riya:    standing @ 0.85
+  beats:
+    b15: { who: narrator, tags: [softly, softly] }
+    b16: { who: arun, mood: weary, icons: [phone, house], tags: [trying to sound cheerful] }
+    b17: { who: kavin, mood: firm, icons: [house, person], tags: [quietly firm] }
+    b18: { who: arun, mood: happy, icons: [house, heart], tags: [moved, softly], start: [arun.nod] }
+    b19: { who: lakshmi, mood: firm, icons: [plane, clock], tags: [gruffly, hiding tears], start: [lakshmi.head_shake] }
+    b20: { who: narrator, tags: [softly, softly] }
+    b21: { who: riya, mood: curious, icons: [book, person, question], tags: [gently] }
+    b22: { who: kavin, mood: proud, icons: [person], tags: [shouting proudly], start: [kavin.cheer] }
+    b23: { who: lakshmi, mood: happy, icons: [person, heart], tags: [tenderly], start: [lakshmi.smile], cliffhanger: true }

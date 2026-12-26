@@ -123,7 +123,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    // Listen and Listen slowly, beside a word, on the narrowest phone.
+    // Listen and Listen slowly, below a word, on the narrowest phone.
     expect(find.byIcon(Icons.volume_up_rounded), findsOneWidget);
     expect(find.byIcon(Icons.slow_motion_video_rounded), findsOneWidget);
     expect(tester.takeException(), isNull);

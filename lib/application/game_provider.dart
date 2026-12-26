@@ -4,11 +4,13 @@ import 'package:flutter/material.dart';
 // Package imports:
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:words625/core/shared_latest.dart';
 import 'package:injectable/injectable.dart';
 
 // Project imports:
 import 'package:words625/di/injection.dart';
 import 'package:words625/service/locator.dart';
+import 'package:words625/service/user_document.dart';
 
 enum XPEvent {
   lessonComplete(base: 10),
@@ -21,12 +23,7 @@ enum XPEvent {
   const XPEvent({required this.base});
 }
 
-enum StreakCheckResult {
-  none,
-  maintained,
-  freezeConsumed,
-  broken,
-}
+enum StreakCheckResult { none, maintained, freezeConsumed, broken }
 
 @injectable
 class GameProvider extends ChangeNotifier {
@@ -52,6 +49,15 @@ class GameProvider extends ChangeNotifier {
 
   void resetRecentXp() => _recentXp = 0;
 
+  /// Counts [xp] towards [recentXp] now, ahead of the award itself, for a
+  /// caller that saves the award in the background (pass `recent: false` to
+  /// [awardXP] then, or it is counted twice).
+  void creditRecentXp(int xp) => _recentXp += xp;
+
+  /// What [event] is worth at [multiplier]: what [awardXP] would add.
+  static int xpFor(XPEvent event, {double multiplier = 1.0}) =>
+      (event.base * multiplier).round();
+
   /// Adds to a running counter on the user document.
   ///
   /// These are what the achievement catalogue reads — a badge whose stat is
@@ -61,10 +67,9 @@ class GameProvider extends ChangeNotifier {
     final userId = _auth.currentUser?.uid;
     if (userId == null || by == 0) return;
     try {
-      await _firestore
-          .collection('users')
-          .doc(userId)
-          .set({field: FieldValue.increment(by)}, SetOptions(merge: true));
+      await _firestore.collection('users').doc(userId).set({
+        field: FieldValue.increment(by),
+      }, SetOptions(merge: true));
     } catch (error) {
       debugPrint('Could not bump $field: $error');
     }
@@ -88,44 +93,31 @@ class GameProvider extends ChangeNotifier {
     }
   }
 
-  Stream<int> getUserStreakStream() {
-    final userId = _auth.currentUser?.uid;
-    if (userId == null) {
-      return Stream.value(0);
-    }
+  /// The learner's day streak, live. Shared and kept (see [UserDocument]):
+  /// read [streak.latest] for a first frame that is not a spinner.
+  SharedLatest<int> get streak => getIt<UserDocument>().select(
+    'streak',
+    (data) => _readInt(data, 'streak', 0),
+  );
 
-    return _firestore
-        .collection('users')
-        .doc(userId)
-        .snapshots()
-        .map((snapshot) => _readInt(snapshot.data(), 'streak', 0));
-  }
+  /// The learner's total XP, live, shared like [streak].
+  SharedLatest<int> get score => getIt<UserDocument>().select(
+    'score',
+    (data) => _readInt(data, 'score', 0),
+  );
 
-  Stream<int> getUserScoreStream() {
-    final userId = _auth.currentUser?.uid;
-    if (userId == null) {
-      return Stream.value(0);
-    }
+  Stream<int> getUserStreakStream() => streak.stream;
 
-    return _firestore
-        .collection('users')
-        .doc(userId)
-        .snapshots()
-        .map((snapshot) => _readInt(snapshot.data(), 'score', 0));
-  }
+  Stream<int> getUserScoreStream() => score.stream;
 
-  Stream<Map<String, dynamic>> getUserGameStateStream() {
-    final userId = _auth.currentUser?.uid;
-    if (userId == null) {
-      return Stream.value(<String, dynamic>{});
-    }
+  /// The learner's whole user document, live. The same stream every call,
+  /// so a `StreamBuilder` given it is never resubscribed by a rebuild.
+  Stream<Map<String, dynamic>> getUserGameStateStream() =>
+      getIt<UserDocument>().document.stream;
 
-    return _firestore
-        .collection('users')
-        .doc(userId)
-        .snapshots()
-        .map((snapshot) => snapshot.data() ?? <String, dynamic>{});
-  }
+  /// The user document as last seen, for `StreamBuilder.initialData`.
+  Map<String, dynamic>? get latestGameState =>
+      getIt<UserDocument>().document.latest;
 
   Future<Map<String, dynamic>> getUserGameStateOnce() async {
     final userId = _auth.currentUser?.uid;
@@ -170,21 +162,26 @@ class GameProvider extends ChangeNotifier {
         localLanguage: _localLanguage(),
       ),
       'leagueJoinedAt': data['leagueJoinedAt'] ?? FieldValue.serverTimestamp(),
-      'achievements': (data['achievements'] as List<dynamic>?)
+      'achievements':
+          (data['achievements'] as List<dynamic>?)
               ?.whereType<String>()
               .toList() ??
           <String>[],
       'dailyXpGoal': _readInt(data, 'dailyXpGoal', defaultDailyXpGoal),
       'dailyXpEarned': _readInt(data, 'dailyXpEarned', 0),
-      'lastDailyReset': data['lastDailyReset'] ??
+      'lastDailyReset':
+          data['lastDailyReset'] ??
           DateTime(now.year, now.month, now.day).toIso8601String(),
       'lessonsCompleted': _readInt(data, 'lessonsCompleted', 0),
       'perfectLessons': _readInt(data, 'perfectLessons', 0),
       'streakWasBroken': data['streakWasBroken'] as bool? ?? false,
       'streakRepairRequired': data['streakRepairRequired'] as bool? ?? false,
       'streakRepairProgress': _readInt(data, 'streakRepairProgress', 0),
-      'streakRepairTarget':
-          _readInt(data, 'streakRepairTarget', defaultStreakRepairTarget),
+      'streakRepairTarget': _readInt(
+        data,
+        'streakRepairTarget',
+        defaultStreakRepairTarget,
+      ),
       'streakBeforeBreak': _readInt(data, 'streakBeforeBreak', 0),
       'doubleXpUntil': data['doubleXpUntil'],
       'followRewardClaimed': data['followRewardClaimed'] as bool? ?? false,
@@ -198,12 +195,8 @@ class GameProvider extends ChangeNotifier {
   /// The language selected on this device, if any.
   String? _localLanguage() {
     try {
-      final value = getIt<AppPrefs>()
-          .preferences
-          .getString(
-            PrefsConstants.currentLanguage,
-            defaultValue: '',
-          )
+      final value = getIt<AppPrefs>().preferences
+          .getString(PrefsConstants.currentLanguage, defaultValue: '')
           .getValue();
       return value.isEmpty ? null : value;
     } catch (_) {
@@ -308,12 +301,13 @@ class GameProvider extends ChangeNotifier {
     double multiplier = 1.0,
     bool notify = true,
     String? language,
+    bool recent = true,
   }) async {
-    final xp = (event.base * multiplier).round();
+    final xp = xpFor(event, multiplier: multiplier);
     if (xp <= 0) return 0;
 
     await incrementScore(xp, notify: false, language: language);
-    _recentXp += xp;
+    if (recent) _recentXp += xp;
 
     if (notify) notifyListeners();
     return xp;
@@ -383,10 +377,16 @@ class GameProvider extends ChangeNotifier {
         final streakRepairRequired =
             data['streakRepairRequired'] as bool? ?? false;
         final streakWasBroken = data['streakWasBroken'] as bool? ?? false;
-        final streakRepairTarget =
-            _readInt(data, 'streakRepairTarget', defaultStreakRepairTarget);
-        final previousRepairProgress =
-            _readInt(data, 'streakRepairProgress', 0);
+        final streakRepairTarget = _readInt(
+          data,
+          'streakRepairTarget',
+          defaultStreakRepairTarget,
+        );
+        final previousRepairProgress = _readInt(
+          data,
+          'streakRepairProgress',
+          0,
+        );
 
         var streakRepairProgress = previousRepairProgress;
         var repairedThisUpdate = false;
@@ -410,13 +410,15 @@ class GameProvider extends ChangeNotifier {
 
         final updates = <String, dynamic>{
           'score': newScore,
-          'streak':
-              repairedThisUpdate ? repairedStreak : streakResolution.newStreak,
+          'streak': repairedThisUpdate
+              ? repairedStreak
+              : streakResolution.newStreak,
           'lastStreakDate': today.toIso8601String(),
           'streakFreezes': streakResolution.remainingFreezes,
           'streakFreezeActive': streakResolution.freezeActive,
-          'streakWasBroken':
-              repairedThisUpdate ? false : streakResolution.broken,
+          'streakWasBroken': repairedThisUpdate
+              ? false
+              : streakResolution.broken,
           'streakRepairRequired': repairedThisUpdate
               ? false
               : (streakRepairRequired && streakWasBroken),
@@ -448,9 +450,7 @@ class GameProvider extends ChangeNotifier {
     }
   }
 
-  Future<void> recordLessonCompletion({
-    required bool wasPerfect,
-  }) async {
+  Future<void> recordLessonCompletion({required bool wasPerfect}) async {
     final userId = _auth.currentUser?.uid;
     if (userId == null) return;
 
@@ -480,53 +480,53 @@ class GameProvider extends ChangeNotifier {
     final docRef = _firestore.collection('users').doc(userId);
 
     try {
-      final result = await _firestore.runTransaction<StreakCheckResult>(
-        (transaction) async {
-          final doc = await transaction.get(docRef);
-          if (!doc.exists) return StreakCheckResult.none;
+      final result = await _firestore.runTransaction<StreakCheckResult>((
+        transaction,
+      ) async {
+        final doc = await transaction.get(docRef);
+        if (!doc.exists) return StreakCheckResult.none;
 
-          final data = doc.data() ?? <String, dynamic>{};
-          final now = DateTime.now();
-          final today = DateTime(now.year, now.month, now.day);
-          final lastDate = _parseDate(data['lastStreakDate']);
+        final data = doc.data() ?? <String, dynamic>{};
+        final now = DateTime.now();
+        final today = DateTime(now.year, now.month, now.day);
+        final lastDate = _parseDate(data['lastStreakDate']);
 
-          if (lastDate == null) {
-            return StreakCheckResult.none;
-          }
+        if (lastDate == null) {
+          return StreakCheckResult.none;
+        }
 
-          final last = DateTime(lastDate.year, lastDate.month, lastDate.day);
-          final gap = today.difference(last).inDays;
+        final last = DateTime(lastDate.year, lastDate.month, lastDate.day);
+        final gap = today.difference(last).inDays;
 
-          if (gap <= 1) {
-            transaction.update(docRef, {'streakWasBroken': false});
-            return StreakCheckResult.maintained;
-          }
+        if (gap <= 1) {
+          transaction.update(docRef, {'streakWasBroken': false});
+          return StreakCheckResult.maintained;
+        }
 
-          final streakFreezes = _readInt(data, 'streakFreezes', 0);
-          final freezeActive = data['streakFreezeActive'] as bool? ?? false;
+        final streakFreezes = _readInt(data, 'streakFreezes', 0);
+        final freezeActive = data['streakFreezeActive'] as bool? ?? false;
 
-          if (gap == 2 && (freezeActive || streakFreezes > 0)) {
-            transaction.update(docRef, {
-              'streakFreezes': freezeActive ? streakFreezes : streakFreezes - 1,
-              'streakFreezeActive': false,
-              'lastStreakDate': today.toIso8601String(),
-              'streakWasBroken': false,
-            });
-            return StreakCheckResult.freezeConsumed;
-          }
-
+        if (gap == 2 && (freezeActive || streakFreezes > 0)) {
           transaction.update(docRef, {
-            'streak': 0,
-            'streakWasBroken': true,
-            'streakBeforeBreak': _readInt(data, 'streak', 0),
-            'streakRepairRequired': true,
-            'streakRepairProgress': 0,
-            'streakRepairTarget': defaultStreakRepairTarget,
-            'lastStreakBreakDate': FieldValue.serverTimestamp(),
+            'streakFreezes': freezeActive ? streakFreezes : streakFreezes - 1,
+            'streakFreezeActive': false,
+            'lastStreakDate': today.toIso8601String(),
+            'streakWasBroken': false,
           });
-          return StreakCheckResult.broken;
-        },
-      );
+          return StreakCheckResult.freezeConsumed;
+        }
+
+        transaction.update(docRef, {
+          'streak': 0,
+          'streakWasBroken': true,
+          'streakBeforeBreak': _readInt(data, 'streak', 0),
+          'streakRepairRequired': true,
+          'streakRepairProgress': 0,
+          'streakRepairTarget': defaultStreakRepairTarget,
+          'lastStreakBreakDate': FieldValue.serverTimestamp(),
+        });
+        return StreakCheckResult.broken;
+      });
 
       _lastStreakCheckResult = result;
       notifyListeners();
@@ -617,8 +617,9 @@ class GameProvider extends ChangeNotifier {
     if (gap == 2 && (streakFreezeActive || streakFreezes > 0)) {
       return _StreakResolution(
         newStreak: oldStreak + 1,
-        remainingFreezes:
-            streakFreezeActive ? streakFreezes : streakFreezes - 1,
+        remainingFreezes: streakFreezeActive
+            ? streakFreezes
+            : streakFreezes - 1,
         freezeActive: false,
         broken: false,
       );

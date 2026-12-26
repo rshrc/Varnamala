@@ -18,6 +18,7 @@ import 'package:words625/courses/courses.dart';
 import 'package:words625/di/injection.dart';
 import 'package:words625/match_levels.dart';
 import 'package:words625/service/locator.dart';
+import 'package:words625/service/speech_service.dart';
 
 /// What the learner is matching.
 enum MatchMode {
@@ -84,6 +85,9 @@ class MatchProvider extends ChangeNotifier {
   String? selectedPrompt;
   String? selectedAnswer;
 
+  /// The wrong pair just tried, held for a moment so its tiles can say so.
+  MatchPair? missedPair;
+
   int secondsRemaining = startingSeconds;
   int score = 0;
   int round = 0;
@@ -105,6 +109,10 @@ class MatchProvider extends ChangeNotifier {
   List<MatchPair> _deck = const [];
   Timer? _timer;
 
+  /// Goes up with every game, so a tile still leaving the board when the game
+  /// ends cannot touch the next one.
+  int _game = 0;
+
   /// Every third match in a row raises the multiplier, up to 5x.
   int get multiplier => min(5, 1 + (combo ~/ 3));
 
@@ -113,7 +121,10 @@ class MatchProvider extends ChangeNotifier {
   // ---- lifecycle ----------------------------------------------------------
 
   void start(MatchMode mode) {
+    _audioController.prepare();
+    _audioController.prepareMayaAction('fire');
     this.mode = mode;
+    _game++;
     _deck = _buildDeck(mode);
 
     prompts = [];
@@ -123,6 +134,7 @@ class MatchProvider extends ChangeNotifier {
     matchedAnswers = {};
     selectedPrompt = null;
     selectedAnswer = null;
+    missedPair = null;
     secondsRemaining = startingSeconds;
     score = 0;
     round = 0;
@@ -133,14 +145,21 @@ class MatchProvider extends ChangeNotifier {
     isGameOver = false;
     isReady = _deck.length >= boardSize;
 
+    if (mode == MatchMode.alphabet) _speech?.prepare(_language);
     if (isReady) _dealBoard();
     notifyListeners();
     if (isReady) _startTimer();
   }
 
+  /// Leaves the game. Without this the clock kept running behind other screens.
+  void stop() {
+    _timer?.cancel();
+    _game++;
+  }
+
   @override
   void dispose() {
-    _timer?.cancel();
+    stop();
     super.dispose();
   }
 
@@ -159,6 +178,7 @@ class MatchProvider extends ChangeNotifier {
   void _endGame() {
     _timer?.cancel();
     isGameOver = true;
+    if (score > 0) _audioController.playMayaAction('xp_spin');
     notifyListeners();
   }
 
@@ -171,16 +191,30 @@ class MatchProvider extends ChangeNotifier {
   }
 
   void selectAnswer(String answer) {
-    if (isGameOver) return;
+    if (isGameOver || matchedAnswers.contains(answer)) return;
+    // Synchronously, inside the tap: iPhone Safari plays a recording only
+    // when it starts there.
+    if (mode == MatchMode.alphabet) {
+      _speech?.speak(answer, language: _language);
+    }
     selectedAnswer = selectedAnswer == answer ? null : answer;
     _resolve();
   }
 
   Future<void> _resolve() async {
-    notifyListeners();
     final prompt = selectedPrompt;
     final answer = selectedAnswer;
-    if (prompt == null || answer == null) return;
+    if (prompt == null || answer == null) {
+      notifyListeners();
+      return;
+    }
+
+    // Free the selection straight away. While it was held for the length of
+    // the animation, a quick player's next tap was judged against the pair
+    // they had just finished, and cost them time.
+    selectedPrompt = null;
+    selectedAnswer = null;
+    final game = _game;
 
     if (pairsInPlay[prompt] == answer) {
       combo++;
@@ -190,33 +224,38 @@ class MatchProvider extends ChangeNotifier {
       matchesThisRound++;
       totalMatches++;
       matchPulse++;
+      missedPair = null;
       matchedPrompts.add(prompt);
       matchedAnswers.add(answer);
-      _audioController.playRandomLevelUpSound();
+      if (matchesThisRound >= matchesPerRound) _clearRound();
+      // The coach ignites once when the first multiplier starts.
+      if (combo == 3 && !isRunningLow) {
+        _audioController.playMayaAction('fire');
+      } else {
+        _audioController.playCorrect();
+      }
       notifyListeners();
 
       // Hold the green "got it" state long enough to register before the tile
       // animates out and its replacement animates in.
       await Future<void>.delayed(const Duration(milliseconds: 420));
+      if (game != _game) return;
 
-      selectedPrompt = null;
-      selectedAnswer = null;
       matchedPrompts.remove(prompt);
       matchedAnswers.remove(answer);
       _replace(prompt, answer);
-
-      if (matchesThisRound >= matchesPerRound) _clearRound();
       notifyListeners();
     } else {
+      final missed = missedPair = MatchPair(prompt, answer);
       combo = 0;
       missPulse++;
       secondsRemaining = max(0, secondsRemaining - missPenaltySeconds);
-      _audioController.playRandomErrorSound();
+      _audioController.playRetry();
       notifyListeners();
 
-      await Future<void>.delayed(const Duration(milliseconds: 260));
-      selectedPrompt = null;
-      selectedAnswer = null;
+      await Future<void>.delayed(const Duration(milliseconds: 420));
+      if (game != _game) return;
+      if (identical(missedPair, missed)) missedPair = null;
       if (secondsRemaining == 0) {
         _endGame();
       } else {
@@ -243,6 +282,7 @@ class MatchProvider extends ChangeNotifier {
     }
     prompts = pairsInPlay.keys.toList()..shuffle(_random);
     answers = pairsInPlay.values.toList()..shuffle(_random);
+    _warmLetters();
   }
 
   /// Swaps the cleared pair out **in place**.
@@ -270,21 +310,40 @@ class MatchProvider extends ChangeNotifier {
     // two different rows. When it does not, the new pair would sit side by side
     // and give itself away — so bump it to another row.
     if (promptSlot == answerSlot && answers.length > 1) {
-      final other = (answerSlot + 1 + _random.nextInt(answers.length - 1)) %
+      final other =
+          (answerSlot + 1 + _random.nextInt(answers.length - 1)) %
           answers.length;
       final swapped = answers[other];
       answers[other] = answers[answerSlot];
       answers[answerSlot] = swapped;
     }
+    _warmLetters();
+  }
+
+  // ---- letter sounds ------------------------------------------------------
+
+  /// Reads a tapped letter aloud in Letter Match: the recording from the
+  /// language's Cloudflare site (`course_audio/<language>/alphabet.yaml`),
+  /// or the device voice where there is none. Only the letters speak; the
+  /// romanized sounds on the left are what the learner already knows.
+  SpeechService? get _speech =>
+      getIt.isRegistered<SpeechService>() ? getIt<SpeechService>() : null;
+
+  /// Fetches the recordings of the letters on the board ahead of their taps.
+  void _warmLetters() {
+    if (mode == MatchMode.alphabet) _speech?.prepareWords(_language, answers);
   }
 
   /// Draws from the front of the difficulty-sorted deck, within a window that
   /// widens as the run goes on.
   MatchPair? _drawPair() {
-    final pool = _deck.take(_poolSize).where((pair) {
-      return !pairsInPlay.containsKey(pair.prompt) &&
-          !pairsInPlay.containsValue(pair.answer);
-    }).toList(growable: false);
+    final pool = _deck
+        .take(_poolSize)
+        .where((pair) {
+          return !pairsInPlay.containsKey(pair.prompt) &&
+              !pairsInPlay.containsValue(pair.answer);
+        })
+        .toList(growable: false);
 
     if (pool.isEmpty) return null;
     return pool[_random.nextInt(pool.length)];

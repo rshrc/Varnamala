@@ -1,0 +1,79 @@
+# s1e02: To-Let. Who is where, and what happens, beat by beat.
+# Format: stories/README.md
+
+p1:
+  set: street_auto
+  ambient: traffic
+  cast:
+    riya:   standing_bag @ 0.3
+    broker: standing @ 0.7
+  beats:
+    b01: { who: narrator, start: [riya.think] }
+    b02: { who: broker, mood: happy, icons: [house, question], tags: [overly cheerful, smoothly, eagerly], start: [broker.smug] }
+    b03: { who: riya, mood: breezy, icons: [house, ok], tags: [politely, hopefully] }
+    b04: { who: broker, mood: curious, icons: [ring, question], tags: [nosily] }
+    b05: { who: riya, mood: breezy, icons: ["no"], tags: [matter-of-factly], start: [riya.head_shake] }
+    b06: { who: broker, mood: sly, icons: [person, "no"], tags: [mock sympathy], start: [broker.shrug] }
+
+p2:
+  set: pg_door
+  ambient: quiet_lane
+  cast:
+    riya:   standing_bag @ 0.3
+    broker: standing @ 0.68
+  beats:
+    b07: { who: narrator }
+    b08: { who: broker, mood: firm, icons: [house, "no"], tags: [sternly, flatly], start: [broker.point] }
+    b09: { who: riya, mood: wary, icons: [rupee, question], tags: [hesitantly] }
+    b10: { who: broker, mood: sly, icons: [rupee, calendar], digits: "15,000", tags: [smoothly, slyly], start: [broker.smug] }
+    b11: { who: riya, mood: shocked, icons: [rupee, question], tags: [outraged], start: [riya.shock] }
+    b12: { who: broker, mood: breezy, icons: [chart], tags: [shrugging], start: [broker.shrug] }
+    b13: { who: riya, mood: firm, icons: ["no"], tags: [firmly, curtly], start: [riya.head_shake] }
+
+p4:
+  set: pg_door
+  cast:
+    riya:    standing_bag @ 0.32
+    manager: standing @ 0.68
+  beats:
+    b31: { who: narrator, tags: [dryly] }
+    b32: { who: riya, mood: firm, icons: [suitcase, rupee], tags: [firmly, politely but firmly], start: [riya.nod] }
+    b33: { who: manager, mood: stern, icons: [rupee, "no"], tags: [bored], start: [manager.look] }
+    b34: { who: riya, mood: shocked, icons: [moon, question], tags: [shocked, outraged], start: [riya.shock] }
+    b35: { who: manager, mood: sly, icons: [ok], tags: [shrugging], start: [manager.smug] }
+    b36: { who: riya, mood: annoyed, icons: [letter, question], tags: [annoyed, sharply], start: [riya.fume] }
+    b37: { who: narrator, tags: [deadpan, deadpan] }
+    b38: { who: riya, mood: firm, icons: [window, "no"], tags: [angrily, angrily, sarcastically], start: [riya.nod] }
+    b39: { who: manager, mood: annoyed, icons: [speech, "no"], tags: [hissing, nervously] }
+    b40: { who: riya, mood: firm, icons: [person], tags: ["loudly, defiantly"], start: [riya.nod] }
+    b41: { who: manager, mood: weary, icons: [rupee], tags: [sighs, irritated, grudgingly] }
+    b42: { who: riya, mood: stern, icons: [rupee, "no"], tags: [coldly], start: [riya.head_shake] }
+    b43: { who: narrator, tags: [amused] }
+    b44: { who: riya, mood: proud, icons: [fan], tags: [triumphantly, smugly], start: [riya.happy] }
+
+p3:
+  set: aunty_house
+  cast:
+    riya:    standing_bag @ 0.26
+    kavin:   standing @ 0.52
+    lakshmi: standing @ 0.76
+  props:
+    kolam: kolam
+  beats:
+    b14: { who: narrator, start: [riya.arrive] }
+    b15: { who: kavin, mood: happy, icons: [person, ok], tags: [excited], start: [kavin.cheer] }
+    b16: { who: lakshmi, mood: stern, icons: [person, question], start: [lakshmi.look] }
+    b17: { who: riya, mood: wary, icons: [house, question], tags: [politely], start: [riya.namaste] }
+    b18: { who: lakshmi, mood: stern, icons: [house, "no"], start: [lakshmi.point] }
+    b19: { who: riya, mood: breezy, icons: [ok], start: [riya.nod] }
+    b20: { who: lakshmi, mood: stern, icons: [clock, key], digits: "10" }
+    b21: { who: riya, mood: breezy, icons: [ok], start: [riya.nod] }
+    b22: { who: lakshmi, mood: stern, icons: ["no", speech] }
+    b23: { who: riya, mood: sheepish, icons: [ok], start: [riya.nod] }
+    b24: { who: lakshmi, mood: curious, icons: [person, question], tags: [suspicious], start: [lakshmi.look] }
+    b25: { who: riya, mood: proud, icons: [person, poster] }
+    b26: { who: narrator, tags: [slowly], start: [lakshmi.sigh] }
+    b27: { who: lakshmi, mood: firm, icons: [rupee, ok], digits: "8,000", start: [lakshmi.nod] }
+    b28: { who: riya, mood: happy, icons: [heart, ok], tags: [overjoyed], start: [riya.cheer] }
+    b29: { who: kavin, mood: happy, icons: [house, heart], tags: [delighted], start: [kavin.cheer] }
+    b30: { who: lakshmi, mood: stern, icons: [water, clock], digits: "6", tags: [warning], start: [lakshmi.point], cliffhanger: true }

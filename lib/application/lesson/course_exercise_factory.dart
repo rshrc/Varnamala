@@ -56,16 +56,12 @@ class CourseExerciseFactory {
   List<GeneratedLessonStage> buildStages({
     required CourseExerciseContext context,
     required List<Question> questions,
-  }) =>
-      LessonStageKind.values
-          .map(
-            (stage) => buildStage(
-              context: context,
-              questions: questions,
-              stage: stage,
-            ),
-          )
-          .toList(growable: false);
+  }) => LessonStageKind.values
+      .map(
+        (stage) =>
+            buildStage(context: context, questions: questions, stage: stage),
+      )
+      .toList(growable: false);
 
   GeneratedLessonStage buildStage({
     required CourseExerciseContext context,
@@ -97,7 +93,8 @@ class CourseExerciseFactory {
     }
 
     return GeneratedLessonStage(
-      id: '${context.language.name}:${context.courseId}:'
+      id:
+          '${context.language.name}:${context.courseId}:'
           'unit-${context.levelNumber}:${stage.name}:'
           'v${context.generationVersion}',
       kind: stage,
@@ -129,8 +126,9 @@ class CourseExerciseFactory {
           sourceSentence: question.sentence ?? '',
           kind: kind,
           usedFallback: kind != preferredKind,
-          fallbackReason:
-              kind == preferredKind ? null : '${preferredKind.name}_ineligible',
+          fallbackReason: kind == preferredKind
+              ? null
+              : '${preferredKind.name}_ineligible',
         );
       }
     }
@@ -142,37 +140,36 @@ class CourseExerciseFactory {
   }
 
   String _questionId(CourseExerciseContext context, Question question) =>
-      stableContentId(
-        '${context.language.name}-${context.courseId}',
-        [question.type, question.sentence, question.correctAnswer],
-      );
+      stableContentId('${context.language.name}-${context.courseId}', [
+        question.type,
+        question.sentence,
+        question.correctAnswer,
+      ]);
 
-  List<GeneratedExerciseKind> _fallbackOrder(
-    GeneratedExerciseKind preferred,
-  ) =>
+  List<GeneratedExerciseKind> _fallbackOrder(GeneratedExerciseKind preferred) =>
       switch (preferred) {
         GeneratedExerciseKind.choice => const [GeneratedExerciseKind.choice],
         GeneratedExerciseKind.wordBank => const [
-            GeneratedExerciseKind.wordBank,
-            GeneratedExerciseKind.choice,
-          ],
+          GeneratedExerciseKind.wordBank,
+          GeneratedExerciseKind.choice,
+        ],
         GeneratedExerciseKind.sentenceOrder => const [
-            GeneratedExerciseKind.sentenceOrder,
-            GeneratedExerciseKind.wordBank,
-            GeneratedExerciseKind.choice,
-          ],
+          GeneratedExerciseKind.sentenceOrder,
+          GeneratedExerciseKind.wordBank,
+          GeneratedExerciseKind.choice,
+        ],
         GeneratedExerciseKind.fillBlankChoice => const [
-            GeneratedExerciseKind.fillBlankChoice,
-            GeneratedExerciseKind.fillBlankText,
-            GeneratedExerciseKind.wordBank,
-            GeneratedExerciseKind.choice,
-          ],
+          GeneratedExerciseKind.fillBlankChoice,
+          GeneratedExerciseKind.fillBlankText,
+          GeneratedExerciseKind.wordBank,
+          GeneratedExerciseKind.choice,
+        ],
         GeneratedExerciseKind.fillBlankText => const [
-            GeneratedExerciseKind.fillBlankText,
-            GeneratedExerciseKind.wordBank,
-            GeneratedExerciseKind.sentenceOrder,
-            GeneratedExerciseKind.choice,
-          ],
+          GeneratedExerciseKind.fillBlankText,
+          GeneratedExerciseKind.wordBank,
+          GeneratedExerciseKind.sentenceOrder,
+          GeneratedExerciseKind.choice,
+        ],
       };
 
   InteractiveExercise? _build({
@@ -196,35 +193,35 @@ class CourseExerciseFactory {
 
     return switch (kind) {
       GeneratedExerciseKind.choice => _choice(
-          question: question,
-          id: id,
-          adaptiveRetry: retry,
-        ),
+        question: question,
+        id: id,
+        adaptiveRetry: retry,
+      ),
       GeneratedExerciseKind.wordBank => _wordBank(
-          target: target,
-          clue: clue,
-          id: id,
-          adaptiveRetry: retry,
-        ),
+        target: target,
+        clue: clue,
+        id: id,
+        adaptiveRetry: retry,
+      ),
       GeneratedExerciseKind.sentenceOrder => _sentenceOrder(
-          target: target,
-          clue: clue,
-          id: id,
-          adaptiveRetry: retry,
-        ),
+        target: target,
+        clue: clue,
+        id: id,
+        adaptiveRetry: retry,
+      ),
       GeneratedExerciseKind.fillBlankChoice => _fillBlankChoice(
-          question: question,
-          clue: clue,
-          id: id,
-          adaptiveRetry: retry,
-        ),
+        question: question,
+        clue: clue,
+        id: id,
+        adaptiveRetry: retry,
+      ),
       GeneratedExerciseKind.fillBlankText => _fillBlankText(
-          target: target,
-          clue: clue,
-          dictionary: context.dictionary,
-          id: id,
-          adaptiveRetry: retry,
-        ),
+        target: target,
+        clue: clue,
+        dictionary: context.dictionary,
+        id: id,
+        adaptiveRetry: retry,
+      ),
     };
   }
 
@@ -384,7 +381,8 @@ class CourseExerciseFactory {
       clue: clue,
       options: exerciseOptions,
       correctOptionId: '$id:o${contrast.correctIndex}',
-      explanation: '${contrast.answers[contrast.correctIndex]} completes the '
+      explanation:
+          '${contrast.answers[contrast.correctIndex]} completes the '
           'reviewed answer.',
       adaptiveRetry: adaptiveRetry,
     );
@@ -409,9 +407,9 @@ class CourseExerciseFactory {
     String target,
     Map<String, String> dictionary,
   ) {
-    final matches = RegExp(r"[A-Za-z0-9]+(?:['-][A-Za-z0-9]+)*")
-        .allMatches(target)
-        .toList();
+    final matches = RegExp(
+      r"[A-Za-z0-9]+(?:['-][A-Za-z0-9]+)*",
+    ).allMatches(target).toList();
     final normalizedCounts = <String, int>{};
     for (final match in matches) {
       final normalized = normalizeWord(match.group(0)!);
@@ -453,9 +451,11 @@ class CourseExerciseFactory {
 
   _ContrastSet? _contrastSet(List<String> options, String correct) {
     final tokenized = options
-        .map((option) => RegExp(r"[A-Za-z0-9]+(?:['-][A-Za-z0-9]+)*")
-            .allMatches(option)
-            .toList())
+        .map(
+          (option) => RegExp(
+            r"[A-Za-z0-9]+(?:['-][A-Za-z0-9]+)*",
+          ).allMatches(option).toList(),
+        )
         .toList();
     if (tokenized.any((tokens) => tokens.isEmpty) ||
         tokenized.any((tokens) => tokens.length != tokenized.first.length)) {

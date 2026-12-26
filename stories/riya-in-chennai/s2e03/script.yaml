@@ -1,0 +1,74 @@
+# s2e03: The lock. Grandpa had a library. Paati won't open it.
+# Format: stories/README.md
+
+p1:
+  set: veg_corner
+  cast:
+    riya:     standing @ 0.2
+    kavin:    standing @ 0.42
+    muniamma: selling @ 0.76
+  beats:
+    b01: narrator
+    b02: { who: muniamma, mood: happy, icons: [heart], tags: [warmly, cheerfully], start: [muniamma.smile] }
+    b03: { who: kavin, mood: curious, icons: [book, house, question], tags: [eagerly], start: [kavin.point] }
+    b04: { who: muniamma, mood: shocked, icons: [book, question], tags: [surprised], start: [muniamma.shock] }
+    b05: { who: muniamma, mood: happy, icons: [book, person], tags: [fondly, fondly] }
+    b06: { who: kavin, mood: shocked, icons: [person, question], tags: [amazed], start: [kavin.shock] }
+    b07: { who: muniamma, mood: happy, icons: [house, person], tags: [remembering, warmly], start: [muniamma.nod] }
+    b08: { who: riya, mood: curious, icons: [person, question], tags: [curious] }
+    b09: { who: muniamma, mood: proud, icons: [book, ok], digits: "40", tags: [proudly, softly] }
+    b10: { who: riya, mood: happy, icons: [heart], tags: [moved], start: [riya.happy] }
+    b11: { who: muniamma, mood: weary, icons: [lock, calendar], digits: "10", tags: [sadly, sadly], start: [muniamma.head_shake] }
+
+p2:
+  set: cricket_lane
+  cast:
+    riya:  standing @ 0.3
+    kavin: standing @ 0.6
+  beats:
+    b12: { who: narrator, tags: [hushed, hushed] }
+    b13: { who: kavin, mood: proud, icons: [book, house], tags: [excited, excited], start: [kavin.point] }
+    b14: { who: riya, mood: wary, icons: [lock], tags: [cautiously] }
+    b15: { who: kavin, mood: happy, icons: [key, person], tags: [excited], start: [kavin.cheer] }
+
+p3:
+  set: aunty_house_home
+  cast:
+    riya:    standing @ 0.16
+    kavin:   standing @ 0.42
+    lakshmi: standing @ 0.74
+  beats:
+    b16: { who: kavin, mood: calling, icons: [key, book], tags: [breathless, excited], start: [kavin.wave] }
+    b17: { who: narrator, tags: [quietly], start: [lakshmi.look] }
+    b18: { who: lakshmi, mood: stern, icons: ["no", lock], tags: [coldly, coldly], start: [lakshmi.head_shake] }
+    b19: { who: kavin, mood: annoyed, icons: [question, book], tags: [angry, angry], start: [kavin.fume] }
+    b20: { who: lakshmi, mood: stern, icons: ["no", book], tags: [sharply, sternly], start: [lakshmi.point] }
+    b21: { who: kavin, mood: annoyed, icons: [person], tags: [shouting angrily], start: [kavin.fume] }
+    b22: narrator
+    b23: { who: riya, mood: wary, icons: [person], tags: [gently] }
+    b24: { who: lakshmi, mood: weary, icons: ["no"], tags: [tired and quiet], start: [lakshmi.sigh] }
+
+p5:
+  set: terrace
+  cast:
+    riya:  standing @ 0.34
+    kavin: standing @ 0.68
+  beats:
+    b28: { who: narrator, tags: [softly, softly] }
+    b29: { who: riya, mood: curious, icons: [person, question], tags: [gently], start: [riya.think] }
+    b30: { who: kavin, mood: annoyed, icons: [person, "no"], tags: ["sulking, hurt"], start: [kavin.fume] }
+    b31: { who: riya, mood: firm, icons: [heart], tags: [gently, softly], start: [riya.nod] }
+    b32: { who: kavin, mood: curious, icons: [question], tags: [puzzled, puzzled], start: [kavin.think] }
+    b33: { who: riya, mood: weary, icons: [person, heart], tags: ["softly, searching for the words"], start: [riya.sigh] }
+    b34: { who: narrator, tags: [quietly] }
+    b35: { who: kavin, mood: wary, icons: [person, box], tags: [in a small voice], start: [kavin.think] }
+    b36: { who: riya, mood: happy, icons: [lock, heart], tags: [tenderly, tenderly], start: [riya.happy] }
+
+p4:
+  set: aunty_house_night
+  cast:
+    lakshmi: standing @ 0.5
+  beats:
+    b25: { who: narrator, tags: [softly, softly] }
+    b26: { who: narrator, tags: [softly] }
+    b27: { who: lakshmi, mood: weary, icons: [person, heart], tags: [softly, to herself], start: [lakshmi.sigh], cliffhanger: true }

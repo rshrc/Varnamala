@@ -23,7 +23,8 @@ class LanguageInfo {
   /// Where it is spoken — the subtitle on the card.
   final String region;
 
-  /// Card art, drawn as one visual set in `tool/generate_emblems.py`.
+  /// A letter of the language's own script on a tile. The letters are outlines
+  /// from the Baloo 2 family (SIL Open Font License), so they need no font.
   String get emblem => 'assets/emblems/${language.name}.svg';
 }
 
@@ -119,6 +120,6 @@ LanguageInfo languageInfo(TargetLanguage language) =>
 
 /// Looks up by the string [AppPrefs] stores, falling back to Kannada.
 LanguageInfo languageInfoByName(String name) => supportedLanguages.firstWhere(
-      (info) => info.language.name == name.toLowerCase(),
-      orElse: () => _byLanguage[TargetLanguage.kannada]!,
-    );
+  (info) => info.language.name == name.toLowerCase(),
+  orElse: () => _byLanguage[TargetLanguage.kannada]!,
+);

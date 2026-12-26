@@ -1,0 +1,338 @@
+# s1e01 in Tamil. Each word of a line, one per row:
+#   roman[:FN]  [part·part:FN]  [< lemma]  "gloss"  [@cue] [loan] [name] [=native]
+# Format: stories/README.md
+#
+# Spoken Chennai Tamil, as people say it (varraa, irukku, illa), not the
+# written forms. Romanization: long vowels doubled; T D N L for the retroflex
+# consonants; zh for ழ. Needs a native speaker's pass before release.
+
+title: வருகை | varugai | Arrival
+tease: வீடு வாடகைக்கு! | veeDu vaaDagaikku! | A house to let!
+strings:
+  sign.station: சென்னை சென்ட்ரல் | chennai senTral | Chennai Central
+
+b01:
+  say: சென்னை சென்ட்ரல். மதியம் பன்னிரண்டு மணி.
+  en: Chennai Central. Twelve noon.
+  words: |
+    chennai                          "Chennai" name
+    senTral    < senTral             "Central (the station)" name loan
+    madhiyam                         "noon"
+    panniraNDu < panniraNDu          "twelve"
+    maNi       < maNi                "o'clock"
+
+b02:
+  say: ரியா வெளியே வர்றா. வெயில் அடிக்குது!
+  en: Riya steps out. The sun beats down!
+  words: |
+    riyaa                                               "Riya" name
+    veLiye                                 < veLiye     "outside"
+    varraa:PRES.3SG.F  var·raa:3SG.F       < vaa        "comes"
+    veyil                                               "sunshine, heat"
+    aDikkudhu          aDi·kkudhu:PRES.3N  < aDi        "beats (down)"
+
+b03:
+  say: ரொம்ப சூடு! ரொம்ப ரொம்ப சூடு!
+  en: So hot! So, so hot!
+  words: |
+    romba  "very, so"
+    sooDu  "hot, heat"
+    romba  "very, so"
+    romba  "very, so"
+    sooDu  "hot, heat"
+
+b04:
+  say: எங்க பாத்தாலும் ஆட்டோ.
+  en: Wherever you look, autos.
+  words: |
+    enga                                   < enga  "where"
+    paatthaalum  paattha·alum:CONC         < paar  "even if (you) look"
+    aaTTo                                  < aaTTo "auto" loan @crowd.bustle
+
+b05:
+  say: வணக்கம்! ஆட்டோ? எழும்பூர்?
+  en: Hello! Auto? Egmore?
+  words: |
+    vaNakkam                         "hello"
+    aaTTo                            "auto?" loan
+    ezhumboor  < ezhumboor           "Egmore (a neighbourhood)" name
+
+b06:
+  say: எழும்பூரா? வாங்க வாங்க, உக்காருங்க.
+  en: Egmore? Come, come, have a seat.
+  words: |
+    ezhumbooraa  ezhumboor·aa:Q            < ezhumboor  "Egmore?" name
+    vaanga       vaa·nga:IMP.HON           < vaa        "come"
+    vaanga       vaa·nga:IMP.HON           < vaa        "come"
+    ukkaarunga   ukkaaru·nga:IMP.HON       < ukkaaru    "sit down"
+
+b07:
+  say: எவ்வளவு?
+  en: How much?
+  words: |
+    evvaLavu  "how much?"
+
+b08:
+  say: இருநூறு ரூபா.
+  en: Two hundred rupees.
+  words: |
+    irunooru  "two hundred"
+    roobaa    "rupees"
+
+b09:
+  say: இருநூறா?! மீட்டர் போடுங்க!
+  en: Two hundred?! Put the meter on!
+  words: |
+    irunooraa  irunooru·aa:Q          < irunooru  "two hundred?!"
+    meeTTar                           < meeTTar   "meter" @meter.tap loan
+    poDunga    poDu·nga:IMP.HON       < poDu      "put (it on)"
+
+b10:
+  say: மீட்டர் இல்ல மேடம். வேலை செய்யாது.
+  en: No meter, madam. It doesn't work.
+  words: |
+    meeTTar                          < meeTTar  "meter" @meter.broken loan
+    illa                             < illa     "there isn't"
+    meeDam                           < meeDam   "madam" loan
+    velai                                       "work"
+    seyyaadhu  sey·yaadhu:NEG.FUT.3N < sey      "won't do"
+
+b11:
+  say: நூறு ரூபா.
+  en: A hundred rupees.
+  words: |
+    nooru  "a hundred"
+    roobaa "rupees"
+
+b12:
+  say: நூறா? ரொம்ப கம்மி மேடம். நூத்தம்பது.
+  en: A hundred? Too little, madam. A hundred and fifty.
+  words: |
+    nooraa       nooru·aa:Q  < nooru  "a hundred?"
+    romba                             "too, very"
+    kammi                             "little, less"
+    meeDam                   < meeDam "madam" loan
+    nootthambadhu                     "a hundred and fifty"
+
+b13:
+  say: சரி.
+  en: ...Fine.
+  words: |
+    sari  "okay, fine"
+
+b14:
+  say: ஏறுங்க மேடம்!
+  en: Hop in, madam!
+  words: |
+    eerunga  eeru·nga:IMP.HON  < eeru   "get in, climb in"
+    meeDam                     < meeDam "madam" loan
+
+b15:
+  say: மேடம், எந்த ஊரு?
+  en: Madam, where are you from?
+  words: |
+    meeDam  < meeDam  "madam" loan
+    endha             "which"
+    ooru    < ooru    "town, hometown"
+
+b16:
+  say: இந்தோர்.
+  en: Indore.
+  words: |
+    indhoor  < indhoor  "Indore" name
+
+b17:
+  say: இந்தோர்! ஹிந்தியா? தமிழ் தெரியுமா?
+  en: Indore! Hindi? Do you know Tamil?
+  words: |
+    indhoor                             < indhoor   "Indore!" name
+    hindhiyaa   hindhi·aa:Q             < hindhi    "Hindi?" name
+    tamizh                              < tamizh    "Tamil" name
+    theriyumaa  theriyum·aa:Q           < theri     "do (you) know?"
+
+b18:
+  say: கொஞ்சம். ரொம்ப கொஞ்சம்.
+  en: A little. A very little.
+  words: |
+    konjam  "a little"
+    romba   "very"
+    konjam  "a little"
+
+b19:
+  say: அப்படியா! சூப்பர் மேடம்! சென்னை எப்படி இருக்கு, சாப்டீங்களா, வீடு எங்க, எத்தனை நாள் இருப்பீங்க?
+  en: Is that so! Super, madam! How's Chennai, have you eaten, where's your house, how long are you staying?
+  words: |
+    appaDiyaa                                     < appaDi   "is that so!"
+    sooppar                                       < sooppar  "super" loan
+    meeDam                                        < meeDam   "madam" loan
+    chennai                                                  "Chennai" name
+    eppaDi                                                   "how"
+    irukku       iru·kku:PRES.3N                  < iru      "is"
+    saapTeengaLaa  saapT·eenga:PST.2HON·Laa:Q      < saappiDu "have you eaten?"
+    veeDu                                         < veeDu    "house"
+    enga                                                     "where"
+    etthanai                                                 "how many"
+    naaL                                                     "days"
+    iruppeenga   iru·ppeenga:FUT.2HON             < iru      "will you stay"
+
+b20:
+  say: தமிழ்... தெரியாது.
+  en: Tamil... I don't know.
+  words: |
+    tamizh                              < tamizh  "Tamil" name
+    theriyaadhu  theri·yaadhu:NEG.3N    < theri   "(I) don't know"
+
+b21:
+  say: செல்வம் எழும்பூர் வரைக்கும் சிரிக்கிறார்.
+  en: Selvam laughs all the way to Egmore.
+  words: |
+    selvam                                       "Selvam" name
+    ezhumboor                    < ezhumboor     "Egmore" name
+    varaikkum                    < varaikkum     "all the way to"
+    sirikkiraar  siri·kkir:PRES·aar:3HON  < siri "laughs"
+
+b22:
+  say: சிக்னல்ல ஒரு மல்லிப்பூ வியாபாரி. தெரு முழுக்க வாசனை.
+  en: At the signal, a jasmine seller. The whole street smells of it.
+  words: |
+    signalla   signal·la:LOC     < signal    "at the signal" loan
+    oru                                      "a, one"
+    mallippoo                    < mallippoo "jasmine"
+    viyaabaari                               "seller"
+    theru                                    "street"
+    muzhukka                     < muzhukka  "all over"
+    vaasanai                                 "fragrance"
+
+b23:
+  say: ரியாவா? ரூம் மேல. அட்வான்ஸ் முதல்ல.
+  en: Riya? Room's upstairs. Advance first.
+  words: |
+    riyaavaa  riyaa·vaa:Q      < riyaa     "Riya?" name
+    room                       < room      "room" loan
+    mela                       < meel      "upstairs"
+    aDvaans                    < aDvaans   "advance (rent)" loan
+    mudhalla                   < mudhal    "first"
+
+b24:
+  say: போட்டோல பெரிய ரூம். ஜன்னல். பால்கனி.
+  en: In the photo, a big room. A window. A balcony.
+  words: |
+    phooTTola  phooTTo·la:LOC  < phooTTo  "in the photo" loan
+    periya                                "big"
+    room                       < room     "room" loan
+    jannal                                "window"
+    baalkani                   < baalkani "balcony" loan
+
+b25:
+  say: ஜன்னல் இருக்கு.
+  en: There's a window.
+  words: |
+    jannal                        "window"
+    irukku  iru·kku:PRES.3N < iru "there is"
+
+b26:
+  say: ஜன்னல் இருக்கு. அது ஒரு சுவரைப் பாக்குது.
+  en: There is a window. It looks out at a wall.
+  words: |
+    jannal                                    "window"
+    irukku     iru·kku:PRES.3N      < iru     "there is"
+    adhu                                      "it"
+    oru                                       "a, one"
+    suvaraip   suvar·aip:ACC        < suvar   "at a wall"
+    paakkudhu  paa·kkudhu:PRES.3N   < paar    "looks (at)"
+
+b27:
+  say: ஃபேன் மெதுவா சுத்துது. ரொம்ப மெதுவா.
+  en: The fan turns slowly. Very slowly.
+  words: |
+    phen                             < phen     "fan" loan @fan.creak
+    medhuvaa                         < medhuvaa "slowly"
+    sutthudhu  suttha·dhu:PRES.3N    < sutthu   "turns"
+    romba                                       "very"
+    medhuvaa                         < medhuvaa "slowly"
+
+b28:
+  say: ஆமா அம்மா, வந்துட்டேன். ஆமா, சாப்டேன்.
+  en: Yes, Amma, I've arrived. Yes, I ate.
+  words: |
+    aamaa                                           "yes"
+    ammaa                               < ammaa     "Mum"
+    vandhuTTeen  vandhu·TTeen:PRF.1SG   < vaa       "I've come"
+    aamaa                                           "yes"
+    saapTeen     saapT·een:PST.1SG      < saappiDu  "I ate"
+
+b29:
+  say: இல்லம்மா, சூடே இல்ல.
+  en: No, Amma, it isn't hot at all.
+  words: |
+    illammaa  illa·ammaa       < illa  "no, Amma"
+    sooDe     sooDu·ee:EMPH    < sooDu "heat (at all)"
+    illa                       < illa  "there isn't"
+
+b30:
+  say: ரொம்ப மெதுவா...
+  en: So slow...
+  words: |
+    romba                        "so, very"
+    medhuvaa   < medhuvaa        "slow"
+
+b31:
+  say: சாயங்காலம். கொஞ்சம் காத்து. ரியா மொட்டை மாடிக்கு போறா.
+  en: Evening. A little breeze. Riya goes up to the terrace.
+  words: |
+    saayangaalam                             "evening"
+    konjam                                   "a little"
+    kaatthu                                  "breeze"
+    riyaa                                    "Riya" name
+    moTTai                                   "open (roof)"
+    maaDikku   maaDi·kku:DAT     < maaDi     "to the roof"
+    pooraa     poo·raa:PRES.3SG.F < poo      "goes"
+
+b32:
+  say: அக்கா! பட்டம் விடுவீங்களா?
+  en: Akka! Do you fly kites?
+  words: |
+    akkaa                                         "Akka (big sister: what a child calls a young woman)"
+    paTTam                                        "kite"
+    viDuveengaLaa  viDu·veenga:FUT.2HON·Laa:Q  < viDu "will you fly?"
+
+b33:
+  say: இல்ல. நான் புதுசு.
+  en: No. I'm new here.
+  words: |
+    illa              "no"
+    naan              "I"
+    pudhusu < pudhu   "new"
+
+b34:
+  say: தமிழ் தெரியுமா?
+  en: Do you know Tamil?
+  words: |
+    tamizh                    < tamizh  "Tamil" name
+    theriyumaa  theriyum·aa:Q < theri   "do (you) know?"
+
+b35:
+  say: கொஞ்சம்.
+  en: A little.
+  words: |
+    konjam  "a little"
+
+b36:
+  say: எங்க பாட்டி வீட்டுல ரூம் இருக்கு! பெரிய ஜன்னல்!
+  en: There's a room at my paati's house! A big window!
+  words: |
+    enga                               "our"
+    paaTTi                             "grandma"
+    veeTTula   veeDu·la:LOC  < veeDu   "in the house"
+    room                     < room    "room" loan
+    irukku     iru·kku:PRES.3N < iru   "there is"
+    periya                             "big"
+    jannal                             "window"
+
+b37:
+  say: கவின்! யாரு அது?
+  en: Kavin! Who is that?
+  words: |
+    kavin                  "Kavin" name
+    yaaru   < yaar         "who"
+    adhu                   "that"

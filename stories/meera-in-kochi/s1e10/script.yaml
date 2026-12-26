@@ -1,0 +1,89 @@
+# s1e10: The door is open.
+# Format: stories/README.md
+
+p1:
+  set: kochi_blue_door_open
+  cast:
+    meera:   standing @ 0.2
+    naseema: standing @ 0.5
+    kalyani: standing @ 0.78
+  beats:
+    b01: narrator
+    b02: { who: kalyani, mood: weary, icons: [house, heart], tags: ["breath catching, in wonder"], start: [kalyani.sigh] }
+    b03: { who: naseema, mood: amused, icons: [tree, person], tags: [proudly, teasing], start: [naseema.smile] }
+    b04: { who: kalyani, mood: annoyed, icons: [person, bolt], tags: [mock offended], start: [kalyani.fume] }
+    b05: { who: meera, mood: amused, icons: [person, heart], tags: [giggling], start: [meera.smile] }
+    b06: { who: kalyani, mood: firm, icons: [speech, "no"], tags: [mock stern], start: [kalyani.point] }
+    b07: { who: narrator, tags: [hushed] }
+    b08: { who: naseema, mood: happy, icons: [house, question], tags: [softly, tenderly], start: [naseema.smile] }
+    b09: { who: kalyani, mood: weary, icons: [person, bolt], tags: ["quietly, ashamed"], start: [kalyani.sigh] }
+    b10: { who: naseema, mood: weary, icons: [person, calendar], tags: ["softly, honest", with a sad smile], start: [naseema.sigh] }
+    b11: { who: kalyani, mood: amused, icons: [ok, heart], tags: [laughing through tears], start: [kalyani.smile] }
+
+p2:
+  set: home_dining
+  cast:
+    meera:   standing @ 0.2
+    kalyani: standing @ 0.49
+    naseema: standing @ 0.76
+  props:
+    old_photo: kochi_door_photo
+  beats:
+    b12: { who: narrator, tags: [amused] }
+    b13: { who: kalyani, mood: happy, icons: [plate, heart], tags: [delighted], start: [kalyani.smile] }
+    b14: { who: naseema, mood: stern, icons: [tea, "no"], tags: [bossy, suspicious], start: [naseema.head_shake] }
+    b15: { who: kalyani, mood: annoyed, icons: [person, "no"], tags: [indignant, lying badly], start: [kalyani.fume] }
+    b16: { who: meera, mood: amused, icons: [speech, bolt], tags: ["laughing, scandalised"], start: [meera.smile] }
+    b17: { who: naseema, mood: amused, icons: [person, ok], tags: [triumphant, gleeful], start: [naseema.smile] }
+    b18: { who: kalyani, mood: happy, icons: [suitcase, heart], tags: ["warm, tender"], start: [kalyani.smile] }
+
+p4:
+  set: kochi_blue_door_open
+  cast:
+    meera:   standing @ 0.14
+    naseema: standing @ 0.38
+    kalyani: standing @ 0.6
+    anu:     standing @ 0.86
+  beats:
+    b24: narrator
+    b25: { who: kalyani, mood: shocked, icons: [poster, heart], tags: [gasping, delighted], start: [kalyani.shock] }
+    b26: { who: naseema, mood: annoyed, icons: [question], tags: [indignant], start: [naseema.fume] }
+    b27: { who: anu, mood: curious, icons: [poster, question], tags: [eager], start: [anu.think] }
+    b28: { who: kalyani, mood: firm, icons: [person], tags: [certain], start: [kalyani.point] }
+    b29: { who: naseema, mood: annoyed, icons: [person, "no"], tags: [arguing], start: [naseema.fume] }
+    b30: { who: meera, mood: amused, icons: [poster], tags: [fondly exasperated], start: [meera.smile] }
+    b31: { who: anu, mood: happy, icons: [poster, ok], tags: [cheerfully, counting], start: [anu.smile] }
+    b32: { who: narrator, tags: [tenderly, tenderly] }
+    b33: { who: anu, mood: sheepish, icons: [tree], tags: [timidly, losing her nerve], start: [anu.nod] }
+
+p5:
+  set: home_dining
+  cast:
+    meera:   standing @ 0.2
+    naseema: standing @ 0.5
+    kalyani: standing @ 0.8
+  beats:
+    b34: { who: narrator, tags: [hushed] }
+    b35: { who: naseema, mood: weary, icons: [letter, question], tags: ["quietly, troubled"], start: [naseema.sigh] }
+    b36: { who: kalyani, mood: wary, icons: [person, boat], tags: [hesitant, "softly, remembering"], start: [kalyani.think] }
+    b37: { who: naseema, mood: shocked, icons: [speech, question], tags: [stunned, hushed], start: [naseema.shock] }
+    b38: { who: kalyani, mood: weary, icons: [heart, "no"], tags: [with regret, very softly], start: [kalyani.sigh] }
+    b39: { who: naseema, mood: weary, icons: [house, heart], tags: ["voice breaking, understanding"], start: [naseema.sigh] }
+    b40: { who: meera, mood: curious, icons: [heart, question], tags: [gently], start: [meera.think] }
+    b41: { who: naseema, mood: weary, icons: [heart], tags: [softly, honestly], start: [naseema.sigh] }
+    b42: { who: narrator, tags: [tenderly] }
+    b43: { who: kalyani, mood: happy, icons: [ring, heart], tags: [teasing through tears], start: [kalyani.smile] }
+
+p3:
+  set: kochi_jetty
+  cast:
+    meera: standing @ 0.26
+    anu:   standing @ 0.72
+  props:
+    notice: kochi_notice
+  beats:
+    b19: narrator
+    b20: { who: meera, mood: happy, icons: [boat, heart], tags: ["contented, dreamy"], start: [meera.smile] }
+    b21: { who: anu, mood: wary, icons: [poster, question], tags: [hesitant, worried], start: [anu.think] }
+    b22: { who: meera, mood: curious, icons: [poster, calendar], tags: ["reading cheerfully, then slowing", alarmed], start: [meera.think] }
+    b23: { who: anu, mood: weary, icons: [boat, "no"], tags: [grimly], start: [anu.sigh], cliffhanger: true }

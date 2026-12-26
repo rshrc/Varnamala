@@ -6,18 +6,21 @@ import 'package:provider/provider.dart';
 
 // Project imports:
 import 'package:words625/application/hearts_provider.dart';
-import 'package:words625/views/theme.dart';
 import 'package:words625/views/widgets/loader.dart';
+import 'package:words625/views/widgets/stat_art.dart';
 
 class HeartsDisplay extends StatelessWidget {
   const HeartsDisplay({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final hearts = context.read<HeartsProvider>().hearts;
     return StreamBuilder<HeartsState>(
-      stream: context.read<HeartsProvider>().getHeartsStream(),
+      initialData: hearts.latest,
+      stream: hearts.stream,
       builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
+        if (snapshot.connectionState == ConnectionState.waiting &&
+            !snapshot.hasData) {
           return const Loader();
         }
 
@@ -34,40 +37,20 @@ class HeartsDisplay extends StatelessWidget {
         return Tooltip(
           message: isInfinite ? 'Infinite Hearts' : 'Hearts',
           triggerMode: TooltipTriggerMode.tap,
-          child: Container(
-            margin: const EdgeInsets.only(right: 12),
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-            decoration: BoxDecoration(
-              color: context.appDanger.withValues(alpha: 0.14),
-              borderRadius: BorderRadius.circular(VarnamalaTheme.radiusRound),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  Icons.favorite_rounded,
-                  color: context.appDanger,
-                  size: 20,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              StatArt.heart.icon(size: 28),
+              const SizedBox(width: 6),
+              if (isInfinite)
+                const Icon(Icons.all_inclusive_rounded, size: 20)
+              else
+                Text(
+                  '${heartsState.hearts}',
+                  style: Theme.of(context).textTheme.titleMedium
+                      ?.copyWith(fontWeight: FontWeight.w900),
                 ),
-                const SizedBox(width: 4),
-                if (isInfinite) ...[
-                  Icon(
-                    Icons.all_inclusive_rounded,
-                    color: context.appDanger,
-                    size: 16,
-                  ),
-                ] else ...[
-                  Text(
-                    '${heartsState.hearts}',
-                    style: TextStyle(
-                      color: context.appDanger,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ],
-              ],
-            ),
+            ],
           ),
         );
       },

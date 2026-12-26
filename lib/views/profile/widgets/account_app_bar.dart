@@ -7,20 +7,10 @@ import 'package:provider/provider.dart';
 // Project imports:
 import 'package:words625/application/identity_provider.dart';
 import 'package:words625/views/profile/widgets/edit_identity_sheet.dart';
-import 'package:words625/views/theme.dart';
+import 'package:words625/views/widgets/scene_panel.dart';
 import 'package:words625/views/widgets/identicon.dart';
-
-class AccountAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const AccountAppBar({Key? key}) : super(key: key);
-
-  @override
-  Size get preferredSize => const Size.fromHeight(0);
-
-  @override
-  Widget build(BuildContext context) {
-    return const SizedBox.shrink();
-  }
-}
+import 'package:words625/views/widgets/maya.dart';
+import 'package:words625/views/theme.dart';
 
 /// The learner's own account card.
 ///
@@ -35,16 +25,11 @@ class AccountWidget extends StatelessWidget {
     final identity = context.watch<IdentityProvider>();
     final handle = identity.handle ?? 'Learner';
 
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: context.appSurface,
-        borderRadius: BorderRadius.circular(VarnamalaTheme.radiusLarge),
-        border: Border.all(color: context.appBorder),
-      ),
+    return ScenePanel(
+      art: const Maya('wave', size: 80),
       child: Row(
         children: [
-          Identicon(seed: identity.avatarSeed ?? handle, size: 56),
+          Identicon(seed: identity.avatarSeed ?? handle, size: 60),
           const SizedBox(width: 14),
           Expanded(
             child: Column(
@@ -52,22 +37,19 @@ class AccountWidget extends StatelessWidget {
               children: [
                 Text(
                   handle,
-                  style: Theme.of(context).textTheme.titleMedium
-                      ?.copyWith(fontWeight: FontWeight.w700),
+                  style: Theme.of(context).textTheme.titleLarge,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                 ),
-                const SizedBox(height: 2),
-                Text(
-                  'Only this is shown to others',
-                  style: Theme.of(context).textTheme.bodySmall
-                      ?.copyWith(color: context.appTextSecondary),
+                const SizedBox(height: 8),
+                OutlinedButton.icon(
+                  style: compactButton,
+                  onPressed: () => showEditIdentitySheet(context),
+                  icon: const Icon(Icons.edit_rounded, size: 16),
+                  label: const Text('Edit'),
                 ),
               ],
             ),
-          ),
-          IconButton(
-            tooltip: 'Edit handle and avatar',
-            icon: Icon(Icons.edit_rounded, color: context.appInfo),
-            onPressed: () => showEditIdentitySheet(context),
           ),
         ],
       ),

@@ -42,8 +42,8 @@ class CourseProvider extends ChangeNotifier {
         // name - a Google profile with the name hidden, or an email sign-up.
         // The name is only spliced into a greeting, so a fallback costs
         // nothing and not having one costs the whole screen.
-        firstName: getIt<AppPrefs>()
-                .authUser
+        firstName:
+            getIt<AppPrefs>().authUser
                 .getValue()
                 ?.displayName
                 ?.trim()
@@ -56,8 +56,11 @@ class CourseProvider extends ChangeNotifier {
       courses = loaded;
     } catch (error, stackTrace) {
       if (_requested != language) return;
-      logger.e('Could not load $language',
-          error: error, stackTrace: stackTrace);
+      logger.e(
+        'Could not load $language',
+        error: error,
+        stackTrace: stackTrace,
+      );
       failedLanguage = language;
       courses = null;
     }

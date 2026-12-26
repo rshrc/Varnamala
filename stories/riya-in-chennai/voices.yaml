@@ -1,0 +1,41 @@
+# How Riya in Chennai sounds: read by tool/render_story_takes.rb and
+# tool/render_story_audio.rb, never by the app. A line is spoken with its
+# beat's `tags` if it has them (script.yaml), else with the tag for its mood.
+#
+# PROVISIONAL CASTING, not yet heard: ElevenLabs Voice Library ids. Add each
+# to the account (ruby tool/render_story_audio.rb --add-voice OWNER,VOICE,NAME)
+# and record a one-scene sample before recording an episode.
+
+model: eleven_v3
+output_format: mp3_44100_64
+settings: { stability: 0.5, similarity_boost: 0.75 }
+word_voice: narrator     # who says a tapped word on its own
+
+delivery_tags:
+  calling:  shouting
+  breezy:   casually
+  wary:     hesitant
+  curious:  curious
+  sheepish: embarrassed
+  annoyed:  annoyed
+  proud:    proudly
+  happy:    happy
+  firm:     firmly
+  sly:      mischievously
+  shocked:  shocked
+  amused:   amused
+  weary:    tired
+  stern:    stern
+
+voices:
+  ta:
+    narrator: gqFUMFHCD2nbbcYVtPGB   # Nila, calm, wise and clear (woman, middle-aged)
+    riya:     1XNFRxE3WBB7iI0jnm7p   # Aaira, conversational and casual (young woman)
+    selvam:   8J24wCDJGSNy9xjbiMla   # Ramaa, playful, casual and clear (man, middle-aged)
+    manager:  JL7VCc7O6rY87Cfz9kIO   # Mukundan, formal and clear (man, middle-aged)
+    kavin:    JJWf6pDG5scWZzwS9wBv   # Yazhini, dynamic (young woman): the library has no child voices; a boy voiced the way cartoons do it, to be decided by ear
+    lakshmi:  6qq2wIqsoWwSH2ed23B2   # Madrsri, reflective (woman, middle-aged)
+    karthik:  OP382u5y4MvFmE1mReFV   # Ashwin, casual Tamil (young man)
+    muniamma: 8WIK7Rlcat5dhMqR5A8i   # Gayathri, warm (woman, middle-aged)
+    broker:   X7Nmzx8hn3qOAZD8GnBn   # Srivatsa, energetic (man, middle-aged)
+    arun:     5klqvwuBHYwcS99jLmDR   # Damodar, friendly, calm (young man)

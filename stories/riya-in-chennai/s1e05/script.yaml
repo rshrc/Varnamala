@@ -1,0 +1,80 @@
+# s1e05: Muniamma's corner. Who is where, and what happens, beat by beat.
+# Format: stories/README.md
+
+p1:
+  set: veg_corner
+  cast:
+    riya:     standing @ 0.24
+    muniamma: selling @ 0.75
+  beats:
+    b01: { who: narrator }
+    b02: { who: muniamma, mood: happy, icons: [person, question], tags: [warmly], start: [muniamma.smile] }
+    b03: { who: riya, mood: breezy, icons: [plate, question], tags: [brightly, trying hard] }
+    b04: { who: muniamma, mood: breezy, icons: [rupee], digits: "50", tags: [casually], start: [muniamma.fingers] }
+    b05: { who: riya, mood: shocked, icons: [rupee, question], digits: "5", tags: [surprised] }
+    b06: { who: muniamma, mood: amused, icons: [rupee], digits: "50", tags: [laughing], start: [muniamma.laugh] }
+    b07: { who: narrator, start: [muniamma.laugh] }
+    b08: { who: riya, mood: sheepish, icons: [question], tags: [embarrassed, groaning], start: [riya.sheepish] }
+    b09: { who: muniamma, mood: firm, icons: [ok], digits: "1", tags: [encouraging, slowly], start: [muniamma.fingers] }
+    b10: { who: riya, mood: curious, icons: [ok], digits: "1", tags: [carefully] }
+    b11: { who: muniamma, mood: firm, icons: [ok], digits: "5", tags: ["slowly, teaching"], start: [muniamma.fingers] }
+    b12: { who: riya, mood: curious, icons: [ok], digits: "5", tags: ["carefully, speeding up"], start: [riya.fingers] }
+    b13: { who: muniamma, mood: curious, icons: [rupee, question], digits: "50", tags: [teacherly, encouraging] }
+    b14: { who: riya, mood: happy, icons: [rupee, ok], digits: "50", tags: [triumphant], start: [riya.cheer] }
+    b15: { who: narrator }
+    b16: { who: muniamma, mood: happy, icons: [heart], tags: [fondly], start: [muniamma.smile] }
+    b17: { who: riya, mood: curious, icons: [question], tags: [puzzled, curious] }
+    b18: { who: muniamma, mood: happy, icons: [heart, person], tags: [warmly] }
+    b19: { who: riya, mood: happy, icons: [heart], tags: [delighted], start: [riya.namaste] }
+    b20: { who: muniamma, mood: amused, icons: [speech, rupee], tags: [teasing], start: [muniamma.laugh] }
+
+p2:
+  set: aunty_house_home
+  cast:
+    riya:    standing @ 0.3
+    lakshmi: standing @ 0.7
+  props:
+    kolam: kolam
+  beats:
+    b21: { who: riya, mood: happy, icons: [heart], tags: [excited], start: [riya.cheer] }
+    b22: { who: lakshmi, mood: amused, icons: [heart, person], tags: [amused], start: [lakshmi.smile] }
+
+p3:
+  set: kitchen
+  cast:
+    riya:    standing @ 0.3
+    lakshmi: standing @ 0.68
+  props:
+    stove: stove_flame
+  beats:
+    b24: { who: riya, mood: proud, icons: [flame, plate], tags: [proudly announcing], start: [riya.happy] }
+    b25: { who: lakshmi, mood: wary, icons: [person, question], tags: [doubtfully] }
+    b26: { who: riya, mood: proud, icons: [house, plate], tags: [confidently, proudly], start: [riya.happy] }
+    b27: { who: narrator, tags: [ominously] }
+    b28: { who: lakshmi, mood: shocked, icons: [sweets, "no"], tags: [horrified], start: [lakshmi.shock] }
+    b29: { who: riya, mood: breezy, icons: [house, ok], tags: [casually], start: [riya.nod] }
+    b30: { who: lakshmi, mood: stern, icons: [plate, question], tags: [interrogating, interrogating], start: [lakshmi.look] }
+    b31: { who: riya, mood: annoyed, icons: [plate, "no"], tags: [exasperated], start: [riya.fume] }
+    b32: { who: lakshmi, mood: annoyed, icons: ["no"], tags: [triumphantly cross], start: [lakshmi.fume] }
+    b33: { who: narrator, tags: [hushed, ominously] }
+    b34: { who: riya, mood: shocked, icons: [flame], tags: [panicking, panicking], start: [riya.shock] }
+    b35: { who: narrator, tags: [deadpan] }
+
+p4:
+  set: home_dining
+  cast:
+    riya:    floor_meal @ 0.2
+    lakshmi: floor_meal @ 0.5
+    kavin:   standing @ 0.82
+  beats:
+    b36: { who: narrator, tags: [wryly, deadpan] }
+    b37: { who: kavin, mood: curious, icons: [plate, question], tags: [innocently], start: [kavin.think] }
+    b38: { who: riya, mood: sheepish, icons: [house], tags: [weakly joking], start: [riya.sheepish] }
+    b39: { who: narrator, tags: [slowly, nervously] }
+    b40: { who: lakshmi, mood: firm, icons: [flame, sweets], tags: [bluntly, grudgingly], start: [lakshmi.nod] }
+    b41: { who: riya, mood: shocked, icons: [question], tags: [amazed], start: [riya.shock] }
+    b42: { who: lakshmi, mood: sly, icons: [plate, person], tags: [bargaining, with a hidden smile], start: [lakshmi.smug] }
+    b43: { who: kavin, mood: happy, icons: [plate], tags: [gleefully], start: [kavin.laugh] }
+    b44: { who: riya, mood: amused, icons: [flame, question], tags: [laughing], start: [riya.laugh] }
+    b45: { who: kavin, mood: proud, icons: [person], tags: [proudly], start: [kavin.smug] }
+    b23: { who: narrator, tags: [ominously], cliffhanger: true }

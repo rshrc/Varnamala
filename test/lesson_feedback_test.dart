@@ -6,6 +6,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 // Project imports:
 import 'package:words625/application/interactive_lesson_engine.dart';
+import 'package:words625/application/lesson/answer_reveal.dart';
+import 'package:words625/core/enums.dart';
 import 'package:words625/core/responsive.dart';
 import 'package:words625/domain/exercise/interactive_exercise.dart';
 import 'package:words625/views/lesson/components/interactive_feedback_panel.dart';
@@ -29,14 +31,23 @@ const ChoiceExercise _exercise = ChoiceExercise(
   correctOptionId: 'a',
 );
 
+const PictureChoiceExercise _word = PictureChoiceExercise(
+  id: 'water-1',
+  prompt: 'Which word is this?',
+  explanation: 'neeru - water',
+  options: [
+    ExerciseOption(id: 'a', text: 'neeru'),
+    ExerciseOption(id: 'b', text: 'akki'),
+  ],
+  correctOptionId: 'a',
+);
+
 /// The border colour the tile holding [text] settled on.
 Color borderColorOf(WidgetTester tester, String text) {
-  final container = tester.widget<AnimatedContainer>(
-    find
-        .ancestor(of: find.text(text), matching: find.byType(AnimatedContainer))
-        .first,
+  final card = tester.widget<Card>(
+    find.ancestor(of: find.text(text), matching: find.byType(Card)).first,
   );
-  return ((container.decoration! as BoxDecoration).border! as Border).top.color;
+  return (card.shape! as OutlinedBorder).side.color;
 }
 
 Future<BuildContext> pumpChoices(
@@ -149,6 +160,50 @@ void main() {
     });
   });
 
+  testWidgets('a wrong answer teaches the right one', (tester) async {
+    final engine = InteractiveLessonEngine(exercises: const [_word])
+      ..setResponse(const ChoiceExerciseResponse('b'))
+      ..submit();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: VarnamalaTheme.lightTheme,
+        home: Scaffold(
+          body: InteractiveFeedbackPanel(
+            engine: engine,
+            language: TargetLanguage.kannada,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Correct answer'), findsOneWidget);
+    expect(find.text('neeru'), findsOneWidget);
+    expect(find.text('water'), findsOneWidget);
+    expect(find.byTooltip('Listen to neeru'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  test('the reveal pairs each answer with its meaning', () {
+    final picture = AnswerReveal.of(_word);
+    expect(
+      (picture.text, picture.meaning, picture.spoken),
+      ('neeru', 'water', 'neeru'),
+    );
+
+    // Translating into English: the speaker still reads the learned language.
+    final translated = AnswerReveal.of(
+      _exercise.copyWith(sentence: 'neeru', explanation: 'namaskara'),
+    );
+    expect(
+      (translated.text, translated.meaning, translated.spoken),
+      ('namaskara', 'neeru', 'neeru'),
+    );
+
+    // Nothing to add, so nothing repeated.
+    expect(AnswerReveal.of(_exercise).meaning, isNull);
+  });
+
   group('the verdict band', () {
     Future<double> panelWidth(WidgetTester tester, Size window) async {
       tester.view.physicalSize = window;
@@ -177,16 +232,17 @@ void main() {
             find
                 .descendant(
                   of: find.byType(InteractiveFeedbackPanel),
-                  matching: find.byType(Container),
+                  matching: find.byType(Row),
                 )
                 .first,
           )
           .width;
     }
 
-    testWidgets('runs edge to edge on a phone, where that is barely wider '
-        'than the text', (tester) async {
-      expect(await panelWidth(tester, const Size(390, 800)), 390);
+    testWidgets('aligns with the action button inside phone gutters', (
+      tester,
+    ) async {
+      expect(await panelWidth(tester, const Size(390, 800)), 350);
     });
 
     testWidgets('stops being a metre of colour on a desktop', (tester) async {

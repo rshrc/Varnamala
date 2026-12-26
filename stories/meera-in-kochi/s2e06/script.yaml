@@ -1,0 +1,78 @@
+# s2e06: Say the directions.
+# Format: stories/README.md
+
+p1:
+  set: chai_stall
+  cast:
+    meera:   standing @ 0.09
+    anu:     standing @ 0.27
+    basheer: standing @ 0.76
+  beats:
+    b01: narrator
+    b02: { who: meera, mood: happy, icons: [mic, ok], tags: ["whispering, excited"], start: [meera.smile] }
+    b03: { who: basheer, mood: proud, icons: [mic, person], tags: ["stiff and formal, like a newsreader", formal, "formal, proud"], start: [basheer.smile] }
+    b04: { who: anu, mood: amused, icons: [mic, "no"], tags: [giggling], start: [anu.smile] }
+    b05: { who: basheer, mood: sheepish, icons: [go, tea], tags: [clearing his throat, trying hard] }
+    b06: { who: basheer, mood: calling, icons: [rupee, bolt], tags: [suddenly shouting to someone far away, shouting], start: [basheer.wave] }
+    b07: { who: meera, mood: weary, icons: [mic, bolt], tags: [laughing in despair], start: [meera.sigh] }
+    b08: { who: basheer, mood: proud, icons: [speech, ok], tags: [unbothered, cheerful], start: [basheer.smile] }
+
+p4:
+  set: home_dining
+  cast:
+    meera:   standing @ 0.18
+    anu:     standing @ 0.44
+    naseema: standing @ 0.76
+  beats:
+    b23: { who: narrator, tags: [amused] }
+    b24: { who: naseema, mood: proud, icons: [letter, speech], tags: [importantly, proudly], start: [naseema.smile] }
+    b25: { who: meera, mood: shocked, icons: [letter, bolt], tags: [dismayed], start: [meera.shock] }
+    b26: { who: naseema, mood: stern, icons: [rain, "no"], tags: [reading like a strict teacher], start: [naseema.head_shake] }
+    b27: { who: anu, mood: sly, icons: [speech, "no"], tags: [whispering], start: [anu.nod] }
+    b28: { who: meera, mood: wary, icons: [heart, question], tags: [very politely], start: [meera.think] }
+    b29: { who: narrator, tags: [hushed] }
+    b30: { who: naseema, mood: happy, icons: [heart, go], tags: ["softly, from the heart"], start: [naseema.smile] }
+    b31: { who: anu, mood: happy, icons: [heart], tags: [moved], start: [anu.smile] }
+
+p2:
+  set: kochi_blue_door_open
+  cast:
+    meera:   standing @ 0.24
+    kalyani: standing @ 0.72
+  beats:
+    b09: { who: meera, mood: wary, icons: [mic, question], tags: [tentative], start: [meera.think] }
+    b10: { who: kalyani, mood: stern, icons: [person, "no"], tags: [still sulking, pointed], start: [kalyani.head_shake] }
+    b11: { who: meera, mood: sheepish, icons: [heart, person], tags: [sincere, earnest] }
+    b12: { who: kalyani, mood: happy, icons: [phone, ok], tags: [mollified, pleased], start: [kalyani.smile] }
+    b13: { who: kalyani, mood: happy, icons: [house, go], tags: ["calm, warm storytelling voice"], start: [kalyani.smile] }
+    b14: { who: kalyani, mood: happy, icons: [tree, heart], tags: [softly, "nostalgic, smiling"], start: [kalyani.smile] }
+    b15: { who: kalyani, mood: happy, icons: [go, boat], tags: [gentle, "tender, unhurried"], start: [kalyani.smile] }
+    b16: { who: narrator, tags: [softly] }
+
+p5:
+  set: kochi_printshop
+  cast:
+    meera: standing @ 0.3
+    anu:   standing @ 0.7
+  beats:
+    b32: { who: narrator, tags: [quietly, quietly] }
+    b33: { who: anu, mood: curious, icons: [rupee, question], tags: [amused], start: [anu.think] }
+    b34: { who: meera, mood: amused, icons: ["no", heart], tags: [amused, fondly], start: [meera.smile] }
+    b35: { who: anu, mood: happy, icons: [rain, mic], tags: [inspired], start: [anu.smile] }
+    b36: { who: meera, mood: sly, icons: [rain, question], tags: [teasing], start: [meera.nod] }
+    b37: { who: anu, mood: happy, icons: [rain, heart], tags: [grinning], start: [anu.smile] }
+    b38: { who: narrator, tags: [softly, softly] }
+    b39: { who: meera, mood: happy, icons: [heart], tags: [in quiet wonder, tenderly], start: [meera.smile] }
+
+p3:
+  set: kochi_printshop
+  cast:
+    meera: standing @ 0.25
+    anu:   standing @ 0.72
+  beats:
+    b17: { who: anu, mood: happy, icons: [person, heart], tags: ["moved, quietly"], start: [anu.smile] }
+    b18: { who: meera, mood: happy, icons: [phone, go], tags: [proudly], start: [meera.smile] }
+    b19: { who: anu, mood: firm, icons: [phone, boat], tags: [brisk], start: [anu.point] }
+    b20: narrator
+    b21: { who: meera, mood: wary, icons: [phone, question], tags: [worried], start: [meera.think] }
+    b22: { who: anu, mood: shocked, icons: [wifi, "no"], tags: [uneasy, heart sinking], start: [anu.shock], cliffhanger: true }

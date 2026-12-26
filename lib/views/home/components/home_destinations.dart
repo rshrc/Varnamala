@@ -1,67 +1,42 @@
 // Flutter imports:
 import 'package:flutter/material.dart';
 
+// Package imports:
+import 'package:auto_route/auto_route.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
 // Project imports:
-import 'package:words625/views/theme.dart';
+import 'package:words625/routing/routing.gr.dart';
+import 'package:words625/views/home/components/leaderboard_app_bar.dart';
+import 'package:words625/views/home/components/profile_app_bar.dart';
+import 'package:words625/views/home/components/shop_app_bar.dart';
+import 'package:words625/views/home/components/stat_app_bar.dart';
+import 'package:words625/views/story/shelf/story_shelf_app_bar.dart';
 
 /// One entry of the home shell's navigation, shared by the bottom bar the
 /// phone gets and the side rail wider windows get, so the two can never drift
-/// apart on order, labels, or colour.
-class HomeDestination {
-  const HomeDestination({
-    required this.icon,
-    required this.label,
-    required this.color,
-  });
-
-  final IconData icon;
-  final String label;
-
-  /// Resolved against the current theme, so each tab keeps its accent in both
-  /// light and dark.
-  final Color Function(BuildContext context) color;
-}
-
-const List<HomeDestination> homeDestinations = [
-  HomeDestination(icon: Icons.school_rounded, label: 'Learn', color: _success),
-  // Katha: picture stories, read and heard. Second, because after the
+/// apart on order, labels, or artwork. Each one is a route of its own under
+/// `/home`, listed in `routing.dart`.
+enum HomeDestination {
+  learn('Learn', LearnRoute(), StatAppBar()),
+  // Stories: pictures, read and heard. Second, because after the
   // lessons it is the reason to come back.
-  HomeDestination(
-    icon: Icons.auto_stories_rounded,
-    label: 'Stories',
-    color: _accent,
-  ),
-  HomeDestination(icon: Icons.translate_rounded, label: 'Script', color: _info),
-  HomeDestination(icon: Icons.person_rounded, label: 'Profile', color: _violet),
-  HomeDestination(
-    icon: Icons.emoji_events_rounded,
-    label: 'Leagues',
-    color: _warning,
-  ),
+  stories('Stories', StoriesRoute(), StoryShelfAppBar()),
+  profile('Profile', ProfileRoute(), ProfileAppBar()),
+  leagues('Leagues', LeaderboardRoute(), LeaderboardAppBar()),
   // Not "Shop": the tab leads with Flashcards and Match Madness, and a
   // storefront label on a page whose first two cards are practice tools reads
   // like a mislabelled door.
-  HomeDestination(
-    icon: Icons.fitness_center_rounded,
-    label: 'Practice',
-    color: _danger,
-  ),
-];
+  practice('Practice', ShopRoute(), ShopAppBar());
 
-Color _success(BuildContext context) => context.appSuccess;
+  const HomeDestination(this.label, this.route, this.appBar);
 
-Color _accent(BuildContext context) => context.appAccent;
+  final String label;
+  final PageRouteInfo route;
+  final PreferredSizeWidget appBar;
 
-Color _info(BuildContext context) => context.appInfo;
+  String get asset => 'assets/images/nav_$name.svg';
 
-Color _violet(BuildContext context) => context.appViolet;
-
-Color _warning(BuildContext context) => context.appWarning;
-
-Color _danger(BuildContext context) => context.appDanger;
-
-/// The colour a destination's icon and label rest at when it is not selected.
-Color homeDestinationRestingColor(BuildContext context, Color color) {
-  final isDark = Theme.of(context).brightness == Brightness.dark;
-  return Color.lerp(color, context.appTextSecondary, isDark ? 0.38 : 0.55)!;
+  Widget icon({double size = 30}) =>
+      SvgPicture.asset(asset, width: size, height: size);
 }

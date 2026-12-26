@@ -1,0 +1,136 @@
+{
+  "$schema": "../schema/telling.schema.json",
+  "scene": "s1e01",
+  "lang": "hi",
+  "script": "Deva",
+  "level": "A1",
+  "review": { "status": "beta", "reviewers": [] },
+  "strings": {
+    "s1e01.title": { "n": "आगमन", "r": "aagaman", "g": "Arrival" },
+    "s1e01.tease": { "n": "दस महीने का एडवांस?!", "r": "das mahiine kaa eDvaans?!", "g": "Ten months' advance?!" },
+    "sign.bus_stand": { "n": "बस अड्डा", "r": "bas aDDaa", "g": "Bus stand" }
+  },
+  "props_swap": {},
+  "beats": {
+    "b01": {
+      "n": "देव शहर में आया है।",
+      "audio": "audio/hi/s1e01/b01.opus",
+      "chunks": [[0], [1, 2], [3, 4]],
+      "tokens": [
+        { "r": "dev", "n": "देव", "l": "dev", "g": "Dev", "name": true },
+        { "r": "shahar", "n": "शहर", "l": "shahar", "g": "city" },
+        { "r": "me~", "n": "में", "l": "me~", "g": "in", "fn": "LOC" },
+        { "r": "aayaa", "n": "आया", "l": "aanaa", "g": "came", "m": [{ "r": "aa" }, { "r": "yaa", "fn": "PAST" }], "cue": "dev.arrive" },
+        { "r": "hai", "n": "है", "l": "honaa", "g": "is/has" }
+      ]
+    },
+    "b02": {
+      "n": "उसके हाथ में एक बड़ा बैग है।",
+      "audio": "audio/hi/s1e01/b02.opus",
+      "chunks": [[0, 1, 2], [3, 4, 5], [6]],
+      "tokens": [
+        { "r": "uske", "n": "उसके", "l": "vah", "g": "his", "m": [{ "r": "us" }, { "r": "ke", "fn": "GEN" }] },
+        { "r": "haath", "n": "हाथ", "l": "haath", "g": "hand" },
+        { "r": "me~", "n": "में", "l": "me~", "g": "in", "fn": "LOC" },
+        { "r": "ek", "n": "एक", "l": "ek", "g": "a/one" },
+        { "r": "baDaa", "n": "बड़ा", "l": "baDaa", "g": "big" },
+        { "r": "baig", "n": "बैग", "l": "baig", "g": "bag", "loan": true, "cue": "dev.bag_lift" },
+        { "r": "hai", "n": "है", "l": "honaa", "g": "is" }
+      ]
+    },
+    "b03": {
+      "n": "बहुत लोग। बहुत शोर।",
+      "audio": "audio/hi/s1e01/b03.opus",
+      "chunks": [[0, 1], [2, 3]],
+      "tokens": [
+        { "r": "bahut", "n": "बहुत", "l": "bahut", "g": "many/a lot" },
+        { "r": "log", "n": "लोग", "l": "log", "g": "people", "cue": "crowd.bustle" },
+        { "r": "bahut", "n": "बहुत", "l": "bahut", "g": "a lot of" },
+        { "r": "shor", "n": "शोर", "l": "shor", "g": "noise" }
+      ]
+    },
+    "b04": {
+      "n": "भैया! गांधीनगर चलोगे?",
+      "audio": "audio/hi/s1e01/b04.opus",
+      "chunks": [[0], [1, 2]],
+      "tokens": [
+        { "r": "bhaiyaa", "n": "भैया", "l": "bhaiyaa", "g": "brother (polite address)", "cue": "dev.wave" },
+        { "r": "gaandhiinagar", "n": "गांधीनगर", "l": "gaandhiinagar", "g": "Gandhi Nagar", "name": true },
+        { "r": "chaloge", "n": "चलोगे", "l": "chalnaa", "g": "will you go?", "m": [{ "r": "chal" }, { "r": "oge", "fn": "FUT" }] }
+      ]
+    },
+    "b05": {
+      "n": "चलेंगे। डेढ़ सौ रुपये।",
+      "audio": "audio/hi/s1e01/b05.opus",
+      "chunks": [[0], [1, 2, 3]],
+      "tokens": [
+        { "r": "chale~ge", "n": "चलेंगे", "l": "chalnaa", "g": "(we'll) go", "m": [{ "r": "chal" }, { "r": "e~ge", "fn": "FUT" }], "cue": "raju.nod" },
+        { "r": "DeDh", "n": "डेढ़", "l": "DeDh", "g": "one and a half", "cue": "raju.fingers" },
+        { "r": "sau", "n": "सौ", "l": "sau", "g": "hundred" },
+        { "r": "rupaye", "n": "रुपये", "l": "rupayaa", "g": "rupees", "m": [{ "r": "rupay" }, { "r": "e", "fn": "PL" }] }
+      ]
+    },
+    "b06": {
+      "n": "मीटर लगाओ ना।",
+      "audio": "audio/hi/s1e01/b06.opus",
+      "chunks": [[0, 1, 2]],
+      "tokens": [
+        { "r": "miiTar", "n": "मीटर", "l": "miiTar", "g": "meter", "loan": true, "cue": "meter.tap" },
+        { "r": "lagaao", "n": "लगाओ", "l": "lagaanaa", "g": "put (on)", "m": [{ "r": "lagaa" }, { "r": "o", "fn": "IMP" }] },
+        { "r": "naa", "n": "ना", "l": "naa", "g": "(softener: 'come on')" }
+      ]
+    },
+    "b07": {
+      "n": "मीटर ख़राब है, साब।",
+      "audio": "audio/hi/s1e01/b07.opus",
+      "chunks": [[0, 1, 2], [3]],
+      "tokens": [
+        { "r": "miiTar", "n": "मीटर", "l": "miiTar", "g": "meter", "loan": true },
+        { "r": "kharaab", "n": "ख़राब", "l": "kharaab", "g": "broken/bad", "cue": "raju.shrug" },
+        { "r": "hai", "n": "है", "l": "honaa", "g": "is" },
+        { "r": "saab", "n": "साब", "l": "saahab", "g": "sir" }
+      ]
+    },
+    "b08": {
+      "n": "सौ रुपये?",
+      "audio": "audio/hi/s1e01/b08.opus",
+      "chunks": [[0, 1]],
+      "tokens": [
+        { "r": "sau", "n": "सौ", "l": "sau", "g": "hundred" },
+        { "r": "rupaye", "n": "रुपये", "l": "rupayaa", "g": "rupees", "m": [{ "r": "rupay" }, { "r": "e", "fn": "PL" }] }
+      ]
+    },
+    "b09": {
+      "n": "एक सौ बीस। लास्ट।",
+      "audio": "audio/hi/s1e01/b09.opus",
+      "chunks": [[0, 1, 2], [3]],
+      "tokens": [
+        { "r": "ek", "n": "एक", "l": "ek", "g": "one" },
+        { "r": "sau", "n": "सौ", "l": "sau", "g": "hundred" },
+        { "r": "biis", "n": "बीस", "l": "biis", "g": "twenty" },
+        { "r": "laasT", "n": "लास्ट", "l": "laasT", "g": "last (final offer)", "loan": true }
+      ]
+    },
+    "b10": {
+      "n": "ठीक है।",
+      "audio": "audio/hi/s1e01/b10.opus",
+      "chunks": [[0, 1]],
+      "tokens": [
+        { "r": "Thiik", "n": "ठीक", "l": "Thiik", "g": "okay/fine" },
+        { "r": "hai", "n": "है", "l": "honaa", "g": "is" }
+      ]
+    },
+    "b11": {
+      "n": "दस महीने का एडवांस चाहिए।",
+      "audio": "audio/hi/s1e01/b11.opus",
+      "chunks": [[0, 1, 2], [3, 4]],
+      "tokens": [
+        { "r": "das", "n": "दस", "l": "das", "g": "ten", "cue": "landlady.ten" },
+        { "r": "mahiine", "n": "महीने", "l": "mahiinaa", "g": "months", "m": [{ "r": "mahiin" }, { "r": "e", "fn": "PL" }] },
+        { "r": "kaa", "n": "का", "l": "kaa", "g": "of", "fn": "GEN" },
+        { "r": "eDvaans", "n": "एडवांस", "l": "eDvaans", "g": "advance (deposit)", "loan": true },
+        { "r": "chaahie", "n": "चाहिए", "l": "chaahiye", "g": "is needed" }
+      ]
+    }
+  }
+}

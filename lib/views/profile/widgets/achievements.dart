@@ -9,7 +9,13 @@ import 'package:words625/application/achievements_provider.dart';
 import 'package:words625/application/game_provider.dart';
 import 'package:words625/domain/achievement.dart';
 import 'package:words625/views/theme.dart';
+import 'package:words625/views/widgets/action_card.dart';
+import 'package:words625/views/widgets/labelled_progress.dart';
+import 'package:words625/views/widgets/section_title.dart';
 
+/// The badges on the profile, as slivers: three at first, all of them on
+/// request. Every badge is a lazy list row, so "View all" builds only the
+/// ones on screen rather than all of them at once.
 class Achievements extends StatefulWidget {
   const Achievements({Key? key}) : super(key: key);
 
@@ -23,291 +29,77 @@ class _AchievementsState extends State<Achievements> {
   @override
   Widget build(BuildContext context) {
     final achievements = AchievementsProvider.allAchievements;
-    final gameProvider = Provider.of<GameProvider>(context, listen: false);
+    final game = Provider.of<GameProvider>(context, listen: false);
 
     return StreamBuilder<Map<String, dynamic>>(
-      stream: gameProvider.getUserGameStateStream(),
+      // The shared user document: the same stream on every rebuild, so
+      // "View all" no longer resubscribes and blanks every badge's progress.
+      initialData: game.latestGameState,
+      stream: game.getUserGameStateStream(),
       builder: (context, snapshot) {
-        final userData = snapshot.data ?? {};
+        final userData = snapshot.data ?? const <String, dynamic>{};
+        final shown = _expanded ? achievements.length : 3;
+        final remaining = achievements.length - shown;
 
-        final displayedAchievements = _expanded
-            ? achievements
-            : achievements.take(3).toList();
-        final remainingCount =
-            achievements.length - displayedAchievements.length;
-
-        return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _sectionTitle(
-                context,
-                'Achievements',
-                Icons.military_tech_rounded,
+        return SliverMainAxisGroup(
+          slivers: [
+            const SliverToBoxAdapter(child: SectionTitle('Achievements')),
+            SliverList.builder(
+              itemCount: shown,
+              itemBuilder: (context, i) => _AchievementCard(
+                achievements[i],
+                // Each achievement names the field it reads, so adding a badge
+                // is a catalogue entry.
+                progress: achievements[i].progressFrom(userData),
               ),
-              const SizedBox(height: 8),
-              Container(
-                decoration: BoxDecoration(
-                  color: context.appSurface,
-                  borderRadius: BorderRadius.circular(
-                    VarnamalaTheme.radiusLarge,
+            ),
+            if (_expanded || remaining > 0)
+              SliverToBoxAdapter(
+                child: Center(
+                  child: TextButton(
+                    onPressed: () => setState(() => _expanded = !_expanded),
+                    child: Text(
+                      _expanded ? 'Show less' : 'View $remaining more',
+                    ),
                   ),
-                  border: Border.all(color: context.appBorder),
-                ),
-                child: Column(
-                  children: [
-                    ...displayedAchievements.map((achievement) {
-                      final progress = _getProgress(achievement, userData);
-                      final currentLevel = achievement.getCurrentLevel(
-                        progress,
-                      );
-                      final nextTarget = achievement.getTargetForLevel(
-                        currentLevel,
-                      );
-
-                      return Column(
-                        children: [
-                          _AchievementTile(
-                            icon: achievement.icon,
-                            iconColor: achievement.color,
-                            label: achievement.title,
-                            description: achievement.description,
-                            current: progress,
-                            target: nextTarget,
-                            level: currentLevel,
-                            maxLevel: achievement.maxLevel,
-                          ),
-                          if (achievement != displayedAchievements.last ||
-                              (!_expanded && remainingCount > 0))
-                            const Divider(height: 1, indent: 16, endIndent: 16),
-                        ],
-                      );
-                    }),
-                    if (!_expanded && remainingCount > 0)
-                      Material(
-                        color: Colors.transparent,
-                        child: InkWell(
-                          onTap: () {
-                            setState(() {
-                              _expanded = true;
-                            });
-                          },
-                          borderRadius: const BorderRadius.only(
-                            bottomLeft: Radius.circular(
-                              VarnamalaTheme.radiusLarge,
-                            ),
-                            bottomRight: Radius.circular(
-                              VarnamalaTheme.radiusLarge,
-                            ),
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 16,
-                              vertical: 14,
-                            ),
-                            child: Row(
-                              children: [
-                                Text(
-                                  'View $remainingCount more',
-                                  style: Theme.of(context).textTheme.titleSmall
-                                      ?.copyWith(
-                                        fontWeight: FontWeight.w600,
-                                        color: context.appAccent,
-                                      ),
-                                ),
-                                const Spacer(),
-                                Icon(
-                                  Icons.chevron_right_rounded,
-                                  color: context.appInfo,
-                                  size: 22,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    if (_expanded)
-                      Material(
-                        color: Colors.transparent,
-                        child: InkWell(
-                          onTap: () {
-                            setState(() {
-                              _expanded = false;
-                            });
-                          },
-                          borderRadius: const BorderRadius.only(
-                            bottomLeft: Radius.circular(
-                              VarnamalaTheme.radiusLarge,
-                            ),
-                            bottomRight: Radius.circular(
-                              VarnamalaTheme.radiusLarge,
-                            ),
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 16,
-                              vertical: 14,
-                            ),
-                            child: Row(
-                              children: [
-                                Text(
-                                  'Show less',
-                                  style: Theme.of(context).textTheme.titleSmall
-                                      ?.copyWith(
-                                        fontWeight: FontWeight.w600,
-                                        color: context.appAccent,
-                                      ),
-                                ),
-                                const Spacer(),
-                                Icon(
-                                  Icons.expand_less_rounded,
-                                  color: context.appInfo,
-                                  size: 22,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                  ],
                 ),
               ),
-            ],
-          ),
+          ],
         );
       },
     );
   }
-
-  /// Each achievement names the field it reads, so this no longer has to know
-  /// anything about individual badges — adding one is a catalogue entry.
-  int _getProgress(Achievement achievement, Map<String, dynamic> data) =>
-      achievement.progressFrom(data);
-
-  Widget _sectionTitle(BuildContext context, String text, IconData icon) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 20, bottom: 8),
-      child: Row(
-        children: [
-          Icon(icon, color: context.appWarning, size: 22),
-          const SizedBox(width: 8),
-          Text(
-            text,
-            style: Theme.of(context).textTheme.titleLarge
-                ?.copyWith(fontWeight: FontWeight.w700),
-          ),
-        ],
-      ),
-    );
-  }
 }
 
-class _AchievementTile extends StatelessWidget {
-  final IconData icon;
-  final Color iconColor;
-  final String label;
-  final String description;
-  final int current;
-  final int target;
-  final int level;
-  final int maxLevel;
+class _AchievementCard extends StatelessWidget {
+  const _AchievementCard(this.achievement, {required this.progress});
 
-  const _AchievementTile({
-    required this.icon,
-    required this.iconColor,
-    required this.label,
-    required this.description,
-    required this.current,
-    required this.target,
-    required this.level,
-    required this.maxLevel,
-  });
+  final Achievement achievement;
+  final int progress;
 
   @override
   Widget build(BuildContext context) {
-    final accent = VarnamalaTheme.adaptiveAccent(context, iconColor);
-    bool isCompleted = level > maxLevel;
-    int displayTarget = isCompleted ? current : target;
+    final accent = VarnamalaTheme.adaptiveAccent(context, achievement.color);
+    final level = achievement.getCurrentLevel(progress);
+    final finished = level > achievement.maxLevel;
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-      child: Row(
-        children: [
-          Container(
-            width: 48,
-            height: 48,
-            decoration: BoxDecoration(
-              color: accent.withValues(alpha: 0.14),
-              borderRadius: BorderRadius.circular(VarnamalaTheme.radiusMedium),
-            ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(icon, color: accent, size: 24),
-                if (!isCompleted)
-                  Text(
-                    'Lv.$level',
-                    style: TextStyle(
-                      fontSize: 9,
-                      fontWeight: FontWeight.w700,
-                      color: accent,
-                    ),
-                  ),
-              ],
-            ),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  label,
-                  style: Theme.of(context).textTheme.titleSmall
-                      ?.copyWith(fontWeight: FontWeight.w700),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  description,
-                  style: Theme.of(context).textTheme.bodySmall
-                      ?.copyWith(color: context.appTextSecondary),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                const SizedBox(height: 8),
-                Row(
-                  children: [
-                    Expanded(
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(
-                          VarnamalaTheme.radiusRound,
-                        ),
-                        child: LinearProgressIndicator(
-                          value: displayTarget > 0
-                              ? (current / displayTarget).clamp(0.0, 1.0)
-                              : 0,
-                          minHeight: 8,
-                          backgroundColor: context.appBorder,
-                          valueColor: AlwaysStoppedAnimation<Color>(accent),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Text(
-                      '$current/$displayTarget',
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: context.appTextSecondary,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ],
+    return ActionCard(
+      icon: achievement.icon,
+      accent: accent,
+      title: achievement.title,
+      subtitle: achievement.description,
+      below: LabelledProgress(
+        done: progress,
+        total: finished ? progress : achievement.getTargetForLevel(level),
+        accent: accent,
       ),
+      trailing: finished
+          ? Icon(Icons.check_circle_rounded, color: accent)
+          : Text(
+              'Lv. $level',
+              style: Theme.of(context).textTheme.labelMedium
+                  ?.copyWith(color: accent),
+            ),
     );
   }
 }

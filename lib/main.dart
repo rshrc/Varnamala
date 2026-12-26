@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_sign_in/google_sign_in.dart';
 
 // Project imports:
 import 'package:words625/core/app_url_strategy.dart';
@@ -20,15 +19,12 @@ Future main() async {
   configureAppUrlStrategy();
   configureDependencies();
 
-  // These startup tasks do not depend on one another. Running them together
-  // avoids making web users wait for three sequential browser/network round
-  // trips before Flutter can draw its first frame.
+  // Only block the first frame on services used by the whole app.
   await Future.wait<void>([
     setupLocator(),
     Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
     ).then<void>((_) {}),
-    GoogleSignIn.instance.initialize(),
   ]);
 
   if (!kIsWeb) {

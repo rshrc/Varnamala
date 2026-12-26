@@ -1,0 +1,84 @@
+# s1e08: First day, first show. Who is where, and what happens, beat by beat.
+# Format: stories/README.md
+
+p4:
+  set: aunty_house_night
+  cast:
+    riya:    standing @ 0.28
+    lakshmi: standing @ 0.7
+  beats:
+    b22: { who: narrator, tags: [hushed, hushed] }
+    b23: { who: lakshmi, mood: stern, icons: [clock, question], tags: ["sternly, out of the dark"], start: [lakshmi.look] }
+    b24: { who: riya, mood: shocked, icons: [poster], tags: [startled, stammering], start: [riya.shock] }
+    b25: { who: lakshmi, mood: shocked, icons: [clock, poster], tags: [incredulous], start: [lakshmi.shock] }
+    b26: { who: riya, mood: sheepish, icons: [poster, heart], tags: [guiltily, whispering with excitement], start: [riya.sheepish] }
+    b27: { who: narrator, tags: [quietly] }
+    b28: { who: riya, mood: wary, icons: [question], tags: [anxiously], start: [riya.think] }
+    b29: { who: lakshmi, mood: sly, icons: [tiffin], tags: [gruffly, matter-of-factly, with a straight face], start: [lakshmi.smug] }
+    b30: { who: riya, mood: shocked, icons: [poster, question], tags: [delighted and amazed], start: [riya.shock] }
+    b31: { who: lakshmi, mood: happy, icons: [heart, poster], tags: [fondly, softly, gleefully], start: [lakshmi.smile] }
+    b32: { who: lakshmi, mood: stern, icons: [clock, person], tags: [sternly again, whispering], start: [lakshmi.look] }
+
+p1:
+  set: street_auto
+  ambient: traffic
+  cast:
+    riya:    standing @ 0.22
+    karthik: standing @ 0.4
+    selvam:  in_auto @ 0.7
+  props:
+    meter: auto_meter on selvam.auto
+  beats:
+    b01: { who: narrator }
+    b02: { who: karthik, mood: calling, icons: [auto, go], tags: [shouting], start: [karthik.wave] }
+    b03: { who: selvam, mood: happy, icons: [person, ok], tags: [delighted], start: [selvam.laugh] }
+    b04: { who: riya, mood: happy, icons: [person, heart], tags: [delighted], start: [riya.wave] }
+    b05: { who: selvam, mood: curious, icons: [speech, question] }
+    b06: { who: riya, mood: proud, icons: [pinch, ok], tags: [proudly], start: [riya.laugh] }
+    b07: { who: selvam, mood: proud, icons: [auto, meter], tags: [grandly], start: [meter.tap] }
+
+p2:
+  set: cinema
+  cast:
+    riya:    in_cinema @ 0.4
+    karthik: in_cinema @ 0.62
+  beats:
+    b08: { who: narrator, start: [crowd.cheer] }
+    b09: { who: karthik, mood: calling, icons: [person, firework], tags: [screaming], start: [karthik.cheer] }
+    b10: { who: riya, mood: curious, icons: [speech, question], tags: [shouting over the noise] }
+    b11: { who: karthik, mood: firm, icons: [speech, mic], tags: [shouting over the noise] }
+    b12: { who: narrator, tags: [dramatic] }
+    b13: { who: riya, mood: calling, icons: [heart, house], tags: [shouting], start: [riya.cheer, crowd.cheer] }
+    b14: { who: narrator, start: [crowd.cheer] }
+    b15: { who: karthik, mood: shocked, icons: [speech, question], tags: [amazed], start: [karthik.laugh] }
+    b16: { who: riya, mood: proud, icons: [ok, heart], tags: [proudly], start: [riya.laugh] }
+
+p3:
+  set: chai_stall
+  cast:
+    riya:    standing_tea @ 0.34
+    karthik: standing_tea @ 0.62
+  beats:
+    b17: { who: narrator }
+    b18: { who: riya, mood: happy, icons: [ok], tags: [hoarse] }
+    b19: { who: karthik, mood: happy, icons: [person, heart], start: [karthik.point] }
+    b20: { who: riya, mood: amused, icons: [pinch], tags: [hoarsely laughing], start: [riya.laugh] }
+
+p5:
+  set: aunty_house_home
+  cast:
+    kavin: standing @ 0.3
+    riya:  standing @ 0.7
+  beats:
+    b33: { who: narrator, tags: [lightly, amused, amused] }
+    b34: { who: kavin, mood: annoyed, icons: [person, go], tags: [hurt and angry], start: [kavin.fume] }
+    b35: { who: riya, mood: sheepish, icons: [question], tags: ["hoarse, caught out"], start: [riya.sheepish] }
+    b36: { who: kavin, mood: stern, icons: [person, letter], tags: [accusing], start: [kavin.head_shake] }
+    b37: { who: riya, mood: sheepish, icons: [zzz], tags: ["hoarse, apologetic", "hoarse, apologetic"], start: [riya.sheepish] }
+    b38: { who: kavin, mood: annoyed, icons: [person, plane], tags: [bitterly, close to tears], start: [kavin.fume] }
+    b39: { who: narrator, tags: [softly, softly] }
+    b40: { who: riya, mood: firm, icons: [calendar, heart], tags: [gently, counting them off, sincerely], start: [riya.nod] }
+    b41: { who: kavin, mood: curious, icons: [question], tags: [suspicious but softening], start: [kavin.think] }
+    b42: { who: riya, mood: happy, icons: [ok], tags: [laughing hoarsely, excited], start: [riya.happy] }
+    b43: { who: kavin, mood: calling, icons: [house, heart], tags: [shouting at the top of his voice], start: [kavin.wave] }
+    b21: { who: narrator, tags: [wistfully], cliffhanger: true }

@@ -19,7 +19,11 @@ try {
 }
 
 _flutter.loader.load({
-  config: webkitWasm ? { wasmAllowList: { webkit: true } } : {},
+  config: {
+    // Use the renderer shipped in this build over the app's open connection.
+    canvasKitBaseUrl: new URL('canvaskit/', document.baseURI).href,
+    ...(webkitWasm ? { wasmAllowList: { webkit: true } } : {}),
+  },
   serviceWorkerSettings: {
     serviceWorkerVersion: {{flutter_service_worker_version}},
   },

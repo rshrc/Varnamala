@@ -3,6 +3,7 @@ import 'package:words625/core/enums.dart';
 import 'package:words625/core/language_info.dart';
 import 'package:words625/core/responsive.dart';
 import 'package:words625/views/theme.dart';
+import 'package:words625/views/widgets/maya.dart';
 
 /// Shown when a language's content could not be read, so the learner is told
 /// what happened instead of being quietly handed a different language.
@@ -32,15 +33,17 @@ class CourseUnavailableNotice extends StatelessWidget {
               Text(
                 '${languageInfo(language).englishName} is not ready yet',
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.titleMedium
-                    ?.copyWith(fontWeight: FontWeight.w700),
+                style: Theme.of(
+                  context,
+                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
               ),
               const SizedBox(height: 8),
               Text(
                 'Its lessons are still being written. Pick another language for now.',
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodyMedium
-                    ?.copyWith(color: context.appTextSecondary),
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: context.appTextSecondary,
+                ),
               ),
             ],
           ),
@@ -58,12 +61,20 @@ class CourseLoadingIndicator extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
+        const Flexible(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Maya('weights', size: 140),
+          ),
+        ),
+        const SizedBox(height: 12),
         SizedBox(
-          width: 40,
-          height: 40,
-          child: CircularProgressIndicator(
-            strokeWidth: 3,
-            valueColor: AlwaysStoppedAnimation<Color>(context.appAccent),
+          width: 124,
+          child: LinearProgressIndicator(
+            minHeight: 6,
+            borderRadius: BorderRadius.circular(8),
+            color: context.appAccent,
+            value: MediaQuery.disableAnimationsOf(context) ? 0.4 : null,
           ),
         ),
         const SizedBox(height: 16),

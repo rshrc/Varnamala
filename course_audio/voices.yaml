@@ -1,0 +1,25 @@
+# How the lessons sound: read by tool/render_course_audio.rb, never by the app.
+# Changing anything here changes every affected recording's file name, and the
+# next recorder run records those lines again.
+
+model: eleven_v3
+output_format: mp3_44100_64
+settings: { stability: 0.5, similarity_boost: 0.75 }
+
+# Lesson lines (every course but the alphabet) use their own model: v4 turbo
+# reads all three languages at half v3's price, and a lesson line needs
+# clarity more than range. Letters keep the model above.
+lessons:
+  model: eleven_v4_turbo
+  credit_rate: 0.5   # credits per character, from /v1/models
+  settings: { stability: 0.5, similarity_boost: 0.75 }
+
+# Course folder -> its ElevenLabs language code (also the Cloudflare site,
+# course-audio-<code>), the voice that reads it, and the Unicode block its
+# script lives in, which `check` holds every line to.
+languages:
+  kannada: { code: kn, voice: 1yebI4wPatIbQgkzinlP, block: 0C80-0CFF }   # Aisiri, the stories' narrator
+  tamil:   { code: ta, voice: V9LCAAi4tTlqe9JadbCo, block: 0B80-0BFF }   # Nila (warm, polite, clear): provisional, not yet heard
+  malayalam: { code: ml, voice: OVkoEbwxsYHiSRMFV9t3, block: 0D00-0D7F }   # Samitha, the narrator of Meera in Kochi
+  odia:      { code: or, voice: pUF8LP3Hb7NlylGHImJK, block: 0B00-0B7F, alphabet: { model: eleven_v4, settings: { stability: 0.5, similarity_boost: 0.75 } } }   # Archita (warm, friendly tutor): provisional, not yet heard
+  telugu:    { code: te, voice: 4XvBGCPMXWyVQa75dbZg, block: 0C00-0C7F }   # Madhavi (clear, natural): provisional, not yet heard

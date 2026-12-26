@@ -1,0 +1,74 @@
+# s2e08: Half past six.
+# Format: stories/README.md
+
+p1:
+  set: kochi_new_jetty
+  cast:
+    meera:   standing @ 0.27
+    basheer: standing @ 0.73
+  beats:
+    b01: narrator
+    b02: { who: basheer, mood: weary, icons: [tea, "no"], tags: ["yawning, grumpy"], start: [basheer.sigh] }
+    b03: { who: meera, mood: happy, icons: [boat, clock], tags: [cheerful, confident], start: [meera.smile] }
+    b04: narrator
+    b05: { who: meera, mood: curious, icons: [boat, question], tags: ["puzzled, anxious"], start: [meera.think] }
+    b06: { who: basheer, mood: shocked, icons: [poster, clock], tags: [calling her over, "reading, startled"], start: [basheer.shock] }
+    b07: { who: meera, mood: shocked, icons: [boat, go], tags: [groaning, dismayed], start: [meera.shock] }
+
+p2:
+  set: kochi_new_jetty
+  cast:
+    meera:   standing @ 0.27
+    basheer: standing @ 0.73
+  beats:
+    b08: { who: narrator, tags: [urgent] }
+    b09: { who: meera, mood: wary, icons: [boat, "no"], tags: ["gently, breaking bad news"], start: [meera.think] }
+    b10: { who: narrator, tags: [quietly] }
+    b11: { who: basheer, mood: firm, icons: [boat, clock], tags: ["urgent, decisive", reassuring], start: [basheer.point] }
+    b12: { who: basheer, mood: happy, icons: [tea, heart], tags: [warmly], start: [basheer.smile] }
+    b13: { who: meera, mood: curious, icons: [tea, question], tags: [surprised], start: [meera.think] }
+    b14: { who: basheer, mood: proud, icons: [tea, person], tags: [proudly], start: [basheer.smile] }
+    b15: { who: narrator, tags: [warmly] }
+
+p4:
+  set: kochi_new_jetty
+  cast:
+    meera:   standing @ 0.25
+    basheer: standing @ 0.73
+  beats:
+    b23: { who: narrator, tags: [brightly, warmly] }
+    b24: { who: basheer, mood: calling, icons: [boat, heart], tags: [calling out, reassuring], start: [basheer.wave] }
+    b25: { who: meera, mood: happy, icons: [tea, ok], tags: [impressed], start: [meera.smile] }
+    b26: { who: basheer, mood: breezy, icons: [sun], tags: [shrugging it off], start: [basheer.nod] }
+    b27: { who: meera, mood: curious, icons: [house, question], tags: [carefully hopeful], start: [meera.think] }
+    b28: { who: basheer, mood: stern, icons: [house, "no"], tags: [stiffly, closing the subject], start: [basheer.head_shake] }
+    b29: { who: meera, mood: sheepish, icons: [heart], tags: [backing off], start: [meera.nod] }
+    b30: { who: narrator, tags: [quietly, amused] }
+
+p5:
+  set: kochi_blue_door_open
+  cast:
+    meera:   standing @ 0.3
+    naseema: standing @ 0.72
+  beats:
+    b31: { who: meera, mood: weary, icons: [clock, boat], tags: [gently, carefully], start: [meera.sigh] }
+    b32: { who: naseema, mood: shocked, icons: [clock, bolt], tags: [stunned], start: [naseema.shock] }
+    b33: { who: meera, mood: weary, icons: [boat, "no"], tags: [reluctantly], start: [meera.sigh] }
+    b34: { who: naseema, mood: shocked, icons: [heart, question], tags: [horrified, anxious], start: [naseema.shock] }
+    b35: { who: meera, mood: happy, icons: [phone, ok], tags: [reassuring, warmly], start: [meera.smile] }
+    b36: { who: naseema, mood: weary, icons: [clock, heart], tags: [guilty], start: [naseema.sigh] }
+    b37: { who: naseema, mood: sly, icons: [letter], tags: [too casually], start: [naseema.nod] }
+
+p3:
+  set: kochi_printshop
+  cast:
+    meera: standing @ 0.21
+    anu:   standing @ 0.72
+  beats:
+    b16: { who: meera, mood: firm, icons: [clock, bolt], tags: [agitated, insistent], start: [meera.point] }
+    b17: { who: anu, mood: annoyed, icons: [poster, "no"], tags: [protesting], start: [anu.fume] }
+    b18: { who: meera, mood: firm, icons: [person, boat], tags: ["intense, emotional", voice thick], start: [meera.point] }
+    b19: { who: anu, mood: weary, icons: [person, heart], tags: ["understanding, softly"], start: [anu.sigh] }
+    b20: { who: meera, mood: firm, icons: ["no", person], tags: ["quietly, determined"], start: [meera.point] }
+    b21: narrator
+    b22: { who: narrator, tags: [ominous], cliffhanger: true }

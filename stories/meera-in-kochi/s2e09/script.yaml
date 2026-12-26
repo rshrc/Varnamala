@@ -1,0 +1,85 @@
+# s2e09: Where is the sign?.
+# Format: stories/README.md
+
+p1:
+  set: kochi_printshop
+  cast:
+    meera: standing @ 0.24
+    anu:   standing @ 0.72
+  beats:
+    b01: { who: anu, mood: shocked, icons: [poster, question], tags: [panicking, frantic], start: [anu.shock] }
+    b02: { who: meera, mood: firm, icons: [poster, house], tags: [trying to stay calm], start: [meera.point] }
+    b03: { who: anu, mood: weary, icons: [poster, "no"], tags: [despairing], start: [anu.sigh] }
+    b04: { who: meera, mood: annoyed, icons: [lock, question], tags: [accusing], start: [meera.fume] }
+    b05: { who: anu, mood: annoyed, icons: [key, person], tags: [defensive, "slowly, remembering"], start: [anu.fume] }
+    b06: { who: meera, mood: wary, icons: [boat, bolt], tags: ["suspicious, lowering her voice"], start: [meera.think] }
+
+p2:
+  set: chai_stall
+  cast:
+    meera:   standing @ 0.09
+    anu:     standing @ 0.27
+    basheer: standing @ 0.76
+  beats:
+    b07: { who: meera, mood: stern, icons: [poster, question], tags: ["tense, blunt"], start: [meera.head_shake] }
+    b08: { who: basheer, mood: shocked, icons: [person, question], tags: [stunned], start: [basheer.shock] }
+    b09: { who: meera, mood: annoyed, icons: [boat, bolt], tags: ["pressing, heated"], start: [meera.fume] }
+    b10: { who: basheer, mood: annoyed, icons: [person, tea], tags: [deeply hurt, "angry, voice shaking"], start: [basheer.fume] }
+    b11: { who: anu, mood: wary, icons: ["no", heart], tags: ["alarmed, pleading"], start: [anu.think] }
+    b12: { who: narrator, tags: [hushed] }
+
+p5:
+  set: kochi_lane
+  cast:
+    meera: standing @ 0.3
+    anu:   standing @ 0.68
+  beats:
+    b24: { who: narrator, tags: [hushed] }
+    b25: { who: anu, mood: annoyed, icons: [speech, question], tags: ["quiet, angry"], start: [anu.fume] }
+    b26: { who: meera, mood: annoyed, icons: [key, question], tags: [defensive], start: [meera.fume] }
+    b27: { who: anu, mood: firm, icons: [tea, heart], tags: [hurt, emotional], start: [anu.point] }
+    b28: { who: meera, mood: sheepish, icons: [person], tags: [faltering], start: [meera.nod] }
+    b29: { who: anu, mood: firm, icons: [question, "no"], tags: ["quietly, firmly", disappointed], start: [anu.point] }
+    b30: { who: meera, mood: weary, icons: [question], tags: [shaken, lost], start: [meera.sigh] }
+
+p3:
+  set: kochi_blue_door_open
+  cast:
+    meera:   standing @ 0.23
+    naseema: standing @ 0.73
+  props:
+    notice: kochi_notice
+  beats:
+    b13: { who: naseema, mood: happy, icons: [poster, ok], tags: [cheerful, proud], start: [naseema.smile] }
+    b14: { who: meera, mood: shocked, icons: [poster, bolt], tags: [gasping, stunned], start: [meera.shock] }
+    b15: { who: naseema, mood: proud, icons: [poster, person], tags: ["matter-of-fact", proudly, gleeful], start: [naseema.smile] }
+    b16: { who: meera, mood: weary, icons: [person, bolt], tags: [horrified at herself, ashamed], start: [meera.sigh] }
+    b17: { who: naseema, mood: stern, icons: [go, speech], tags: [sternly, firmly], start: [naseema.head_shake] }
+    b18: { who: naseema, mood: weary, icons: [calendar, heart], tags: ["softly, from experience"], start: [naseema.sigh] }
+
+p6:
+  set: kochi_lane
+  cast:
+    meera:   standing @ 0.3
+    kalyani: standing @ 0.7
+  beats:
+    b31: { who: narrator, tags: [lightly, lightly, lightly] }
+    b32: { who: kalyani, mood: curious, icons: [go, question], tags: [gently teasing], start: [kalyani.think] }
+    b33: { who: meera, mood: wary, icons: [heart, question], tags: [scared], start: [meera.think] }
+    b34: { who: kalyani, mood: firm, icons: [speech, heart], tags: [calmly, wisely], start: [kalyani.point] }
+    b35: { who: meera, mood: curious, icons: [question], tags: [softly], start: [meera.think] }
+    b36: { who: kalyani, mood: weary, icons: [clock], tags: [wryly], start: [kalyani.sigh] }
+    b37: { who: kalyani, mood: sly, icons: [go, "no"], tags: [kindly, too innocently, too innocently], start: [kalyani.nod] }
+    b38: { who: narrator, tags: [amused] }
+
+p4:
+  set: chai_stall
+  cast:
+    meera:   standing @ 0.27
+    basheer: standing @ 0.73
+  beats:
+    b19: { who: meera, mood: sheepish, icons: [heart, person], tags: [voice trembling, "sincere, tearful"] }
+    b20: { who: narrator, tags: [hushed] }
+    b21: { who: basheer, mood: happy, icons: [tea, question], tags: ["gruff, forgiving"], start: [basheer.smile] }
+    b22: { who: meera, mood: happy, icons: [boat, clock], tags: ["laughing with relief, tearful", hopeful], start: [meera.smile] }
+    b23: { who: basheer, mood: sly, icons: [tea, boat], tags: [teasing, "mysterious, amused"], cliffhanger: true }

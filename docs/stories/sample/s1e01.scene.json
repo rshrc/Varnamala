@@ -1,0 +1,89 @@
+{
+  "$schema": "../schema/scene.schema.json",
+  "id": "s1e01",
+  "series": "dev-in-the-city",
+  "title_key": "s1e01.title",
+  "level_hint": "A1",
+  "preview": {
+    "panel": "p1",
+    "duration_ms": 6000,
+    "camera": [
+      { "at": 0, "x": 0.2, "zoom": 1.15 },
+      { "at": 6000, "x": 0.5, "zoom": 1.0 }
+    ],
+    "ambient": "amb.bus_stand"
+  },
+  "panels": [
+    {
+      "id": "p1",
+      "background": "bg.bus_stand",
+      "layers": ["bg.bus_stand.far", "bg.bus_stand.mid", "fg.crowd"],
+      "characters": [
+        { "id": "dev", "rig": "char.dev", "pose": "standing_bag", "x": 0.45 }
+      ],
+      "signboards": [{ "id": "sign.bus_stand", "x": 0.7, "y": 0.15 }],
+      "ambient": "amb.bus_stand"
+    },
+    {
+      "id": "p2",
+      "background": "bg.street_auto",
+      "layers": ["bg.street.far", "bg.street.mid"],
+      "characters": [
+        { "id": "dev", "rig": "char.dev", "pose": "standing_bag", "x": 0.3 },
+        { "id": "raju", "rig": "char.raju", "pose": "in_auto", "x": 0.65 }
+      ],
+      "props": [{ "id": "meter", "asset": "prop.auto_meter", "attach": "raju.auto" }],
+      "ambient": "amb.traffic"
+    },
+    {
+      "id": "p3",
+      "background": "bg.pg_door",
+      "layers": ["bg.pg_door.far", "bg.pg_door.mid"],
+      "characters": [
+        { "id": "dev", "rig": "char.dev", "pose": "standing_bag", "x": 0.35 },
+        { "id": "landlady", "rig": "char.landlady", "pose": "arms_crossed", "x": 0.65 }
+      ],
+      "ambient": "amb.quiet_lane"
+    }
+  ],
+  "cues": {
+    "dev.arrive":        { "target": "dev", "anim": "look_around", "ms": 600 },
+    "dev.bag_lift":      { "target": "dev", "anim": "bag_heft", "ms": 400 },
+    "crowd.bustle":      { "target": "fg.crowd", "anim": "bustle", "ms": 800 },
+    "dev.wave":          { "target": "dev", "anim": "wave", "ms": 450 },
+    "raju.nod":          { "target": "raju", "anim": "nod", "ms": 350 },
+    "raju.fingers":      { "target": "raju", "anim": "hold_up_fingers", "ms": 400 },
+    "meter.tap":         { "target": "meter", "anim": "tap_glow", "ms": 400 },
+    "raju.shrug":        { "target": "raju", "anim": "shrug", "ms": 450 },
+    "dev.shock":         { "target": "dev", "anim": "eyes_wide", "ms": 300 },
+    "raju.laugh":        { "target": "raju", "anim": "laugh", "ms": 600 },
+    "dev.sigh_nod":      { "target": "dev", "anim": "sigh_nod", "ms": 500 },
+    "landlady.ten":      { "target": "landlady", "anim": "hold_up_ten", "ms": 500 },
+    "dev.bag_drop":      { "target": "dev", "anim": "bag_drop", "ms": 500, "sfx": "sfx.thud" }
+  },
+  "beats": [
+    { "id": "b01", "panel": "p1", "speaker": "narrator", "on_start": ["dev.arrive"] },
+    { "id": "b02", "panel": "p1", "speaker": "narrator", "on_start": [] },
+    { "id": "b03", "panel": "p1", "speaker": "narrator", "on_start": ["crowd.bustle"] },
+    { "id": "b04", "panel": "p2", "speaker": "dev",      "on_start": ["dev.wave"] },
+    { "id": "b05", "panel": "p2", "speaker": "raju",     "on_start": [] },
+    { "id": "b06", "panel": "p2", "speaker": "dev",      "on_start": [] },
+    { "id": "b07", "panel": "p2", "speaker": "raju",     "on_start": [] },
+    { "id": "b08", "panel": "p2", "speaker": "dev",      "on_start": ["dev.shock"] },
+    { "id": "b09", "panel": "p2", "speaker": "raju",     "on_start": ["raju.laugh"] },
+    { "id": "b10", "panel": "p2", "speaker": "dev",      "on_start": ["dev.sigh_nod"] },
+    { "id": "b11", "panel": "p3", "speaker": "landlady", "on_start": [], "on_end": ["dev.bag_drop"], "cliffhanger": true }
+  ],
+  "gist_cards": {
+    "type": "order",
+    "cards": [
+      { "id": "g1", "panel": "p1", "frame": "dev.arrive" },
+      { "id": "g2", "panel": "p2", "frame": "raju.shrug" },
+      { "id": "g3", "panel": "p3", "frame": "dev.bag_drop" }
+    ],
+    "answer": ["g1", "g2", "g3"]
+  },
+  "memento": { "id": "m.auto_receipt", "asset": "memento.auto_receipt", "replays_beat": "b09" },
+  "steal_this_line_beat": "b06",
+  "next_tease_key": "s1e02.tease"
+}

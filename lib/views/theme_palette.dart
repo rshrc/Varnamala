@@ -1,5 +1,16 @@
+// Dart imports:
+import 'dart:math';
+
 // Flutter imports:
 import 'package:flutter/material.dart';
+
+// Project imports:
+import 'package:words625/views/raised_border.dart';
+
+/// Bundled in `assets/fonts`, so headings use a drawn bold on every platform.
+const String appFontFamily = 'Nunito';
+
+enum AppScene { lagoon, orbit }
 
 /// The app's semantic colours that Material's [ColorScheme] has no slot for.
 ///
@@ -10,15 +21,21 @@ import 'package:flutter/material.dart';
 @immutable
 class VarnamalaColors extends ThemeExtension<VarnamalaColors> {
   const VarnamalaColors({
+    this.scene,
     required this.info,
     required this.success,
     required this.warning,
     required this.danger,
     required this.violet,
     required this.shadowTint,
+    required this.cardEdge,
     required this.pathGradient,
     required this.coursePalette,
   });
+
+  // Bare Material widgets outside the app have no scene extension.
+  final AppScene? scene;
+  bool get illustrated => scene != null;
 
   final Color info;
 
@@ -35,6 +52,9 @@ class VarnamalaColors extends ThemeExtension<VarnamalaColors> {
   /// Tints the soft shadows under bars and cards so they belong to the palette
   /// rather than being a grey smudge.
   final Color shadowTint;
+
+  /// The lower edge of cards and secondary buttons (see [RaisedBorder]).
+  final Color cardEdge;
 
   /// The wash behind the course path.
   final LinearGradient pathGradient;
@@ -53,21 +73,25 @@ class VarnamalaColors extends ThemeExtension<VarnamalaColors> {
 
   @override
   VarnamalaColors copyWith({
+    AppScene? scene,
     Color? info,
     Color? success,
     Color? warning,
     Color? danger,
     Color? violet,
     Color? shadowTint,
+    Color? cardEdge,
     LinearGradient? pathGradient,
     List<Color>? coursePalette,
   }) => VarnamalaColors(
+    scene: scene ?? this.scene,
     info: info ?? this.info,
     success: success ?? this.success,
     warning: warning ?? this.warning,
     danger: danger ?? this.danger,
     violet: violet ?? this.violet,
     shadowTint: shadowTint ?? this.shadowTint,
+    cardEdge: cardEdge ?? this.cardEdge,
     pathGradient: pathGradient ?? this.pathGradient,
     coursePalette: coursePalette ?? this.coursePalette,
   );
@@ -76,12 +100,14 @@ class VarnamalaColors extends ThemeExtension<VarnamalaColors> {
   VarnamalaColors lerp(VarnamalaColors? other, double t) {
     if (other == null) return this;
     return VarnamalaColors(
+      scene: t < .5 ? scene : other.scene,
       info: Color.lerp(info, other.info, t)!,
       success: Color.lerp(success, other.success, t)!,
       warning: Color.lerp(warning, other.warning, t)!,
       danger: Color.lerp(danger, other.danger, t)!,
       violet: Color.lerp(violet, other.violet, t)!,
       shadowTint: Color.lerp(shadowTint, other.shadowTint, t)!,
+      cardEdge: Color.lerp(cardEdge, other.cardEdge, t)!,
       pathGradient: LinearGradient.lerp(pathGradient, other.pathGradient, t)!,
       coursePalette: [
         for (var i = 0; i < coursePalette.length; i++)
@@ -114,10 +140,8 @@ class AppPalette {
     this.chroma = 1.0,
     this.neutralChroma = 1.0,
     this.infoHue = 205,
-    this.warningHue = 38,
     this.violetHue = 280,
-    this.successHue = 150,
-    this.dangerHue = 6,
+    required this.scene,
     this.highContrast = false,
   });
 
@@ -139,14 +163,19 @@ class AppPalette {
   final double neutralChroma;
 
   final double infoHue;
-  final double warningHue;
   final double violetHue;
-  final double successHue;
-  final double dangerHue;
 
   /// Pushes text and borders further from the background, for learners who
   /// need more separation than a decorative palette gives.
   final bool highContrast;
+  final AppScene scene;
+
+  // Quick picks show the reference design first. Appearance can still be
+  // changed independently, including following system brightness.
+  ThemeMode get suggestedMode => switch (scene) {
+    AppScene.lagoon => ThemeMode.light,
+    AppScene.orbit => ThemeMode.dark,
+  };
 }
 
 /// True for hues that only look like themselves when they are light.
@@ -187,78 +216,109 @@ Color onColorFor(Color background) {
   return onWhite >= onDark ? Colors.white : dark;
 }
 
-/// The palettes offered in Settings.
-///
-/// Each one is built on a named colour relationship rather than a mood board:
-/// analogous palettes (neighbouring hues) feel calm, complementary ones
-/// (opposite hues) feel energetic, and the neutrals are always tinted towards
-/// the primary so nothing reads as "colour sitting on grey".
-///
-/// The set deliberately spans warm and cool, saturated and muted, because the
-/// audience is international and colour taste is not universal: a scheme that
-/// reads as festive in one place reads as loud in another. For the same reason
-/// no palette carries meaning on its own — `success` stays green and `danger`
-/// stays red in all ten, so "right" and "wrong" never depend on which theme
-/// someone happens to be using, or on telling two hues apart.
+/// The solid lower edge under a button filled with [fill].
+Color edgeColorFor(Color fill) {
+  final hsl = HSLColor.fromColor(fill);
+  return hsl
+      .withSaturation(hsl.saturation * .8)
+      // A fixed step, but never so far that a deep fill gets a black edge.
+      .withLightness(max(hsl.lightness - .17, hsl.lightness * .68))
+      .toColor();
+}
+
+/// A raised button filled with [fill]. The label moves with the face when it
+/// is pressed.
+ButtonStyle raisedButtonStyle({
+  required Color fill,
+  required Color label,
+  required Color disabledFill,
+  required Color disabledLabel,
+  Color? edge,
+  BorderSide side = BorderSide.none,
+}) {
+  const depth = 4.0;
+  const sink = 3.0;
+  bool down(Set<WidgetState> states) => states.contains(WidgetState.pressed);
+  bool off(Set<WidgetState> states) => states.contains(WidgetState.disabled);
+  return ButtonStyle(
+    // The fill changes at once, so a slow label would vanish into it when a
+    // button turns on.
+    animationDuration: const Duration(milliseconds: 60),
+    minimumSize: const WidgetStatePropertyAll(Size(64, 54)),
+    // The extra space below keeps the label centred on the face.
+    padding: const WidgetStatePropertyAll(
+      EdgeInsets.fromLTRB(20, 10, 20, 10 + depth),
+    ),
+    elevation: const WidgetStatePropertyAll(0),
+    backgroundColor: WidgetStateProperty.resolveWith(
+      (states) => off(states) ? disabledFill : fill,
+    ),
+    foregroundColor: WidgetStateProperty.resolveWith(
+      (states) => off(states) ? disabledLabel : label,
+    ),
+    iconColor: WidgetStateProperty.resolveWith(
+      (states) => off(states) ? disabledLabel : label,
+    ),
+    overlayColor: WidgetStatePropertyAll(label.withValues(alpha: .08)),
+    textStyle: const WidgetStatePropertyAll(
+      TextStyle(
+        fontFamily: appFontFamily,
+        fontSize: 16,
+        fontWeight: FontWeight.w800,
+      ),
+    ),
+    shape: WidgetStateProperty.resolveWith(
+      (states) => RaisedBorder(
+        side: off(states) ? BorderSide.none : side,
+        edge: off(states) ? disabledFill : edge ?? edgeColorFor(fill),
+        radius: AppRadius.large,
+        depth: depth,
+        sink: down(states) ? sink : 0,
+      ),
+    ),
+    foregroundBuilder: (context, states, child) => Transform.translate(
+      offset: Offset(0, down(states) ? sink : 0),
+      child: child,
+    ),
+  );
+}
+
+/// Shrinks a themed button to sit inside a card.
+const ButtonStyle compactButton = ButtonStyle(
+  minimumSize: WidgetStatePropertyAll(Size(64, 44)),
+  padding: WidgetStatePropertyAll(EdgeInsets.fromLTRB(16, 6, 16, 10)),
+  textStyle: WidgetStatePropertyAll(
+    TextStyle(
+      fontFamily: appFontFamily,
+      fontSize: 14,
+      fontWeight: FontWeight.w800,
+    ),
+  ),
+);
+
+/// The first preset is also the fallback for retired preference IDs.
 const List<AppPalette> appPalettes = [
   AppPalette(
-    id: 'peacock',
-    name: 'Peacock',
-    description: 'Teal and cyan. The original Varnamala look.',
-    // Analogous: teal into cyan.
-    primaryHue: 184,
-    secondaryHue: 200,
-    neutralHue: 184,
+    id: 'lagoon',
+    name: 'Lagoon',
+    description: 'Coastal islands and blue accents',
+    scene: AppScene.lagoon,
+    primaryHue: 218,
+    secondaryHue: 171,
+    neutralHue: 207,
+    infoHue: 216,
+    violetHue: 249,
   ),
   AppPalette(
-    id: 'marigold',
-    name: 'Marigold',
-    description: 'Hot saffron and amber, cooled by a teal counterpoint.',
-    // Complementary: a warm primary against its opposite.
-    primaryHue: 36,
-    secondaryHue: 196,
-    neutralHue: 34,
-  ),
-  AppPalette(
-    id: 'emerald',
-    name: 'Emerald',
-    description: 'Deep green with a gold second.',
-    // Split-complementary: green with gold rather than magenta, which keeps
-    // it fresh instead of clashing.
-    primaryHue: 140,
-    secondaryHue: 44,
-    neutralHue: 144,
-  ),
-  AppPalette(
-    id: 'amethyst',
-    name: 'Amethyst',
-    description: 'Electric violet running into magenta.',
-    // Analogous: violet drifting towards rose.
-    primaryHue: 282,
-    secondaryHue: 322,
-    neutralHue: 280,
-  ),
-  AppPalette(
-    id: 'crimson',
-    name: 'Crimson',
-    description: 'Bold red balanced by sea green.',
-    // Complementary: red against its exact opposite.
-    primaryHue: 350,
-    secondaryHue: 168,
-    neutralHue: 350,
-  ),
-  AppPalette(
-    id: 'high_contrast',
-    name: 'High contrast',
-    description: 'Maximum separation for text and borders.',
-    // Not a taste option, which is why it survived the cull: this one is for
-    // low vision, glare, and cheap screens. One strong hue, near-neutral
-    // surfaces, and text pushed to the ends of the range.
-    primaryHue: 220,
-    secondaryHue: 205,
-    neutralHue: 220,
-    neutralChroma: 0.35,
-    highContrast: true,
+    id: 'orbit',
+    name: 'Orbit',
+    description: 'Floating worlds and lavender accents',
+    scene: AppScene.orbit,
+    primaryHue: 253,
+    secondaryHue: 172,
+    neutralHue: 236,
+    infoHue: 210,
+    violetHue: 276,
   ),
 ];
 
@@ -276,23 +336,35 @@ abstract final class AppRadius {
   static const double round = 100.0;
 }
 
-TextTheme _textTheme(Color primary, Color secondary, Color hint) => TextTheme(
-  displayLarge: TextStyle(color: primary, fontWeight: FontWeight.bold),
-  displayMedium: TextStyle(color: primary, fontWeight: FontWeight.bold),
-  displaySmall: TextStyle(color: primary, fontWeight: FontWeight.bold),
-  headlineLarge: TextStyle(color: primary, fontWeight: FontWeight.w700),
-  headlineMedium: TextStyle(color: primary, fontWeight: FontWeight.w700),
-  headlineSmall: TextStyle(color: primary, fontWeight: FontWeight.w600),
-  titleLarge: TextStyle(color: primary, fontWeight: FontWeight.w600),
-  titleMedium: TextStyle(color: primary, fontWeight: FontWeight.w500),
-  titleSmall: TextStyle(color: primary, fontWeight: FontWeight.w500),
-  bodyLarge: TextStyle(color: primary),
-  bodyMedium: TextStyle(color: secondary),
-  bodySmall: TextStyle(color: hint),
-  labelLarge: TextStyle(color: primary, fontWeight: FontWeight.w600),
-  labelMedium: TextStyle(color: secondary),
-  labelSmall: TextStyle(color: hint),
-);
+TextTheme _textTheme(Color primary, Color secondary, Color hint) {
+  TextStyle style(Color color, FontWeight weight, [double? spacing]) =>
+      TextStyle(
+        fontFamily: appFontFamily,
+        color: color,
+        fontWeight: weight,
+        letterSpacing: spacing ?? 0,
+      );
+  const heavy = FontWeight.w900;
+  const strong = FontWeight.w800;
+  const normal = FontWeight.w500;
+  return TextTheme(
+    displayLarge: style(primary, heavy, -1),
+    displayMedium: style(primary, heavy, -1),
+    displaySmall: style(primary, heavy, -.8),
+    headlineLarge: style(primary, heavy, -.7),
+    headlineMedium: style(primary, heavy, -.6).copyWith(fontSize: 30),
+    headlineSmall: style(primary, heavy, -.4),
+    titleLarge: style(primary, strong, -.3).copyWith(fontSize: 20),
+    titleMedium: style(primary, strong, -.1),
+    titleSmall: style(primary, strong),
+    bodyLarge: style(primary, normal),
+    bodyMedium: style(secondary, normal),
+    bodySmall: style(hint, normal),
+    labelLarge: style(primary, strong),
+    labelMedium: style(secondary, FontWeight.w700),
+    labelSmall: style(hint, FontWeight.w700),
+  );
+}
 
 /// Builds the full theme for one palette in one brightness.
 ThemeData buildAppTheme(AppPalette palette, Brightness brightness) {
@@ -301,22 +373,22 @@ ThemeData buildAppTheme(AppPalette palette, Brightness brightness) {
   final nc = palette.neutralChroma;
   final hc = palette.highContrast;
 
-  // Accent hues are shared machinery; only their tone changes with brightness.
-  // Light-mode accents sit darker than the palette's own colours because they
-  // are small marks - icons and labels - on a near-white card, and amber and
-  // green have to be dragged well down to clear 3:1 there. The big surfaces
-  // below carry the palette's brightness instead.
-  Color accent(double hue) => isDark
-      ? _tone(hue, 0.80 * c, 0.68)
-      : _tone(hue, 0.85 * c, _isLuminousHue(hue) ? 0.38 : 0.325);
+  Color accent(double hue) =>
+      isDark ? _tone(hue, 0.90 * c, 0.74) : _tone(hue, 0.86 * c, 0.52);
 
-  final Color primary = isDark
-      ? _tone(palette.primaryHue, 0.82 * c, 0.66)
-      : _tone(
-          palette.primaryHue,
-          0.85 * c,
-          _isLuminousHue(palette.primaryHue) ? 0.52 : 0.335,
-        );
+  // Right, wrong and reward look the same in both palettes. They are picked by
+  // hand because one lightness for every hue turns gold into brown and red
+  // into brick. `theme_contrast_test.dart` holds them to 3:1 on a card, and
+  // keeps right and wrong apart in lightness as well as hue.
+  final success = isDark ? const Color(0xFF3DDC84) : const Color(0xFF12A150);
+  final danger = isDark ? const Color(0xFFFF6B7D) : const Color(0xFFDB2B47);
+  final warning = isDark ? const Color(0xFFFFC53D) : const Color(0xFFD07200);
+
+  final lagoon = palette.scene == AppScene.lagoon;
+  final orbit = palette.scene == AppScene.orbit;
+  final Color primary = lagoon
+      ? (isDark ? const Color(0xFF89C5FF) : const Color(0xFF1765EC))
+      : (isDark ? const Color(0xFFBFB0FF) : const Color(0xFF5943BF));
   final Color secondary = isDark
       ? _tone(palette.secondaryHue, 0.78 * c, 0.68)
       : _tone(
@@ -329,6 +401,13 @@ ThemeData buildAppTheme(AppPalette palette, Brightness brightness) {
   final Color primaryContainer = isDark
       ? _tone(palette.primaryHue, 0.55 * c, 0.24)
       : _tone(palette.primaryHue, 0.72 * c, 0.88);
+  // The selected tab, on the pale container: the accent itself where it is
+  // legible there, otherwise ink.
+  final Color onPrimaryContainer = isDark
+      ? primary
+      : onColorFor(primaryContainer) == Colors.white
+      ? Colors.white
+      : _tone(palette.primaryHue, 0.84 * c, 0.34);
   final Color secondaryContainer = isDark
       ? _tone(palette.secondaryHue, 0.52 * c, 0.24)
       : _tone(palette.secondaryHue, 0.70 * c, 0.88);
@@ -344,21 +423,20 @@ ThemeData buildAppTheme(AppPalette palette, Brightness brightness) {
   Color onFixed(double hue) => _tone(hue, 0.58 * c, 0.11);
   Color onFixedVariant(double hue) => _tone(hue, 0.52 * c, 0.25);
 
-  final Color danger = accent(palette.dangerHue);
   final Color dangerContainer = isDark
-      ? _tone(palette.dangerHue, 0.42, 0.24)
-      : _tone(palette.dangerHue, 0.48, 0.92);
+      ? _tone(350, 0.45, 0.25)
+      : _tone(350, 0.90, 0.94);
 
   // Material 3 needs an actual surface ladder. Previously nearly every role
   // fell back to `surface`, while container/highest were the exact same
   // colour. Cards, sheets, menus and disabled controls consequently collapsed
   // into one slab. Keep every rung neutral-tinted but visibly distinct.
-  final Color surface = isDark
-      ? _tone(palette.neutralHue, 0.30 * nc, 0.10)
-      : _tone(palette.neutralHue, 0.34 * nc, 0.985);
-  final Color scaffold = isDark
-      ? _tone(palette.neutralHue, 0.38 * nc, 0.07)
-      : _tone(palette.neutralHue, 0.72 * nc, 0.965);
+  final Color surface = lagoon
+      ? (isDark ? const Color(0xFF152F44) : Colors.white)
+      : (isDark ? const Color(0xFF232646) : const Color(0xFFFCFBFF));
+  final Color scaffold = lagoon
+      ? (isDark ? const Color(0xFF0B2032) : Colors.white)
+      : (isDark ? const Color(0xFF151733) : const Color(0xFFF4F3FF));
   final Color surfaceDim = isDark
       ? _tone(palette.neutralHue, 0.34 * nc, 0.065)
       : _tone(palette.neutralHue, 0.24 * nc, hc ? 0.82 : 0.87);
@@ -381,19 +459,30 @@ ThemeData buildAppTheme(AppPalette palette, Brightness brightness) {
       ? _tone(palette.neutralHue, 0.25 * nc, hc ? 0.27 : 0.22)
       : _tone(palette.neutralHue, 0.30 * nc, hc ? 0.86 : 0.90);
 
-  final Color onSurface = isDark
+  final Color onSurface = lagoon && !isDark
+      ? const Color(0xFF123554)
+      : orbit && isDark
+      ? const Color(0xFFF5F4FF)
+      : isDark
       ? _tone(palette.neutralHue, 0.10 * nc, hc ? 0.99 : 0.95)
       : _tone(palette.neutralHue, 0.28 * nc, hc ? 0.06 : 0.14);
-  final Color onSurfaceVariant = isDark
+  final Color onSurfaceVariant = lagoon && !isDark
+      ? const Color(0xFF506B81)
+      : orbit && isDark
+      ? const Color(0xFFB5B8DA)
+      : isDark
       ? _tone(palette.neutralHue, 0.10 * nc, hc ? 0.88 : 0.76)
       : _tone(palette.neutralHue, 0.16 * nc, hc ? 0.24 : 0.36);
   final Color hint = isDark
       ? _tone(palette.neutralHue, 0.09 * nc, hc ? 0.78 : 0.64)
       : _tone(palette.neutralHue, 0.12 * nc, hc ? 0.34 : 0.48);
 
-  final Color outlineVariant = isDark
-      ? _tone(palette.neutralHue, 0.14 * nc, hc ? 0.48 : 0.30)
-      : _tone(palette.neutralHue, 0.20 * nc, hc ? 0.68 : 0.87);
+  final Color outlineVariant = lagoon
+      ? (isDark ? const Color(0xFF355671) : const Color(0xFFD2E2EF))
+      : (isDark ? const Color(0xFF484B73) : const Color(0xFFDAD9EB));
+  final Color cardEdge = lagoon
+      ? (isDark ? const Color(0xFF274459) : const Color(0xFFC3D9E8))
+      : (isDark ? const Color(0xFF3A3D66) : const Color(0xFFCBC9E2));
   final Color outline = isDark
       ? _tone(palette.neutralHue, 0.12 * nc, hc ? 0.62 : 0.44)
       : _tone(palette.neutralHue, 0.16 * nc, hc ? 0.44 : 0.62);
@@ -413,7 +502,7 @@ ThemeData buildAppTheme(AppPalette palette, Brightness brightness) {
     primary: primary,
     onPrimary: onColorFor(primary),
     primaryContainer: primaryContainer,
-    onPrimaryContainer: onColorFor(primaryContainer),
+    onPrimaryContainer: onPrimaryContainer,
     primaryFixed: fixed(palette.primaryHue),
     primaryFixedDim: fixedDim(palette.primaryHue),
     onPrimaryFixed: onFixed(palette.primaryHue),
@@ -480,21 +569,23 @@ ThemeData buildAppTheme(AppPalette palette, Brightness brightness) {
   ];
 
   final extras = VarnamalaColors(
+    scene: palette.scene,
     info: accent(palette.infoHue),
-    success: accent(palette.successHue),
-    warning: accent(palette.warningHue),
+    success: success,
+    warning: warning,
     danger: danger,
     violet: accent(palette.violetHue),
     shadowTint: primary,
+    cardEdge: cardEdge,
     pathGradient: LinearGradient(
       begin: Alignment.topCenter,
       end: Alignment.bottomCenter,
-      colors: isDark
-          ? [
-              _tone(palette.neutralHue, 0.24 * nc, 0.085),
-              _tone(palette.neutralHue, 0.24 * nc, 0.10),
-              _tone(palette.neutralHue, 0.24 * nc, 0.118),
-            ]
+      colors: lagoon && !isDark
+          ? const [Color(0xFFEFFCFB), Color(0xFFB6F0FC), Color(0xFF96E2F4)]
+          : orbit && isDark
+          ? const [Color(0xFF151733), Color(0xFF303262), Color(0xFF191B39)]
+          : isDark
+          ? const [Color(0xFF0B2032), Color(0xFF10374C), Color(0xFF0D293C)]
           : [
               _tone(palette.neutralHue, 0.40 * nc, 0.985),
               _tone(palette.neutralHue, 0.42 * nc, 0.968),
@@ -505,64 +596,106 @@ ThemeData buildAppTheme(AppPalette palette, Brightness brightness) {
     coursePalette: coursePalette,
   );
 
+  final text = _textTheme(onSurface, onSurfaceVariant, hint);
+  final primaryButton = raisedButtonStyle(
+    fill: primary,
+    label: onColorFor(primary),
+    disabledFill: surfaceContainerHighest,
+    disabledLabel: onSurfaceVariant,
+  );
   return ThemeData(
     useMaterial3: true,
+    fontFamily: appFontFamily,
     brightness: brightness,
     primaryColor: primary,
     scaffoldBackgroundColor: scaffold,
     colorScheme: colorScheme,
+    // Material's own ripple floods whatever was tapped with grey, which on a
+    // dark card reads as a flash. A press is a light tint in the palette's
+    // colour instead, and buttons sink.
+    splashFactory: NoSplash.splashFactory,
+    splashColor: Colors.transparent,
+    highlightColor: primary.withValues(alpha: .08),
+    hoverColor: primary.withValues(alpha: .05),
+    focusColor: primary.withValues(alpha: .12),
     extensions: [extras],
-    textTheme: _textTheme(onSurface, onSurfaceVariant, hint),
+    filledButtonTheme: FilledButtonThemeData(style: primaryButton),
+    navigationBarTheme: NavigationBarThemeData(
+      backgroundColor: surface,
+      indicatorColor: Color.alphaBlend(
+        primary.withValues(alpha: isDark ? .2 : .14),
+        surface,
+      ),
+      indicatorShape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.all(Radius.circular(AppRadius.medium)),
+      ),
+      height: 74,
+      iconTheme: WidgetStateProperty.resolveWith(
+        (states) => IconThemeData(
+          color: states.contains(WidgetState.selected)
+              ? onPrimaryContainer
+              : onSurfaceVariant,
+        ),
+      ),
+      labelTextStyle: WidgetStateProperty.resolveWith(
+        (states) => TextStyle(
+          inherit: false,
+          fontFamily: appFontFamily,
+          color: states.contains(WidgetState.selected)
+              ? onPrimaryContainer
+              : onSurfaceVariant,
+          fontSize: 11,
+          fontWeight: FontWeight.w800,
+        ),
+      ),
+      elevation: 0,
+    ),
+
+    textTheme: text,
+
     appBarTheme: AppBarTheme(
       elevation: 0,
       scrolledUnderElevation: 0,
       centerTitle: true,
-      backgroundColor: surface,
+      backgroundColor: scaffold,
       foregroundColor: onSurface,
       surfaceTintColor: Colors.transparent,
-      titleTextStyle: TextStyle(
-        color: onSurface,
-        fontSize: 20,
-        fontWeight: FontWeight.w700,
-        letterSpacing: -0.3,
-      ),
+      titleTextStyle: text.titleLarge,
       iconTheme: IconThemeData(color: primary),
     ),
     cardTheme: CardThemeData(
       elevation: 0,
       color: surface,
       surfaceTintColor: Colors.transparent,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppRadius.large),
+      shape: RaisedBorder(
+        side: BorderSide(color: outlineVariant, width: 1.5),
+        edge: cardEdge,
+        radius: AppRadius.large,
       ),
     ),
-    elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: primary,
-        foregroundColor: onColorFor(primary),
-        elevation: 0,
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadius.medium),
-        ),
-        textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-      ),
-    ),
+    elevatedButtonTheme: ElevatedButtonThemeData(style: primaryButton),
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
         foregroundColor: primary,
-        textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+        textStyle: text.labelLarge?.copyWith(fontSize: 16),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
-      style: OutlinedButton.styleFrom(
-        foregroundColor: primary,
-        side: BorderSide(color: primary, width: 2),
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadius.medium),
-        ),
+      style: raisedButtonStyle(
+        fill: surface,
+        label: primary,
+        disabledFill: surfaceContainerHighest,
+        disabledLabel: onSurfaceVariant,
+        edge: cardEdge,
+        side: BorderSide(color: outlineVariant, width: 1.5),
       ),
+    ),
+    tabBarTheme: TabBarThemeData(
+      labelStyle: text.labelLarge,
+      unselectedLabelStyle: text.labelLarge,
+      labelColor: primary,
+      unselectedLabelColor: onSurfaceVariant,
+      dividerColor: outlineVariant,
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
@@ -588,6 +721,7 @@ ThemeData buildAppTheme(AppPalette palette, Brightness brightness) {
     progressIndicatorTheme: ProgressIndicatorThemeData(
       color: primary,
       linearTrackColor: outlineVariant,
+      borderRadius: BorderRadius.circular(AppRadius.round),
     ),
     floatingActionButtonTheme: FloatingActionButtonThemeData(
       backgroundColor: primary,
@@ -631,6 +765,7 @@ ThemeData buildAppTheme(AppPalette palette, Brightness brightness) {
       backgroundColor: inverseSurface,
       contentTextStyle: TextStyle(
         inherit: false,
+        fontFamily: appFontFamily,
         color: onInverseSurface,
         fontSize: 14,
       ),
@@ -661,18 +796,32 @@ ThemeData buildAppTheme(AppPalette palette, Brightness brightness) {
       ),
       textStyle: TextStyle(
         inherit: false,
+        fontFamily: appFontFamily,
         color: onSurface,
         fontSize: 13,
         fontWeight: FontWeight.w600,
       ),
       waitDuration: const Duration(milliseconds: 650),
     ),
+    segmentedButtonTheme: SegmentedButtonThemeData(
+      style: SegmentedButton.styleFrom(
+        selectedBackgroundColor: primaryContainer,
+        selectedForegroundColor: onPrimaryContainer,
+        side: BorderSide(color: outlineVariant, width: 1.5),
+      ),
+    ),
     chipTheme: ChipThemeData(
       backgroundColor: surfaceContainer,
       selectedColor: primaryContainer,
-      labelStyle: TextStyle(inherit: false, color: onSurface, fontSize: 14),
+      labelStyle: TextStyle(
+        inherit: false,
+        fontFamily: appFontFamily,
+        color: onSurface,
+        fontSize: 14,
+      ),
       secondaryLabelStyle: TextStyle(
         inherit: false,
+        fontFamily: appFontFamily,
         color: onColorFor(primaryContainer),
         fontSize: 14,
       ),
@@ -682,9 +831,16 @@ ThemeData buildAppTheme(AppPalette palette, Brightness brightness) {
     listTileTheme: ListTileThemeData(
       iconColor: extras.info,
       textColor: onSurface,
-      titleTextStyle: TextStyle(inherit: false, color: onSurface, fontSize: 16),
+      titleTextStyle: TextStyle(
+        inherit: false,
+        fontFamily: appFontFamily,
+        color: onSurface,
+        fontSize: 16,
+        fontWeight: FontWeight.w800,
+      ),
       subtitleTextStyle: TextStyle(
         inherit: false,
+        fontFamily: appFontFamily,
         color: onSurfaceVariant,
         fontSize: 14,
       ),

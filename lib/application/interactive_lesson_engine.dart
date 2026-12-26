@@ -46,8 +46,8 @@ class InteractiveLessonStep {
 /// sequence, or text field participate in the same lesson lifecycle.
 class InteractiveLessonEngine extends ChangeNotifier {
   InteractiveLessonEngine({required List<InteractiveExercise> exercises})
-      : assert(exercises.isNotEmpty),
-        _initialExercises = List.unmodifiable(exercises) {
+    : assert(exercises.isNotEmpty),
+      _initialExercises = List.unmodifiable(exercises) {
     _resetQueue();
   }
 
@@ -71,6 +71,11 @@ class InteractiveLessonEngine extends ChangeNotifier {
   int get currentNumber => _index + 1;
   int get totalSteps => _queue.length;
   int get mistakes => _attempts.where((attempt) => !attempt.correct).length;
+
+  /// Share of answers that were right, retries included.
+  int get accuracyPercent => _attempts.isEmpty
+      ? 100
+      : ((_attempts.length - mistakes) * 100 / _attempts.length).round();
   int get adaptiveRetriesCompleted => _attempts
       .where((attempt) => attempt.isAdaptiveRetry && attempt.correct)
       .length;
@@ -101,8 +106,9 @@ class InteractiveLessonEngine extends ChangeNotifier {
       response: response,
       correct: correct,
       isAdaptiveRetry: step.isAdaptiveRetry,
-      spellingCorrection:
-          correct ? step.exercise.spellingCorrection(response) : null,
+      spellingCorrection: correct
+          ? step.exercise.spellingCorrection(response)
+          : null,
     );
     _attempts.add(attempt);
     _lastAttempt = attempt;
