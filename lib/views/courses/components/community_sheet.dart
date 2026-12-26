@@ -4,6 +4,10 @@ import 'package:auto_route/auto_route.dart';
 
 // Package imports:
 import 'package:provider/provider.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:words625/core/language_info.dart';
+import 'package:words625/views/widgets/maya.dart';
+import 'package:words625/views/widgets/scene_panel.dart';
 
 // Project imports:
 import 'package:words625/core/responsive.dart';
@@ -22,6 +26,7 @@ Future<void> showCommunitySheet(
   BuildContext context, {
   required TargetLanguage language,
   required String courseName,
+  String? courseId,
 }) {
   return showModalBottomSheet<void>(
     context: context,
@@ -29,15 +34,21 @@ Future<void> showCommunitySheet(
     isScrollControlled: true,
     useSafeArea: true,
     backgroundColor: Colors.transparent,
-    builder: (_) => DraggableScrollableSheet(
-      initialChildSize: 0.68,
-      minChildSize: 0.4,
-      maxChildSize: 0.96,
-      expand: false,
-      builder: (context, scrollController) => _CommunitySheet(
-        language: language,
-        courseName: courseName,
-        scrollController: scrollController,
+    builder: (context) => Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      child: DraggableScrollableSheet(
+        initialChildSize: MediaQuery.viewInsetsOf(context).bottom > 0
+            ? .96
+            : .68,
+        minChildSize: MediaQuery.viewInsetsOf(context).bottom > 0 ? .96 : .4,
+        maxChildSize: 0.96,
+        expand: false,
+        builder: (context, scrollController) => _CommunitySheet(
+          language: language,
+          courseName: courseName,
+          courseId: courseId,
+          scrollController: scrollController,
+        ),
       ),
     ),
   );
@@ -47,11 +58,13 @@ class _CommunitySheet extends StatefulWidget {
   const _CommunitySheet({
     required this.language,
     required this.courseName,
+    required this.courseId,
     required this.scrollController,
   });
 
   final TargetLanguage language;
   final String courseName;
+  final String? courseId;
   final ScrollController scrollController;
 
   @override
@@ -60,18 +73,23 @@ class _CommunitySheet extends StatefulWidget {
 
 class _CommunitySheetState extends State<_CommunitySheet> {
   final TextEditingController _composer = TextEditingController();
+  final _focus = FocusNode();
+  late Stream<List<CommunityComment>> _comments;
   late final String _thread = CommunityProvider.threadId(
     widget.language,
     widget.courseName,
   );
 
   CommunityComment? _replyingTo;
+  String? _lastSuggestion;
   bool _posting = false;
 
   @override
   void initState() {
     super.initState();
+    _comments = context.read<CommunityProvider>().watch(_thread);
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
       context.read<CommunityProvider>().loadMyVotes(_thread);
     });
   }
@@ -79,10 +97,28 @@ class _CommunitySheetState extends State<_CommunitySheet> {
   @override
   void dispose() {
     _composer.dispose();
+    _focus.dispose();
     super.dispose();
   }
 
+  void _start(String prompt) {
+    if (_composer.text.trim().isEmpty || _composer.text == _lastSuggestion) {
+      _lastSuggestion = prompt;
+      _composer.value = TextEditingValue(
+        text: prompt,
+        selection: TextSelection.collapsed(offset: prompt.length),
+      );
+    }
+    _focus.requestFocus();
+  }
+
+  void _reply(CommunityComment comment) {
+    setState(() => _replyingTo = comment);
+    _focus.requestFocus();
+  }
+
   Future<void> _post() async {
+    if (_posting) return;
     final identity = context.read<IdentityProvider>();
     final community = context.read<CommunityProvider>();
     final text = _composer.text;
@@ -100,107 +136,136 @@ class _CommunitySheetState extends State<_CommunitySheet> {
     setState(() {
       _posting = false;
       if (problem == null) {
+        _lastSuggestion = null;
         _composer.clear();
         _replyingTo = null;
       }
     });
     if (problem != null) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(problem)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(problem)));
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final community = context.watch<CommunityProvider>();
-
-    return Container(
-      decoration: BoxDecoration(
-        color: context.appSurface,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
-      ),
-      child: Column(
-        children: [
-          _Grabber(courseName: widget.courseName),
-          const Divider(height: 1),
-          Expanded(
-            child: StreamBuilder<List<CommunityComment>>(
-              stream: community.watch(_thread),
-              builder: (context, snapshot) {
-                if (snapshot.connectionState == ConnectionState.waiting) {
-                  return Center(
-                    child: CircularProgressIndicator(
-                      color: context.appAccent,
-                      strokeWidth: 3,
-                    ),
-                  );
-                }
-                final all = snapshot.data ?? const <CommunityComment>[];
-                if (all.isEmpty)
-                  return _EmptyThread(controller: widget.scrollController);
-
-                // Top-level comments ranked by score; replies stay in the order
-                // they were written so a conversation still reads top to bottom.
-                final roots = all.where((c) => !c.isReply).toList()
-                  ..sort((a, b) => b.score.compareTo(a.score));
-                final repliesFor = <String, List<CommunityComment>>{};
-                for (final comment in all.where((c) => c.isReply)) {
-                  repliesFor
-                      .putIfAbsent(comment.parentId!, () => [])
-                      .add(comment);
-                }
-
-                return ListView.builder(
-                  controller: widget.scrollController,
-                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-                  itemCount: roots.length,
-                  itemBuilder: (context, index) {
-                    final root = roots[index];
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+    return Material(
+      color: context.appSurface,
+      borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+      clipBehavior: Clip.antiAlias,
+      child: SafeArea(
+        top: false,
+        child: Column(
+          children: [
+            _Grabber(courseName: widget.courseName, language: widget.language),
+            Expanded(
+              child: StreamBuilder<List<CommunityComment>>(
+                stream: _comments,
+                builder: (context, snapshot) {
+                  if (snapshot.hasError) {
+                    return ListView(
+                      controller: widget.scrollController,
                       children: [
-                        _CommentTile(
-                          comment: root,
-                          thread: _thread,
-                          onReply: () => setState(() => _replyingTo = root),
+                        const Text(
+                          'Couldn’t load this discussion.',
+                          textAlign: TextAlign.center,
                         ),
-                        for (final reply in repliesFor[root.id] ?? const [])
-                          Padding(
-                            padding: const EdgeInsets.only(left: 34),
-                            child: _CommentTile(
-                              comment: reply,
-                              thread: _thread,
-                              onReply: () => setState(() => _replyingTo = root),
-                            ),
-                          ),
-                        const SizedBox(height: 6),
+                        TextButton(
+                          onPressed: () => setState(() {
+                            _comments = context.read<CommunityProvider>().watch(
+                              _thread,
+                            );
+                          }),
+                          child: const Text('Try again'),
+                        ),
                       ],
                     );
-                  },
-                );
-              },
+                  }
+                  if (snapshot.connectionState == ConnectionState.waiting &&
+                      !snapshot.hasData) {
+                    return Center(
+                      child: CircularProgressIndicator(
+                        color: context.appAccent,
+                        strokeWidth: 3,
+                      ),
+                    );
+                  }
+                  final all = snapshot.data ?? const <CommunityComment>[];
+                  if (all.isEmpty) {
+                    return _EmptyThread(
+                      controller: widget.scrollController,
+                      courseId: widget.courseId,
+                      onStart: _start,
+                    );
+                  }
+
+                  // Top-level comments ranked by score; replies stay in the order
+                  // they were written so a conversation still reads top to bottom.
+                  final roots = all.where((c) => !c.isReply).toList()
+                    ..sort((a, b) => b.score.compareTo(a.score));
+                  final repliesFor = <String, List<CommunityComment>>{};
+                  for (final comment in all.where((c) => c.isReply)) {
+                    repliesFor
+                        .putIfAbsent(comment.parentId!, () => [])
+                        .add(comment);
+                  }
+
+                  return ListView.builder(
+                    controller: widget.scrollController,
+                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+                    itemCount: roots.length,
+                    itemBuilder: (context, index) {
+                      final root = roots[index];
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          _CommentTile(
+                            comment: root,
+                            thread: _thread,
+                            onReply: () => _reply(root),
+                          ),
+                          for (final reply in repliesFor[root.id] ?? const [])
+                            Padding(
+                              padding: const EdgeInsets.only(left: 34),
+                              child: _CommentTile(
+                                comment: reply,
+                                thread: _thread,
+                                onReply: () => _reply(root),
+                              ),
+                            ),
+                          const SizedBox(height: 6),
+                        ],
+                      );
+                    },
+                  );
+                },
+              ),
             ),
-          ),
-          _Composer(
-            controller: _composer,
-            replyingTo: _replyingTo,
-            isPosting: _posting,
-            onCancelReply: () => setState(() => _replyingTo = null),
-            onSubmit: _post,
-          ),
-        ],
+            _Composer(
+              focus: _focus,
+              controller: _composer,
+              replyingTo: _replyingTo,
+              isPosting: _posting,
+              onCancelReply: () => setState(() => _replyingTo = null),
+              onSubmit: _post,
+            ),
+          ],
+        ),
       ),
     );
   }
 }
 
 class _Grabber extends StatelessWidget {
-  const _Grabber({required this.courseName});
-
+  const _Grabber({required this.courseName, required this.language});
   final String courseName;
+  final TargetLanguage language;
 
   @override
   Widget build(BuildContext context) {
+    final info = languageInfo(language);
+    final text = Theme.of(context).textTheme;
     return Column(
       children: [
         Container(
@@ -213,37 +278,44 @@ class _Grabber extends StatelessWidget {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 0, 8, 10),
+          padding: const EdgeInsets.fromLTRB(18, 0, 8, 8),
           child: Row(
             children: [
+              SvgPicture.asset(
+                info.emblem,
+                width: 42,
+                height: 42,
+                excludeFromSemantics: true,
+              ),
+              const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    Text(
+                      '${info.englishName} discussion',
+                      style: text.labelMedium?.copyWith(
+                        color: context.appTextSecondary,
+                      ),
+                    ),
                     Row(
                       children: [
                         Flexible(
                           child: Text(
                             courseName,
+                            maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: Theme.of(context).textTheme.titleLarge
-                                ?.copyWith(fontWeight: FontWeight.w800),
+                            style: text.titleLarge,
                           ),
                         ),
                         const SizedBox(width: 7),
                         const BetaBadge(compact: true),
                       ],
                     ),
-                    Text(
-                      'Ask, explain, correct each other',
-                      style: TextStyle(
-                        fontSize: 12.5,
-                        color: context.appTextSecondary,
-                      ),
-                    ),
                   ],
                 ),
               ),
+              const CloseButton(),
             ],
           ),
         ),
@@ -296,11 +368,14 @@ class _CommentTile extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    Text(
-                      comment.handle,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w700,
-                        fontSize: 13.5,
+                    Flexible(
+                      child: Text(
+                        comment.handle,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 13.5,
+                        ),
                       ),
                     ),
                     if (isMine) ...[
@@ -319,9 +394,9 @@ class _CommentTile extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.w700,
-                            color: Theme.of(context)
-                                .colorScheme
-                                .onPrimaryContainer,
+                            color: Theme.of(
+                              context,
+                            ).colorScheme.onPrimaryContainer,
                           ),
                         ),
                       ),
@@ -334,7 +409,8 @@ class _CommentTile extends StatelessWidget {
                   style: const TextStyle(fontSize: 14.5, height: 1.4),
                 ),
                 const SizedBox(height: 4),
-                Row(
+                Wrap(
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     _VoteButton(
                       icon: Icons.keyboard_arrow_up_rounded,
@@ -433,6 +509,7 @@ class _LinkButton extends StatelessWidget {
 
 class _Composer extends StatelessWidget {
   const _Composer({
+    required this.focus,
     required this.controller,
     required this.replyingTo,
     required this.isPosting,
@@ -440,6 +517,7 @@ class _Composer extends StatelessWidget {
     required this.onSubmit,
   });
 
+  final FocusNode focus;
   final TextEditingController controller;
   final CommunityComment? replyingTo;
   final bool isPosting;
@@ -449,12 +527,7 @@ class _Composer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.only(
-        left: 16,
-        right: 8,
-        top: 8,
-        bottom: MediaQuery.of(context).viewInsets.bottom + 10,
-      ),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
       decoration: BoxDecoration(
         border: Border(top: BorderSide(color: context.appBorder)),
       ),
@@ -490,13 +563,23 @@ class _Composer extends StatelessWidget {
             children: [
               Expanded(
                 child: TextField(
+                  focusNode: focus,
+                  readOnly: isPosting,
                   controller: controller,
                   minLines: 1,
                   maxLines: 4,
                   maxLength: 600,
                   textCapitalization: TextCapitalization.sentences,
                   decoration: InputDecoration(
-                    hintText: 'Add a comment',
+                    hintText: replyingTo == null
+                        ? 'Write a comment…'
+                        : 'Write a reply…',
+                    filled: true,
+                    fillColor: context.appTint(context.appAccent, .07),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(24),
+                      borderSide: BorderSide.none,
+                    ),
                     counterText: '',
                     isDense: true,
                     contentPadding: const EdgeInsets.symmetric(
@@ -509,16 +592,22 @@ class _Composer extends StatelessWidget {
                   ),
                 ),
               ),
-              IconButton(
-                onPressed: isPosting ? null : onSubmit,
-                icon: isPosting
-                    ? const SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : const Icon(Icons.send_rounded),
-                color: context.appInfo,
+              const SizedBox(width: 8),
+              ValueListenableBuilder<TextEditingValue>(
+                valueListenable: controller,
+                builder: (context, value, _) => IconButton.filled(
+                  tooltip: 'Post comment',
+                  onPressed: isPosting || value.text.trim().isEmpty
+                      ? null
+                      : onSubmit,
+                  icon: isPosting
+                      ? const SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.arrow_upward_rounded),
+                ),
               ),
             ],
           ),
@@ -529,34 +618,99 @@ class _Composer extends StatelessWidget {
 }
 
 class _EmptyThread extends StatelessWidget {
-  const _EmptyThread({required this.controller});
-
+  const _EmptyThread({
+    required this.controller,
+    required this.courseId,
+    required this.onStart,
+  });
   final ScrollController controller;
+  final String? courseId;
+  final ValueChanged<String> onStart;
 
   @override
   Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    final prompts = switch (courseId) {
+      'greetings' => [
+        'How would you greet a close friend?',
+        'What’s a polite way to greet an elder?',
+        'How do you say goodbye casually?',
+      ],
+      'food' => [
+        'How do I ask for something less spicy?',
+        'What would you say when ordering tea?',
+        'How do I ask for the bill?',
+      ],
+      'travel' => [
+        'How do I ask for directions?',
+        'How would you ask about the fare?',
+        'How do I ask where to get off?',
+      ],
+      'introductions' => [
+        'How do you introduce a friend?',
+        'How do I ask someone’s name politely?',
+        'How do you say where you’re from?',
+      ],
+      _ => [
+        'Which phrase do you use most often?',
+        'What helped you remember these words?',
+        'Can you share an everyday example?',
+      ],
+    };
     return ListView(
       controller: controller,
-      padding: const EdgeInsets.fromLTRB(40, 60, 40, 40),
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
       children: [
-        Icon(Icons.forum_rounded, size: 46, color: context.appInfo),
-        const SizedBox(height: 14),
-        const Text(
-          'Nothing here yet',
-          textAlign: TextAlign.center,
-          style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16),
-        ),
-        const SizedBox(height: 6),
-        Text(
-          'Ask why a sentence works the way it does, or explain it for whoever '
-          'comes next.',
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            color: context.appTextSecondary,
-            fontSize: 13,
-            height: 1.45,
+        ScenePanel(
+          art: const Maya('wave', size: 72),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Start the conversation', style: text.titleMedium),
+              const SizedBox(height: 4),
+              Text(
+                'Ask a question or share a tip with other learners.',
+                style: text.bodyMedium,
+              ),
+            ],
           ),
         ),
+        const SizedBox(height: 18),
+        Text('Try a question', style: text.titleSmall),
+        const SizedBox(height: 4),
+        for (final (index, prompt) in prompts.indexed)
+          Card(
+            margin: const EdgeInsets.symmetric(vertical: 5),
+            clipBehavior: Clip.antiAlias,
+            child: ListTile(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+              horizontalTitleGap: 10,
+              minLeadingWidth: 0,
+              leading: Icon(
+                switch (index) {
+                  0 => Icons.chat_bubble_outline_rounded,
+                  1 => Icons.lightbulb_outline_rounded,
+                  _ => Icons.forum_outlined,
+                },
+                color: switch (index) {
+                  0 => context.appAccent,
+                  1 => context.appViolet,
+                  _ => context.appSuccess,
+                },
+                size: 21,
+              ),
+              title: Text(
+                prompt,
+                style: text.bodyMedium?.copyWith(fontWeight: FontWeight.w700),
+              ),
+              trailing: Icon(
+                Icons.south_east_rounded,
+                size: 18,
+                color: context.appTextSecondary,
+              ),
+              onTap: () => onStart(prompt),
+            ),
+          ),
       ],
     );
   }
@@ -653,8 +807,9 @@ class _ReportSheetState extends State<_ReportSheet> {
           children: [
             Text(
               'Report a mistake',
-              style: Theme.of(context).textTheme.titleLarge
-                  ?.copyWith(fontWeight: FontWeight.w800),
+              style: Theme.of(
+                context,
+              ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: 4),
             Text(
