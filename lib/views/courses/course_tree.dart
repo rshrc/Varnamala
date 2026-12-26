@@ -5,6 +5,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 // Package imports:
+import 'package:auto_route/annotations.dart';
 import 'package:provider/provider.dart';
 import 'package:streaming_shared_preferences/streaming_shared_preferences.dart';
 
@@ -20,6 +21,7 @@ import 'package:words625/views/courses/components/course_path_step.dart';
 import 'package:words625/views/courses/components/course_tree_layout.dart';
 import 'package:words625/views/courses/components/course_tree_status.dart';
 import 'package:words625/views/courses/components/course_tree_tools.dart';
+import 'package:words625/views/settings/theme_menu.dart';
 import 'package:words625/views/theme.dart';
 
 /// Courses open from the very first launch: First words, and the Basics
@@ -44,6 +46,8 @@ bool pathCourseIsLocked({
   required bool unlockAll,
 }) => !unlockAll && courseIndex > unlockedThrough;
 
+/// The Learn tab.
+@RoutePage(name: 'LearnRoute')
 class CourseTree extends StatefulWidget {
   const CourseTree({Key? key}) : super(key: key);
 
@@ -110,10 +114,7 @@ class CourseTreeState extends State<CourseTree> {
               defaultValue: false,
             ),
             builder: (context, unlockAll) {
-              // Only the free-navigation notice sits above the path now.
-              // Flashcards moved to the Practice tab: a side tool above the
-              // first node pushed the course itself below the fold.
-              final headerCount = unlockAll ? 1 : 0;
+              final headerCount = unlockAll ? 2 : 1;
               // The path wanders left and right of centre by a fraction of
               // whatever width it is given, so an unbounded one flings its
               // nodes to opposite edges of a desktop window. Holding it to a
@@ -137,7 +138,48 @@ class CourseTreeState extends State<CourseTree> {
                         return const UnlockedCoursePathNotice();
                       }
 
+                      if (index < headerCount) {
+                        final text = Theme.of(context).textTheme;
+                        return Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                          child: Stack(
+                            alignment: Alignment.center,
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 42,
+                                ),
+                                child: Column(
+                                  children: [
+                                    Text(
+                                      context
+                                          .read<LanguageProvider>()
+                                          .selectedLanguage
+                                          .name
+                                          .toUpperCase(),
+                                      style: text.labelMedium,
+                                    ),
+                                    const SizedBox(height: 4),
+                                    Text(
+                                      context.appColors.scene == AppScene.orbit
+                                          ? 'Your galaxy'
+                                          : 'Your islands',
+                                      style: text.headlineMedium,
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              const Align(
+                                alignment: Alignment.centerRight,
+                                child: ThemeMenu(),
+                              ),
+                            ],
+                          ),
+                        );
+                      }
                       final courseIndex = index - headerCount;
+
                       return CoursePathStep(
                         course: courses[courseIndex],
                         pathIndex: courseIndex,
