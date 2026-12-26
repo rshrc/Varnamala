@@ -1,24 +1,24 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-# Katha's recordings, served from Cloudflare Pages: one project per language
+# The stories' recordings, served from Cloudflare Pages: one project per language
 # (katha-audio-kn, katha-audio-hi, ...), free, with no bandwidth limit.
 #
 #   source ~/.katha/cloudflare.env       # CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID
 #
-#   ruby tool/katha_cdn.rb status              # what is live, per language
-#   ruby tool/katha_cdn.rb plan kn             # what a push would send, nothing uploaded
-#   ruby tool/katha_cdn.rb push                # every language: create if needed, upload changes
-#   ruby tool/katha_cdn.rb push kn --message "s2e03 re-recorded"
-#   ruby tool/katha_cdn.rb verify hi           # fetch a sample from the live site and check it
-#   ruby tool/katha_cdn.rb pull                # download recordings this checkout lacks
+#   ruby tool/story_audio_site.rb status              # what is live, per language
+#   ruby tool/story_audio_site.rb plan kn             # what a push would send, nothing uploaded
+#   ruby tool/story_audio_site.rb push                # every language: create if needed, upload changes
+#   ruby tool/story_audio_site.rb push kn --message "s2e03 re-recorded"
+#   ruby tool/story_audio_site.rb verify hi           # fetch a sample from the live site and check it
+#   ruby tool/story_audio_site.rb pull                # download recordings this checkout lacks
 #
 # The MP3s are not in git. stories/<series>/recordings/<lang>/ is: it says
 # which recordings exist, and `pull` fetches any a fresh checkout lacks from
 # the live site. The app's word index (words/index.json) is generated from it
 # at push time.
 #
-# A push stages one language's folder (assets/katha/<series>/audio/<lang>/)
+# A push stages one language's folder (assets/stories/<series>/audio/<lang>/)
 # with a _headers file, then hands it to Wrangler, which uploads only the files
 # Cloudflare has not seen. Re-recording five lines and pushing sends five files.
 # A deployment is the whole site, so a push first pulls anything the indexes
@@ -27,7 +27,7 @@
 #
 # What the live site holds, per language, at https://<project>.pages.dev/:
 #   <episode>-<beat>.mp3     a line          (the telling's "audio/<lang>/..." minus the prefix)
-#   takes/<episode>-<p>.mp3  a whole scene in one take (tool/render_katha_takes.rb)
+#   takes/<episode>-<p>.mp3  a whole scene in one take (tool/render_story_takes.rb)
 #   words/<hash>.mp3         a single word
 #   words/index.json         word -> file, which the app reads
 
@@ -38,49 +38,54 @@ require 'optparse'
 require 'tmpdir'
 require 'uri'
 require_relative 'lib/cloudflare_pages'
-require_relative 'lib/katha_story'
+require_relative 'lib/stories'
 
 ROOT = File.expand_path('..', __dir__)
 # Each language's stories belong to one series (its own city and newcomer):
 # kn and hi are Dev in the City, ta is Riya in Chennai.
-SERIES_ROOT = File.join(ROOT, 'assets', 'katha')
+SERIES_ROOT = File.join(ROOT, 'assets', 'stories')
 
 # Browsers keep a recording for a day and may use it for a week while they
 # check for a newer one in the background: a re-recorded line reaches
 # everyone within a day, and nobody waits on the network to hear a line twice.
 # The word index is small and changes when words are added, so it is kept
 # fresher.
+# Pages applies every rule that matches a path, so without the `!` line the
+# index got both Cache-Control headers joined into one, and browsers obey the
+# first max-age: a year (course audio) or a day (stories) instead of five
+# minutes. `! Cache-Control` drops the inherited one first.
 HEADERS = <<~HEADERS
   /*
     Access-Control-Allow-Origin: *
     Cache-Control: public, max-age=86400, stale-while-revalidate=604800
     X-Content-Type-Options: nosniff
   /words/index.json
+    ! Cache-Control
     Cache-Control: public, max-age=300, stale-while-revalidate=86400
 HEADERS
 
-module KathaCdn
+module StoryAudioSite
   module_function
 
   def project_name(lang) = "katha-audio-#{lang}"
 
-  def languages = KathaStory.series_list.flat_map { |series| KathaStory::Voices.load(series).languages }
+  def languages = Stories.series_list.flat_map { |series| Stories::Voices.load(series).languages }
 
   # The series [lang] is told in.
   def series_of(lang)
-    KathaStory.series_list.find { |series| KathaStory::Voices.load(series).languages.include?(lang) } or
+    Stories.series_list.find { |series| Stories::Voices.load(series).languages.include?(lang) } or
       raise ArgumentError, "no series is told in #{lang}"
   end
 
   # Where this checkout keeps a language's MP3s (not in git).
   def source_dir(lang) = File.join(SERIES_ROOT, series_of(lang), 'audio', lang)
 
-  def recordings(lang) = KathaStory::Recordings.load(series_of(lang), lang)
+  def recordings(lang) = Stories::Recordings.load(series_of(lang), lang)
 
   # Every recording the site should serve: lines and words from
   # stories/<series>/recordings/, and scenes recorded in one take from
   # stories/<series>/takes/ (takes/<episode>-<panel>.mp3).
-  def expected(lang) = (recordings(lang).files + KathaStory::Takes.load(series_of(lang), lang).files).sort
+  def expected(lang) = (recordings(lang).files + Stories::Takes.load(series_of(lang), lang).files).sort
 
   def missing(lang) = expected(lang).reject { |path| File.exist?(File.join(source_dir(lang), path)) }
 
@@ -89,7 +94,7 @@ module KathaCdn
   # yields it. Only recordings the stories list go up: a stray local file
   # does not.
   def stage(lang)
-    Dir.mktmpdir("katha-#{lang}-") do |dir|
+    Dir.mktmpdir("story-#{lang}-") do |dir|
       expected(lang).each do |path|
         target = File.join(dir, path)
         FileUtils.mkdir_p(File.dirname(target))
@@ -175,28 +180,28 @@ end
 def status(pages, langs)
   live = pages.projects
   langs.each do |lang|
-    name = KathaCdn.project_name(lang)
-    local = KathaCdn.local_summary(lang)
+    name = StoryAudioSite.project_name(lang)
+    local = StoryAudioSite.local_summary(lang)
     puts "#{lang}  #{name}"
-    puts "    local   #{local[:lines]} lines, #{local[:words]} words, #{KathaCdn.human_size(local[:bytes])}"
-    gap = KathaCdn.missing(lang).size
-    puts "    missing #{gap} files the indexes list: ruby tool/katha_cdn.rb pull #{lang}" if gap.positive?
+    puts "    local   #{local[:lines]} lines, #{local[:words]} words, #{StoryAudioSite.human_size(local[:bytes])}"
+    gap = StoryAudioSite.missing(lang).size
+    puts "    missing #{gap} files the indexes list: ruby tool/story_audio_site.rb pull #{lang}" if gap.positive?
     project = live[name]
     unless project
-      puts '    live    not created yet: ruby tool/katha_cdn.rb push ' + lang
+      puts '    live    not created yet: ruby tool/story_audio_site.rb push ' + lang
       next
     end
     deployment = pages.latest_deployment(name)
     when_ = deployment ? deployment['created_on'] : 'never deployed'
-    puts "    live    #{KathaCdn.site(project)}  (last push #{when_})"
+    puts "    live    #{StoryAudioSite.site(project)}  (last push #{when_})"
   end
 end
 
 def plan(langs)
   langs.each do |lang|
-    local = KathaCdn.local_summary(lang)
+    local = StoryAudioSite.local_summary(lang)
     puts "#{lang}: would stage #{local[:files]} files (#{local[:lines]} lines, #{local[:words]} words, " \
-         "#{KathaCdn.human_size(local[:bytes])}) plus _headers for #{KathaCdn.project_name(lang)}."
+         "#{StoryAudioSite.human_size(local[:bytes])}) plus _headers for #{StoryAudioSite.project_name(lang)}."
     puts '    Wrangler then uploads only the files the project does not already have.'
   end
 end
@@ -206,8 +211,8 @@ end
 def pull(pages, langs)
   live = pages.projects
   langs.all? do |lang|
-    gap = KathaCdn.missing(lang)
-    project = live[KathaCdn.project_name(lang)]
+    gap = StoryAudioSite.missing(lang)
+    project = live[StoryAudioSite.project_name(lang)]
     if gap.empty?
       puts "#{lang}: nothing to pull"
       next true
@@ -216,8 +221,8 @@ def pull(pages, langs)
       warn "#{lang}: #{gap.size} files missing and no live site to pull them from"
       next false
     end
-    puts "#{lang}: pulling #{gap.size} files from #{KathaCdn.site(project)}"
-    failed = KathaCdn.download(lang, KathaCdn.site(project), gap)
+    puts "#{lang}: pulling #{gap.size} files from #{StoryAudioSite.site(project)}"
+    failed = StoryAudioSite.download(lang, StoryAudioSite.site(project), gap)
     failed.first(10).each { |path| warn "    not on the live site either: #{path}" }
     failed.empty?
   end
@@ -225,19 +230,19 @@ end
 
 def push(pages, langs, message)
   langs.each do |lang|
-    name = KathaCdn.project_name(lang)
-    if KathaCdn.local_summary(lang)[:files].zero? && KathaCdn.expected(lang).empty?
+    name = StoryAudioSite.project_name(lang)
+    if StoryAudioSite.local_summary(lang)[:files].zero? && StoryAudioSite.expected(lang).empty?
       warn "#{lang}: nothing recorded, skipped"
       next
     end
-    unless KathaCdn.missing(lang).empty? || pull(pages, [lang])
+    unless StoryAudioSite.missing(lang).empty? || pull(pages, [lang])
       abort "#{lang}: not pushing: this checkout lacks recordings the live site has, " \
             'and a push would delete them. Re-record them, or drop them from the index.'
     end
-    local = KathaCdn.local_summary(lang)
+    local = StoryAudioSite.local_summary(lang)
     project = pages.ensure_project(name)
-    puts "#{lang}: pushing #{local[:files]} files to #{KathaCdn.site(project)}"
-    KathaCdn.stage(lang) { |dir| pages.deploy(name, dir, message: message) }
+    puts "#{lang}: pushing #{local[:files]} files to #{StoryAudioSite.site(project)}"
+    StoryAudioSite.stage(lang) { |dir| pages.deploy(name, dir, message: message) }
     verify(pages, [lang])
   end
 end
@@ -248,22 +253,22 @@ def verify(pages, langs)
   live = pages.projects
   ok = true
   langs.each do |lang|
-    project = live[KathaCdn.project_name(lang)]
+    project = live[StoryAudioSite.project_name(lang)]
     unless project
       warn "#{lang}: no project yet"
       ok = false
       next
     end
-    base = KathaCdn.site(project)
-    index = KathaCdn.fetch("#{base}words/index.json")
+    base = StoryAudioSite.site(project)
+    index = StoryAudioSite.fetch("#{base}words/index.json")
     words = index.code == '200' ? JSON.parse(index.body).fetch('words', {}) : {}
     checks = [['words/index.json', index, 'application/json']]
     problems = []
-    problems << 'live word index differs from the recordings' unless words == KathaCdn.recordings(lang).word_index['words']
-    sample = KathaCdn.expected(lang).sample(6, random: Random.new(lang.sum))
-    sample.each { |path| checks << [path, KathaCdn.fetch("#{base}#{path}"), 'audio/mpeg'] }
+    problems << 'live word index differs from the recordings' unless words == StoryAudioSite.recordings(lang).word_index['words']
+    sample = StoryAudioSite.expected(lang).sample(6, random: Random.new(lang.sum))
+    sample.each { |path| checks << [path, StoryAudioSite.fetch("#{base}#{path}"), 'audio/mpeg'] }
     checks.each do |path, res, type|
-      local = File.join(KathaCdn.source_dir(lang), path)
+      local = File.join(StoryAudioSite.source_dir(lang), path)
       problems = []
       problems << "HTTP #{res.code}" unless res.code == '200'
       problems << "type #{res['content-type']}" unless res['content-type'].to_s.start_with?(type)
@@ -284,14 +289,14 @@ end
 
 message = nil
 parser = OptionParser.new do |o|
-  o.banner = 'usage: ruby tool/katha_cdn.rb status|plan|push|pull|verify [lang ...] [--message TEXT]'
+  o.banner = 'usage: ruby tool/story_audio_site.rb status|plan|push|pull|verify [lang ...] [--message TEXT]'
   o.on('--message TEXT', 'note shown on the Cloudflare deployment') { |v| message = v }
 end
 args = parser.parse(ARGV)
 command = args.shift or abort parser.banner
-langs = args.empty? ? KathaCdn.languages : args
-unknown = langs - KathaCdn.languages
-abort "unknown language: #{unknown.join(', ')} (known: #{KathaCdn.languages.join(', ')})" unless unknown.empty?
+langs = args.empty? ? StoryAudioSite.languages : args
+unknown = langs - StoryAudioSite.languages
+abort "unknown language: #{unknown.join(', ')} (known: #{StoryAudioSite.languages.join(', ')})" unless unknown.empty?
 
 begin
   case command
