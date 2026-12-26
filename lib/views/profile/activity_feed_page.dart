@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 
 // Package imports:
 import 'package:auto_route/auto_route.dart';
-import 'package:flutter_animate/flutter_animate.dart';
+import 'package:words625/views/widgets/app_back_button.dart';
+import 'package:words625/views/app_motion.dart';
 import 'package:provider/provider.dart';
 
 // Project imports:
@@ -26,6 +27,7 @@ class ActivityFeedPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
+        leading: const AppBackButton(),
         title: const Text('Friend updates'),
         backgroundColor: context.appSurface,
         elevation: 0,
@@ -35,7 +37,8 @@ class ActivityFeedPage extends StatelessWidget {
         child: StreamBuilder<List<ActivityItem>>(
           stream: activity.watchFeed(),
           builder: (context, snapshot) {
-            if (snapshot.connectionState == ConnectionState.waiting) {
+            if (snapshot.connectionState == ConnectionState.waiting &&
+                !snapshot.hasData) {
               return Center(
                 child: CircularProgressIndicator(
                   color: context.appAccent,
@@ -73,11 +76,10 @@ class _ActivityCard extends StatelessWidget {
     final alreadySent = activity.hasHiFived(item);
 
     return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
+      padding: const EdgeInsets.all(13),
+      decoration: ShapeDecoration(
         color: context.appSurface,
-        borderRadius: BorderRadius.circular(VarnamalaTheme.radiusLarge),
-        border: Border.all(color: context.appBorder),
+        shape: context.appCardShape(),
       ),
       child: Row(
         children: [
@@ -132,48 +134,20 @@ class _HiFiveButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final button = GestureDetector(
-      onTap: alreadySent
-          ? null
-          : () => context.read<ActivityProvider>().sendHiFive(item),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-        decoration: BoxDecoration(
-          color: alreadySent
-              ? context.appSuccess.withValues(alpha: 0.14)
-              : context.appSuccess,
-          borderRadius: BorderRadius.circular(VarnamalaTheme.radiusRound),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              Icons.front_hand_rounded,
-              size: 18,
-              color: alreadySent
-                  ? context.appSuccess
-                  : Theme.of(context).colorScheme.onPrimary,
-            ),
-            const SizedBox(width: 6),
-            Text(
-              alreadySent ? 'Sent' : 'Hi-five',
-              style: TextStyle(
-                fontSize: 12.5,
-                fontWeight: FontWeight.w800,
-                color: alreadySent
-                    ? context.appSuccess
-                    : Theme.of(context).colorScheme.onPrimary,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-
-    // A small kick on the way in, so sending one feels like something.
-    return alreadySent
-        ? button
-        : button.animate(onPlay: (c) => c.stop()).scale(duration: 200.ms);
+    if (!alreadySent) {
+      return FilledButton.icon(
+        style: compactButton,
+        onPressed: () => context.read<ActivityProvider>().sendHiFive(item),
+        icon: const Icon(Icons.front_hand_rounded, size: 18),
+        label: const Text('Hi-five'),
+      );
+    }
+    return OutlinedButton.icon(
+      style: compactButton,
+      onPressed: null,
+      icon: const Icon(Icons.check_rounded, size: 18),
+      label: const Text('Sent'),
+    ).emphasize(context);
   }
 }
 
