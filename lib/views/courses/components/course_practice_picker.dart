@@ -47,9 +47,10 @@ Future<CoursePracticeSelection?> showCoursePracticePicker(
             const SizedBox(height: 18),
             Row(
               children: [
-                const Icon(
+                Icon(
                   Icons.workspace_premium_rounded,
-                  color: Color(0xFFFFB51B),
+                  color: context.appWarning,
+                  size: 30,
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -58,8 +59,7 @@ Future<CoursePracticeSelection?> showCoursePracticePicker(
                     children: [
                       Text(
                         'Practise ${course.courseName}',
-                        style: Theme.of(context).textTheme.titleLarge
-                            ?.copyWith(fontWeight: FontWeight.w900),
+                        style: Theme.of(context).textTheme.titleLarge,
                       ),
                       Text(
                         'Replay any of the $totalLessons lessons, as often as you like.',
@@ -87,48 +87,38 @@ Future<CoursePracticeSelection?> showCoursePracticePicker(
                   final stageIndex =
                       lessonIndex % LessonStageKind.values.length;
                   final stage = LessonStageKind.values[stageIndex];
-                  return InkWell(
-                    borderRadius: BorderRadius.circular(
-                      VarnamalaTheme.radiusMedium,
+                  final accent = context.appWarning;
+                  return Card(
+                    margin: EdgeInsets.zero,
+                    clipBehavior: Clip.antiAlias,
+                    color: context.appTint(accent),
+                    shape: context.appCardShape(
+                      accent: accent.withValues(alpha: .45),
                     ),
-                    onTap: () => context.router.pop((
-                      unitIndex: unitIndex,
-                      stageIndex: stageIndex,
-                    )),
-                    child: Container(
-                      padding: const EdgeInsets.all(10),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFFFC83D).withValues(alpha: 0.13),
-                        borderRadius: BorderRadius.circular(
-                          VarnamalaTheme.radiusMedium,
-                        ),
-                        border: Border.all(
-                          color: const Color(0xFFE6A51D)
-                              .withValues(alpha: 0.55),
-                        ),
-                      ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            '${lessonIndex + 1}',
-                            style: const TextStyle(
-                              color: Color(0xFF9B6500),
-                              fontWeight: FontWeight.w900,
-                              fontSize: 20,
+                    child: InkWell(
+                      onTap: () => context.router.pop((
+                        unitIndex: unitIndex,
+                        stageIndex: stageIndex,
+                      )),
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(6, 8, 6, 11),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              '${lessonIndex + 1}',
+                              style: Theme.of(context).textTheme.titleLarge,
                             ),
-                          ),
-                          const SizedBox(height: 3),
-                          Text(
-                            'U${unitIndex + 1} · ${stage.label}',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: context.appTextSecondary,
-                              fontSize: 10,
-                              fontWeight: FontWeight.w700,
+                            const SizedBox(height: 3),
+                            Text(
+                              'U${unitIndex + 1} · ${stage.label}',
+                              textAlign: TextAlign.center,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: Theme.of(context).textTheme.labelSmall,
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                   );
