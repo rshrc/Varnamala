@@ -1,7 +1,6 @@
-
 import 'package:flutter/painting.dart';
-import 'package:words625/views/katha/scene/bubbles/bubble_icon_pen.dart';
-import 'package:words625/views/katha/scene/engine/katha_palette.dart';
+import 'package:words625/views/story/scene/bubbles/bubble_icon_pen.dart';
+import 'package:words625/views/story/scene/engine/story_palette.dart';
 
 /// Signs that answer, ask and react.
 const signsIcons = <String, BubbleIconPainter>{
@@ -16,14 +15,14 @@ const signsIcons = <String, BubbleIconPainter>{
 void _ok(BubbleIconPen pen) {
   final BubbleIconPen(:canvas, :c) = pen;
   // A tick in a circle: agreed.
-  canvas.drawCircle(c, 9, Paint()..color = KathaInk.leaf);
+  canvas.drawCircle(c, 9, Paint()..color = StoryInk.leaf);
   canvas.drawPath(
     Path()
       ..moveTo(c.dx - 4.5, c.dy + 0.5)
       ..lineTo(c.dx - 1, c.dy + 4)
       ..lineTo(c.dx + 5, c.dy - 3.5),
     Paint()
-      ..color = KathaInk.paper
+      ..color = StoryInk.paper
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2.2
       ..strokeCap = StrokeCap.round
@@ -35,7 +34,7 @@ void _no(BubbleIconPen pen) {
   final BubbleIconPen(:canvas, :c) = pen;
   // A red circle, struck through: no.
   final red = Paint()
-    ..color = KathaInk.brick
+    ..color = StoryInk.brick
     ..style = PaintingStyle.stroke
     ..strokeWidth = 2.6;
   canvas.drawCircle(c, 8.5, red);
@@ -44,14 +43,14 @@ void _no(BubbleIconPen pen) {
 
 void _question(BubbleIconPen pen) {
   final BubbleIconPen(:canvas, :c) = pen;
-  drawGlyph(canvas, '?', c, KathaInk.teal);
+  drawGlyph(canvas, '?', c, StoryInk.teal);
 }
 
 void _go(BubbleIconPen pen) {
   final BubbleIconPen(:canvas, :c) = pen;
   // An arrow: move along.
   final arrow = Paint()
-    ..color = KathaInk.brick
+    ..color = StoryInk.brick
     ..strokeWidth = 3
     ..strokeCap = StrokeCap.round
     ..strokeJoin = StrokeJoin.round
@@ -72,7 +71,7 @@ void _speech(BubbleIconPen pen) {
   canvas.drawCircle(
     c.translate(-4, 0),
     6.5,
-    Paint()..color = KathaInk.skinWarm,
+    Paint()..color = StoryInk.skinWarm,
   );
   canvas.drawCircle(c.translate(-2, -1.5), 0.9, ink);
   canvas.drawOval(
@@ -94,7 +93,7 @@ void _pinch(BubbleIconPen pen) {
   final BubbleIconPen(:canvas, :c, :stroke) = pen;
   // Finger and thumb almost touching: "a little".
   final skin = Paint()
-    ..color = KathaInk.skinWarm
+    ..color = StoryInk.skinWarm
     ..strokeWidth = 4
     ..strokeCap = StrokeCap.round;
   canvas.drawLine(c.translate(-6, 8), c.translate(-2, -6), skin);
