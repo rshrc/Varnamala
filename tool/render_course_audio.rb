@@ -26,6 +26,7 @@
 require 'base64'
 require 'fileutils'
 require 'optparse'
+require_relative 'lib/audio_tail'
 require_relative 'lib/course_audio'
 require_relative 'lib/eleven_labs'
 
@@ -99,7 +100,7 @@ languages.each do |language|
     next if opts[:courses] && !opts[:courses].include?(course)
 
     native = script[roman] or next
-    file = CourseAudio.file_for(language, native)
+    file = CourseAudio.file_for(language, native, course)
     on_disk = File.exist?(File.join(CourseAudio.audio_dir(language), file))
     # A matching file name means it is recorded, whether or not this checkout
     # has the MP3: `course_audio_cdn.rb pull` fetches it.
@@ -116,7 +117,7 @@ languages.each do |language|
 end
 jobs = jobs.uniq { |j| [j[:language], j[:file]] } # one recording serves every line that says it
 jobs = jobs.first(opts[:limit]) if opts[:limit]
-credits = jobs.sum { |j| j[:text].length }
+credits = jobs.sum { |j| (j[:text].length * CourseAudio.model_for(j[:course], j[:language]).fetch('credit_rate', 1)).ceil }
 
 puts "#{jobs.size} lines to record, about #{credits} credits"
 if opts[:dry]
@@ -147,12 +148,16 @@ workers = Array.new(opts[:concurrency]) do
         res = ElevenLabs.request(
           :post, "/v1/text-to-speech/#{CourseAudio.language!(language).fetch('voice')}",
           query: { output_format: v.fetch('output_format') },
-          body: { text: job[:text], model_id: v.fetch('model'), language_code: CourseAudio.code(language),
-                  voice_settings: v.fetch('settings') }
+          body: { text: job[:text], model_id: CourseAudio.model_for(job[:course], language).fetch('model'),
+                  language_code: CourseAudio.code(language),
+                  voice_settings: CourseAudio.model_for(job[:course], language).fetch('settings') }
         )
         dir = CourseAudio.audio_dir(language)
         FileUtils.mkdir_p(dir)
         File.binwrite(File.join(dir, job[:file]), res.body)
+        # Dead air, and the click ElevenLabs sometimes leaves after it: a
+        # tapped letter or word should end when the voice does.
+        AudioTail.trim!(File.join(dir, job[:file]))
         lock.synchronize do
           spent += (res['character-cost'] || job[:text].length).to_i
           ledgers[language][job[:roman]] = job[:file]
@@ -171,10 +176,10 @@ workers.each(&:join)
 # Lines whose script matches a recording made for another line share it too.
 languages.each do |language|
   script = CourseAudio.script(language)
-  CourseAudio.spoken(language).each_key do |roman|
+  CourseAudio.spoken(language).each do |roman, course|
     next unless (native = script[roman])
 
-    file = CourseAudio.file_for(language, native)
+    file = CourseAudio.file_for(language, native, course)
     ledgers[language][roman] ||= file if File.exist?(File.join(CourseAudio.audio_dir(language), file))
   end
 end
