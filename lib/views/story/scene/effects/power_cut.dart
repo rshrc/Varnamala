@@ -2,15 +2,15 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flame/components.dart';
-import 'package:words625/views/katha/scene/engine/katha_actor.dart';
-import 'package:words625/views/katha/scene/engine/katha_palette.dart';
-import 'package:words625/views/katha/scene/engine/paint_kit.dart';
+import 'package:words625/views/story/scene/engine/story_actor.dart';
+import 'package:words625/views/story/scene/engine/story_palette.dart';
+import 'package:words625/views/story/scene/engine/paint_kit.dart';
 
 /// The lights go: a flicker, then dark. `cut` and `restore`.
-class PowerCut extends KathaActor {
+class PowerCut extends StoryActor {
   PowerCut({required super.actorId, this.dark = 0.6})
     : super(
-        linkColor: KathaInk.marigold,
+        linkColor: StoryInk.marigold,
         position: Vector2.zero(),
         priority: 8,
       );
@@ -62,7 +62,7 @@ class PowerCut extends KathaActor {
   void render(Canvas canvas) {
     if (_level <= 0.01) return;
     canvas.drawRect(
-      const Rect.fromLTWH(0, 0, kathaWorldWidth, kathaWorldHeight),
+      const Rect.fromLTWH(0, 0, storyWorldWidth, storyWorldHeight),
       fillOf(const Color(0xFF0B1A2E).withValues(alpha: _level)),
     );
   }
@@ -70,9 +70,9 @@ class PowerCut extends KathaActor {
 
 /// A candle on a steel saucer. Unlit until `light`; then it flickers, and
 /// its glow cuts through the power cut drawn beneath it.
-class Candle extends KathaActor {
+class Candle extends StoryActor {
   Candle({required super.actorId, required Vector2 at, this.lit = false})
-    : super(linkColor: KathaInk.marigold, position: at, priority: 9);
+    : super(linkColor: StoryInk.marigold, position: at, priority: 9);
 
   bool lit;
   double _clock = 0;
@@ -123,14 +123,14 @@ class Candle extends KathaActor {
     super.render(canvas);
     canvas.drawOval(
       Rect.fromCenter(center: const Offset(0, 0), width: 18, height: 5),
-      fillOf(Color.lerp(KathaInk.paper, KathaInk.ink, 0.25)!),
+      fillOf(Color.lerp(StoryInk.paper, StoryInk.ink, 0.25)!),
     );
-    canvas.drawRect(const Rect.fromLTRB(-3, -14, 3, 0), fillOf(KathaInk.paper));
+    canvas.drawRect(const Rect.fromLTRB(-3, -14, 3, 0), fillOf(StoryInk.paper));
     canvas.drawLine(
       const Offset(0, -14),
       const Offset(0, -16.5),
       Paint()
-        ..color = KathaInk.ink
+        ..color = StoryInk.ink
         ..strokeWidth = 0.8,
     );
     if (!lit) return;
