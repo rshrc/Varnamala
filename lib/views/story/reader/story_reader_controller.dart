@@ -1,16 +1,19 @@
+import '../scene/story_stage.dart';
+import '../scene/rive/story_rive_cast.dart';
+
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:words625/courses/katha.dart';
+import 'package:words625/courses/story.dart';
 import 'package:words625/di/injection.dart';
-import 'package:words625/domain/katha.dart';
+import 'package:words625/domain/story.dart';
 import 'package:words625/service/speech_service.dart';
-import 'package:words625/views/katha/katha_delivery.dart';
-import 'package:words625/views/katha/reader/katha_line_performance.dart';
-import 'package:words625/views/katha/scene/katha_panel_game.dart';
-import 'package:words625/views/katha/scene/staging/katha_backdrops.dart';
-import 'package:words625/views/katha/voice/katha_take.dart';
-import 'package:words625/views/katha/voice/katha_voice.dart';
+import 'package:words625/views/story/story_delivery.dart';
+import 'package:words625/views/story/reader/story_line_performance.dart';
+import 'package:words625/views/story/scene/story_panel_game.dart';
+import 'package:words625/views/story/scene/staging/story_backdrops.dart';
+import 'package:words625/views/story/voice/story_take.dart';
+import 'package:words625/views/story/voice/story_voice.dart';
 
 /// The state of an episode being read: which line is playing, which panel
 /// is on screen, and how the learner has set the page up.
@@ -18,44 +21,66 @@ import 'package:words625/views/katha/voice/katha_voice.dart';
 /// Lines play one after another on their own (autoplay), like a radio play,
 /// and stop at the cliffhanger. Nothing plays until the first tap, because a
 /// browser only lets audio start from one.
-class KathaReaderController extends ChangeNotifier {
-  KathaReaderController({
+class StoryReaderController extends ChangeNotifier {
+  StoryReaderController({
     required this.story,
     required bool reducedMotion,
     SpeechService? speech,
-    KathaVoice? voice,
-    KathaVoice? wordVoice,
+    StoryVoice? voice,
+    StoryVoice? wordVoice,
+    StoryProgressStore? progress,
+    int resumeAt = 0,
   }) : _speech = speech ?? getIt<SpeechService>(),
-       _voice = voice ?? KathaVoice(),
-       _wordVoice = wordVoice ?? KathaVoice(keep: 24),
+       _progress =
+           progress ??
+           (getIt.isRegistered<StoryProgressStore>()
+               ? getIt<StoryProgressStore>()
+               : null),
+       _voice = voice ?? StoryVoice(),
+       _wordVoice = wordVoice ?? StoryVoice(keep: 24),
        // A setter of the same name also updates the game, so no initializing formal.
        // ignore: prefer_initializing_formals
        _reducedMotion = reducedMotion {
     final drawn = [
       for (final panel in story.scene.panels)
-        if (kathaDrawnBackdrops.contains(panel.background)) panel.id,
+        if (StoryRiveCast.supports(story.scene) ||
+            storyDrawnBackdrops.contains(panel.background))
+          panel.id,
     ];
     beats = [for (final id in drawn) ...story.scene.beatsIn(id)];
-    _panelId = drawn.first;
+    // Opened from "Continue watching": wait on the line the learner
+    // reached, in its own picture, for the tap that plays it.
+    _resumeAt = resumeAt.clamp(0, beats.length - 1);
+    _panelId = _resumeAt > 0 ? beats[_resumeAt].panel : drawn.first;
     _game = _gameFor(_panelId);
     final language = story.language;
     _hasDeviceVoice = language == null
         ? Future.value(false)
         : _speech.hasNativeVoice(language);
-    _prefetchFrom(0);
+    _prefetchFrom(_resumeAt);
   }
 
-  final KathaEpisode story;
+  final StoryEpisode story;
+
+  /// Where the learner is in each story; null in tests that do not track it.
+  final StoryProgressStore? _progress;
+
+  /// The line the first tap plays: 0, or where Continue picks up.
+  late final int _resumeAt;
+
+  /// Opened part-way through, and not yet started: the main button says
+  /// Continue rather than Start.
+  bool get resuming => !started && _resumeAt > 0;
 
   /// The lines played, in order: every beat in a panel whose set is drawn.
-  late final List<KathaBeat> beats;
+  late final List<StoryBeat> beats;
 
   final SpeechService _speech;
 
   /// Recorded lines, and recorded words said on their own. Separate, so a
   /// word tapped mid-line does not cut the line off.
-  final KathaVoice _voice;
-  final KathaVoice _wordVoice;
+  final StoryVoice _voice;
+  final StoryVoice _wordVoice;
   late final Future<bool> _hasDeviceVoice;
 
   /// The speeds a learner can pick, in the order the button steps through
@@ -65,38 +90,46 @@ class KathaReaderController extends ChangeNotifier {
   /// How many lines ahead to download while one plays.
   static const _lookahead = 3;
 
-  late KathaPanelGame _game;
+  late StoryStage _game;
   late String _panelId;
   bool _reducedMotion;
 
   int _index = -1;
-  int _chunk = 0;
+
+  /// Its own notifier, not [notifyListeners]: it changes on every spoken
+  /// word, and only the line being spoken draws it. Notifying the controller
+  /// rebuilt the whole reader - app bar, picture, every line, controls -
+  /// several times a second.
+  final _chunk = ValueNotifier(0);
   bool _finished = false;
   bool _lineDone = false;
   bool _autoplay = true;
   double _speed = speeds.first;
   bool _pictureOnly = false;
   bool _translations = true;
-  KathaSpelling _spelling = KathaSpelling.casual;
+  StorySpelling _spelling = StorySpelling.casual;
 
-  KathaLinePerformance? _performance;
+  StoryLinePerformance? _performance;
   Timer? _breath;
   bool _disposed = false;
 
   // ---------------------------------------------------------------- state
 
   /// The picture on screen.
-  KathaPanelGame get game => _game;
+  StoryStage get game => _game;
   String get panelId => _panelId;
-  KathaPanel get panel => story.scene.panel(_panelId);
+  StoryPanel get panel => story.scene.panel(_panelId);
 
   /// The line playing or last played; -1 before the first tap.
   int get index => _index;
   bool get started => _index >= 0;
-  KathaBeat? get currentBeat => started ? beats[_index] : null;
+  StoryBeat? get currentBeat => started ? beats[_index] : null;
 
   /// The chunk of the current line being spoken.
-  int get chunk => _chunk;
+  int get chunk => _chunk.value;
+
+  /// [chunk], for the one widget that follows it word by word.
+  ValueListenable<int> get chunkListenable => _chunk;
 
   /// The learner has played past the last line.
   bool get finished => _finished;
@@ -112,13 +145,13 @@ class KathaReaderController extends ChangeNotifier {
 
   /// The English beneath each line. On by default; off for a challenge.
   bool get translations => _translations;
-  KathaSpelling get spelling => _spelling;
+  StorySpelling get spelling => _spelling;
 
-  KathaLine lineFor(KathaBeat beat) => story.telling.lines[beat.id]!;
+  StoryLine lineFor(StoryBeat beat) => story.telling.lines[beat.id]!;
 
   /// The episode after this one, if there is one yet.
   String? get nextEpisode {
-    final episodes = KathaCatalogue.byId(story.scene.series).episodes;
+    final episodes = StoryCatalogue.byId(story.scene.series).episodes;
     final at = episodes.indexOf(story.scene.id);
     return at < 0 || at == episodes.length - 1 ? null : episodes[at + 1];
   }
@@ -132,7 +165,9 @@ class KathaReaderController extends ChangeNotifier {
 
   /// Starts, moves on a line, or finishes: whatever the main button means now.
   void next() {
-    if (!started || _finished) {
+    if (!started) {
+      play(_resumeAt);
+    } else if (_finished) {
       play(0);
     } else if (!atLastLine) {
       play(_index + 1);
@@ -140,6 +175,11 @@ class KathaReaderController extends ChangeNotifier {
       _stop();
       _finished = true;
       _game.showBubble(null);
+      _progress?.finished(
+        story.telling.lang,
+        story.scene.id,
+        lines: beats.length,
+      );
       notifyListeners();
     }
   }
@@ -162,11 +202,18 @@ class KathaReaderController extends ChangeNotifier {
     _wordVoice.unlock();
     _stop();
     _index = index;
-    _chunk = 0;
+    _chunk.value = 0;
     _finished = false;
     _lineDone = false;
+    _progress?.reached(
+      story.telling.lang,
+      story.scene.id,
+      line: index,
+      lines: beats.length,
+    );
     notifyListeners();
 
+    _game.beginBeat(beat);
     _game.showBubble(_pictureOnly ? beat : null);
     for (final cue in beat.onStart) {
       _game.fireCue(cue);
@@ -179,9 +226,9 @@ class KathaReaderController extends ChangeNotifier {
     ]);
   }
 
-  Future<void> _perform(KathaBeat beat) async {
+  Future<void> _perform(StoryBeat beat) async {
     final line = lineFor(beat);
-    final performance = _performance = KathaLinePerformance(
+    final performance = _performance = StoryLinePerformance(
       beat: beat,
       line: line,
       game: _game,
@@ -192,10 +239,7 @@ class KathaReaderController extends ChangeNotifier {
       language: story.language,
       casting: _castingFor(beat.speaker),
       rate: _speed,
-      onChunk: (chunk) {
-        _chunk = chunk;
-        notifyListeners();
-      },
+      onChunk: (chunk) => _chunk.value = chunk,
     );
     await performance.run();
     if (performance.cancelled || _disposed) return;
@@ -206,24 +250,33 @@ class KathaReaderController extends ChangeNotifier {
   /// With autoplay on, the next line follows after a breath: short for a
   /// reply, longer for a cut to a new picture. The last line is the
   /// cliffhanger, and waits for the learner.
-  void _playOnAfterBreath(KathaBeat beat) {
+  void _playOnAfterBreath(StoryBeat beat) {
     if (!_autoplay || atLastLine) return;
     final following = beats[_index + 1];
     final breath = _sameTake(beat, following)
         ? Duration
               .zero // the take's own pause between them is the breath
         : following.panel == beat.panel
-        ? kathaLineBreath
-        : kathaPanelBreath;
+        ? storyLineBreath
+        : storyPanelBreath;
     // A slower story breathes slower too, as the take's own pauses do.
-    _breath = Timer(breath * (1 / _speed), () {
+    var delay = breath * (1 / _speed);
+    // The cow starts crossing at the end of the last line at the signal.
+    // Let her clear the road before autoplay cuts to the doorstep.
+    if (beat.onEnd.contains('cow.leave') && !_reducedMotion) {
+      final crossing = Duration(
+        milliseconds: story.scene.cues['cow.leave']!.ms,
+      );
+      if (crossing > delay) delay = crossing;
+    }
+    _breath = Timer(delay, () {
       if (_autoplay && !_disposed) next();
     });
   }
 
   /// Whether [a] and [b] are lines of one scene recorded in one take, so
   /// [b] carries on from where [a] stopped.
-  bool _sameTake(KathaBeat a, KathaBeat b) {
+  bool _sameTake(StoryBeat a, StoryBeat b) {
     final lineA = lineFor(a);
     final lineB = lineFor(b);
     return lineA.clip != null &&
@@ -251,19 +304,24 @@ class KathaReaderController extends ChangeNotifier {
     _game = _gameFor(panelId);
   }
 
-  KathaPanelGame _gameFor(String panelId) => KathaPanelGame(
-    scene: story.scene,
-    panel: story.scene.panel(panelId),
-    reducedMotion: _reducedMotion,
-  );
+  StoryStage _gameFor(String panelId) => StoryRiveCast.supports(story.scene)
+      ? StoryRiveCast(
+          scene: story.scene,
+          panel: story.scene.panel(panelId),
+          reducedMotion: _reducedMotion,
+        )
+      : StoryPanelGame(
+          scene: story.scene,
+          panel: story.scene.panel(panelId),
+          reducedMotion: _reducedMotion,
+        );
 
   /// Starts downloading the recordings of the lines from [index] on, so the
   /// next one plays the moment it is reached. Lines of a scene recorded in
   /// one take share its file, so this counts files, not lines.
   void _prefetchFrom(int index) => _voice.prefetch(
-    {
-      for (final beat in beats.skip(index)) ?story.audioFor(lineFor(beat)),
-    }.take(_lookahead),
+    {for (final beat in beats.skip(index)) ?story.audioFor(lineFor(beat))}
+        .take(_lookahead),
   );
 
   /// The device voice for [speaker], from the scene's cast. Each character
@@ -309,16 +367,16 @@ class KathaReaderController extends ChangeNotifier {
   }
 
   void toggleSpelling() {
-    _spelling = _spelling == KathaSpelling.casual
-        ? KathaSpelling.precise
-        : KathaSpelling.casual;
+    _spelling = _spelling == StorySpelling.casual
+        ? StorySpelling.precise
+        : StorySpelling.casual;
     notifyListeners();
   }
 
   // ---------------------------------------------------------------- words
 
   /// A tapped word: its picture moves, and it is said.
-  void tapWord(KathaToken token) {
+  void tapWord(StoryToken token) {
     final cue = token.cue;
     if (cue != null) _game.fireCue(cue, glow: true);
     sayWord(token);
@@ -328,7 +386,7 @@ class KathaReaderController extends ChangeNotifier {
   /// where it is, the word is said, and after a beat the line carries on
   /// from the same spot. Several words tapped in a row keep it paused until
   /// the last is said.
-  Future<void> sayWord(KathaToken token) async {
+  Future<void> sayWord(StoryToken token) async {
     final ticket = ++_wordTicket;
     final held = _performance?.hold() ?? false;
     if (_breath?.isActive ?? false) {
@@ -359,14 +417,14 @@ class KathaReaderController extends ChangeNotifier {
   bool _nextAfterWord = false;
 
   /// [token]'s recording if it has one, else the device voice.
-  Future<void> _sayWordAlone(KathaToken token) async {
+  Future<void> _sayWordAlone(StoryToken token) async {
     final recording = story.wordAudioFor(token);
     if (recording != null) {
       try {
         _wordVoice.unlock();
         await (await _wordVoice.start(recording, rate: _speed)).done;
         return;
-      } on KathaSuperseded {
+      } on StorySuperseded {
         return; // another word was tapped
       } catch (_) {
         // A missing or unplayable file falls through to the device voice.
@@ -400,6 +458,7 @@ class KathaReaderController extends ChangeNotifier {
     _voice.dispose();
     _wordVoice.dispose();
     _game.close();
+    _chunk.dispose();
     super.dispose();
   }
 }
