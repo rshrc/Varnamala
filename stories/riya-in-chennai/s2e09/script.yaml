@@ -1,0 +1,62 @@
+# s2e09: The missing page. A window fixed for free, an apology, and a page written from memory.
+# Format: stories/README.md
+
+p1:
+  set: chennai_library
+  cast:
+    riya:   standing @ 0.22
+    arun:   standing @ 0.48
+    selvam: standing @ 0.78
+  beats:
+    b01: narrator
+    b02: { who: selvam, mood: proud, icons: [window, ok], tags: [proudly, proudly], start: [selvam.point] }
+    b03: { who: riya, mood: shocked, icons: [person, question], tags: [surprised], start: [riya.shock] }
+    b04: { who: selvam, mood: sly, icons: [auto, ok], tags: [grinning], start: [selvam.shrug] }
+    b05: { who: riya, mood: curious, icons: [rupee, question], tags: [curious] }
+    b06: { who: selvam, mood: happy, icons: [book, heart], tags: [warmly, softly], start: [selvam.happy] }
+    b07: { who: arun, mood: wary, icons: [letter, "no"], tags: [worried] }
+
+p4:
+  set: chennai_library
+  cast:
+    kavin: standing @ 0.34
+    riya:  standing @ 0.68
+  beats:
+    b22: { who: narrator, tags: [anxiously] }
+    b23: { who: kavin, mood: annoyed, icons: [book, question], tags: [accusing, frantic], start: [kavin.fume] }
+    b24: { who: riya, mood: shocked, icons: [book, "no"], tags: [stung, hurt], start: [riya.shock] }
+    b25: { who: kavin, mood: annoyed, icons: [calendar, person], tags: [shouting, close to tears], start: [kavin.fume] }
+    b26: { who: riya, mood: firm, icons: [book, ok], tags: [calming him, calming him, intrigued], start: [riya.nod] }
+    b27: { who: narrator, tags: [softly] }
+    b28: { who: kavin, mood: curious, icons: [clock, question], tags: [working it out, working it out], start: [kavin.think] }
+    b29: { who: riya, mood: curious, icons: [heart, question], tags: [thoughtfully], start: [riya.think] }
+    b30: { who: kavin, mood: sheepish, icons: [heart], tags: [ashamed, ashamed], start: [kavin.sheepish] }
+    b31: { who: riya, mood: amused, icons: [person, heart], tags: [warmly, teasing], start: [riya.laugh] }
+
+p2:
+  set: home_dining
+  cast:
+    arun:    standing @ 0.3
+    lakshmi: standing @ 0.7
+  beats:
+    b08: { who: narrator, tags: [softly, softly, softly] }
+    b09: { who: arun, mood: sheepish, icons: [speech, heart], tags: [quietly, apologetic] }
+    b10: { who: arun, mood: firm, icons: [house, "no"], tags: [sincerely, sincerely] }
+    b11: { who: lakshmi, mood: happy, icons: [house, person], tags: [softly], start: [lakshmi.nod] }
+    b12: { who: arun, mood: curious, icons: [tree, letter], tags: [thinking hard, remembering] }
+    b13: { who: lakshmi, mood: happy, icons: [tree, person], tags: [smiling at a memory], start: [lakshmi.smile] }
+    b14: { who: arun, mood: shocked, icons: [question], tags: [surprised], start: [arun.shock] }
+    b15: { who: lakshmi, mood: sly, icons: [letter, speech], tags: [shyly, mysteriously], start: [lakshmi.smug] }
+    b16: { who: narrator, tags: [softly] }
+
+p3:
+  set: aunty_house_home
+  cast:
+    kavin: standing @ 0.3
+    riya:  standing @ 0.7
+  beats:
+    b17: { who: riya, mood: proud, icons: [poster, book], tags: [cheerfully, proudly], start: [riya.point] }
+    b18: { who: kavin, mood: wary, icons: [person, question], tags: [worried], start: [kavin.sigh] }
+    b19: { who: riya, mood: happy, icons: [person, person], tags: [reassuring], start: [riya.happy] }
+    b20: { who: kavin, mood: amused, icons: [book, question], tags: [giggling], start: [kavin.giggle] }
+    b21: { who: narrator, tags: [hushed], cliffhanger: true }
