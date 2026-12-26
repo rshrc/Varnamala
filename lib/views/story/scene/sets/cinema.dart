@@ -2,8 +2,8 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flame/components.dart';
-import 'package:words625/views/katha/scene/engine/katha_actor.dart';
-import 'package:words625/views/katha/scene/engine/katha_palette.dart';
+import 'package:words625/views/story/scene/engine/story_actor.dart';
+import 'package:words625/views/story/scene/engine/story_palette.dart';
 
 /// `bg.cinema`: a single-screen theatre at six in the morning on release
 /// day. The screen blazing at the top, the beam from the projection booth,
@@ -25,9 +25,9 @@ class CinemaBackdrop extends PositionComponent {
   void render(Canvas canvas) => canvas.drawPicture(_picture);
 
   static void _paint(Canvas canvas) {
-    final dark = Color.lerp(kathaNightSky, KathaInk.ink, 0.35)!;
+    final dark = Color.lerp(storyNightSky, StoryInk.ink, 0.35)!;
     canvas.drawRect(
-      const Rect.fromLTWH(0, 0, kathaWorldWidth, kathaWorldHeight),
+      const Rect.fromLTWH(0, 0, storyWorldWidth, storyWorldHeight),
       Paint()..color = dark,
     );
     // The screen, and the light coming off it.
@@ -36,19 +36,19 @@ class CinemaBackdrop extends PositionComponent {
       screen.inflate(30),
       Paint()
         ..shader = Gradient.radial(screen.center, 180, [
-          KathaInk.paper.withValues(alpha: 0.18),
-          KathaInk.paper.withValues(alpha: 0),
+          StoryInk.paper.withValues(alpha: 0.18),
+          StoryInk.paper.withValues(alpha: 0),
         ]),
     );
     canvas.drawRect(
       screen,
-      Paint()..color = Color.lerp(KathaInk.paper, KathaInk.marigold, 0.25)!,
+      Paint()..color = Color.lerp(StoryInk.paper, StoryInk.marigold, 0.25)!,
     );
     // On it: the star's silhouette, mid-punch-line, larger than life.
     canvas.drawCircle(
       const Offset(200, 40),
       12,
-      Paint()..color = KathaInk.ink.withValues(alpha: 0.55),
+      Paint()..color = StoryInk.ink.withValues(alpha: 0.55),
     );
     canvas.drawPath(
       Path()
@@ -56,13 +56,13 @@ class CinemaBackdrop extends PositionComponent {
         ..quadraticBezierTo(184, 54, 200, 52)
         ..quadraticBezierTo(216, 54, 222, 92)
         ..close(),
-      Paint()..color = KathaInk.ink.withValues(alpha: 0.55),
+      Paint()..color = StoryInk.ink.withValues(alpha: 0.55),
     );
     canvas.drawLine(
       const Offset(214, 62),
       const Offset(246, 40),
       Paint()
-        ..color = KathaInk.ink.withValues(alpha: 0.55)
+        ..color = StoryInk.ink.withValues(alpha: 0.55)
         ..strokeWidth = 6
         ..strokeCap = StrokeCap.round,
     );
@@ -74,7 +74,7 @@ class CinemaBackdrop extends PositionComponent {
         math.pi,
         false,
         Paint()
-          ..color = KathaInk.marigold
+          ..color = StoryInk.marigold
           ..style = PaintingStyle.stroke
           ..strokeWidth = 3,
       );
@@ -86,14 +86,14 @@ class CinemaBackdrop extends PositionComponent {
         ..lineTo(330, 16)
         ..lineTo(330, 92)
         ..close(),
-      Paint()..color = KathaInk.paper.withValues(alpha: 0.08),
+      Paint()..color = StoryInk.paper.withValues(alpha: 0.08),
     );
     // Rows of heads, lit from the screen, darker toward the back.
     for (var row = 0; row < 4; row++) {
       final y = 140.0 + row * 20;
       final shade = Color.lerp(
-        KathaInk.ink,
-        KathaInk.skyline,
+        StoryInk.ink,
+        StoryInk.skyline,
         0.18 + row * 0.06,
       )!;
       for (var x = 8.0 + (row.isOdd ? 10 : 0); x < 400; x += 22) {
@@ -105,7 +105,7 @@ class CinemaBackdrop extends PositionComponent {
       }
       canvas.drawRect(
         Rect.fromLTRB(0, y + 12, 400, y + 20),
-        Paint()..color = Color.lerp(KathaInk.brickShade, dark, 0.55)!,
+        Paint()..color = Color.lerp(StoryInk.brickShade, dark, 0.55)!,
       );
     }
   }
@@ -119,9 +119,9 @@ class CinemaSeatsFront extends PositionComponent {
   @override
   void render(Canvas canvas) {
     final velvet = Paint()
-      ..color = Color.lerp(KathaInk.brick, KathaInk.ink, 0.3)!;
+      ..color = Color.lerp(StoryInk.brick, StoryInk.ink, 0.3)!;
     final worn = Paint()
-      ..color = Color.lerp(KathaInk.brick, KathaInk.paper, 0.2)!;
+      ..color = Color.lerp(StoryInk.brick, StoryInk.paper, 0.2)!;
     for (var x = 0.0; x < 400; x += 40) {
       final seat = RRect.fromLTRBR(
         x + 2,
@@ -137,7 +137,7 @@ class CinemaSeatsFront extends PositionComponent {
       );
       canvas.drawRect(
         Rect.fromLTRB(x + 16, 236, x + 24, 242),
-        Paint()..color = KathaInk.paper.withValues(alpha: 0.4),
+        Paint()..color = StoryInk.paper.withValues(alpha: 0.4),
       );
     }
   }
@@ -145,10 +145,10 @@ class CinemaSeatsFront extends PositionComponent {
 
 /// The house, all at once: when cued (`crowd cheer`), arms go up, whistles,
 /// and a storm of torn-paper confetti falls through the screen's light.
-class CinemaCrowd extends KathaActor {
+class CinemaCrowd extends StoryActor {
   CinemaCrowd({required super.actorId})
     : super(
-        linkColor: KathaInk.marigold,
+        linkColor: StoryInk.marigold,
         position: Vector2.zero(),
         priority: -6,
       );
@@ -188,8 +188,8 @@ class CinemaCrowd extends KathaActor {
     // Arms up across the rows.
     final arm = Paint()
       ..color = Color.lerp(
-        KathaInk.ink,
-        KathaInk.skyline,
+        StoryInk.ink,
+        StoryInk.skyline,
         0.3,
       )!.withValues(alpha: fade)
       ..strokeWidth = 3
@@ -202,10 +202,10 @@ class CinemaCrowd extends KathaActor {
     }
     // Confetti tumbling down.
     final colours = [
-      KathaInk.paper,
-      KathaInk.marigold,
-      KathaInk.brick,
-      KathaInk.teal,
+      StoryInk.paper,
+      StoryInk.marigold,
+      StoryInk.brick,
+      StoryInk.teal,
     ];
     for (var i = 0; i < 46; i++) {
       final x = (i * 53.0) % 400 + math.sin(_clock * 3 + i) * 6;
