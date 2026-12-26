@@ -2,12 +2,12 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flame/components.dart';
-import 'package:words625/views/katha/scene/characters/shared_parts.dart';
-import 'package:words625/views/katha/scene/engine/cutout_rig.dart';
-import 'package:words625/views/katha/scene/engine/face.dart';
-import 'package:words625/views/katha/scene/engine/katha_palette.dart';
-import 'package:words625/views/katha/scene/engine/limb.dart';
-import 'package:words625/views/katha/scene/engine/rig_part.dart';
+import 'package:words625/views/story/scene/characters/shared_parts.dart';
+import 'package:words625/views/story/scene/engine/cutout_rig.dart';
+import 'package:words625/views/story/scene/engine/face.dart';
+import 'package:words625/views/story/scene/engine/story_palette.dart';
+import 'package:words625/views/story/scene/engine/limb.dart';
+import 'package:words625/views/story/scene/engine/rig_part.dart';
 
 /// What the landlady's son has in his hand.
 enum SonCarrying { suitcase, phone, sweets, nothing }
@@ -25,7 +25,7 @@ CutoutRig buildSon({
   SonCarrying carrying = SonCarrying.nothing,
 }) {
   const headRadius = 14.5;
-  final skin = Color.lerp(KathaInk.skinWarm, KathaInk.skinDeep, 0.2)!;
+  final skin = Color.lerp(StoryInk.skinWarm, StoryInk.skinDeep, 0.2)!;
   final face = Face(
     facing: facing,
     radius: headRadius,
@@ -38,8 +38,8 @@ CutoutRig buildSon({
     draw: (canvas, _) =>
         drawHead(canvas, radius: headRadius, skin: skin, hair: _sonHair),
   );
-  const hoodie = KathaInk.brick;
-  final cuff = KathaInk.brickShade;
+  const hoodie = StoryInk.brick;
+  final cuff = StoryInk.brickShade;
   final phone = carrying == SonCarrying.phone;
   final leftArm = Limb(
     position: Vector2(-16, -87),
@@ -72,7 +72,7 @@ CutoutRig buildSon({
   );
   return CutoutRig(
     actorId: id,
-    linkColor: KathaInk.brick,
+    linkColor: StoryInk.brick,
     position: feet,
     headRadius: headRadius,
     legs: seated ? null : RigPart(draw: (canvas, _) => _drawSonLegs(canvas)),
@@ -88,7 +88,7 @@ CutoutRig buildSon({
 /// Faded at the sides, a quiff on top, and a beard trimmed by someone who
 /// charges for it.
 void _sonHair(Canvas canvas, double r) {
-  final hair = Paint()..color = KathaInk.ink;
+  final hair = Paint()..color = StoryInk.ink;
   canvas.drawPath(
     Path()
       ..moveTo(-r * 1.0, -r * 0.06)
@@ -101,7 +101,7 @@ void _sonHair(Canvas canvas, double r) {
   );
   // The fade: a paler band where the clippers went.
   final fade = Paint()
-    ..color = Color.lerp(KathaInk.ink, KathaInk.skinWarm, 0.45)!;
+    ..color = Color.lerp(StoryInk.ink, StoryInk.skinWarm, 0.45)!;
   canvas.drawRect(
     Rect.fromLTRB(-r * 1.0, -r * 0.42, -r * 0.88, r * 0.04),
     fade,
@@ -122,11 +122,11 @@ void _sonHair(Canvas canvas, double r) {
 }
 
 void _drawHoodie(Canvas canvas, Color skin) {
-  const hoodie = KathaInk.brick;
+  const hoodie = StoryInk.brick;
   // The hood, bunched behind the neck.
   canvas.drawOval(
     const Rect.fromLTRB(-13, -97, 13, -84),
-    Paint()..color = KathaInk.brickShade,
+    Paint()..color = StoryInk.brickShade,
   );
   canvas.drawRect(const Rect.fromLTRB(-4, -98, 4, -88), Paint()..color = skin);
   final body = Path()
@@ -142,22 +142,22 @@ void _drawHoodie(Canvas canvas, Color skin) {
   canvas.clipPath(body);
   canvas.drawRect(
     const Rect.fromLTRB(-21, -92, -10, -40),
-    Paint()..color = KathaInk.ink.withValues(alpha: 0.16),
+    Paint()..color = StoryInk.ink.withValues(alpha: 0.16),
   );
   // Ribbed hem.
   canvas.drawRect(
     const Rect.fromLTRB(-20, -49, 20, -40),
-    Paint()..color = KathaInk.brickShade,
+    Paint()..color = StoryInk.brickShade,
   );
   canvas.restore();
   // Kangaroo pocket.
   canvas.drawRRect(
     RRect.fromLTRBR(-11, -64, 11, -51, const Radius.circular(4)),
-    Paint()..color = Color.lerp(hoodie, KathaInk.ink, 0.14)!,
+    Paint()..color = Color.lerp(hoodie, StoryInk.ink, 0.14)!,
   );
   // Drawstrings.
   final string = Paint()
-    ..color = KathaInk.paper
+    ..color = StoryInk.paper
     ..strokeWidth = 1.2
     ..strokeCap = StrokeCap.round;
   canvas.drawLine(const Offset(-3, -89), const Offset(-4, -74), string);
@@ -169,23 +169,23 @@ void _drawHoodie(Canvas canvas, Color skin) {
     math.pi - 0.3,
     false,
     Paint()
-      ..color = KathaInk.ink
+      ..color = StoryInk.ink
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2.6,
   );
   for (final x in [-12.0, 12.0]) {
     canvas.drawRRect(
       RRect.fromLTRBR(x - 4.4, -92, x + 4.4, -82, const Radius.circular(3)),
-      Paint()..color = KathaInk.ink,
+      Paint()..color = StoryInk.ink,
     );
-    canvas.drawCircle(Offset(x, -87), 1.6, Paint()..color = KathaInk.teal);
+    canvas.drawCircle(Offset(x, -87), 1.6, Paint()..color = StoryInk.teal);
   }
 }
 
 void _drawSonLegs(Canvas canvas) {
   // Joggers, cuffed at the ankle, and white trainers.
   final joggers = Paint()
-    ..color = Color.lerp(KathaInk.ink, KathaInk.paper, 0.32)!;
+    ..color = Color.lerp(StoryInk.ink, StoryInk.paper, 0.32)!;
   for (final (left, right, foot) in [(-13.0, -1.0, -12.5), (1.0, 13.0, 2.0)]) {
     canvas.drawPath(
       Path()
@@ -198,7 +198,7 @@ void _drawSonLegs(Canvas canvas) {
     );
     canvas.drawRect(
       Rect.fromLTRB(left + 2, -9, right - 2, -4),
-      Paint()..color = Color.lerp(KathaInk.ink, KathaInk.paper, 0.2)!,
+      Paint()..color = Color.lerp(StoryInk.ink, StoryInk.paper, 0.2)!,
     );
     canvas.drawRRect(
       RRect.fromLTRBR(foot, -5, foot + 14, 0.8, const Radius.circular(3)),
@@ -206,12 +206,12 @@ void _drawSonLegs(Canvas canvas) {
     );
     canvas.drawRect(
       Rect.fromLTRB(foot + 1, -0.6, foot + 13, 0.8),
-      Paint()..color = KathaInk.shutter,
+      Paint()..color = StoryInk.shutter,
     );
   }
   // A stripe down the outside of each leg.
   final stripe = Paint()
-    ..color = KathaInk.paper.withValues(alpha: 0.6)
+    ..color = StoryInk.paper.withValues(alpha: 0.6)
     ..strokeWidth = 1.2;
   canvas.drawLine(const Offset(-12, -46), const Offset(-10.6, -9), stripe);
   canvas.drawLine(const Offset(12, -46), const Offset(10.6, -9), stripe);
@@ -219,12 +219,12 @@ void _drawSonLegs(Canvas canvas) {
 
 /// A hard-shell trolley case, its handle pulled up into his hand.
 void _drawTrolley(Canvas canvas, Offset hand) {
-  final shell = Color.lerp(KathaInk.teal, KathaInk.ink, 0.15)!;
+  final shell = Color.lerp(StoryInk.teal, StoryInk.ink, 0.15)!;
   canvas.drawLine(
     hand,
     hand.translate(0, 10),
     Paint()
-      ..color = KathaInk.shutter
+      ..color = StoryInk.shutter
       ..strokeWidth = 2.2,
   );
   final body = RRect.fromLTRBR(
@@ -240,20 +240,20 @@ void _drawTrolley(Canvas canvas, Offset hand) {
       Offset(hand.dx + dx, body.top + 3),
       Offset(hand.dx + dx, body.bottom - 3),
       Paint()
-        ..color = KathaInk.ink.withValues(alpha: 0.2)
+        ..color = StoryInk.ink.withValues(alpha: 0.2)
         ..strokeWidth = 1,
     );
   }
   // An airline tag, and the wheels.
   canvas.drawRect(
     Rect.fromLTWH(body.left - 3, body.top + 4, 5, 8),
-    Paint()..color = KathaInk.marigold,
+    Paint()..color = StoryInk.marigold,
   );
   for (final dx in [-9.0, 9.0]) {
     canvas.drawCircle(
       Offset(hand.dx + dx, body.bottom + 2),
       2.4,
-      Paint()..color = KathaInk.ink,
+      Paint()..color = StoryInk.ink,
     );
   }
 }
@@ -261,7 +261,7 @@ void _drawTrolley(Canvas canvas, Offset hand) {
 /// A box of sweets from the shop, tied with string, carried by the knot.
 void _drawSweetBox(Canvas canvas, Offset hand) {
   final string = Paint()
-    ..color = KathaInk.brick
+    ..color = StoryInk.brick
     ..strokeWidth = 1
     ..style = PaintingStyle.stroke;
   canvas.drawLine(hand, hand.translate(-5, 8), string);
@@ -272,10 +272,10 @@ void _drawSweetBox(Canvas canvas, Offset hand) {
     hand.dx + 12,
     hand.dy + 22,
   );
-  canvas.drawRect(box, Paint()..color = KathaInk.paper);
+  canvas.drawRect(box, Paint()..color = StoryInk.paper);
   canvas.drawRect(
     Rect.fromLTRB(box.left, box.top, box.right, box.top + 4),
-    Paint()..color = KathaInk.marigold,
+    Paint()..color = StoryInk.marigold,
   );
   canvas.drawLine(
     Offset(hand.dx, box.top),
