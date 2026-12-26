@@ -1,30 +1,30 @@
 import 'package:flame/components.dart';
-import 'package:words625/views/katha/scene/effects/night_tint.dart';
-import 'package:words625/views/katha/scene/effects/weather.dart';
-import 'package:words625/views/katha/scene/props/festival.dart';
-import 'package:words625/views/katha/scene/sets/aunty_house.dart';
-import 'package:words625/views/katha/scene/sets/chai_stall.dart';
-import 'package:words625/views/katha/scene/sets/cinema.dart';
-import 'package:words625/views/katha/scene/sets/chennai_central.dart';
-import 'package:words625/views/katha/scene/sets/cricket_lane.dart';
-import 'package:words625/views/katha/scene/sets/fair.dart';
-import 'package:words625/views/katha/scene/sets/hall.dart';
-import 'package:words625/views/katha/scene/sets/home_dining.dart';
-import 'package:words625/views/katha/scene/sets/kitchen.dart';
-import 'package:words625/views/katha/scene/sets/lake.dart';
-import 'package:words625/views/katha/scene/sets/meeting_room.dart';
-import 'package:words625/views/katha/scene/sets/office.dart';
-import 'package:words625/views/katha/scene/sets/pg_door.dart';
-import 'package:words625/views/katha/scene/sets/pg_room.dart';
-import 'package:words625/views/katha/scene/sets/signal.dart';
-import 'package:words625/views/katha/scene/sets/street.dart';
-import 'package:words625/views/katha/scene/sets/terrace.dart';
-import 'package:words625/views/katha/scene/sets/veg_corner.dart';
-import 'package:words625/views/katha/scene/sets/ward_meeting.dart';
+import 'package:words625/views/story/scene/effects/night_tint.dart';
+import 'package:words625/views/story/scene/effects/weather.dart';
+import 'package:words625/views/story/scene/props/kochi_blue_door.dart';
+import 'package:words625/views/story/scene/sets/aunty_house.dart';
+import 'package:words625/views/story/scene/sets/chai_stall.dart';
+import 'package:words625/views/story/scene/sets/cinema.dart';
+import 'package:words625/views/story/scene/sets/chennai_central.dart';
+import 'package:words625/views/story/scene/sets/chennai_library.dart';
+import 'package:words625/views/story/scene/sets/cricket_lane.dart';
+import 'package:words625/views/story/scene/sets/home_dining.dart';
+import 'package:words625/views/story/scene/sets/kitchen.dart';
+import 'package:words625/views/story/scene/sets/kochi_jetty.dart';
+import 'package:words625/views/story/scene/sets/kochi_lane.dart';
+import 'package:words625/views/story/scene/sets/kochi_printshop.dart';
+import 'package:words625/views/story/scene/sets/meeting_room.dart';
+import 'package:words625/views/story/scene/sets/office.dart';
+import 'package:words625/views/story/scene/sets/pg_door.dart';
+import 'package:words625/views/story/scene/sets/pg_room.dart';
+import 'package:words625/views/story/scene/sets/signal.dart';
+import 'package:words625/views/story/scene/sets/street.dart';
+import 'package:words625/views/story/scene/sets/terrace.dart';
+import 'package:words625/views/story/scene/sets/veg_corner.dart';
 
-/// Backdrops that have been drawn. A panel set somewhere not yet drawn (the
-/// bus stand) is skipped by the reader rather than shown blank.
-const Set<String> kathaDrawnBackdrops = {
+/// Only panels with a drawn backdrop are played by the reader.
+const Set<String> storyDrawnBackdrops = {
+  'bg.bus_stand',
   'bg.street_auto',
   'bg.signal',
   'bg.pg_door',
@@ -57,11 +57,25 @@ const Set<String> kathaDrawnBackdrops = {
   'bg.aunty_house_pongal',
   'bg.veg_corner',
   'bg.cinema',
+  'bg.chennai_library',
+  'bg.chennai_library_closed',
+  'bg.chennai_library_wet',
+  'bg.kochi_jetty',
+  'bg.vypin_jetty',
+  'bg.kochi_lane',
+  'bg.kochi_blue_door',
+  'bg.kochi_blue_door_open',
+  'bg.kochi_blue_door_moving',
+  'bg.kochi_printshop',
+  'bg.kochi_jetty_empty',
+  'bg.kochi_new_jetty',
+  'bg.kochi_lane_rain',
 };
 
 /// Actors a backdrop brings with it, which a cue can name like a prop: the
 /// crane over the terrace, the lights on the house at Deepavali.
-const Map<String, Set<String>> kathaBackdropActors = {
+const Map<String, Set<String>> storyBackdropActors = {
+  'bg.bus_stand': {'fg.crowd'},
   'bg.terrace': {'crane'},
   'bg.chennai_central': {'crowd'},
   'bg.cinema': {'crowd'},
@@ -73,10 +87,29 @@ const Map<String, Set<String>> kathaBackdropActors = {
   'bg.pg_door_rain': {'rain'},
   'bg.lake_dawn': {'foam'},
   'bg.lake_night': {'foam'},
+  'bg.kochi_blue_door_moving': {'door'},
 };
 
 /// A backdrop and the small lives going on in it.
-List<Component> kathaBackground(String id) => switch (id) {
+List<Component> storyBackground(String id) => switch (id) {
+  'bg.chennai_library' => [ChennaiLibraryBackdrop()],
+  'bg.chennai_library_closed' => [ChennaiLibraryBackdrop(closed: true)],
+  'bg.chennai_library_wet' => [ChennaiLibraryBackdrop(wet: true)],
+  'bg.kochi_jetty' => [KochiJettyBackdrop()],
+  'bg.kochi_jetty_empty' => [KochiJettyBackdrop(showFerry: false)],
+  'bg.kochi_new_jetty' => [KochiJettyBackdrop(newLanding: true)],
+  'bg.vypin_jetty' => [KochiJettyBackdrop(vypin: true)],
+  'bg.kochi_lane' => [KochiLaneBackdrop()],
+  'bg.kochi_lane_rain' => [KochiLaneBackdrop(), RainOverlay(actorId: 'rain')],
+  'bg.kochi_blue_door' => [KochiLaneBackdrop(atHouse: true)],
+  'bg.kochi_blue_door_open' => [
+    KochiLaneBackdrop(atHouse: true, openDoor: true),
+  ],
+  'bg.kochi_blue_door_moving' => [
+    KochiLaneBackdrop(atHouse: true, movingDoor: true),
+    KochiBlueDoor(),
+  ],
+  'bg.kochi_printshop' => [KochiPrintshopBackdrop()],
   'bg.signal' => [SignalBackdrop(), BanyanMonkey()],
   // Riya in Chennai: Lakshmi aunty's house, through the day and the year.
   'bg.aunty_house' => [AuntyHouseBackdrop(), WallCrow()],
@@ -111,7 +144,6 @@ List<Component> kathaBackground(String id) => switch (id) {
     HeatShimmer(),
   ],
   'bg.pg_door' => [PgDoorBackdrop(), WallSquirrel()],
-  'bg.pg_door_night' => [PgDoorBackdrop(night: true), NightTint()],
   'bg.pg_room' => [PgRoomBackdrop()],
   'bg.pg_room_night' => [PgRoomBackdrop(), NightWindow(), NightTint()],
   'bg.home_dining' => [HomeDiningBackdrop(), HoardingLight()],
@@ -130,39 +162,10 @@ List<Component> kathaBackground(String id) => switch (id) {
   ],
   'bg.kitchen' => [KitchenBackdrop()],
   'bg.meeting_room' => [MeetingRoomBackdrop()],
-  // The landlady's door on Deepavali: the lights sit over the night tint.
-  'bg.pg_door_festival' => [
-    PgDoorBackdrop(night: true),
-    FestiveHouse(),
-    NightTint(),
-    FestiveGlow(actorId: 'lights'),
-  ],
-  'bg.ward_meeting' => [WardMeetingBackdrop(), StageFront()],
-  'bg.lake_dawn' => [LakeBackdrop(), LakeFoam(actorId: 'foam')],
-  'bg.fair' => [FairBackdrop()],
-  'bg.hall' => [HallBackdrop(), Podium()],
-  'bg.lake_night' => [
-    LakeBackdrop(),
-    LakeNight(),
-    LakeFoam(actorId: 'foam'),
-    NightTint(),
-  ],
   'bg.cricket_lane' => [
     CricketLaneBackdrop(),
     ChalkPitch(),
     StreetDog(at: Vector2(28, 232)),
-  ],
-  // The street from the first episode, under water: same poster, same
-  // pothole, somewhere under there.
-  'bg.flood' => [
-    StreetBackdrop(overcast: true),
-    FloodWater(actorId: 'flood', level: 34),
-    RainOverlay(actorId: 'rain'),
-  ],
-  'bg.pg_door_rain' => [
-    PgDoorBackdrop(night: true),
-    NightTint(),
-    RainOverlay(actorId: 'rain'),
   ],
   _ => [
     StreetBackdrop(),
