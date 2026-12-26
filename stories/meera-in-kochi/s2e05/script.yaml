@@ -1,0 +1,77 @@
+# s2e05: Wet paper.
+# Format: stories/README.md
+
+p1:
+  set: kochi_lane_rain
+  cast:
+    meera: standing @ 0.23
+    anu:   standing @ 0.72
+  props:
+    map: kochi_wet_route_map
+  beats:
+    b01: narrator
+    b02: { who: anu, mood: shocked, icons: [poster, rain], tags: [wailing], start: [anu.shock] }
+    b03: { who: meera, mood: weary, icons: [go, rain], tags: [dismayed], start: [meera.sigh] }
+    b04: { who: anu, mood: annoyed, icons: [person, bolt], tags: ["angry, blaming"], start: [anu.fume] }
+    b05: { who: meera, mood: annoyed, icons: [rain, speech], tags: [indignant, shouting over the rain], start: [meera.fume] }
+    b06: { who: anu, mood: annoyed, icons: [speech, bolt], tags: [shouting, "shouting, hurt"], start: [anu.fume] }
+    b07: { who: meera, mood: annoyed, icons: [speech, ok], tags: ["shouting back, defensive"], start: [meera.fume] }
+    b08: { who: anu, mood: weary, icons: [moon, poster], tags: ["voice breaking, hurt"], start: [anu.sigh] }
+    b09: { who: narrator, tags: [hushed] }
+
+p4:
+  set: home_dining
+  cast:
+    meera:   standing @ 0.28
+    naseema: standing @ 0.72
+  beats:
+    b24: { who: narrator, tags: [hushed, hushed] }
+    b25: { who: naseema, mood: shocked, icons: [rain, question], tags: [alarmed, puzzled], start: [naseema.shock] }
+    b26: { who: meera, mood: annoyed, icons: [house], tags: [sullen], start: [meera.fume] }
+    b27: { who: naseema, mood: breezy, icons: [go], tags: [matter-of-fact], start: [naseema.nod] }
+    b28: { who: meera, mood: annoyed, icons: ["no", bolt], tags: [sulking, "stubborn, hurt"], start: [meera.fume] }
+    b29: { who: naseema, mood: weary, icons: [heart], tags: [very still, "quietly, to herself"], start: [naseema.sigh] }
+    b30: { who: meera, mood: annoyed, icons: ["no"], tags: [defensive], start: [meera.fume] }
+    b31: { who: naseema, mood: firm, icons: [heart], tags: ["gently, certain"], start: [naseema.point] }
+
+p2:
+  set: chai_stall
+  cast:
+    meera:   standing @ 0.27
+    basheer: standing @ 0.73
+  beats:
+    b10: { who: basheer, mood: curious, icons: [person, question], tags: ["gently, surprised"], start: [basheer.think] }
+    b11: { who: meera, mood: weary, icons: [person, bolt], tags: [miserable], start: [meera.sigh] }
+    b12: { who: basheer, mood: amused, icons: [poster, question], tags: ["dry, kind"], start: [basheer.smile] }
+    b13: { who: meera, mood: weary, icons: [person, heart], tags: ["ashamed, quietly"], start: [meera.sigh] }
+    b14: { who: basheer, mood: happy, icons: [tea, heart], tags: [warmly, gently], start: [basheer.smile] }
+    b15: { who: meera, mood: happy, icons: [tea, ok], tags: [small grateful laugh], start: [meera.smile] }
+
+p5:
+  set: kochi_printshop
+  cast:
+    anu: standing @ 0.5
+  beats:
+    b32: { who: narrator, tags: [quietly] }
+    b33: { who: kalyani, mood: happy, icons: [poster, speech], tags: [cheerfully, excited] }
+    b34: { who: anu, mood: weary, icons: [rain, poster], tags: [flatly, voice wobbling], start: [anu.sigh] }
+    b35: { who: kalyani, mood: curious, icons: [water, question], tags: [concerned] }
+    b36: { who: anu, mood: sheepish, icons: ["no"], tags: [sniffling, denying it], start: [anu.nod] }
+    b37: { who: kalyani, mood: amused, icons: [heart], tags: [gently knowing] }
+    b38: { who: kalyani, mood: happy, icons: [poster, heart], tags: [warmly] }
+    b39: { who: anu, mood: sheepish, icons: [boat, heart], tags: [between tears and a smile], start: [anu.nod] }
+
+p3:
+  set: kochi_printshop
+  cast:
+    meera: standing @ 0.24
+    anu:   standing @ 0.73
+  beats:
+    b16: { who: narrator, tags: [quietly] }
+    b17: { who: meera, mood: sheepish, icons: [tea, heart], tags: [shy, hesitant, "softly, sincere"] }
+    b18: { who: anu, mood: annoyed, icons: [tea, question], tags: [sulking], start: [anu.fume] }
+    b19: { who: meera, mood: amused, icons: [tea, ok], tags: ["relieved, gently"], start: [meera.smile] }
+    b20: { who: anu, mood: weary, icons: [rain, bolt], tags: ["sniffling, softening", half laughing], start: [anu.sigh] }
+    b21: { who: meera, mood: curious, icons: [rain, question], tags: ["slowly, an idea dawning"], start: [meera.think] }
+    b22: { who: anu, mood: curious, icons: [poster, question], tags: [puzzled], start: [anu.think] }
+    b23: { who: meera, mood: happy, icons: [speech, phone], tags: [excited, thrilled], start: [meera.smile], cliffhanger: true }
