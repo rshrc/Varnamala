@@ -18,13 +18,7 @@ import 'package:words625/domain/course/course.dart';
 import 'package:words625/service/locator.dart';
 import 'package:words625/views/lesson/components/legacy_lesson_controls.dart';
 
-enum AnswerState {
-  none,
-  selected,
-  correct,
-  incorrect,
-  readyForNext,
-}
+enum AnswerState { none, selected, correct, incorrect, readyForNext }
 
 extension AnswerStateX on AnswerState {
   bool get isCorrect =>
@@ -62,6 +56,7 @@ class LessonProvider with ChangeNotifier {
   double _percent = 0;
   AnswerState _answerState = AnswerState.none;
   int _mistakesInCurrentLevel = 0;
+  int _correctRun = 0;
 
   // Getters for the UI to use
   Course? get currentCourse => _currentCourse;
@@ -82,9 +77,9 @@ class LessonProvider with ChangeNotifier {
 
   // Function to set the current course and reset progress
   void setCourse(Course course) {
+    _correctRun = 0;
     _currentCourse = course;
-    final storedProgress = getIt<AppPrefs>()
-        .preferences
+    final storedProgress = getIt<AppPrefs>().preferences
         .getInt(currentCourse!.courseName, defaultValue: 0)
         .getValue();
     final totalLevels = currentCourse?.levels?.length ?? 0;
@@ -115,12 +110,13 @@ class LessonProvider with ChangeNotifier {
     if (selectedAnswer == currentQuestion?.correctAnswer) {
       _answerState = AnswerState.correct;
       _isAnswerCorrect = true;
-      _audioController.playRandomLevelUpSound();
+      _audioController.playCorrect(consecutive: ++_correctRun);
     } else {
       _answerState = AnswerState.incorrect;
       _isAnswerCorrect = false;
       _mistakesInCurrentLevel += 1;
-      _audioController.playRandomErrorSound();
+      _correctRun = 0;
+      _audioController.playRetry();
     }
 
     notifyListeners();
@@ -141,11 +137,13 @@ class LessonProvider with ChangeNotifier {
       logger.w("You have completed the level");
       await _onLessonCompleted();
       _mistakesInCurrentLevel = 0;
+      _correctRun = 0;
 
       // We store the game progress in local shared preferences
-      getIt<AppPrefs>()
-          .preferences
-          .setInt(currentCourse!.courseName, _currentLevelIndex);
+      getIt<AppPrefs>().preferences.setInt(
+        currentCourse!.courseName,
+        _currentLevelIndex,
+      );
 
       if (!context.mounted) return;
       showDialog(
@@ -156,14 +154,16 @@ class LessonProvider with ChangeNotifier {
       // Reached the end of the course
       final totalLevels = _currentCourse?.levels?.length ?? 0;
       if (totalLevels > 0) {
-        await getIt<AppPrefs>()
-            .preferences
-            .setInt(currentCourse!.courseName, totalLevels);
+        await getIt<AppPrefs>().preferences.setInt(
+          currentCourse!.courseName,
+          totalLevels,
+        );
       }
       _currentLevelIndex = 0;
       _currentQuestionIndex = 0;
       await _onLessonCompleted();
       _mistakesInCurrentLevel = 0;
+      _correctRun = 0;
 
       if (!context.mounted) return;
       showDialog(
@@ -192,6 +192,13 @@ class LessonProvider with ChangeNotifier {
   ///
   /// Progress is advanced before remote rewards are attempted. Calling this
   /// again for the same stage therefore cannot farm XP, gems, or achievements.
+  /// XP the lesson just finished was worth, for its complete screen.
+  ///
+  /// Read here, not from the GameProvider in the widget tree: GameProvider is
+  /// a factory, so that one is a different instance from the one the
+  /// completion is credited to, and always read 0.
+  int get recentXp => _gameProvider.recentXp;
+
   Future<InteractiveProgressAdvance> completeInteractiveStage({
     required Course course,
     required int unitIndex,
@@ -199,6 +206,7 @@ class LessonProvider with ChangeNotifier {
     required bool wasPerfect,
     bool isReplay = false,
   }) async {
+    _gameProvider.resetRecentXp();
     final advance = await _completionService.completeInteractiveStage(
       course: course,
       unitIndex: unitIndex,
@@ -217,6 +225,7 @@ class LessonProvider with ChangeNotifier {
 
   // Reset course progress
   void reset() {
+    _correctRun = 0;
     _currentLevelIndex = 0;
     _currentQuestionIndex = 0;
     _isAnswerCorrect = false;
