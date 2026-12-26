@@ -5,7 +5,7 @@ require 'fileutils'
 require 'json'
 require 'yaml'
 
-module KathaStory
+module Stories
   # How a series sounds: the ElevenLabs model and settings, each character's
   # voice per language, and the emotion tag each delivery gets.
   # Read from stories/<series>/voices.yaml.
@@ -25,6 +25,15 @@ module KathaStory
     def model = config.fetch('model')
     def output_format = config.fetch('output_format')
     def settings = config.fetch('settings')
+
+    # Tapped words can keep a model and settings of their own (`words:`), so
+    # changing how the dialogue sounds does not re-record every word.
+    def word_model = config.dig('words', 'model') || model
+    def word_voice_settings = config.dig('words', 'settings') || settings
+
+    # Decibels added to each scene take, to bring a quieter model up to the
+    # level of the other series. Not part of a take's fingerprint.
+    def gain_db = config.fetch('gain_db', 0)
     def languages = config.fetch('voices').keys
 
     def voice(lang, speaker)
@@ -49,11 +58,11 @@ module KathaStory
       fingerprint(model, voice(lang, beat['speaker']), settings, output_format, spoken(native, tags(beat)), lang)
     end
 
-    def word_fingerprint(lang, form) = fingerprint(model, word_voice(lang), settings, output_format, "#{form}.", lang)
+    def word_fingerprint(lang, form) = fingerprint(word_model, word_voice(lang), word_voice_settings, output_format, "#{form}.", lang)
 
     # Every word in a language is recorded the same way, so one fingerprint
     # covers them all.
-    def word_settings(lang) = fingerprint(model, word_voice(lang), settings, output_format, lang)
+    def word_settings(lang) = fingerprint(word_model, word_voice(lang), word_voice_settings, output_format, lang)
 
     def self.fingerprint(*parts) = Digest::SHA256.hexdigest(JSON.generate(parts))[0, 16]
 
@@ -163,20 +172,20 @@ module KathaStory
 
         rows = beats.sort.map do |beat, line|
           times = line.timings.map { |t| t ? t.join('-') : '-' }.join(' ')
-          "#{beat}: #{KathaStory.scalar([line.fingerprint, times, line.note].compact.join('  ').strip)}"
+          "#{beat}: #{Stories.scalar([line.fingerprint, times, line.note].compact.join('  ').strip)}"
         end
         write(File.join(dir, "#{episode}.yaml"), <<~HEAD + rows.join("\n"))
-          # #{episode} in #{language}, as recorded. Written by tool/render_katha_audio.rb; don't edit.
+          # #{episode} in #{language}, as recorded. Written by tool/render_story_audio.rb; don't edit.
           # beat: fingerprint  then when each word starts-ends, in ms ("-": not found in the audio)
         HEAD
       end
       return if @words.empty?
 
-      rows = @words.sort.map { |form| "  - #{KathaStory.scalar(form)}" }
+      rows = @words.sort.map { |form| "  - #{Stories.scalar(form)}" }
       write(File.join(dir, 'words.yaml'), <<~HEAD + rows.join("\n"))
         # Words in #{language} recorded on their own, for tap-to-hear. Written by
-        # tool/render_katha_audio.rb; don't edit. Each is served as words/<first 10 of its SHA-1>.mp3.
-        settings: #{KathaStory.scalar(word_settings)}
+        # tool/render_story_audio.rb; don't edit. Each is served as words/<first 10 of its SHA-1>.mp3.
+        settings: #{Stories.scalar(word_settings)}
         words:
       HEAD
     end
