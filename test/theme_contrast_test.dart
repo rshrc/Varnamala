@@ -249,8 +249,7 @@ void main() {
   test('palette ids are unique and stable', () {
     final ids = appPalettes.map((palette) => palette.id).toList();
     expect(ids.toSet().length, ids.length);
-    expect(appPalettes.length, greaterThanOrEqualTo(5));
-    // The default must stay first: it is what existing learners already see.
-    expect(appPalettes.first.id, 'peacock');
+    expect(ids, ['lagoon', 'orbit']);
+    expect(paletteById('peacock').scene, AppScene.lagoon);
   });
 }
