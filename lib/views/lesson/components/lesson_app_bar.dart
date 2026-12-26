@@ -6,6 +6,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:provider/provider.dart';
 
 // Project imports:
+import 'package:words625/routing/leave_page.dart';
 import 'package:words625/application/language_provider.dart';
 import 'package:words625/application/level_provider.dart';
 import 'package:words625/views/courses/components/community_sheet.dart';
@@ -26,7 +27,7 @@ class LessonAppBar extends StatelessWidget implements PreferredSizeWidget {
           icon: Icon(Icons.close_rounded, color: context.appDanger, size: 26),
           onPressed: () {
             context.read<LessonProvider>().reset();
-            context.router.maybePop();
+            context.router.leave();
           },
         ),
       ),
