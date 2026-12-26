@@ -1,0 +1,78 @@
+# s2e07: A sign is enough.
+# Format: stories/README.md
+
+p1:
+  set: vypin_jetty
+  cast:
+    meera:   standing @ 0.23
+    kalyani: standing @ 0.7
+  beats:
+    b01: narrator
+    b02: { who: kalyani, mood: annoyed, icons: [phone, bolt], tags: [irritated], start: [kalyani.fume] }
+    b03: { who: meera, mood: weary, icons: [wifi, "no"], tags: [sighing], start: [meera.sigh] }
+    b04: { who: kalyani, mood: amused, icons: [speech, question], tags: [amused, teasing], start: [kalyani.smile] }
+    b05: { who: meera, mood: annoyed, icons: [rain, wifi], tags: [discouraged, close to giving up], start: [meera.fume] }
+    b06: { who: kalyani, mood: happy, icons: [poster, heart], tags: ["gently, remembering"], start: [kalyani.smile] }
+    b07: { who: meera, mood: shocked, icons: [poster, ok], tags: [realising, delighted], start: [meera.shock] }
+
+p4:
+  set: kochi_blue_door_open
+  cast:
+    anu:     standing @ 0.18
+    naseema: standing @ 0.5
+    kalyani: standing @ 0.78
+  beats:
+    b23: narrator
+    b24: { who: anu, mood: weary, icons: ["no"], tags: [rejecting one, rejecting another], start: [anu.sigh] }
+    b25: { who: naseema, mood: wary, icons: [bed, box], tags: [reluctantly, quietly], start: [naseema.think] }
+    b26: { who: kalyani, mood: shocked, icons: [tree, heart], tags: [breath catching], start: [kalyani.shock] }
+    b27: { who: naseema, mood: sheepish, icons: [heart], tags: [shyly, softly], start: [naseema.nod] }
+    b28: { who: anu, mood: wary, icons: [heart, question], tags: [hushed, unsure], start: [anu.think] }
+    b29: { who: kalyani, mood: firm, icons: [bed, "no"], tags: ["gently, certain"], start: [kalyani.point] }
+    b30: { who: naseema, mood: happy, icons: [letter, ok], tags: [warmly, bossy], start: [naseema.smile] }
+
+p2:
+  set: kochi_printshop
+  cast:
+    meera:   standing @ 0.18
+    anu:     standing @ 0.48
+    naseema: standing @ 0.79
+  beats:
+    b08: { who: anu, mood: happy, icons: [poster, clock], tags: [energetic, eager], start: [anu.smile] }
+    b09: { who: naseema, mood: firm, icons: [boat, clock], tags: ["certain, bossy"], start: [naseema.point] }
+    b10: { who: meera, mood: wary, icons: [clock, question], tags: [doubtful], start: [meera.think] }
+    b11: { who: naseema, mood: annoyed, icons: [calendar, clock], tags: [huffy], start: [naseema.fume] }
+    b12: { who: meera, mood: sly, icons: [boat, person], tags: [gently teasing] }
+    b13: { who: narrator, tags: [amused] }
+    b14: { who: naseema, mood: sheepish, icons: [ok, heart], tags: [caught out, laughing] }
+
+p5:
+  set: kochi_printshop
+  cast:
+    anu:     standing @ 0.18
+    meera:   standing @ 0.48
+    naseema: standing @ 0.78
+  beats:
+    b31: { who: anu, mood: curious, icons: [go, question], tags: [brisk], start: [anu.think] }
+    b32: { who: meera, mood: wary, icons: [go, question], tags: [confident, doubting herself], start: [meera.think] }
+    b33: { who: anu, mood: annoyed, icons: [bolt], tags: [exasperated, despairing], start: [anu.fume] }
+    b34: { who: naseema, mood: firm, icons: [ring], tags: [calmly], start: [naseema.point] }
+    b35: { who: narrator, tags: [softly] }
+    b36: { who: naseema, mood: happy, icons: [ring, ok], tags: ["gently, teaching", tenderly], start: [naseema.smile] }
+    b37: { who: meera, mood: happy, icons: [ring, heart], tags: [trying it out, delighted], start: [meera.smile] }
+    b38: { who: anu, mood: happy, icons: [ok], tags: [cheering], start: [anu.smile] }
+
+p3:
+  set: chai_stall
+  cast:
+    meera:   standing @ 0.25
+    basheer: standing @ 0.73
+  beats:
+    b15: { who: meera, mood: curious, icons: [boat, clock], tags: [hopeful], start: [meera.think] }
+    b16: { who: basheer, mood: weary, icons: [boat, "no"], tags: [gloomy], start: [basheer.sigh] }
+    b17: { who: meera, mood: firm, icons: [tea, heart], tags: ["earnest, passionate"], start: [meera.point] }
+    b18: { who: basheer, mood: wary, icons: [tea, question], tags: ["touched, hiding it"], start: [basheer.think] }
+    b19: { who: meera, mood: happy, icons: [boat, person], tags: [sincere, warmly], start: [meera.smile] }
+    b20: { who: basheer, mood: amused, icons: [clock, question], tags: ["grumbling, giving in"], start: [basheer.smile] }
+    b21: { who: meera, mood: sly, icons: [tea, clock], tags: [mischievously] }
+    b22: { who: basheer, mood: shocked, icons: [tea, bolt], tags: [horrified], start: [basheer.shock], cliffhanger: true }
