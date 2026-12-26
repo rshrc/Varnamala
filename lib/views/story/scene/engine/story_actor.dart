@@ -3,12 +3,12 @@ import 'dart:ui';
 
 import 'package:flame/components.dart';
 import 'package:flutter/animation.dart';
-import 'package:words625/views/katha/scene/katha_panel_game.dart';
+import 'package:words625/views/story/scene/story_panel_game.dart';
 
 /// Anything in a panel that a cue can act on: a character or a prop.
-abstract class KathaActor extends PositionComponent
-    with HasGameReference<KathaPanelGame> {
-  KathaActor({
+abstract class StoryActor extends PositionComponent
+    with HasGameReference<StoryPanelGame> {
+  StoryActor({
     required this.actorId,
     required this.linkColor,
     super.position,
@@ -28,6 +28,10 @@ abstract class KathaActor extends PositionComponent
 
   /// Where a speech bubble's tail points, in local coordinates.
   Vector2 get bubbleAnchor;
+
+  /// Whether it moves even when no cue asks it to: breathing, blinking. A
+  /// scene with something alive in it is never paused.
+  bool get isAlive => false;
 
   double _glow = 0;
   static const _glowSeconds = 0.9;
