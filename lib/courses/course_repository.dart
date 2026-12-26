@@ -121,7 +121,10 @@ class CourseRepository {
   }
 
   Future<_LanguageContent> _load(TargetLanguage language) async {
-    final remote = await _remoteContent(language);
+    // A stalled Firestore connection should not block the bundled lessons.
+    final remote = await _remoteContent(
+      language,
+    ).timeout(const Duration(seconds: 3), onTimeout: () => null);
     if (remote != null) {
       _cache[language] = remote;
       return remote;
@@ -131,18 +134,21 @@ class CourseRepository {
     final manifest =
         jsonDecode(await _bundle.loadString('$dir/manifest.json')) as Map;
     final rawCourses = <String, Map>{};
-    for (final entry in (manifest['courses'] as List).cast<Map>()) {
-      final id = entry['id'] as String;
-      try {
-        rawCourses[id] =
-            jsonDecode(await _bundle.loadString('$dir/$id.json')) as Map;
-      } catch (error) {
-        // One course that has not been written for this language yet must not
-        // take the other fourteen down with it. _buildContent drops the node
-        // from the tree, so the path is simply shorter until the file lands.
-        logger.e('${language.name}/$id.json could not be read: $error');
-      }
-    }
+    // Fetch independent files together. _buildContent uses manifest order.
+    await Future.wait(
+      (manifest['courses'] as List).cast<Map>().map((entry) async {
+        final id = entry['id'] as String;
+        try {
+          rawCourses[id] =
+              jsonDecode(await _bundle.loadString('$dir/$id.json')) as Map;
+        } catch (error) {
+          // One course that has not been written for this language yet must not
+          // take the other fourteen down with it. _buildContent drops the node
+          // from the tree, so the path is simply shorter until the file lands.
+          logger.e('${language.name}/$id.json could not be read: $error');
+        }
+      }),
+    );
     Map<String, dynamic>? dictionary;
     Map<String, dynamic>? notes;
     try {
