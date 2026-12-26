@@ -13,9 +13,8 @@ class UnlockedCoursePathNotice extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
         decoration: BoxDecoration(
-          color: context.appWarning.withValues(alpha: 0.13),
-          borderRadius: BorderRadius.circular(VarnamalaTheme.radiusMedium),
-          border: Border.all(color: context.appWarning.withValues(alpha: 0.45)),
+          color: context.appTint(context.appWarning, .13),
+          borderRadius: BorderRadius.circular(AppRadius.medium),
         ),
         child: Row(
           children: [
@@ -28,7 +27,7 @@ class UnlockedCoursePathNotice extends StatelessWidget {
             ),
             TextButton(
               onPressed: () => context.router.push(const SettingsRoute()),
-              child: const Text('MANAGE'),
+              child: const Text('Manage'),
             ),
           ],
         ),
