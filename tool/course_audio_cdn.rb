@@ -2,7 +2,7 @@
 # frozen_string_literal: true
 
 # Recorded lesson audio, served from Cloudflare Pages: one project per
-# language (course-audio-kn, ...), separate from Katha's story audio.
+# language (course-audio-kn, ...), separate from the stories' story audio.
 #
 #   source ~/.katha/cloudflare.env       # CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID
 #
@@ -28,12 +28,17 @@ require 'uri'
 require_relative 'lib/cloudflare_pages'
 require_relative 'lib/course_audio'
 
+# Pages applies every rule that matches a path, so without the `!` line the
+# index got both Cache-Control headers joined into one, and browsers obey the
+# first max-age: a year (course audio) or a day (stories) instead of five
+# minutes. `! Cache-Control` drops the inherited one first.
 HEADERS = <<~HEADERS
   /*
     Access-Control-Allow-Origin: *
     Cache-Control: public, max-age=31536000, immutable
     X-Content-Type-Options: nosniff
   /index.json
+    ! Cache-Control
     Cache-Control: public, max-age=300, stale-while-revalidate=86400
 HEADERS
 
