@@ -8,13 +8,28 @@ p1:
     karthik: standing @ 0.68
   beats:
     b01: { who: narrator }
-    b02: { who: karthik, mood: happy, icons: [person, question], start: [karthik.wave] }
-    b03: { who: riya, mood: breezy, icons: [person, pin] }
-    b04: { who: karthik, mood: curious, icons: [speech, question] }
-    b05: { who: riya, mood: sheepish, icons: [pinch], start: [riya.sheepish] }
-    b06: { who: karthik, mood: sly, icons: [speech, ok], start: [karthik.smug] }
-    b07: { who: riya, mood: curious, icons: [question] }
+    b02: { who: karthik, mood: happy, icons: [person, question], tags: [cheerfully, curious, warmly], start: [karthik.wave] }
+    b03: { who: riya, mood: breezy, icons: [person, pin], tags: [brightly, warmly, proudly] }
+    b04: { who: karthik, mood: curious, icons: [speech, question], tags: [surprised, curious] }
+    b05: { who: riya, mood: sheepish, icons: [pinch], tags: [shyly], start: [riya.sheepish] }
+    b06: { who: karthik, mood: sly, icons: [speech, ok], tags: [confidently, teacherly, teacherly], start: [karthik.smug] }
+    b07: { who: riya, mood: curious, icons: [question], tags: [trying it out] }
     b08: { who: karthik, mood: firm, icons: [ok], tags: [explaining], start: [karthik.nod] }
+
+p4:
+  set: meeting_room
+  cast:
+    riya:    standing @ 0.3
+    karthik: standing @ 0.68
+  props:
+    table: meeting_table
+  beats:
+    b23: { who: narrator, tags: [briskly, briskly, rapidly] }
+    b24: { who: narrator, tags: [lightly, amused] }
+    b25: { who: narrator, tags: [quietly] }
+    b26: { who: riya, mood: curious, icons: [speech, question], tags: [whispering], start: [riya.think] }
+    b27: { who: karthik, mood: breezy, icons: [speech, "no"], tags: [waving it off, carelessly], start: [karthik.nod] }
+    b28: { who: riya, mood: sheepish, icons: ["no"], tags: ["quietly, hurt"], start: [riya.sheepish] }
 
 p2:
   set: office
@@ -23,11 +38,31 @@ p2:
     karthik: standing @ 0.68
   beats:
     b09: { who: narrator }
-    b10: { who: riya, mood: curious, icons: [plate, question] }
+    b10: { who: riya, mood: curious, icons: [plate, question], tags: [innocently] }
     b11: { who: narrator, tags: [quietly] }
     b12: { who: karthik, mood: amused, icons: [plate, ok], tags: [laughing], start: [karthik.laugh] }
-    b13: { who: riya, mood: firm, icons: [ok], start: [riya.eat] }
+    b13: { who: riya, mood: firm, icons: [ok], tags: [determined], start: [riya.eat] }
     b14: { who: riya, mood: happy, icons: [plate, heart], tags: [delighted] }
+
+p5:
+  set: office
+  cast:
+    riya:    standing @ 0.3
+    karthik: standing @ 0.68
+  beats:
+    b29: { who: narrator, tags: [softly, softly] }
+    b30: { who: karthik, mood: curious, icons: [chili, question], tags: [concerned, lightly], start: [karthik.nod] }
+    b31: { who: riya, mood: firm, icons: [speech, person], tags: [quietly, hurt, hurt], start: [riya.nod] }
+    b32: { who: karthik, mood: breezy, icons: [pinch], tags: [dismissively], start: [karthik.nod] }
+    b33: { who: riya, mood: annoyed, icons: [person], tags: [sharply, voice shaking], start: [riya.fume] }
+    b34: { who: narrator, tags: [quietly] }
+    b35: { who: karthik, mood: sheepish, icons: [heart], tags: [ashamed, sincerely], start: [karthik.nod] }
+    b36: { who: karthik, mood: wary, icons: [house, person], tags: [softly, softly] }
+    b37: { who: riya, mood: curious, icons: [question], tags: [surprised], start: [riya.think] }
+    b38: { who: karthik, mood: happy, icons: [speech, ok], tags: [warmly, promising], start: [karthik.laugh] }
+    b39: { who: riya, mood: amused, icons: [clock, speech], tags: [playfully demanding], start: [riya.laugh] }
+    b40: { who: karthik, mood: sly, icons: [plate, person], tags: [conspiratorially, amused], start: [karthik.smug] }
+    b41: { who: narrator, tags: [warmly, deadpan] }
 
 p3:
   set: chai_stall
@@ -36,10 +71,10 @@ p3:
     karthik: standing_tea @ 0.62
   beats:
     b15: { who: narrator }
-    b16: { who: karthik, mood: curious, icons: [calendar, question] }
+    b16: { who: karthik, mood: curious, icons: [calendar, question], tags: [curious] }
     b17: { who: riya, mood: proud, icons: [ok], tags: [proudly], start: [riya.happy] }
     b18: { who: karthik, mood: amused, icons: ["no", ok], tags: [laughing], start: [karthik.laugh] }
-    b19: { who: riya, mood: happy, icons: [ok, heart], start: [riya.laugh] }
-    b20: { who: karthik, mood: sly, icons: [tea, rupee], start: [karthik.point] }
+    b19: { who: riya, mood: happy, icons: [ok, heart], tags: [delighted], start: [riya.laugh] }
+    b20: { who: karthik, mood: sly, icons: [tea, rupee], tags: [teasing, slyly], start: [karthik.point] }
     b21: { who: riya, mood: amused, icons: [ok], tags: [amused] }
     b22: { who: narrator, cliffhanger: true }
