@@ -2,8 +2,8 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flame/components.dart';
-import 'package:words625/views/katha/scene/engine/idle_bit.dart';
-import 'package:words625/views/katha/scene/engine/katha_palette.dart';
+import 'package:words625/views/story/scene/engine/idle_bit.dart';
+import 'package:words625/views/story/scene/engine/story_palette.dart';
 
 /// `bg.pg_door`: the landlady's house. Pastel walls, a grilled window, a
 /// tulsi planter, a kolam freshly drawn at the door, bougainvillea over the
@@ -29,13 +29,13 @@ class PgDoorBackdrop extends PositionComponent {
   static void _paint(Canvas canvas) {
     // Late afternoon: the sky has gone warm.
     canvas.drawRect(
-      const Rect.fromLTWH(0, 0, kathaWorldWidth, kathaWorldHeight),
-      Paint()..color = Color.lerp(KathaInk.paper, KathaInk.marigold, 0.12)!,
+      const Rect.fromLTWH(0, 0, storyWorldWidth, storyWorldHeight),
+      Paint()..color = Color.lerp(StoryInk.paper, StoryInk.marigold, 0.12)!,
     );
     canvas.drawCircle(
       const Offset(60, 40),
       13,
-      Paint()..color = KathaInk.marigold.withValues(alpha: 0.75),
+      Paint()..color = StoryInk.marigold.withValues(alpha: 0.75),
     );
 
     _coconutTree(canvas);
@@ -45,27 +45,27 @@ class PgDoorBackdrop extends PositionComponent {
 
     // The lane: no kerb here, just packed earth and a gutter.
     canvas.drawRect(
-      const Rect.fromLTRB(0, 206, kathaWorldWidth, 224),
-      Paint()..color = KathaInk.footpath,
+      const Rect.fromLTRB(0, 206, storyWorldWidth, 224),
+      Paint()..color = StoryInk.footpath,
     );
     canvas.drawRect(
-      const Rect.fromLTRB(0, 224, kathaWorldWidth, kathaWorldHeight),
-      Paint()..color = Color.lerp(KathaInk.footpath, KathaInk.ink, 0.1)!,
+      const Rect.fromLTRB(0, 224, storyWorldWidth, storyWorldHeight),
+      Paint()..color = Color.lerp(StoryInk.footpath, StoryInk.ink, 0.1)!,
     );
     canvas.drawRect(
-      const Rect.fromLTRB(0, 222, kathaWorldWidth, 225),
-      Paint()..color = KathaInk.ink.withValues(alpha: 0.3),
+      const Rect.fromLTRB(0, 222, storyWorldWidth, 225),
+      Paint()..color = StoryInk.ink.withValues(alpha: 0.3),
     );
     _kolam(canvas, const Offset(272, 214));
   }
 
   static void _darken(Canvas canvas) {
     canvas.drawRect(
-      const Rect.fromLTWH(0, 0, kathaWorldWidth, kathaWorldHeight),
+      const Rect.fromLTWH(0, 0, storyWorldWidth, storyWorldHeight),
       Paint()
         ..color = Color.lerp(
-          KathaInk.ink,
-          KathaInk.teal,
+          StoryInk.ink,
+          StoryInk.teal,
           0.3,
         )!.withValues(alpha: 0.55),
     );
@@ -85,17 +85,17 @@ class PgDoorBackdrop extends PositionComponent {
     canvas.drawCircle(
       const Offset(60, 40),
       11,
-      Paint()..color = KathaInk.paper,
+      Paint()..color = StoryInk.paper,
     );
     canvas.drawCircle(
       const Offset(65, 36),
       10,
-      Paint()..color = Color.lerp(KathaInk.ink, KathaInk.teal, 0.3)!,
+      Paint()..color = Color.lerp(StoryInk.ink, StoryInk.teal, 0.3)!,
     );
     // Warm light from the open door and the window.
     canvas.drawRect(
       const Rect.fromLTRB(252, 124, 294, 206),
-      Paint()..color = KathaInk.marigold.withValues(alpha: 0.55),
+      Paint()..color = StoryInk.marigold.withValues(alpha: 0.55),
     );
     canvas.drawPath(
       Path()
@@ -104,35 +104,35 @@ class PgDoorBackdrop extends PositionComponent {
         ..lineTo(310, 224)
         ..lineTo(236, 224)
         ..close(),
-      Paint()..color = KathaInk.marigold.withValues(alpha: 0.25),
+      Paint()..color = StoryInk.marigold.withValues(alpha: 0.25),
     );
     canvas.drawRect(
       const Rect.fromLTRB(352, 112, 384, 158),
-      Paint()..color = KathaInk.marigold.withValues(alpha: 0.45),
+      Paint()..color = StoryInk.marigold.withValues(alpha: 0.45),
     );
   }
 
   static void _house(Canvas canvas) {
     final wall = Paint()
-      ..color = Color.lerp(KathaInk.paper, KathaInk.teal, 0.28)!;
+      ..color = Color.lerp(StoryInk.paper, StoryInk.teal, 0.28)!;
     canvas.drawRect(const Rect.fromLTRB(180, 64, 400, 206), wall);
     // Sunshade over the door and a parapet on top.
     canvas.drawRect(
       const Rect.fromLTRB(176, 58, 400, 66),
-      Paint()..color = KathaInk.paper,
+      Paint()..color = StoryInk.paper,
     );
     canvas.drawRect(
       const Rect.fromLTRB(236, 108, 310, 114),
-      Paint()..color = KathaInk.paper,
+      Paint()..color = StoryInk.paper,
     );
     // Door: open, a dark hall behind it, a wooden frame.
     canvas.drawRect(
       const Rect.fromLTRB(248, 120, 298, 206),
-      Paint()..color = KathaInk.brickShade,
+      Paint()..color = StoryInk.brickShade,
     );
     canvas.drawRect(
       const Rect.fromLTRB(252, 124, 294, 206),
-      Paint()..color = KathaInk.interior,
+      Paint()..color = StoryInk.interior,
     );
     // A string of mango leaves over the door, for luck.
     for (var i = 0; i < 8; i++) {
@@ -142,25 +142,25 @@ class PgDoorBackdrop extends PositionComponent {
           ..moveTo(x, 124)
           ..quadraticBezierTo(x + 2.4, 129, x + 1, 133)
           ..quadraticBezierTo(x - 1, 129, x, 124),
-        Paint()..color = KathaInk.leaf,
+        Paint()..color = StoryInk.leaf,
       );
     }
     // Nameplate: blank, because its text comes from the telling.
     canvas.drawRRect(
       RRect.fromLTRBR(304, 132, 326, 142, const Radius.circular(1.5)),
-      Paint()..color = KathaInk.teal,
+      Paint()..color = StoryInk.teal,
     );
     // Window with a grille, and a curtain half drawn.
     canvas.drawRect(
       const Rect.fromLTRB(330, 112, 384, 158),
-      Paint()..color = KathaInk.interior,
+      Paint()..color = StoryInk.interior,
     );
     canvas.drawRect(
       const Rect.fromLTRB(330, 112, 352, 158),
-      Paint()..color = KathaInk.marigold.withValues(alpha: 0.75),
+      Paint()..color = StoryInk.marigold.withValues(alpha: 0.75),
     );
     final grille = Paint()
-      ..color = KathaInk.ink
+      ..color = StoryInk.ink
       ..strokeWidth = 1.2;
     for (var x = 336.0; x < 384; x += 8) {
       canvas.drawLine(Offset(x, 112), Offset(x, 158), grille);
@@ -168,16 +168,16 @@ class PgDoorBackdrop extends PositionComponent {
     canvas.drawLine(const Offset(330, 135), const Offset(384, 135), grille);
     canvas.drawRect(
       const Rect.fromLTRB(326, 158, 388, 162),
-      Paint()..color = KathaInk.paper,
+      Paint()..color = StoryInk.paper,
     );
     // Upstairs: a balcony with a sari drying on the rail.
     canvas.drawRect(
       const Rect.fromLTRB(200, 76, 240, 100),
-      Paint()..color = KathaInk.interior,
+      Paint()..color = StoryInk.interior,
     );
     canvas.drawRect(
       const Rect.fromLTRB(196, 96, 244, 100),
-      Paint()..color = KathaInk.paper,
+      Paint()..color = StoryInk.paper,
     );
     canvas.drawPath(
       Path()
@@ -186,18 +186,18 @@ class PgDoorBackdrop extends PositionComponent {
         ..lineTo(232, 110)
         ..quadraticBezierTo(220, 114, 206, 110)
         ..close(),
-      Paint()..color = KathaInk.brick,
+      Paint()..color = StoryInk.brick,
     );
     // Tulsi planter by the door.
     canvas.drawRect(
       const Rect.fromLTRB(216, 184, 232, 206),
-      Paint()..color = KathaInk.brick,
+      Paint()..color = StoryInk.brick,
     );
     canvas.drawRect(
       const Rect.fromLTRB(214, 182, 234, 186),
-      Paint()..color = KathaInk.paper,
+      Paint()..color = StoryInk.paper,
     );
-    final leaf = Paint()..color = KathaInk.leaf;
+    final leaf = Paint()..color = StoryInk.leaf;
     for (final (x, y) in [
       (220.0, 176.0),
       (226.0, 172.0),
@@ -214,25 +214,25 @@ class PgDoorBackdrop extends PositionComponent {
   /// The compound wall and its open gate, bougainvillea spilling over.
   static void _compoundWall(Canvas canvas) {
     final wall = Paint()
-      ..color = Color.lerp(KathaInk.paper, KathaInk.marigold, 0.25)!;
+      ..color = Color.lerp(StoryInk.paper, StoryInk.marigold, 0.25)!;
     canvas.drawRect(const Rect.fromLTRB(0, 168, 160, 206), wall);
     canvas.drawRect(
       const Rect.fromLTRB(0, 164, 162, 170),
-      Paint()..color = KathaInk.paper,
+      Paint()..color = StoryInk.paper,
     );
     // Gate pillar and the gate, swung open against the wall.
     canvas.drawRect(const Rect.fromLTRB(160, 150, 172, 206), wall);
     canvas.drawRect(
       const Rect.fromLTRB(158, 146, 174, 152),
-      Paint()..color = KathaInk.paper,
+      Paint()..color = StoryInk.paper,
     );
     final grille = Paint()
-      ..color = KathaInk.teal
+      ..color = StoryInk.teal
       ..strokeWidth = 1.6;
     canvas.drawRect(
       const Rect.fromLTRB(120, 160, 158, 204),
       Paint()
-        ..color = KathaInk.teal
+        ..color = StoryInk.teal
         ..style = PaintingStyle.stroke
         ..strokeWidth = 2,
     );
@@ -242,19 +242,19 @@ class PgDoorBackdrop extends PositionComponent {
     // A board hung on the gate: the To-Let sign, its words from the telling.
     canvas.drawRect(
       const Rect.fromLTRB(126, 170, 152, 184),
-      Paint()..color = KathaInk.marigold,
+      Paint()..color = StoryInk.marigold,
     );
     canvas.drawRect(
       const Rect.fromLTRB(126, 170, 152, 184),
       Paint()
-        ..color = KathaInk.ink
+        ..color = StoryInk.ink
         ..style = PaintingStyle.stroke
         ..strokeWidth = 0.8,
     );
     // Bougainvillea over the wall.
-    final leaf = Paint()..color = KathaInk.leaf;
+    final leaf = Paint()..color = StoryInk.leaf;
     final flower = Paint()
-      ..color = Color.lerp(KathaInk.brick, KathaInk.paper, 0.15)!;
+      ..color = Color.lerp(StoryInk.brick, StoryInk.paper, 0.15)!;
     final random = math.Random(3);
     for (var i = 0; i < 26; i++) {
       final x = random.nextDouble() * 110;
@@ -269,7 +269,7 @@ class PgDoorBackdrop extends PositionComponent {
 
   static void _coconutTree(Canvas canvas) {
     final trunk = Paint()
-      ..color = KathaInk.brickShade
+      ..color = StoryInk.brickShade
       ..strokeWidth = 6
       ..strokeCap = StrokeCap.round
       ..style = PaintingStyle.stroke;
@@ -280,7 +280,7 @@ class PgDoorBackdrop extends PositionComponent {
       trunk,
     );
     final frond = Paint()
-      ..color = KathaInk.leaf
+      ..color = StoryInk.leaf
       ..strokeWidth = 4
       ..strokeCap = StrokeCap.round
       ..style = PaintingStyle.stroke;
@@ -307,7 +307,7 @@ class PgDoorBackdrop extends PositionComponent {
       canvas.drawCircle(
         Offset(104 + dx, 47),
         3.4,
-        Paint()..color = KathaInk.marigoldShade,
+        Paint()..color = StoryInk.marigoldShade,
       );
     }
   }
@@ -315,14 +315,14 @@ class PgDoorBackdrop extends PositionComponent {
   /// Her son's scooter: a step-through with a rounded rear cowl, a flat
   /// floorboard, the front apron rising to the handlebar and headlamp.
   static void _scooter(Canvas canvas) {
-    final ink = Paint()..color = KathaInk.ink;
-    final body = Paint()..color = KathaInk.teal;
+    final ink = Paint()..color = StoryInk.ink;
+    final body = Paint()..color = StoryInk.teal;
     final shade = Paint()
-      ..color = Color.lerp(KathaInk.teal, KathaInk.ink, 0.3)!;
+      ..color = Color.lerp(StoryInk.teal, StoryInk.ink, 0.3)!;
     // Wheels: small, the way scooter wheels are.
     for (final x in [344.0, 386.0]) {
       canvas.drawCircle(Offset(x, 214), 7, ink);
-      canvas.drawCircle(Offset(x, 214), 2.6, Paint()..color = KathaInk.paper);
+      canvas.drawCircle(Offset(x, 214), 2.6, Paint()..color = StoryInk.paper);
     }
     // Rear cowl over the back wheel, and the seat on top.
     canvas.drawPath(
@@ -356,7 +356,7 @@ class PgDoorBackdrop extends PositionComponent {
       math.pi,
       false,
       Paint()
-        ..color = KathaInk.teal
+        ..color = StoryInk.teal
         ..style = PaintingStyle.stroke
         ..strokeWidth = 3,
     );
@@ -366,14 +366,14 @@ class PgDoorBackdrop extends PositionComponent {
       const Offset(342, 172),
       const Offset(360, 172),
       Paint()
-        ..color = KathaInk.ink
+        ..color = StoryInk.ink
         ..strokeWidth = 2.4
         ..strokeCap = StrokeCap.round,
     );
     canvas.drawCircle(
       const Offset(347, 177),
       2.6,
-      Paint()..color = KathaInk.paper,
+      Paint()..color = StoryInk.paper,
     );
   }
 
@@ -405,7 +405,7 @@ class PgDoorBackdrop extends PositionComponent {
 class WallSquirrel extends IdleBit {
   WallSquirrel() : super(seconds: 1.6, chance: 0.6, position: Vector2(40, 164));
 
-  static final _fur = Color.lerp(KathaInk.khakiShade, KathaInk.ink, 0.2)!;
+  static final _fur = Color.lerp(StoryInk.khakiShade, StoryInk.ink, 0.2)!;
 
   @override
   void render(Canvas canvas) {
@@ -422,13 +422,13 @@ class WallSquirrel extends IdleBit {
     canvas.drawOval(const Rect.fromLTRB(-6, -6, 5, 0), fur);
     canvas.drawCircle(const Offset(5, -4), 2.6, fur);
     final stripe = Paint()
-      ..color = KathaInk.paper.withValues(alpha: 0.7)
+      ..color = StoryInk.paper.withValues(alpha: 0.7)
       ..strokeWidth = 0.6;
     canvas.drawLine(const Offset(-4, -4), const Offset(3, -4.4), stripe);
     canvas.drawCircle(
       const Offset(6, -4.6),
       0.5,
-      Paint()..color = KathaInk.ink,
+      Paint()..color = StoryInk.ink,
     );
     canvas.restore();
   }
