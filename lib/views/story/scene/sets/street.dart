@@ -2,8 +2,8 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flame/components.dart';
-import 'package:words625/views/katha/scene/engine/idle_bit.dart';
-import 'package:words625/views/katha/scene/engine/katha_palette.dart';
+import 'package:words625/views/story/scene/engine/idle_bit.dart';
+import 'package:words625/views/story/scene/engine/story_palette.dart';
 
 /// `bg.street_auto`: a Nagara street. Skyline, a chai stall and a shuttered
 /// shop, a footpath with the black-and-yellow kerb every Indian city paints,
@@ -30,8 +30,8 @@ class StreetBackdrop extends PositionComponent {
 
   static void _paint(Canvas canvas, {bool overcast = false}) {
     canvas.drawRect(
-      const Rect.fromLTWH(0, 0, kathaWorldWidth, kathaWorldHeight),
-      Paint()..color = KathaInk.paper,
+      const Rect.fromLTWH(0, 0, storyWorldWidth, storyWorldHeight),
+      Paint()..color = StoryInk.paper,
     );
 
     if (overcast) {
@@ -53,8 +53,8 @@ class StreetBackdrop extends PositionComponent {
       (318.0, 40.0, 84.0),
       (356.0, 48.0, 118.0),
     ];
-    final building = Paint()..color = KathaInk.skyline;
-    final window = Paint()..color = KathaInk.skylineWindow;
+    final building = Paint()..color = StoryInk.skyline;
+    final window = Paint()..color = StoryInk.skylineWindow;
     for (var i = 0; i < blocks.length; i++) {
       final (x, w, h) = blocks[i];
       canvas.drawRect(Rect.fromLTWH(x, baseline - h, w, h), building);
@@ -82,11 +82,11 @@ class StreetBackdrop extends PositionComponent {
 
     // Overhead cables, sagging between poles.
     final cable = Paint()
-      ..color = KathaInk.ink.withValues(alpha: 0.28)
+      ..color = StoryInk.ink.withValues(alpha: 0.28)
       ..strokeWidth = 0.9
       ..style = PaintingStyle.stroke;
     final pole = Paint()
-      ..color = KathaInk.ink.withValues(alpha: 0.45)
+      ..color = StoryInk.ink.withValues(alpha: 0.45)
       ..strokeWidth = 2.2;
     for (final x in [24.0, 262.0, 388.0]) {
       canvas.drawLine(Offset(x, 70), Offset(x, 204), pole);
@@ -110,27 +110,27 @@ class StreetBackdrop extends PositionComponent {
 
     // Footpath and kerb.
     canvas.drawRect(
-      const Rect.fromLTRB(0, 202, kathaWorldWidth, 222),
-      Paint()..color = KathaInk.footpath,
+      const Rect.fromLTRB(0, 202, storyWorldWidth, 222),
+      Paint()..color = StoryInk.footpath,
     );
-    for (var x = 0.0; x < kathaWorldWidth; x += 16) {
+    for (var x = 0.0; x < storyWorldWidth; x += 16) {
       canvas.drawRect(
         Rect.fromLTWH(x, 220, 8, 5),
-        Paint()..color = KathaInk.ink,
+        Paint()..color = StoryInk.ink,
       );
       canvas.drawRect(
         Rect.fromLTWH(x + 8, 220, 8, 5),
-        Paint()..color = KathaInk.marigold,
+        Paint()..color = StoryInk.marigold,
       );
     }
 
     // Road, with a dashed centre line.
     canvas.drawRect(
-      const Rect.fromLTRB(0, 225, kathaWorldWidth, kathaWorldHeight),
-      Paint()..color = KathaInk.road,
+      const Rect.fromLTRB(0, 225, storyWorldWidth, storyWorldHeight),
+      Paint()..color = StoryInk.road,
     );
-    final dash = Paint()..color = KathaInk.paper.withValues(alpha: 0.75);
-    for (var x = 6.0; x < kathaWorldWidth; x += 34) {
+    final dash = Paint()..color = StoryInk.paper.withValues(alpha: 0.75);
+    for (var x = 6.0; x < storyWorldWidth; x += 34) {
       canvas.drawRect(Rect.fromLTWH(x, 250, 18, 2.5), dash);
     }
     _pothole(canvas);
@@ -140,7 +140,7 @@ class StreetBackdrop extends PositionComponent {
 
   static void _clouds(Canvas canvas) {
     final cloud = Paint()
-      ..color = Color.lerp(KathaInk.paper, KathaInk.ink, 0.35)!;
+      ..color = Color.lerp(StoryInk.paper, StoryInk.ink, 0.35)!;
 
     for (final (x, y, r) in [
       (40.0, 26.0, 26.0),
@@ -152,7 +152,7 @@ class StreetBackdrop extends PositionComponent {
       canvas.drawCircle(Offset(x, y), r, cloud);
     }
 
-    canvas.drawRect(const Rect.fromLTRB(0, 0, kathaWorldWidth, 30), cloud);
+    canvas.drawRect(const Rect.fromLTRB(0, 0, storyWorldWidth, 30), cloud);
   }
 
   /// A low sun, two clouds and a pair of birds.
@@ -160,12 +160,12 @@ class StreetBackdrop extends PositionComponent {
     canvas.drawCircle(
       const Offset(364, 34),
       24,
-      Paint()..color = KathaInk.marigold.withValues(alpha: 0.16),
+      Paint()..color = StoryInk.marigold.withValues(alpha: 0.16),
     );
     canvas.drawCircle(
       const Offset(364, 34),
       14,
-      Paint()..color = KathaInk.marigold.withValues(alpha: 0.85),
+      Paint()..color = StoryInk.marigold.withValues(alpha: 0.85),
     );
     final cloud = Paint()
       ..color = const Color(0xFFFFFFFF).withValues(alpha: 0.8);
@@ -178,7 +178,7 @@ class StreetBackdrop extends PositionComponent {
       canvas.drawCircle(Offset(x + 6 * w, y - 7 * w), 10 * w, cloud);
     }
     final bird = Paint()
-      ..color = KathaInk.ink.withValues(alpha: 0.55)
+      ..color = StoryInk.ink.withValues(alpha: 0.55)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.1
       ..strokeCap = StrokeCap.round;
@@ -199,14 +199,14 @@ class StreetBackdrop extends PositionComponent {
       const Offset(4, 78),
       const Offset(44, 86),
       Paint()
-        ..color = KathaInk.ink.withValues(alpha: 0.5)
+        ..color = StoryInk.ink.withValues(alpha: 0.5)
         ..strokeWidth = 0.8,
     );
     final clothes = [
-      (7.0, KathaInk.brick, 7.0, 10.0),
-      (17.0, KathaInk.marigold, 6.0, 8.0),
-      (26.0, KathaInk.teal, 8.0, 12.0),
-      (37.0, KathaInk.paper, 5.0, 7.0),
+      (7.0, StoryInk.brick, 7.0, 10.0),
+      (17.0, StoryInk.marigold, 6.0, 8.0),
+      (26.0, StoryInk.teal, 8.0, 12.0),
+      (37.0, StoryInk.paper, 5.0, 7.0),
     ];
     for (final (x, color, w, h) in clothes) {
       final y = 78 + (x - 4) * 8 / 40;
@@ -223,7 +223,7 @@ class StreetBackdrop extends PositionComponent {
   /// The band along the bottom is blank, because signboard text comes from
   /// the telling, never from the art.
   static void _hoarding(Canvas canvas) {
-    final post = Paint()..color = KathaInk.ink.withValues(alpha: 0.7);
+    final post = Paint()..color = StoryInk.ink.withValues(alpha: 0.7);
     canvas.drawRect(const Rect.fromLTRB(150, 110, 154, 204), post);
     canvas.drawRect(const Rect.fromLTRB(236, 110, 240, 204), post);
     canvas.drawLine(
@@ -233,13 +233,13 @@ class StreetBackdrop extends PositionComponent {
     );
 
     const board = Rect.fromLTRB(140, 44, 250, 112);
-    canvas.drawRect(board, Paint()..color = KathaInk.paper);
+    canvas.drawRect(board, Paint()..color = StoryInk.paper);
     canvas.save();
     canvas.clipRect(board);
 
     // Sunburst behind the great man.
     const centre = Offset(172, 74);
-    final ray = Paint()..color = KathaInk.marigold.withValues(alpha: 0.4);
+    final ray = Paint()..color = StoryInk.marigold.withValues(alpha: 0.4);
     for (var i = 0; i < 16; i += 2) {
       final a = i * math.pi / 8;
       final b = (i + 1) * math.pi / 8;
@@ -255,13 +255,13 @@ class StreetBackdrop extends PositionComponent {
 
     // The promised flyover, gleaming, with traffic gliding over it.
     final flyoverSky = Paint()
-      ..color = Color.lerp(KathaInk.paper, KathaInk.teal, 0.12)!;
+      ..color = Color.lerp(StoryInk.paper, StoryInk.teal, 0.12)!;
     canvas.drawRRect(
       RRect.fromLTRBR(196, 52, 246, 98, const Radius.circular(4)),
       flyoverSky,
     );
     final deck = Paint()
-      ..color = KathaInk.teal
+      ..color = StoryInk.teal
       ..style = PaintingStyle.stroke
       ..strokeWidth = 4
       ..strokeCap = StrokeCap.round;
@@ -274,20 +274,20 @@ class StreetBackdrop extends PositionComponent {
     for (final x in [209.0, 233.0]) {
       canvas.drawRect(
         Rect.fromLTRB(x - 1.6, 78, x + 1.6, 96),
-        Paint()..color = KathaInk.teal,
+        Paint()..color = StoryInk.teal,
       );
     }
     canvas.drawRect(
       const Rect.fromLTRB(196, 94, 246, 98),
-      Paint()..color = KathaInk.leaf,
+      Paint()..color = StoryInk.leaf,
     );
     canvas.drawRRect(
       RRect.fromLTRBR(211, 70.5, 218, 74.5, const Radius.circular(1.4)),
-      Paint()..color = KathaInk.brick,
+      Paint()..color = StoryInk.brick,
     );
     canvas.drawRRect(
       RRect.fromLTRBR(225, 71, 231, 75, const Radius.circular(1.4)),
-      Paint()..color = KathaInk.marigold,
+      Paint()..color = StoryInk.marigold,
     );
     _sparkle(canvas, const Offset(203, 60), 4);
     _sparkle(canvas, const Offset(240, 62), 3);
@@ -303,7 +303,7 @@ class StreetBackdrop extends PositionComponent {
         ..close(),
       kurta,
     );
-    final skin = Color.lerp(KathaInk.skinWarm, KathaInk.skinDeep, 0.35)!;
+    final skin = Color.lerp(StoryInk.skinWarm, StoryInk.skinDeep, 0.35)!;
     final skinPaint = Paint()..color = skin;
     // Hands pressed together: namaste, to the voters.
     canvas.drawPath(
@@ -318,7 +318,7 @@ class StreetBackdrop extends PositionComponent {
       const Offset(172, 94),
       const Offset(172, 109),
       Paint()
-        ..color = KathaInk.ink.withValues(alpha: 0.35)
+        ..color = StoryInk.ink.withValues(alpha: 0.35)
         ..strokeWidth = 0.8,
     );
     // Garland of marigolds, a deep U round the neck.
@@ -329,7 +329,7 @@ class StreetBackdrop extends PositionComponent {
       canvas.drawCircle(
         Offset(x, y),
         2.6,
-        Paint()..color = i.isEven ? KathaInk.marigold : KathaInk.brick,
+        Paint()..color = i.isEven ? StoryInk.marigold : StoryInk.brick,
       );
     }
     // Head: big, round, pleased with itself.
@@ -342,7 +342,7 @@ class StreetBackdrop extends PositionComponent {
       math.pi - 0.7,
       false,
       Paint()
-        ..color = Color.lerp(skin, KathaInk.ink, 0.22)!
+        ..color = Color.lerp(skin, StoryInk.ink, 0.22)!
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1,
     );
@@ -354,14 +354,14 @@ class StreetBackdrop extends PositionComponent {
         ..lineTo(186, 64)
         ..cubicTo(180, 57, 164, 57, 158, 64)
         ..close(),
-      Paint()..color = KathaInk.ink,
+      Paint()..color = StoryInk.ink,
     );
     final grey = Paint()
       ..color = const Color(0xFFFFFFFF).withValues(alpha: 0.55);
     canvas.drawRect(const Rect.fromLTRB(156.6, 64, 158.4, 70), grey);
     canvas.drawRect(const Rect.fromLTRB(185.6, 64, 187.4, 70), grey);
     // Sunglasses, because he is a star.
-    final shades = Paint()..color = KathaInk.ink;
+    final shades = Paint()..color = StoryInk.ink;
     canvas.drawRRect(
       RRect.fromLTRBR(161, 66, 170, 72, const Radius.circular(2.4)),
       shades,
@@ -391,7 +391,7 @@ class StreetBackdrop extends PositionComponent {
         ..quadraticBezierTo(177, 77, 172, 78.4)
         ..quadraticBezierTo(167, 77, 162, 78)
         ..close(),
-      Paint()..color = KathaInk.ink,
+      Paint()..color = StoryInk.ink,
     );
     final grin = Path()
       ..moveTo(164, 79.5)
@@ -401,7 +401,7 @@ class StreetBackdrop extends PositionComponent {
     canvas.drawPath(
       grin,
       Paint()
-        ..color = KathaInk.ink
+        ..color = StoryInk.ink
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1,
     );
@@ -410,7 +410,7 @@ class StreetBackdrop extends PositionComponent {
         Offset(x, 80),
         Offset(x, 82.4),
         Paint()
-          ..color = KathaInk.ink.withValues(alpha: 0.4)
+          ..color = StoryInk.ink.withValues(alpha: 0.4)
           ..strokeWidth = 0.6,
       );
     }
@@ -419,13 +419,13 @@ class StreetBackdrop extends PositionComponent {
     // The blank band where the slogan would go.
     canvas.drawRect(
       const Rect.fromLTRB(140, 104, 250, 112),
-      Paint()..color = KathaInk.brick,
+      Paint()..color = StoryInk.brick,
     );
     canvas.restore();
     canvas.drawRect(
       board,
       Paint()
-        ..color = KathaInk.ink
+        ..color = StoryInk.ink
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.6,
     );
@@ -435,8 +435,8 @@ class StreetBackdrop extends PositionComponent {
   /// of the top and a weed making itself at home.
   static void _unfinishedFlyover(Canvas canvas) {
     final concrete = Paint()
-      ..color = Color.lerp(KathaInk.paper, KathaInk.ink, 0.3)!;
-    final stain = Paint()..color = KathaInk.ink.withValues(alpha: 0.12);
+      ..color = Color.lerp(StoryInk.paper, StoryInk.ink, 0.3)!;
+    final stain = Paint()..color = StoryInk.ink.withValues(alpha: 0.12);
     canvas.drawPath(
       Path()
         ..moveTo(290, 204)
@@ -464,7 +464,7 @@ class StreetBackdrop extends PositionComponent {
     canvas.drawRect(const Rect.fromLTRB(290, 96, 310, 104), stain);
     canvas.drawRect(const Rect.fromLTRB(297, 120, 300, 160), stain);
     final rebar = Paint()
-      ..color = KathaInk.brickShade
+      ..color = StoryInk.brickShade
       ..strokeWidth = 1.2
       ..strokeCap = StrokeCap.round
       ..style = PaintingStyle.stroke;
@@ -486,7 +486,7 @@ class StreetBackdrop extends PositionComponent {
       canvas.drawLine(Offset(321, y), Offset(329, y - 2), rebar);
     }
     // The weed, the only thing up there that has grown.
-    final weed = Paint()..color = KathaInk.leaf;
+    final weed = Paint()..color = StoryInk.leaf;
     canvas.drawOval(
       Rect.fromCenter(center: const Offset(299, 66), width: 5, height: 9),
       weed,
@@ -506,22 +506,22 @@ class StreetBackdrop extends PositionComponent {
       ..cubicTo(110, 239, 104, 247, 92, 247)
       ..cubicTo(78, 249, 58, 247, 60, 239)
       ..close();
-    canvas.drawPath(hole, Paint()..color = KathaInk.ink);
+    canvas.drawPath(hole, Paint()..color = StoryInk.ink);
     canvas.save();
     canvas.clipPath(hole);
     canvas.drawOval(
       const Rect.fromLTRB(63, 235, 104, 248),
-      Paint()..color = Color.lerp(KathaInk.teal, KathaInk.ink, 0.35)!,
+      Paint()..color = Color.lerp(StoryInk.teal, StoryInk.ink, 0.35)!,
     );
     final glint = Paint()
-      ..color = KathaInk.paper.withValues(alpha: 0.55)
+      ..color = StoryInk.paper.withValues(alpha: 0.55)
       ..strokeWidth = 1
       ..strokeCap = StrokeCap.round;
     canvas.drawLine(const Offset(72, 240), const Offset(82, 240), glint);
     canvas.drawLine(const Offset(86, 243), const Offset(92, 243), glint);
     canvas.restore();
     final crack = Paint()
-      ..color = KathaInk.ink.withValues(alpha: 0.7)
+      ..color = StoryInk.ink.withValues(alpha: 0.7)
       ..strokeWidth = 0.9
       ..style = PaintingStyle.stroke;
     canvas.drawPath(
@@ -540,14 +540,14 @@ class StreetBackdrop extends PositionComponent {
     );
     // Broken chunks of asphalt at the rim.
     final chunk = Paint()
-      ..color = Color.lerp(KathaInk.road, KathaInk.paper, 0.2)!;
+      ..color = Color.lerp(StoryInk.road, StoryInk.paper, 0.2)!;
     canvas.drawRect(const Rect.fromLTWH(94, 248, 4, 2.4), chunk);
     canvas.drawRect(const Rect.fromLTWH(66, 230.6, 3, 2), chunk);
 
     // The cone.
     canvas.drawRect(
       const Rect.fromLTRB(112, 248, 126, 251),
-      Paint()..color = KathaInk.ink,
+      Paint()..color = StoryInk.ink,
     );
     canvas.drawPath(
       Path()
@@ -556,7 +556,7 @@ class StreetBackdrop extends PositionComponent {
         ..lineTo(119.8, 233)
         ..lineTo(124, 248)
         ..close(),
-      Paint()..color = KathaInk.marigold,
+      Paint()..color = StoryInk.marigold,
     );
     canvas.drawPath(
       Path()
@@ -565,7 +565,7 @@ class StreetBackdrop extends PositionComponent {
         ..lineTo(122.6, 243)
         ..lineTo(115.4, 243)
         ..close(),
-      Paint()..color = KathaInk.paper,
+      Paint()..color = StoryInk.paper,
     );
   }
 
@@ -595,10 +595,10 @@ class StreetBackdrop extends PositionComponent {
         ..lineTo(0, 9)
         ..lineTo(-6, 0)
         ..close(),
-      Paint()..color = KathaInk.brick,
+      Paint()..color = StoryInk.brick,
     );
     final rib = Paint()
-      ..color = KathaInk.paper.withValues(alpha: 0.8)
+      ..color = StoryInk.paper.withValues(alpha: 0.8)
       ..strokeWidth = 0.8;
     canvas.drawLine(const Offset(0, -8), const Offset(0, 9), rib);
     canvas.drawLine(const Offset(-6, 0), const Offset(6, 0), rib);
@@ -608,7 +608,7 @@ class StreetBackdrop extends PositionComponent {
         ..quadraticBezierTo(5, 14, 0, 19)
         ..quadraticBezierTo(-4, 23, 1, 27),
       Paint()
-        ..color = KathaInk.brick
+        ..color = StoryInk.brick
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1,
     );
@@ -616,36 +616,36 @@ class StreetBackdrop extends PositionComponent {
   }
 
   static void _chaiStall(Canvas canvas) {
-    final post = Paint()..color = KathaInk.ink;
+    final post = Paint()..color = StoryInk.ink;
     canvas.drawRect(const Rect.fromLTWH(12, 146, 3, 58), post);
     canvas.drawRect(const Rect.fromLTWH(98, 146, 3, 58), post);
     // Counter.
     canvas.drawRect(
       const Rect.fromLTRB(8, 176, 106, 204),
-      Paint()..color = KathaInk.brick,
+      Paint()..color = StoryInk.brick,
     );
     canvas.drawRect(
       const Rect.fromLTRB(8, 176, 106, 180),
-      Paint()..color = KathaInk.brickShade,
+      Paint()..color = StoryInk.brickShade,
     );
     // Striped awning with a scalloped edge.
     for (var i = 0; i < 7; i++) {
       final x = 6.0 + i * 14.4;
       canvas.drawRect(
         Rect.fromLTWH(x, 136, 14.4, 14),
-        Paint()..color = i.isEven ? KathaInk.marigold : KathaInk.paper,
+        Paint()..color = i.isEven ? StoryInk.marigold : StoryInk.paper,
       );
       canvas.drawCircle(
         Offset(x + 7.2, 150),
         7.2,
-        Paint()..color = i.isEven ? KathaInk.marigold : KathaInk.paper,
+        Paint()..color = i.isEven ? StoryInk.marigold : StoryInk.paper,
       );
     }
     canvas.drawLine(
       const Offset(6, 136),
       const Offset(107, 136),
       Paint()
-        ..color = KathaInk.ink
+        ..color = StoryInk.ink
         ..strokeWidth = 1.5,
     );
     // A kettle and a row of glasses.
@@ -657,10 +657,10 @@ class StreetBackdrop extends PositionComponent {
       const Offset(36, 168),
       const Offset(42, 164),
       Paint()
-        ..color = KathaInk.ink
+        ..color = StoryInk.ink
         ..strokeWidth = 2,
     );
-    final glass = Paint()..color = KathaInk.paper;
+    final glass = Paint()..color = StoryInk.paper;
     for (var i = 0; i < 4; i++) {
       canvas.drawRect(Rect.fromLTWH(56 + i * 9.0, 168, 5, 8), glass);
     }
@@ -669,14 +669,14 @@ class StreetBackdrop extends PositionComponent {
   static void _shutteredShop(Canvas canvas) {
     canvas.drawRect(
       const Rect.fromLTRB(118, 132, 208, 204),
-      Paint()..color = KathaInk.shopWall,
+      Paint()..color = StoryInk.shopWall,
     );
     canvas.drawRect(
       const Rect.fromLTRB(126, 154, 200, 204),
-      Paint()..color = KathaInk.shutter,
+      Paint()..color = StoryInk.shutter,
     );
     final line = Paint()
-      ..color = KathaInk.ink.withValues(alpha: 0.18)
+      ..color = StoryInk.ink.withValues(alpha: 0.18)
       ..strokeWidth = 1;
     for (var y = 158.0; y < 204; y += 5) {
       canvas.drawLine(Offset(126, y), Offset(200, y), line);
@@ -687,16 +687,16 @@ class StreetBackdrop extends PositionComponent {
     canvas.rotate(-0.06);
     canvas.drawRect(
       const Rect.fromLTRB(-9, -12, 9, 12),
-      Paint()..color = KathaInk.marigold,
+      Paint()..color = StoryInk.marigold,
     );
     canvas.drawCircle(
       const Offset(0, -3),
       4.6,
-      Paint()..color = KathaInk.brick,
+      Paint()..color = StoryInk.brick,
     );
     canvas.drawRect(
       const Rect.fromLTRB(-6, 5, 6, 7.4),
-      Paint()..color = KathaInk.ink,
+      Paint()..color = StoryInk.ink,
     );
     canvas.restore();
     canvas.save();
@@ -704,7 +704,7 @@ class StreetBackdrop extends PositionComponent {
     canvas.rotate(0.08);
     canvas.drawRect(
       const Rect.fromLTRB(-8, -11, 8, 11),
-      Paint()..color = KathaInk.paper,
+      Paint()..color = StoryInk.paper,
     );
     canvas.drawPath(
       Path()
@@ -719,33 +719,33 @@ class StreetBackdrop extends PositionComponent {
         ..lineTo(-7, -1.6)
         ..lineTo(-2, -1.6)
         ..close(),
-      Paint()..color = KathaInk.teal,
+      Paint()..color = StoryInk.teal,
     );
     canvas.restore();
     // A plant in an old paint tin by the door.
     canvas.drawRect(
       const Rect.fromLTRB(106, 194, 115, 204),
-      Paint()..color = KathaInk.brickShade,
+      Paint()..color = StoryInk.brickShade,
     );
     for (final (x, y) in [(107.0, 190.0), (111.0, 186.0), (115.0, 191.0)]) {
       canvas.drawOval(
         Rect.fromCenter(center: Offset(x, y), width: 6, height: 9),
-        Paint()..color = KathaInk.leaf,
+        Paint()..color = StoryInk.leaf,
       );
     }
     // The board: blank, because signboard text comes from the telling.
     canvas.drawRRect(
       RRect.fromLTRBR(124, 138, 202, 150, const Radius.circular(2)),
-      Paint()..color = KathaInk.teal,
+      Paint()..color = StoryInk.teal,
     );
   }
 
   static void _tree(Canvas canvas) {
     canvas.drawRect(
       const Rect.fromLTRB(368, 150, 376, 206),
-      Paint()..color = KathaInk.brickShade,
+      Paint()..color = StoryInk.brickShade,
     );
-    final leaf = Paint()..color = KathaInk.leaf;
+    final leaf = Paint()..color = StoryInk.leaf;
     for (final (x, y, r) in [
       (360.0, 132.0, 20.0),
       (382.0, 126.0, 22.0),
@@ -763,8 +763,8 @@ class StreetDog extends IdleBit {
   StreetDog({Vector2? at})
     : super(seconds: 1.2, position: at ?? Vector2(56, 213));
 
-  static final _tan = Color.lerp(KathaInk.marigold, KathaInk.brick, 0.55)!;
-  static final _dark = Color.lerp(_tan, KathaInk.ink, 0.35)!;
+  static final _tan = Color.lerp(StoryInk.marigold, StoryInk.brick, 0.55)!;
+  static final _dark = Color.lerp(_tan, StoryInk.ink, 0.35)!;
 
   @override
   void render(Canvas canvas) {
@@ -782,7 +782,7 @@ class StreetDog extends IdleBit {
     canvas.drawOval(const Rect.fromLTRB(-16, -7, 14, 6), fur);
     canvas.drawOval(
       const Rect.fromLTRB(-10, -6, 2, 1),
-      Paint()..color = KathaInk.paper.withValues(alpha: 0.35),
+      Paint()..color = StoryInk.paper.withValues(alpha: 0.35),
     );
     // Head resting on the paws.
     canvas.drawRRect(
@@ -794,7 +794,7 @@ class StreetDog extends IdleBit {
     canvas.drawCircle(
       const Offset(22.4, 1),
       1.3,
-      Paint()..color = KathaInk.ink,
+      Paint()..color = StoryInk.ink,
     );
     canvas.save();
     canvas.translate(9.5, -5);
@@ -811,7 +811,7 @@ class StreetDog extends IdleBit {
       math.pi - 0.4,
       false,
       Paint()
-        ..color = KathaInk.ink
+        ..color = StoryInk.ink
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1
         ..strokeCap = StrokeCap.round,
@@ -826,9 +826,9 @@ class PosterCrow extends IdleBit {
 
   @override
   void render(Canvas canvas) {
-    final ink = Paint()..color = KathaInk.ink;
+    final ink = Paint()..color = StoryInk.ink;
     final leg = Paint()
-      ..color = KathaInk.ink
+      ..color = StoryInk.ink
       ..strokeWidth = 0.9;
     canvas.drawLine(const Offset(-1.5, -4), const Offset(-1.5, 0), leg);
     canvas.drawLine(const Offset(1.5, -4), const Offset(1.5, 0), leg);
@@ -852,12 +852,12 @@ class PosterCrow extends IdleBit {
         ..lineTo(12.4, -7.6)
         ..lineTo(7.6, -6.4)
         ..close(),
-      Paint()..color = KathaInk.khakiShade,
+      Paint()..color = StoryInk.khakiShade,
     );
     canvas.drawCircle(
       const Offset(6, -8.8),
       0.7,
-      Paint()..color = KathaInk.paper,
+      Paint()..color = StoryInk.paper,
     );
     canvas.restore();
   }
@@ -870,7 +870,7 @@ class RoofCat extends IdleBit {
 
   @override
   void render(Canvas canvas) {
-    final ink = Paint()..color = KathaInk.ink;
+    final ink = Paint()..color = StoryInk.ink;
     final flick = math.sin(t * math.pi * 3) * 0.5 * (1 - t);
     canvas.save();
     canvas.translate(5, -2);
@@ -880,7 +880,7 @@ class RoofCat extends IdleBit {
         ..moveTo(0, 0)
         ..quadraticBezierTo(6, 4, 4, 13),
       Paint()
-        ..color = KathaInk.ink
+        ..color = StoryInk.ink
         ..style = PaintingStyle.stroke
         ..strokeWidth = 2.6
         ..strokeCap = StrokeCap.round,
@@ -898,7 +898,7 @@ class RoofCat extends IdleBit {
         ink,
       );
     }
-    final eye = Paint()..color = KathaInk.marigold;
+    final eye = Paint()..color = StoryInk.marigold;
     canvas.drawOval(const Rect.fromLTRB(-4.2, -18.6, -2, -16.2), eye);
     canvas.drawOval(const Rect.fromLTRB(0, -18.6, 2.2, -16.2), eye);
   }
@@ -921,7 +921,7 @@ class PosterFlap extends IdleBit {
         ..lineTo(-size, 0)
         ..lineTo(0, -size)
         ..close(),
-      Paint()..color = Color.lerp(KathaInk.paper, KathaInk.ink, 0.35)!,
+      Paint()..color = Color.lerp(StoryInk.paper, StoryInk.ink, 0.35)!,
     );
     // The corner itself, folded back with its pale underside showing.
     final tip = Offset(-size * fold, -size * fold);
@@ -930,11 +930,11 @@ class PosterFlap extends IdleBit {
       ..lineTo(0, -size)
       ..lineTo(tip.dx, tip.dy)
       ..close();
-    canvas.drawPath(flap, Paint()..color = KathaInk.paper);
+    canvas.drawPath(flap, Paint()..color = StoryInk.paper);
     canvas.drawPath(
       flap,
       Paint()
-        ..color = KathaInk.ink.withValues(alpha: 0.45)
+        ..color = StoryInk.ink.withValues(alpha: 0.45)
         ..style = PaintingStyle.stroke
         ..strokeWidth = 0.7,
     );
