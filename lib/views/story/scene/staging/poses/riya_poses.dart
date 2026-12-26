@@ -1,20 +1,20 @@
 import 'dart:math' as math;
 
 import 'package:flame/components.dart';
-import 'package:words625/domain/katha.dart';
-import 'package:words625/views/katha/scene/characters/riya.dart';
-import 'package:words625/views/katha/scene/engine/katha_palette.dart';
-import 'package:words625/views/katha/scene/props/auto_rickshaw.dart';
-import 'package:words625/views/katha/scene/engine/face.dart';
-import 'package:words625/views/katha/scene/sets/cinema.dart';
-import 'package:words625/views/katha/scene/sets/home_dining.dart';
-import 'package:words625/views/katha/scene/sets/pg_room.dart';
-import 'package:words625/views/katha/scene/staging/katha_staging.dart';
+import 'package:words625/domain/story.dart';
+import 'package:words625/views/story/scene/characters/riya.dart';
+import 'package:words625/views/story/scene/engine/story_palette.dart';
+import 'package:words625/views/story/scene/props/auto_rickshaw.dart';
+import 'package:words625/views/story/scene/engine/face.dart';
+import 'package:words625/views/story/scene/sets/cinema.dart';
+import 'package:words625/views/story/scene/sets/home_dining.dart';
+import 'package:words625/views/story/scene/sets/pg_room.dart';
+import 'package:words625/views/story/scene/staging/story_staging.dart';
 
 /// Riya, drawn in each pose the stories use.
-extension RiyaPoses on KathaStaging {
-  List<Component> placeRiya(KathaPlacement placement) {
-    final x = placement.x * kathaWorldWidth;
+extension RiyaPoses on StoryStaging {
+  List<Component> placeRiya(StoryPlacement placement) {
+    final x = placement.x * storyWorldWidth;
     switch (placement.pose) {
       case 'in_auto_back':
         // In the back seat of the auto the driver's pose has drawn: only her
@@ -23,7 +23,7 @@ extension RiyaPoses on KathaStaging {
         final driver = panel.characters
             .where((c) => c.rig == 'char.selvam' || c.rig == 'char.raju')
             .firstOrNull;
-        final dx = driver == null ? 0.0 : driver.x * kathaWorldWidth - 260;
+        final dx = driver == null ? 0.0 : driver.x * storyWorldWidth - 260;
         return [
           register(
             buildRiya(

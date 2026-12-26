@@ -1,12 +1,12 @@
 import 'dart:ui';
 
 import 'package:flame/components.dart';
-import 'package:words625/views/katha/scene/characters/shared_parts.dart';
-import 'package:words625/views/katha/scene/engine/cutout_rig.dart';
-import 'package:words625/views/katha/scene/engine/face.dart';
-import 'package:words625/views/katha/scene/engine/katha_palette.dart';
-import 'package:words625/views/katha/scene/engine/limb.dart';
-import 'package:words625/views/katha/scene/engine/rig_part.dart';
+import 'package:words625/views/story/scene/characters/shared_parts.dart';
+import 'package:words625/views/story/scene/engine/cutout_rig.dart';
+import 'package:words625/views/story/scene/engine/face.dart';
+import 'package:words625/views/story/scene/engine/story_palette.dart';
+import 'package:words625/views/story/scene/engine/limb.dart';
+import 'package:words625/views/story/scene/engine/rig_part.dart';
 
 /// What Riya has in her hand.
 enum RiyaCarrying {
@@ -64,7 +64,7 @@ CutoutRig buildRiya({
   };
   final trolleyLeft = carried != null && facing >= 0;
   final trolleyRight = carried != null && facing < 0;
-  final bangle = Color.lerp(KathaInk.marigold, KathaInk.paper, 0.2)!;
+  final bangle = Color.lerp(StoryInk.marigold, StoryInk.paper, 0.2)!;
   final leftArm = Limb(
     position: Vector2(-13.5, -83),
     restAngle: phoneLeft ? 2.2 : (trolleyLeft ? 0.22 : 0.08),
@@ -73,7 +73,7 @@ CutoutRig buildRiya({
     upper: 18,
     fore: 17,
     sleeveLength: 16,
-    sleeve: KathaInk.leaf,
+    sleeve: StoryInk.leaf,
     cuff: bangle,
     skin: skin,
     priority: 2,
@@ -87,7 +87,7 @@ CutoutRig buildRiya({
     upper: 18,
     fore: 17,
     sleeveLength: 16,
-    sleeve: KathaInk.leaf,
+    sleeve: StoryInk.leaf,
     cuff: bangle,
     skin: skin,
     priority: 3,
@@ -95,7 +95,7 @@ CutoutRig buildRiya({
   );
   return CutoutRig(
     actorId: id,
-    linkColor: KathaInk.leafShade,
+    linkColor: StoryInk.leafShade,
     position: feet,
     headRadius: headRadius,
     legs: seated ? null : RigPart(draw: (canvas, _) => _drawRiyaLegs(canvas)),
@@ -114,12 +114,12 @@ CutoutRig buildRiya({
 
 /// A shade lighter than the warm skin of the Bengaluru cast: she is from
 /// the north, and should not read as anyone else at a glance.
-final Color riyaSkin = Color.lerp(KathaInk.skinWarm, KathaInk.paper, 0.12)!;
+final Color riyaSkin = Color.lerp(StoryInk.skinWarm, StoryInk.paper, 0.12)!;
 
 /// Open hair to the shoulders, parted in the middle, tucked behind the ear
 /// on the side she faces, with a small marigold clip.
 void _riyaHair(Canvas canvas, double r, double facing) {
-  final ink = Paint()..color = KathaInk.ink;
+  final ink = Paint()..color = StoryInk.ink;
   // The hair behind and below the head, falling to the shoulders. The far
   // side hangs longer; the near side is tucked back.
   for (final side in [-1.0, 1.0]) {
@@ -158,7 +158,7 @@ void _riyaHair(Canvas canvas, double r, double facing) {
     Offset(0, -r * 1.16),
     Offset(0, -r * 0.88),
     Paint()
-      ..color = KathaInk.paper.withValues(alpha: 0.28)
+      ..color = StoryInk.paper.withValues(alpha: 0.28)
       ..strokeWidth = r * 0.07
       ..strokeCap = StrokeCap.round,
   );
@@ -173,7 +173,7 @@ void _riyaHair(Canvas canvas, double r, double facing) {
         -r * 0.1,
       ),
     Paint()
-      ..color = KathaInk.paper.withValues(alpha: 0.18)
+      ..color = StoryInk.paper.withValues(alpha: 0.18)
       ..style = PaintingStyle.stroke
       ..strokeWidth = r * 0.1
       ..strokeCap = StrokeCap.round,
@@ -188,13 +188,13 @@ void _riyaHair(Canvas canvas, double r, double facing) {
       ),
       Radius.circular(r * 0.08),
     ),
-    Paint()..color = KathaInk.marigold,
+    Paint()..color = StoryInk.marigold,
   );
   // A small stud in the tucked ear.
   canvas.drawCircle(
     Offset(facing * r * 0.98, r * 0.42),
     r * 0.09,
-    Paint()..color = KathaInk.marigold,
+    Paint()..color = StoryInk.marigold,
   );
 }
 
@@ -203,7 +203,7 @@ void _drawKurta(Canvas canvas, double facing) {
   canvas.drawRect(const Rect.fromLTRB(-4, -92, 4, -83), Paint()..color = skin);
   canvas.drawOval(
     const Rect.fromLTRB(-4, -91, 4, -86.5),
-    Paint()..color = Color.lerp(skin, KathaInk.ink, 0.2)!,
+    Paint()..color = Color.lerp(skin, StoryInk.ink, 0.2)!,
   );
   // A straight kurta to the knee, slit at the sides.
   final kurta = Path()
@@ -216,16 +216,16 @@ void _drawKurta(Canvas canvas, double facing) {
     ..lineTo(17, -79)
     ..quadraticBezierTo(17, -87, 10, -88)
     ..close();
-  canvas.drawPath(kurta, Paint()..color = KathaInk.leaf);
+  canvas.drawPath(kurta, Paint()..color = StoryInk.leaf);
   canvas.save();
   canvas.clipPath(kurta);
   // The side away from the light.
   canvas.drawRect(
     Rect.fromLTRB(facing > 0 ? -18 : 8, -90, facing > 0 ? -8 : 18, -28),
-    Paint()..color = KathaInk.ink.withValues(alpha: 0.12),
+    Paint()..color = StoryInk.ink.withValues(alpha: 0.12),
   );
   // Block-printed buttis, in rows that do not line up.
-  final butti = Paint()..color = KathaInk.marigold.withValues(alpha: 0.85);
+  final butti = Paint()..color = StoryInk.marigold.withValues(alpha: 0.85);
   for (var row = 0; row < 6; row++) {
     for (var col = 0; col < 4; col++) {
       final x = -12.5 + col * 8.0 + (row.isOdd ? 4 : 0);
@@ -236,7 +236,7 @@ void _drawKurta(Canvas canvas, double facing) {
   canvas.restore();
   // Side slits, and a hem border.
   final line = Paint()
-    ..color = KathaInk.leafShade
+    ..color = StoryInk.leafShade
     ..strokeWidth = 1
     ..style = PaintingStyle.stroke;
   canvas.drawLine(const Offset(-15.6, -46), const Offset(-16.6, -30.5), line);
@@ -245,7 +245,7 @@ void _drawKurta(Canvas canvas, double facing) {
     const Offset(-17, -31.6),
     const Offset(17, -31.6),
     Paint()
-      ..color = KathaInk.marigold
+      ..color = StoryInk.marigold
       ..strokeWidth = 1.4,
   );
   // A round neck with a marigold piping.
@@ -261,14 +261,14 @@ void _drawKurta(Canvas canvas, double facing) {
       ..moveTo(-6, -88)
       ..quadraticBezierTo(0, -79, 6, -88),
     Paint()
-      ..color = KathaInk.marigold
+      ..color = StoryInk.marigold
       ..strokeWidth = 1.3
       ..style = PaintingStyle.stroke,
   );
   // The sling bag's strap, across her from the far shoulder to the near hip,
   // and the bag riding there.
   final strap = Paint()
-    ..color = KathaInk.brickShade
+    ..color = StoryInk.brickShade
     ..strokeWidth = 1.8
     ..strokeCap = StrokeCap.round;
   canvas.drawLine(Offset(-facing * 11, -87), Offset(facing * 12, -50), strap);
@@ -277,13 +277,13 @@ void _drawKurta(Canvas canvas, double facing) {
       Rect.fromCenter(center: Offset(facing * 12, -46), width: 11, height: 9),
       const Radius.circular(2.2),
     ),
-    Paint()..color = KathaInk.brick,
+    Paint()..color = StoryInk.brick,
   );
   canvas.drawLine(
     Offset(facing * 7.4, -48.6),
     Offset(facing * 16.6, -48.6),
     Paint()
-      ..color = KathaInk.brickShade
+      ..color = StoryInk.brickShade
       ..strokeWidth = 1,
   );
   // The dupatta: over the near shoulder, falling straight down the front,
@@ -296,26 +296,26 @@ void _drawKurta(Canvas canvas, double facing) {
     ..lineTo(facing * 9, -78)
     ..quadraticBezierTo(facing * 7, -85, facing * 4, -89)
     ..close();
-  canvas.drawPath(dupatta, Paint()..color = KathaInk.teal);
+  canvas.drawPath(dupatta, Paint()..color = StoryInk.teal);
   canvas.drawLine(
     Offset(facing * 8.8, -78),
     Offset(facing * 8.5, -44),
     Paint()
-      ..color = KathaInk.marigold
+      ..color = StoryInk.marigold
       ..strokeWidth = 1.2,
   );
   canvas.drawLine(
     Offset(facing * 8.5, -44.6),
     Offset(facing * 16.5, -44.6),
     Paint()
-      ..color = KathaInk.marigold
+      ..color = StoryInk.marigold
       ..strokeWidth = 1.2,
   );
 }
 
 /// Jeans under the kurta, and kolhapuri sandals.
 void _drawRiyaLegs(Canvas canvas) {
-  final denim = Paint()..color = KathaInk.denim;
+  final denim = Paint()..color = StoryInk.denim;
   for (final (left, right) in [(-10.5, -1.2), (1.2, 10.5)]) {
     canvas.drawPath(
       Path()
@@ -327,8 +327,8 @@ void _drawRiyaLegs(Canvas canvas) {
       denim,
     );
   }
-  final sole = Paint()..color = KathaInk.brickShade;
-  final strap = Paint()..color = KathaInk.marigoldShade;
+  final sole = Paint()..color = StoryInk.brickShade;
+  final strap = Paint()..color = StoryInk.marigoldShade;
   for (final foot in [-11.0, 1.6]) {
     canvas.drawOval(
       Rect.fromLTRB(foot + 1, -5.6, foot + 11, -0.6),
@@ -346,7 +346,7 @@ void _drawRiyaLegs(Canvas canvas) {
 /// shell, ribbed, an airline tag on the handle.
 void _drawTrolley(Canvas canvas, Offset hand) {
   final rod = Paint()
-    ..color = Color.lerp(KathaInk.paper, KathaInk.ink, 0.45)!
+    ..color = Color.lerp(StoryInk.paper, StoryInk.ink, 0.45)!
     ..strokeWidth = 1.4;
   final top = hand.dy + 15;
   canvas.drawLine(hand.translate(-2.6, 1), Offset(hand.dx - 2.6, top), rod);
@@ -359,7 +359,7 @@ void _drawTrolley(Canvas canvas, Offset hand) {
       hand.dy + 1.8,
       const Radius.circular(1.4),
     ),
-    Paint()..color = KathaInk.ink,
+    Paint()..color = StoryInk.ink,
   );
   final shell = RRect.fromLTRBR(
     hand.dx - 11,
@@ -368,11 +368,11 @@ void _drawTrolley(Canvas canvas, Offset hand) {
     top + 30,
     const Radius.circular(3.4),
   );
-  canvas.drawRRect(shell, Paint()..color = KathaInk.teal);
+  canvas.drawRRect(shell, Paint()..color = StoryInk.teal);
   canvas.save();
   canvas.clipRRect(shell);
   final rib = Paint()
-    ..color = KathaInk.ink.withValues(alpha: 0.16)
+    ..color = StoryInk.ink.withValues(alpha: 0.16)
     ..strokeWidth = 1.4;
   for (final x in [-5.5, 0.0, 5.5]) {
     canvas.drawLine(
@@ -383,10 +383,10 @@ void _drawTrolley(Canvas canvas, Offset hand) {
   }
   canvas.drawRect(
     Rect.fromLTRB(hand.dx + 6, top, hand.dx + 11, top + 30),
-    Paint()..color = KathaInk.ink.withValues(alpha: 0.14),
+    Paint()..color = StoryInk.ink.withValues(alpha: 0.14),
   );
   canvas.restore();
-  final wheel = Paint()..color = KathaInk.ink;
+  final wheel = Paint()..color = StoryInk.ink;
   canvas.drawCircle(Offset(hand.dx - 7.5, top + 32), 2.2, wheel);
   canvas.drawCircle(Offset(hand.dx + 7.5, top + 32), 2.2, wheel);
   // The airline tag, swinging off the handle.
@@ -398,7 +398,7 @@ void _drawTrolley(Canvas canvas, Offset hand) {
       hand.dy + 9,
       const Radius.circular(1),
     ),
-    Paint()..color = KathaInk.marigold,
+    Paint()..color = StoryInk.marigold,
   );
 }
 
