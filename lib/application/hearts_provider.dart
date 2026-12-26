@@ -4,16 +4,16 @@ import 'package:flutter/material.dart';
 // Package imports:
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:words625/core/shared_latest.dart';
+import 'package:words625/di/injection.dart';
+import 'package:words625/service/user_document.dart';
 import 'package:injectable/injectable.dart';
 
 class HeartsState {
   final int hearts;
   final DateTime? heartsRefillAt;
 
-  const HeartsState({
-    required this.hearts,
-    required this.heartsRefillAt,
-  });
+  const HeartsState({required this.hearts, required this.heartsRefillAt});
 
   bool get hasHearts => hearts > 0;
 }
@@ -27,21 +27,20 @@ class HeartsProvider extends ChangeNotifier {
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
-  Stream<HeartsState> getHeartsStream() {
-    final userId = _auth.currentUser?.uid;
-    if (userId == null) {
-      return Stream.value(
-          const HeartsState(hearts: maxHearts, heartsRefillAt: null));
-    }
+  /// The learner's hearts, live. Shared and kept (see [UserDocument]).
+  SharedLatest<HeartsState> get hearts => getIt<UserDocument>().select(
+    'hearts',
+    (data) => HeartsState(
+      hearts: data['hearts'] is num
+          ? (data['hearts'] as num).toInt()
+          : maxHearts,
+      heartsRefillAt: _parseDate(data['heartsRefillAt']),
+    ),
+    equals: (a, b) =>
+        a.hearts == b.hearts && a.heartsRefillAt == b.heartsRefillAt,
+  );
 
-    return _firestore.collection('users').doc(userId).snapshots().map((doc) {
-      final data = doc.data() ?? <String, dynamic>{};
-      return HeartsState(
-        hearts: _readInt(data['hearts'], maxHearts),
-        heartsRefillAt: _parseDate(data['heartsRefillAt']),
-      );
-    });
-  }
+  Stream<HeartsState> getHeartsStream() => hearts.stream;
 
   Future<void> ensureHeartsInitialized() async {
     final userId = _auth.currentUser?.uid;
@@ -74,10 +73,7 @@ class HeartsProvider extends ChangeNotifier {
       final doc = await transaction.get(docRef);
       if (!doc.exists) return;
 
-      transaction.update(docRef, {
-        'hearts': maxHearts,
-        'heartsRefillAt': null,
-      });
+      transaction.update(docRef, {'hearts': maxHearts, 'heartsRefillAt': null});
     });
 
     notifyListeners();
@@ -117,7 +113,7 @@ class HeartsProvider extends ChangeNotifier {
     return fallback;
   }
 
-  DateTime? _parseDate(dynamic value) {
+  static DateTime? _parseDate(dynamic value) {
     if (value == null) return null;
     if (value is Timestamp) return value.toDate();
     if (value is DateTime) return value;
