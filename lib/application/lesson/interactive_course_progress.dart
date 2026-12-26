@@ -24,8 +24,10 @@ class InteractiveCourseProgressSnapshot {
       : completedUnits * LessonStageKind.values.length + stageIndex;
   int get currentUnitIndex =>
       totalUnits == 0 ? 0 : completedUnits.clamp(0, totalUnits - 1).toInt();
-  LessonStageKind get currentStage => LessonStageKind
-      .values[stageIndex.clamp(0, LessonStageKind.values.length - 1).toInt()];
+  LessonStageKind get currentStage =>
+      LessonStageKind.values[stageIndex
+          .clamp(0, LessonStageKind.values.length - 1)
+          .toInt()];
   bool get isComplete => totalUnits > 0 && completedUnits >= totalUnits;
 }
 
@@ -38,10 +40,10 @@ class InteractiveProgressAdvance {
   });
 
   const InteractiveProgressAdvance.notCommitted()
-      : committed = false,
-        unitCompleted = false,
-        courseCompleted = false,
-        unitWasPerfect = false;
+    : committed = false,
+      unitCompleted = false,
+      courseCompleted = false,
+      unitWasPerfect = false;
 
   final bool committed;
   final bool unitCompleted;
@@ -99,9 +101,9 @@ class InteractiveCourseProgress {
     final stage = completedUnits >= totalUnits
         ? 0
         : preferences
-            .getInt(_stageKey(course), defaultValue: 0)
-            .getValue()
-            .clamp(0, LessonStageKind.values.length - 1);
+              .getInt(_stageKey(course), defaultValue: 0)
+              .getValue()
+              .clamp(0, LessonStageKind.values.length - 1);
     return InteractiveCourseProgressSnapshot(
       completedUnits: completedUnits,
       stageIndex: stage,
@@ -126,8 +128,8 @@ class InteractiveCourseProgress {
     final priorPerfect = expectedStage == LessonStageKind.discover
         ? true
         : preferences
-            .getBool(_perfectKey(course), defaultValue: true)
-            .getValue();
+              .getBool(_perfectKey(course), defaultValue: true)
+              .getValue();
     final unitWasPerfect = priorPerfect && stageWasPerfect;
 
     if (expectedStage != LessonStageKind.recall) {
