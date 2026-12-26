@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 // Package imports:
 import 'package:auto_route/auto_route.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 
 // Project imports:
@@ -13,7 +14,14 @@ import 'package:words625/core/responsive.dart';
 import 'package:words625/routing/routing.gr.dart';
 import 'package:words625/views/auth/components/logout_button.dart';
 import 'package:words625/views/theme.dart';
+import 'package:words625/views/widgets/scene_panel.dart';
+import 'package:words625/views/widgets/action_card.dart';
+import 'package:words625/views/widgets/icon_tile.dart';
+import 'package:words625/views/widgets/labelled_progress.dart';
+import 'package:words625/views/widgets/maya.dart';
+import 'package:words625/views/widgets/section_title.dart';
 
+@RoutePage()
 class ShopPage extends StatelessWidget {
   const ShopPage({Key? key}) : super(key: key);
 
@@ -24,8 +32,12 @@ class ShopPage extends StatelessWidget {
     // for. It belongs with the other practice tools.
     final language = context.watch<LanguageProvider>().selectedLanguage;
 
+    final game = context.read<GameProvider>();
     return StreamBuilder<Map<String, dynamic>>(
-      stream: context.read<GameProvider>().getUserGameStateStream(),
+      // Shared and kept, so a rebuild does not resubscribe, and a return to
+      // the tab draws the last state at once.
+      initialData: game.latestGameState,
+      stream: game.getUserGameStateStream(),
       builder: (context, snapshot) {
         final gameState = snapshot.data ?? const <String, dynamic>{};
         final repairRequired =
@@ -51,10 +63,33 @@ class ShopPage extends StatelessWidget {
             slivers: [
               const SliverToBoxAdapter(child: SizedBox(height: 8)),
               SliverToBoxAdapter(
-                child: _SectionTitle(
-                  title: 'Practice',
-                  icon: Icons.style_rounded,
-                  iconColor: context.appViolet,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+                  child: ScenePanel(
+                    art: const Maya('match_madness', size: 72),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Match Madness',
+                          style: Theme.of(context).textTheme.titleLarge,
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          'Pair words or letters against the clock.',
+                          style: Theme.of(context).textTheme.bodyMedium,
+                        ),
+                        const SizedBox(height: 10),
+                        FilledButton.icon(
+                          style: compactButton,
+                          onPressed: () =>
+                              context.router.push(const MatchWordsRoute()),
+                          icon: const Icon(Icons.bolt_rounded),
+                          label: const Text('Play'),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
               ),
               SliverToBoxAdapter(
@@ -62,91 +97,65 @@ class ShopPage extends StatelessWidget {
                   icon: Icons.style_rounded,
                   iconColor: context.appViolet,
                   label: 'Flashcard review',
-                  description:
-                      'Spaced repetition for the words you have met so far.',
-                  buttonLabel: 'REVIEW',
+                  description: 'Revisit words from your lessons.',
+                  buttonLabel: 'Review',
                   onTap: () =>
                       context.router.push(FlashcardsRoute(language: language)),
                 ),
               ),
-              const SliverToBoxAdapter(
-                child: _SectionTitle(
-                  title: 'Learn To Repair',
-                  icon: Icons.local_fire_department_rounded,
-                  iconColor: Color(0xFFFF9500),
+              SliverToBoxAdapter(
+                child: Card(
+                  margin: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 5,
+                  ),
+                  clipBehavior: Clip.antiAlias,
+                  child: ListTile(
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 6,
+                    ),
+                    leading: SvgPicture.asset(
+                      'assets/images/nav_script.svg',
+                      width: 46,
+                      height: 46,
+                    ),
+                    title: const Text('Script practice'),
+                    subtitle: const Text(
+                      'Hear letters and practise writing them.',
+                    ),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () => context.router.push(const ScriptRoute()),
+                  ),
                 ),
               ),
+              const SliverToBoxAdapter(child: SectionTitle('Daily streak')),
               SliverToBoxAdapter(
                 child: ShopItem(
-                  icon: Icons.ac_unit_rounded,
-                  iconColor: const Color(0xFF42A5F5),
-                  label: 'Streak Repair',
-                  description: repairRequired
-                      ? 'Answer more questions and challenges to repair your streak.'
-                      : 'Your streak is healthy. Keep learning daily.',
-                  buttonLabel: repairRequired
-                      ? '$repairProgress / $repairTarget'
-                      : 'ACTIVE',
-                  enabled: false,
-                ),
-              ),
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 8,
-                  ),
-                  child: Material(
-                    color: context.appInfo,
-                    borderRadius: BorderRadius.circular(
-                      VarnamalaTheme.radiusMedium,
-                    ),
-                    child: InkWell(
-                      borderRadius: BorderRadius.circular(
-                        VarnamalaTheme.radiusMedium,
-                      ),
-                      onTap: () => context.router.push(const MatchWordsRoute()),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 14),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(
-                              Icons.bolt_rounded,
-                              color: context.appOn(context.appInfo),
-                              size: 22,
-                            ),
-                            const SizedBox(width: 8),
-                            Text(
-                              'Try Match Madness',
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w700,
-                                color: context.appOn(context.appInfo),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              SliverToBoxAdapter(
-                child: _SectionTitle(
-                  title: 'Community Rewards',
-                  icon: Icons.bolt_rounded,
+                  icon: Icons.local_fire_department_rounded,
                   iconColor: context.appWarning,
+                  label: repairRequired
+                      ? 'Repair your streak'
+                      : 'Streak active',
+                  description: repairRequired
+                      ? 'Keep answering questions to win it back.'
+                      : 'Your streak is healthy. Keep learning daily.',
+                  progress: repairRequired
+                      ? (repairProgress, repairTarget)
+                      : null,
                 ),
+              ),
+              const SliverToBoxAdapter(
+                child: SectionTitle('Community rewards'),
               ),
               SliverToBoxAdapter(
                 child: ShopItem(
                   icon: Icons.person_add_alt_rounded,
-                  iconColor: const Color(0xFF66BB6A),
-                  label: 'Follow Reward',
-                  description: 'Follow learners to claim a one-time community gem reward.',
-                  buttonLabel: followRewardClaimed ? 'CLAIMED' : 'CLAIM',
-                  enabled: !followRewardClaimed,
+                  iconColor: context.appSuccess,
+                  label: 'Follow reward',
+                  description:
+                      'Follow other learners for a one-time gem reward.',
+                  buttonLabel: followRewardClaimed ? 'Claimed' : 'Claim',
                   onTap: followRewardClaimed
                       ? null
                       : () => _handleCommunityClaim(
@@ -158,11 +167,10 @@ class ShopPage extends StatelessWidget {
               SliverToBoxAdapter(
                 child: ShopItem(
                   icon: Icons.flash_on_rounded,
-                  iconColor: const Color(0xFFAB47BC),
-                  label: 'Share Reward',
-                  description: 'Claim only after share validation (server-validated shares).',
-                  buttonLabel: canClaimShare ? 'CLAIM' : 'PENDING VALIDATION',
-                  enabled: canClaimShare,
+                  iconColor: context.appViolet,
+                  label: 'Share reward',
+                  description: 'Earn gems when your share is verified.',
+                  buttonLabel: canClaimShare ? 'Claim' : 'Pending',
                   onTap: canClaimShare
                       ? () => _handleCommunityClaim(
                           context,
@@ -171,46 +179,35 @@ class ShopPage extends StatelessWidget {
                       : null,
                 ),
               ),
-              SliverToBoxAdapter(
-                child: _SectionTitle(
-                  title: 'Outfits',
-                  icon: Icons.checkroom_rounded,
-                  iconColor: context.appViolet,
-                ),
-              ),
               const SliverToBoxAdapter(
-                child: ShopItem(
-                  icon: Icons.workspace_premium_rounded,
-                  iconColor: Color(0xFF5C6BC0),
-                  label: 'Formal Attire',
-                  description: "Learn in style. Mala has always been sharp.",
-                  buttonLabel: 'COMING SOON',
-                  enabled: false,
-                ),
-              ),
-              const SliverToBoxAdapter(
-                child: ShopItem(
-                  icon: Icons.diamond_rounded,
-                  iconColor: Color(0xFFAB47BC),
-                  label: 'Luxury Tracksuit',
-                  description: 'Mala will love the luxury feathers.',
-                  buttonLabel: 'COMING SOON',
-                  enabled: false,
-                ),
-              ),
-              const SliverToBoxAdapter(
-                child: ShopItem(
-                  icon: Icons.auto_awesome_rounded,
-                  iconColor: Color(0xFFEF5350),
-                  label: 'Super Mala',
-                  description: 'Turn Mala into a fearless feathered Guru.',
-                  buttonLabel: 'COMING SOON',
-                  enabled: false,
+                child: SectionTitle(
+                  'Outfits',
+                  subtitle: 'Coming soon for Maya',
                 ),
               ),
               const SliverToBoxAdapter(
                 child: Padding(
-                  padding: EdgeInsets.all(16.0),
+                  padding: EdgeInsets.symmetric(horizontal: 16),
+                  child: Row(
+                    spacing: 10,
+                    children: [
+                      Expanded(child: _Outfit('Formal', Icons.work_rounded)),
+                      Expanded(
+                        child: _Outfit('Tracksuit', Icons.sports_rounded),
+                      ),
+                      Expanded(
+                        child: _Outfit(
+                          'Super Maya',
+                          Icons.auto_awesome_rounded,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(16, 32, 16, 0),
                   child: LogoutButton(),
                 ),
               ),
@@ -231,7 +228,9 @@ class ShopPage extends StatelessWidget {
     );
     if (!context.mounted) return;
 
-    final background = success ? context.appSuccess : context.appDanger;
+    final background = context.appFill(
+      success ? context.appSuccess : context.appDanger,
+    );
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
@@ -246,143 +245,79 @@ class ShopPage extends StatelessWidget {
   }
 }
 
-class _SectionTitle extends StatelessWidget {
-  final String title;
-  final IconData icon;
-  final Color iconColor;
-
-  const _SectionTitle({
-    required this.title,
-    required this.icon,
-    required this.iconColor,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
-      child: Row(
-        children: [
-          Icon(
-            icon,
-            color: VarnamalaTheme.adaptiveAccent(context, iconColor),
-            size: 22,
-          ),
-          const SizedBox(width: 8),
-          Text(
-            title,
-            style: Theme.of(context).textTheme.titleLarge
-                ?.copyWith(fontWeight: FontWeight.w700),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
+/// One thing to do in Practice, with its button or its progress.
 class ShopItem extends StatelessWidget {
-  final IconData icon;
-  final Color iconColor;
-  final String label;
-  final String description;
-  final String? buttonLabel;
-  final VoidCallback? onTap;
-  final bool enabled;
-
   const ShopItem({
-    Key? key,
     required this.icon,
     required this.iconColor,
     required this.label,
     required this.description,
     this.buttonLabel,
     this.onTap,
-    this.enabled = true,
-  }) : super(key: key);
+    this.progress,
+    super.key,
+  });
+
+  final IconData icon;
+  final Color iconColor;
+  final String label;
+  final String description;
+
+  /// Shown greyed out while there is no [onTap].
+  final String? buttonLabel;
+  final VoidCallback? onTap;
+
+  /// How far along, out of how many.
+  final (int, int)? progress;
 
   @override
-  Widget build(BuildContext context) {
-    final accent = VarnamalaTheme.adaptiveAccent(context, iconColor);
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: context.appSurface,
-        borderRadius: BorderRadius.circular(VarnamalaTheme.radiusLarge),
-        border: Border.all(color: context.appBorder),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.03),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
+  Widget build(BuildContext context) => ActionCard(
+    icon: icon,
+    accent: iconColor,
+    title: label,
+    subtitle: description,
+    below: switch (progress) {
+      (final done, final total) => LabelledProgress(
+        done: done,
+        total: total,
+        accent: iconColor,
       ),
-      child: Row(
+      null => null,
+    },
+    trailing: switch (buttonLabel) {
+      final label? => FilledButton(
+        onPressed: onTap,
+        style: compactButton,
+        child: Text(label),
+      ),
+      null => null,
+    },
+  );
+}
+
+class _Outfit extends StatelessWidget {
+  const _Outfit(this.label, this.icon);
+
+  final String label;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) => Card(
+    margin: EdgeInsets.zero,
+    child: Padding(
+      padding: const EdgeInsets.fromLTRB(6, 14, 6, 17),
+      child: Column(
         children: [
-          Container(
-            width: 56,
-            height: 56,
-            decoration: BoxDecoration(
-              color: accent.withValues(alpha: 0.14),
-              borderRadius: BorderRadius.circular(VarnamalaTheme.radiusMedium),
-            ),
-            child: Icon(icon, color: accent, size: 28),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  label,
-                  style: Theme.of(context).textTheme.titleSmall
-                      ?.copyWith(fontWeight: FontWeight.w700),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  description,
-                  style: Theme.of(context).textTheme.bodySmall
-                      ?.copyWith(color: context.appTextSecondary, height: 1.3),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                const SizedBox(height: 8),
-                Row(
-                  children: [
-                    const Spacer(),
-                    if (buttonLabel != null)
-                      SizedBox(
-                        height: 32,
-                        child: ElevatedButton(
-                          onPressed: enabled ? onTap : null,
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: enabled
-                                ? context.appAccent
-                                : Theme.of(context)
-                                      .colorScheme
-                                      .surfaceContainerHighest,
-                            foregroundColor: enabled
-                                ? Theme.of(context).colorScheme.onPrimary
-                                : context.appTextSecondary,
-                            padding: const EdgeInsets.symmetric(horizontal: 12),
-                          ),
-                          child: Text(
-                            buttonLabel!,
-                            style: const TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
-              ],
-            ),
+          IconTile(icon, accent: context.appTextSecondary),
+          const SizedBox(height: 8),
+          Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(context).textTheme.labelMedium,
           ),
         ],
       ),
-    );
-  }
+    ),
+  );
 }
