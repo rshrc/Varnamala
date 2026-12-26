@@ -23,6 +23,25 @@ p2:
     b05: { who: lakshmi, mood: calling, icons: [person, go], tags: [calling out], start: [lakshmi.point] }
     b06: { who: riya, mood: calling, icons: [ok], tags: [calling back] }
 
+p4:
+  set: aunty_house_rain
+  cast:
+    riya:  standing @ 0.3
+    kavin: standing @ 0.7
+  beats:
+    b22: { who: narrator, tags: [hushed, hushed] }
+    b23: { who: riya, mood: wary, icons: [question], tags: [frightened whisper], start: [riya.think] }
+    b24: { who: narrator, tags: [ominously, ominously] }
+    b25: { who: riya, mood: shocked, icons: [person], tags: [screaming, screaming], start: [riya.shock] }
+    b26: { who: kavin, mood: calling, icons: [moon, person], tags: [in a spooky voice, in a spooky voice], start: [kavin.wave] }
+    b27: { who: narrator, tags: [amused, deadpan] }
+    b28: { who: riya, mood: annoyed, icons: [heart], tags: ["scolding, out of breath", out of breath], start: [riya.fume] }
+    b29: { who: kavin, mood: amused, icons: [person], tags: [giggling], start: [kavin.laugh] }
+    b30: { who: riya, mood: sly, icons: [question], tags: [teasing] }
+    b31: { who: kavin, mood: proud, icons: ["no"], tags: [boasting], start: [kavin.smug] }
+    b32: { who: narrator, tags: [suddenly loud, suddenly loud] }
+    b33: { who: kavin, mood: shocked, icons: [bolt, person], tags: [terrified, terrified], start: [kavin.shock] }
+
 p3:
   set: home_dining
   cast:
@@ -46,5 +65,26 @@ p3:
     b17: { who: narrator, tags: [softly] }
     b18: { who: riya, mood: curious, icons: [plate, question], tags: [gently] }
     b19: { who: lakshmi, mood: happy, icons: [ok], tags: [softly], start: [lakshmi.smile] }
+
+p5:
+  set: home_dining
+  cast:
+    riya:    floor_meal @ 0.34
+    lakshmi: floor_meal @ 0.66
+  props:
+    candle: candle
+  beats:
+    b34: { who: narrator, tags: [softly, softly] }
+    b35: { who: riya, mood: wary, icons: [person, question], tags: [carefully], start: [riya.think] }
+    b36: { who: lakshmi, mood: weary, icons: [calendar], tags: [lightly, with quiet sadness], start: [lakshmi.sigh] }
+    b37: { who: lakshmi, mood: firm, icons: [briefcase], tags: [firmly, defending him], start: [lakshmi.nod] }
+    b38: { who: riya, mood: curious, icons: [speech, question], tags: [gently], start: [riya.think] }
+    b39: { who: lakshmi, mood: annoyed, icons: [speech, heart], tags: [stung, sharply], start: [lakshmi.fume] }
+    b40: { who: narrator, tags: [very quietly] }
+    b41: { who: riya, mood: sheepish, icons: [sun, "no"], tags: [ashamed, quietly, quietly], start: [riya.sheepish] }
+    b42: { who: lakshmi, mood: curious, icons: [question], tags: [very gently], start: [lakshmi.nod] }
+    b43: { who: riya, mood: weary, icons: [moon, water], tags: [voice breaking, trying to smile], start: [riya.sigh] }
+    b44: { who: narrator, tags: [softly] }
+    b45: { who: lakshmi, mood: happy, icons: [heart], tags: [tenderly, tenderly], start: [lakshmi.smile] }
     b20: { who: narrator, tags: [warmly] }
     b21: { who: narrator, tags: [ominously], cliffhanger: true }
