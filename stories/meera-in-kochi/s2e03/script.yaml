@@ -1,0 +1,80 @@
+# s2e03: A little map.
+# Format: stories/README.md
+
+p4:
+  set: kochi_lane
+  cast:
+    meera: standing @ 0.3
+    anu:   standing @ 0.68
+  beats:
+    b23: narrator
+    b24: { who: anu, mood: firm, icons: [go], tags: [counting under her breath], start: [anu.point] }
+    b25: { who: meera, mood: calling, icons: [pin], tags: [calling out], start: [meera.wave] }
+    b26: { who: anu, mood: annoyed, icons: [speech, "no"], tags: [snapping, stressed], start: [anu.fume] }
+    b27: { who: meera, mood: curious, icons: [question], tags: [whispering, curious], start: [meera.think] }
+    b28: { who: anu, mood: shocked, icons: ["no"], tags: [wailing], start: [anu.shock] }
+    b29: { who: meera, mood: wary, icons: [go, question], tags: [meekly], start: [meera.think] }
+    b30: { who: anu, mood: weary, icons: [go], tags: [groaning, counting wearily], start: [anu.sigh] }
+
+p1:
+  set: kochi_printshop
+  cast:
+    meera: standing @ 0.27
+    anu:   standing @ 0.71
+  props:
+    map: kochi_route_map
+  beats:
+    b01: narrator
+    b02: { who: anu, mood: proud, icons: [poster, ok], tags: [with a flourish, announcing proudly], start: [anu.smile] }
+    b03: { who: meera, mood: wary, icons: [poster, question], tags: ["polite, hesitant", confused], start: [meera.think] }
+    b04: { who: anu, mood: annoyed, icons: [boat, bolt], tags: [indignant, outraged], start: [anu.fume] }
+    b05: { who: meera, mood: amused, icons: [boat, question], tags: [stifling laughter], start: [meera.smile] }
+    b06: { who: anu, mood: annoyed, icons: [boat, flame], tags: [huffy], start: [anu.fume] }
+    b07: { who: meera, mood: sheepish, icons: [go, question], tags: [giggling, trying to be serious] }
+    b08: { who: anu, mood: firm, icons: [go, ok], tags: ["sulky, explaining"], start: [anu.point] }
+
+p2:
+  set: chai_stall
+  cast:
+    meera:   standing @ 0.08
+    anu:     standing @ 0.28
+    basheer: standing @ 0.76
+  props:
+    map: kochi_route_map on meera
+  beats:
+    b09: { who: meera, mood: happy, icons: [poster, question], tags: [brightly], start: [meera.smile] }
+    b10: { who: basheer, mood: curious, icons: [tea, question], tags: ["slowly, searching"], start: [basheer.think] }
+    b11: { who: narrator, tags: [hushed] }
+    b12: { who: anu, mood: sheepish, icons: [poster, "no"], tags: [guilty, mumbling] }
+    b13: { who: basheer, mood: annoyed, icons: [boat, person], tags: [hurt, "raising his voice, wounded"], start: [basheer.fume] }
+    b14: { who: meera, mood: wary, icons: [poster, ok], tags: ["hastily, anxious"], start: [meera.think] }
+    b15: { who: basheer, mood: weary, icons: [tea, "no"], tags: ["quietly, wounded", defeated], start: [basheer.sigh] }
+
+p5:
+  set: chai_stall
+  cast:
+    naseema: standing @ 0.3
+    basheer: standing @ 0.73
+  beats:
+    b31: { who: narrator, tags: [quietly, quietly] }
+    b32: { who: naseema, mood: shocked, icons: [tea, bolt], tags: [spluttering], start: [naseema.shock] }
+    b33: { who: basheer, mood: weary, icons: [heart], tags: [dully, heavily], start: [basheer.sigh] }
+    b34: { who: naseema, mood: curious, icons: [poster, question], tags: [gently], start: [naseema.think] }
+    b35: { who: basheer, mood: weary, icons: [house, heart], tags: [quietly, wistfully], start: [basheer.sigh] }
+    b36: { who: naseema, mood: curious, icons: [tea, question], tags: [thoughtful, gently], start: [naseema.think] }
+    b37: { who: basheer, mood: shocked, icons: [person, heart], tags: ["slowly, realising"], start: [basheer.shock] }
+    b38: { who: naseema, mood: firm, icons: [tea, "no"], tags: [softly, brisk again], start: [naseema.point] }
+
+p3:
+  set: kochi_printshop
+  cast:
+    meera: standing @ 0.25
+    anu:   standing @ 0.71
+  beats:
+    b16: { who: narrator, tags: [quietly] }
+    b17: { who: anu, mood: weary, icons: [tea, calendar], tags: [remorseful], start: [anu.sigh] }
+    b18: { who: meera, mood: happy, icons: [tea, house], tags: [encouraging, brightly], start: [meera.smile] }
+    b19: { who: anu, mood: happy, icons: [house, tree], tags: ["brightening, eager"], start: [anu.smile] }
+    b20: { who: meera, mood: amused, icons: [boat, question], tags: [teasing], start: [meera.smile] }
+    b21: { who: anu, mood: amused, icons: [boat, bolt], tags: ["laughing, mock warning"], start: [anu.smile] }
+    b22: { who: meera, mood: sly, icons: [person, poster], tags: ["playful, ominous"], cliffhanger: true }
