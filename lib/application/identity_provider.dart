@@ -63,8 +63,11 @@ class IdentityProvider extends ChangeNotifier {
       avatarSeed = user.uid;
       notifyListeners();
     } catch (error, stackTrace) {
-      logger.e('Could not assign a handle',
-          error: error, stackTrace: stackTrace);
+      logger.e(
+        'Could not assign a handle',
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
   }
 
