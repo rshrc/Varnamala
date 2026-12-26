@@ -1,0 +1,78 @@
+# s2e04: Beside the tree.
+# Format: stories/README.md
+
+p4:
+  set: chai_stall
+  cast:
+    anu:     standing @ 0.14
+    basheer: standing @ 0.74
+  props:
+    map: kochi_route_map on anu
+  beats:
+    b23: { who: anu, mood: proud, icons: [poster, house], tags: [excited, proudly], start: [anu.smile] }
+    b24: { who: basheer, mood: curious, icons: [house, question], tags: ["peering, gruff"], start: [basheer.think] }
+    b25: { who: anu, mood: happy, icons: [tea, heart], tags: [eagerly], start: [anu.smile] }
+    b26: { who: basheer, mood: sheepish, icons: [heart], tags: ["touched, hiding it", gruffly], start: [basheer.nod] }
+    b27: { who: basheer, mood: curious, icons: [question], tags: ["squinting, puzzled"], start: [basheer.think] }
+    b28: { who: anu, mood: annoyed, icons: [boat, bolt], tags: [exasperated, shouting], start: [anu.fume] }
+    b29: { who: narrator, tags: [warmly] }
+
+p1:
+  set: kochi_blue_door_open
+  cast:
+    meera:   standing @ 0.26
+    kalyani: standing @ 0.73
+  props:
+    map: kochi_route_map
+  beats:
+    b01: { who: kalyani, mood: proud, icons: [poster, go], tags: [confident, determined], start: [kalyani.smile] }
+    b02: { who: meera, mood: wary, icons: [person, question], tags: [reluctant, worried], start: [meera.think] }
+    b03: { who: kalyani, mood: stern, icons: [person, "no"], tags: [warning sternly], start: [kalyani.head_shake] }
+    b04: { who: meera, mood: sheepish, icons: [ok, person], tags: [unconvincing, too innocent] }
+    b05: { who: narrator, tags: ["amused, conspiratorial"] }
+
+p2:
+  set: kochi_lane
+  cast:
+    meera:   standing @ 0.22
+    kalyani: standing @ 0.73
+  beats:
+    b06: { who: kalyani, mood: curious, icons: [tree, go], tags: ["reading to herself, concentrating"], start: [kalyani.think] }
+    b07: { who: kalyani, mood: wary, icons: [tree, question], tags: [confused, uneasy], start: [kalyani.think] }
+    b08: { who: narrator, tags: [tense] }
+    b09: { who: meera, mood: calling, icons: [go, "no"], tags: [shouting in alarm], start: [meera.wave] }
+    b10: { who: kalyani, mood: annoyed, icons: [person, bolt], tags: [shocked and furious, "angry, betrayed"], start: [kalyani.fume] }
+    b11: { who: meera, mood: annoyed, icons: [person, bolt], tags: ["shouting back, frightened"], start: [meera.fume] }
+    b12: { who: kalyani, mood: annoyed, icons: [person, heart], tags: ["shouting, hurt"], start: [kalyani.fume] }
+    b13: { who: meera, mood: weary, icons: [poster, "no"], tags: [voice cracking, "pleading, tearful"], start: [meera.sigh] }
+    b14: { who: narrator, tags: [hushed] }
+    b15: { who: kalyani, mood: amused, icons: [poster, question], tags: [puzzled, snorting with laughter], start: [kalyani.smile] }
+    b16: { who: meera, mood: amused, icons: [boat, ok], tags: [bursting into laughter], start: [meera.smile] }
+
+p5:
+  set: kochi_lane
+  cast:
+    meera:   standing @ 0.3
+    kalyani: standing @ 0.68
+  beats:
+    b30: { who: narrator, tags: [softly] }
+    b31: { who: kalyani, mood: amused, icons: [go, person], tags: [fondly], start: [kalyani.smile] }
+    b32: { who: meera, mood: shocked, icons: [question], tags: [surprised], start: [meera.shock] }
+    b33: { who: kalyani, mood: proud, icons: ["no", ok], tags: [proudly, teasing], start: [kalyani.smile] }
+    b34: { who: meera, mood: amused, icons: [heart], tags: [smiling, more seriously], start: [meera.smile] }
+    b35: { who: kalyani, mood: sheepish, icons: [heart], tags: ["conceding, softly"], start: [kalyani.nod] }
+    b36: { who: meera, mood: curious, icons: [ok, question], tags: [hopeful], start: [meera.think] }
+    b37: { who: kalyani, mood: sly, icons: [ok], tags: [solemnly mischievous], start: [kalyani.nod] }
+
+p3:
+  set: kochi_printshop
+  cast:
+    meera: standing @ 0.24
+    anu:   standing @ 0.72
+  beats:
+    b17: { who: anu, mood: annoyed, icons: [tree, poster], tags: [defensive], start: [anu.fume] }
+    b18: { who: meera, mood: firm, icons: [tree, question], tags: [patiently], start: [meera.point] }
+    b19: { who: anu, mood: sheepish, icons: [tree, house], tags: ["realising, groaning", embarrassed] }
+    b20: narrator
+    b21: { who: meera, mood: curious, icons: [poster, question], tags: [suddenly uneasy], start: [meera.think] }
+    b22: { who: anu, mood: shocked, icons: [poster, rain], tags: [horrified gasp, panicking], start: [anu.shock], cliffhanger: true }
