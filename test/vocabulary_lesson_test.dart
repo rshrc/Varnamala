@@ -1,4 +1,5 @@
 // Flutter imports:
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -53,15 +54,48 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  for (final id in ['lagoon', 'orbit']) {
+    testWidgets(
+      '$id shows Kannada text and handles a correct answer on a small phone',
+      (tester) async {
+        tester.view.physicalSize = const Size(340, 740);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: buildAppTheme(
+              paletteById(id),
+              id == 'orbit' ? Brightness.dark : Brightness.light,
+            ),
+            home: const LessonPage(course: _course),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('ನೀರು'), findsOneWidget);
+        expect(find.byTooltip('Listen to neeru'), findsOneWidget);
+        expect(tester.getCenter(find.byType(SvgPicture)).dx, closeTo(170, 1));
+        await tester.ensureVisible(find.text('neeru'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('neeru'));
+        await tester.pump();
+        await tester.tap(find.text('Check answer'));
+        await tester.pumpAndSettle();
+        expect(find.text('Continue'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
   testWidgets('a word course opens on a picture, not a sentence', (
     tester,
   ) async {
     await openLesson(tester);
 
-    expect(find.text('UNIT 1 · DISCOVER'), findsOneWidget);
-    expect(find.text('Which word is this?'), findsOneWidget);
+    expect(find.text('FIRST WORDS · DISCOVER'), findsOneWidget);
+    expect(find.text('Which word means'), findsOneWidget);
     // Four target-language words to choose between, and the picture above.
-    expect(find.text('CHECK'), findsOneWidget);
+    expect(find.text('Check answer'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -72,10 +106,10 @@ void main() {
     await tester.tap(find.text('neeru'));
     await tester.pump();
 
-    await tester.tap(find.text('CHECK'));
+    await tester.tap(find.text('Check answer'));
     await tester.pumpAndSettle();
 
-    expect(find.text('CONTINUE'), findsOneWidget);
+    expect(find.text('Continue'), findsOneWidget);
     expect(find.textContaining('neeru'), findsWidgets);
     expect(tester.takeException(), isNull);
   });
@@ -83,7 +117,7 @@ void main() {
   testWidgets('the build stage asks for the picture instead', (tester) async {
     await openLesson(tester, stageIndex: 1);
 
-    expect(find.text('UNIT 1 · BUILD'), findsOneWidget);
+    expect(find.text('FIRST WORDS · BUILD'), findsOneWidget);
     expect(find.byType(ExercisePictureTile), findsNWidgets(4));
     expect(tester.takeException(), isNull);
   });
@@ -91,21 +125,21 @@ void main() {
   /// Types [answer] into the recall stage's first exercise and checks it.
   Future<void> answerRecall(WidgetTester tester, String answer) async {
     await openLesson(tester, stageIndex: 2);
-    expect(find.text('UNIT 1 · RECALL'), findsOneWidget);
+    expect(find.text('FIRST WORDS · RECALL'), findsOneWidget);
     expect(find.text('Type the word'), findsOneWidget);
     // The picture is the prompt; "hello" is the clue under it.
     expect(find.text('hello'), findsOneWidget);
 
     await tester.enterText(find.byType(TextField), answer);
     await tester.pump();
-    await tester.tap(find.text('CHECK'));
+    await tester.tap(find.text('Check answer'));
     await tester.pumpAndSettle();
   }
 
   testWidgets('typing the word exactly is simply correct', (tester) async {
     await answerRecall(tester, 'namaskara');
 
-    expect(find.text('CONTINUE'), findsOneWidget);
+    expect(find.text('Continue'), findsOneWidget);
     expect(find.textContaining('Correct answer'), findsNothing);
     expect(
       find.text('Almost!'),
@@ -122,7 +156,7 @@ void main() {
     // has no single correct spelling, so this is not a mistake to point out.
     await answerRecall(tester, 'namaskaara');
 
-    expect(find.text('CONTINUE'), findsOneWidget);
+    expect(find.text('Continue'), findsOneWidget);
     expect(find.textContaining('Correct answer'), findsNothing);
     expect(find.text('Almost!'), findsNothing);
     expect(tester.takeException(), isNull);
@@ -134,7 +168,7 @@ void main() {
 
     expect(find.text('Almost!'), findsOneWidget);
     expect(find.textContaining('namaskara'), findsWidgets);
-    expect(find.text('CONTINUE'), findsOneWidget);
+    expect(find.text('Continue'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -151,10 +185,20 @@ void main() {
 /// plugin, which has no implementation under `flutter test`.
 class _SilentAudioController implements AudioController {
   @override
-  Future<void> playRandomErrorSound() async {}
+  void prepare({int consecutive = 1}) {}
 
   @override
-  Future<void> playRandomLevelUpSound() async {}
+  void prepareMayaAction(String action) {}
+  @override
+  Future<void> playMayaAction(String action) async {}
+  @override
+  Future<void> playMayaCall() async {}
+
+  @override
+  Future<void> playRetry() async {}
+
+  @override
+  Future<void> playCorrect({int consecutive = 1}) async {}
 }
 
 /// A single word level, shaped exactly like `assets/courses/kannada/words.json`.
