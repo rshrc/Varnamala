@@ -3,12 +3,13 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:words625/core/enums.dart';
 import 'package:words625/core/logger.dart';
-import 'package:words625/domain/katha.dart';
+import 'package:words625/domain/story.dart';
 import 'package:words625/service/speech_service.dart';
-import 'package:words625/views/katha/katha_delivery.dart';
-import 'package:words625/views/katha/scene/katha_panel_game.dart';
-import 'package:words625/views/katha/voice/katha_take.dart';
-import 'package:words625/views/katha/voice/katha_voice.dart';
+import 'package:words625/views/story/story_delivery.dart';
+import 'package:words625/views/story/scene/engine/story_lip_track.dart';
+import 'package:words625/views/story/scene/story_stage.dart';
+import 'package:words625/views/story/voice/story_take.dart';
+import 'package:words625/views/story/voice/story_voice.dart';
 
 /// Says one line of a story, the way a person would.
 ///
@@ -20,8 +21,8 @@ import 'package:words625/views/katha/voice/katha_voice.dart';
 ///
 /// A performance runs once. [cancel] stops it at its next step; whoever
 /// awaits [run] is released.
-class KathaLinePerformance {
-  KathaLinePerformance({
+class StoryLinePerformance {
+  StoryLinePerformance({
     required this.beat,
     required this.line,
     required this.game,
@@ -38,10 +39,10 @@ class KathaLinePerformance {
   /// How fast the recording plays: below 1 is slower, at the same pitch.
   final double rate;
 
-  final KathaBeat beat;
-  final KathaLine line;
-  final KathaPanelGame game;
-  final KathaVoice voice;
+  final StoryBeat beat;
+  final StoryLine line;
+  final StoryStage game;
+  final StoryVoice voice;
   final SpeechService speech;
 
   /// Whether the device can read the language natively. Native script handed
@@ -68,10 +69,10 @@ class KathaLinePerformance {
       try {
         await _playRecording(recording);
         return;
-      } on KathaSuperseded {
+      } on StorySuperseded {
         return; // a newer line took the voice
       } catch (error) {
-        logger.w('Katha: recording failed, using the device voice: $error');
+        logger.w('Story: recording failed, using the device voice: $error');
         if (_cancelled) return;
       }
     }
@@ -107,8 +108,18 @@ class KathaLinePerformance {
         final to = line.tokens[sentence.last].time!.end;
         _spoken.add((from, to));
         moments
-          ..at(from, () => game.talk(beat.speaker, (to - from) / 1000 / rate))
+          ..at(
+            from - _lipLeadMs,
+            () =>
+                game.talk(beat.speaker, (to - from + _lipLeadMs) / 1000 / rate),
+          )
           ..at(to, game.hush);
+      }
+      for (final cue in StoryLipTrack.of(line).cues) {
+        moments.at(
+          cue.ms - _lipLeadMs,
+          () => game.shapeMouth(beat.speaker, cue.mouth),
+        );
       }
     }
 
@@ -139,8 +150,11 @@ class KathaLinePerformance {
     _finish();
   }
 
+  /// A mouth takes its shape just before the sound comes out of it.
+  static const _lipLeadMs = 40;
+
   /// The recording playing, while it plays.
-  KathaTake? _take;
+  StoryTake? _take;
 
   /// When each sentence is spoken, in ms into the line: the lips move
   /// through these.
@@ -171,7 +185,7 @@ class KathaLinePerformance {
 
   Future<void> _speak() async {
     final voiced = await hasDeviceVoice;
-    final tone = kathaTones[beat.delivery] ?? SpeechTone.plain;
+    final tone = storyTones[beat.delivery] ?? SpeechTone.plain;
     final sentences = line.sentences();
     final fired = {...beat.onStart};
 
@@ -216,7 +230,7 @@ class KathaLinePerformance {
       if (_cancelled) return;
       game.hush();
       if (s < sentences.length - 1) {
-        await Future<void>.delayed(kathaSentencePause);
+        await Future<void>.delayed(storySentencePause);
       }
     }
     if (_cancelled) return;
@@ -237,7 +251,7 @@ class KathaLinePerformance {
   );
 
   /// Rough reading time for a word, for a line with no recording.
-  static int _estimatedMs(KathaToken token) =>
+  static int _estimatedMs(StoryToken token) =>
       (240 + 46 * token.roman.length).clamp(380, 900);
 }
 
