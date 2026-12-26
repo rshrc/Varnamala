@@ -5,11 +5,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:streaming_shared_preferences/streaming_shared_preferences.dart';
 import 'package:words625/application/language_provider.dart';
 import 'package:words625/service/locator.dart';
-import 'package:words625/views/katha/shelf/katha_shelf.dart';
+import 'package:words625/views/story/shelf/story_shelf.dart';
 import 'package:words625/views/theme.dart';
 
 void main() {
-  testWidgets('the Katha info button explains visual and audio learning', (
+  testWidgets('the story info button explains visual and audio learning', (
     tester,
   ) async {
     SharedPreferences.setMockInitialValues({});
@@ -21,7 +21,7 @@ void main() {
         create: (_) => LanguageProvider(AppPrefs(preferences)),
         child: MaterialApp(
           theme: VarnamalaTheme.lightTheme,
-          home: const Scaffold(body: KathaShelf()),
+          home: const Scaffold(body: StoryShelf()),
         ),
       ),
     );
@@ -35,7 +35,7 @@ void main() {
       findsOneWidget,
     );
 
-    await tester.tap(find.byKey(const ValueKey('katha-info')));
+    await tester.tap(find.byKey(const ValueKey('story-info')));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
 
