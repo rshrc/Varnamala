@@ -1,10 +1,14 @@
 // Flutter imports:
 import 'package:flutter/material.dart';
 
+// Package imports:
+import 'package:auto_route/annotations.dart';
+
 // Project imports:
 import 'package:words625/core/responsive.dart';
 import 'package:words625/views/profile/widgets/widgets.dart';
 
+@RoutePage()
 class ProfilePage extends StatelessWidget {
   const ProfilePage({Key? key}) : super(key: key);
 
@@ -21,7 +25,7 @@ class ProfilePage extends StatelessWidget {
           const SliverToBoxAdapter(child: Statistics()),
           const SliverToBoxAdapter(child: FriendSuggestions()),
           const SliverToBoxAdapter(child: SocialFriends()),
-          const SliverToBoxAdapter(child: Achievements()),
+          const Achievements(),
           const SliverPadding(padding: EdgeInsets.only(bottom: 24)),
         ],
       ),
