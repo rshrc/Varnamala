@@ -1,20 +1,20 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-# One-off: turns the generated Katha JSON (assets/katha/<series>/) into the
+# One-off: turns the generated story JSON (assets/stories/<series>/) into the
 # YAML people edit (stories/<series>/), then compiles that YAML straight
 # back and checks nothing was lost. Run once per series; after that the
-# YAML is the source and tool/katha_build.rb makes the JSON.
+# YAML is the source and tool/story_build.rb makes the JSON.
 #
-#   ruby tool/katha_import.rb                 # dev-in-the-city
-#   ruby tool/katha_import.rb --verify-only   # compare, write nothing
-#   ruby tool/katha_import.rb --force         # overwrite stories/ (loses hand edits!)
+#   ruby tool/story_import.rb                 # dev-in-the-city
+#   ruby tool/story_import.rb --verify-only   # compare, write nothing
+#   ruby tool/story_import.rb --force         # overwrite stories/ (loses hand edits!)
 
 require 'fileutils'
 require 'json'
-require_relative 'lib/katha_story'
+require_relative 'lib/stories'
 
-include KathaStory # rubocop:disable Style/MixinUsage
+include Stories # rubocop:disable Style/MixinUsage
 
 series = 'dev-in-the-city'
 verify_only = ARGV.delete('--verify-only')
@@ -23,7 +23,7 @@ src = File.join(OUTPUT, series)
 out = File.join(SOURCE, series)
 if Dir.exist?(out) && !verify_only && !force
   abort "#{out.sub("#{ROOT}/", '')} already exists, and is the source now: edit it, then " \
-        "ruby tool/katha_build.rb. (--force rebuilds it from the JSON, losing edits.)"
+        "ruby tool/story_build.rb. (--force rebuilds it from the JSON, losing edits.)"
 end
 episodes = Dir.children(src).grep(/\As\d+e\d+\z/).sort
 langs = %w[kn hi]
@@ -212,10 +212,10 @@ end
 if verify_only
   # Compile from a scratch copy so the real stories/ is untouched.
   require 'tmpdir'
-  scratch = Dir.mktmpdir('katha-import-')
+  scratch = Dir.mktmpdir('story-import-')
   out = File.join(scratch, series)
-  KathaStory.send(:remove_const, :SOURCE)
-  KathaStory.const_set(:SOURCE, scratch)
+  Stories.send(:remove_const, :SOURCE)
+  Stories.const_set(:SOURCE, scratch)
 end
 files.each do |rel, text|
   path = File.join(out, rel)
@@ -236,11 +236,11 @@ def diff(a, b, path = '', acc = [])
   acc
 end
 
-loaded = KathaStory::Series.load(series)
+loaded = Stories::Series.load(series)
 problems = []
 warnings = []
 episodes.each do |e|
-  compiled = KathaStory.compile(loaded, e, warnings)
+  compiled = Stories.compile(loaded, e, warnings)
   before = scenes[e].dup
   before['cues'] = before['cues'].slice(*used[e])
   before['panels'] = before['panels'].map { |p| { 'props' => [] }.merge(p) }
