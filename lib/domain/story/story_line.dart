@@ -1,21 +1,21 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:words625/domain/katha/katha_sentence.dart';
-import 'package:words625/domain/katha/katha_token.dart';
+import 'package:words625/domain/story/story_sentence.dart';
+import 'package:words625/domain/story/story_token.dart';
 
-part 'katha_line.freezed.dart';
-part 'katha_line.g.dart';
+part 'story_line.freezed.dart';
+part 'story_line.g.dart';
 
 /// What is said in one beat, word by word.
 @Freezed(toJson: false)
-abstract class KathaLine with _$KathaLine {
-  const factory KathaLine({
+abstract class StoryLine with _$StoryLine {
+  const factory StoryLine({
     /// The whole sentence in native script, punctuation included. Spoken by
     /// the device voice; never displayed.
     @JsonKey(name: 'n') required String native,
 
     /// Phrase chunks as token indices, for the spotlight band.
     required List<List<int>> chunks,
-    required List<KathaToken> tokens,
+    required List<StoryToken> tokens,
 
     /// A recording of the whole line, relative to the series folder
     /// (`audio/kn/s1e01-b08.mp3`). Null means the device voice reads it.
@@ -29,12 +29,12 @@ abstract class KathaLine with _$KathaLine {
     /// The line in natural English (`Priya rolls her eyes.`), shown faintly
     /// beneath it. The token glosses give the words; this gives the sense.
     @JsonKey(name: 'tr') String? translation,
-  }) = _KathaLine;
+  }) = _StoryLine;
 
-  const KathaLine._();
+  const StoryLine._();
 
-  factory KathaLine.fromJson(Map<String, dynamic> json) =>
-      _$KathaLineFromJson(json);
+  factory StoryLine.fromJson(Map<String, dynamic> json) =>
+      _$StoryLineFromJson(json);
 
   /// Whether every token knows when it is spoken in [audio].
   bool get isTimed => tokens.every((token) => token.time != null);
@@ -76,7 +76,7 @@ abstract class KathaLine with _$KathaLine {
   ///
   /// Falls back to the whole line as one sentence if the native text and the
   /// tokens disagree about where sentences end.
-  List<KathaSentence> sentences() {
+  List<StorySentence> sentences() {
     final trailing = trailingPunctuation();
     final ranges = <(int, int)>[];
     var start = 0;
@@ -91,11 +91,11 @@ abstract class KathaLine with _$KathaLine {
         .where((part) => part.trim().isNotEmpty)
         .toList();
     if (spoken.length != ranges.length) {
-      return [KathaSentence(first: 0, last: tokens.length - 1, native: native)];
+      return [StorySentence(first: 0, last: tokens.length - 1, native: native)];
     }
     return [
       for (final (i, (first, last)) in ranges.indexed)
-        KathaSentence(first: first, last: last, native: spoken[i]),
+        StorySentence(first: first, last: last, native: spoken[i]),
     ];
   }
 

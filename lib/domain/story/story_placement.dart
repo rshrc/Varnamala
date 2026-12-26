@@ -1,12 +1,12 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-part 'katha_placement.freezed.dart';
-part 'katha_placement.g.dart';
+part 'story_placement.freezed.dart';
+part 'story_placement.g.dart';
 
 /// A character standing somewhere in a panel.
 @Freezed(toJson: false)
-abstract class KathaPlacement with _$KathaPlacement {
-  const factory KathaPlacement({
+abstract class StoryPlacement with _$StoryPlacement {
+  const factory StoryPlacement({
     required String id,
     required String rig,
 
@@ -15,8 +15,8 @@ abstract class KathaPlacement with _$KathaPlacement {
 
     /// Horizontal position as a fraction of the panel's width.
     required double x,
-  }) = _KathaPlacement;
+  }) = _StoryPlacement;
 
-  factory KathaPlacement.fromJson(Map<String, dynamic> json) =>
-      _$KathaPlacementFromJson(json);
+  factory StoryPlacement.fromJson(Map<String, dynamic> json) =>
+      _$StoryPlacementFromJson(json);
 }

@@ -1,14 +1,14 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:words625/domain/katha/katha_morpheme.dart';
-import 'package:words625/domain/katha/katha_word_time.dart';
+import 'package:words625/domain/story/story_morpheme.dart';
+import 'package:words625/domain/story/story_word_time.dart';
 
-part 'katha_token.freezed.dart';
-part 'katha_token.g.dart';
+part 'story_token.freezed.dart';
+part 'story_token.g.dart';
 
 /// One word of a line, with everything the reader can show about it.
 @Freezed(toJson: false)
-abstract class KathaToken with _$KathaToken {
-  const factory KathaToken({
+abstract class StoryToken with _$StoryToken {
+  const factory StoryToken({
     /// Precise roman spelling: capitals for retroflexes, `~` for nasalisation.
     @JsonKey(name: 'r') required String roman,
     @JsonKey(name: 'n') required String native,
@@ -25,15 +25,15 @@ abstract class KathaToken with _$KathaToken {
     @JsonKey(name: 'name') @Default(false) bool isName,
 
     /// The word's parts, for the grammar lens: `uur` + `ige` (to).
-    @JsonKey(name: 'm') @Default([]) List<KathaMorpheme> morphemes,
+    @JsonKey(name: 'm') @Default([]) List<StoryMorpheme> morphemes,
 
     /// A grammar function for the whole word, such as Hindi `me~` (in).
     @JsonKey(name: 'fn') String? function,
 
     /// When the word is spoken in its line's recording.
-    @JsonKey(name: 't') @KathaWordTimeConverter() KathaWordTime? time,
-  }) = _KathaToken;
+    @JsonKey(name: 't') @StoryWordTimeConverter() StoryWordTime? time,
+  }) = _StoryToken;
 
-  factory KathaToken.fromJson(Map<String, dynamic> json) =>
-      _$KathaTokenFromJson(json);
+  factory StoryToken.fromJson(Map<String, dynamic> json) =>
+      _$StoryTokenFromJson(json);
 }

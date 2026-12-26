@@ -1,5 +1,5 @@
 /// How roman text is shown. The same data renders both ways.
-enum KathaSpelling {
+enum StorySpelling {
   /// Reads like a text message: no capitals, nasals spelled out.
   casual,
 
@@ -11,7 +11,7 @@ enum KathaSpelling {
   /// Casual drops the retroflex capitals and spells a nasalised vowel
   /// (`chale~ge`) with an `n` (`chalenge`).
   String show(String precise) => switch (this) {
-    KathaSpelling.precise => precise,
-    KathaSpelling.casual => precise.replaceAll('~', 'n').toLowerCase(),
+    StorySpelling.precise => precise,
+    StorySpelling.casual => precise.replaceAll('~', 'n').toLowerCase(),
   };
 }

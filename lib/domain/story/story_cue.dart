@@ -1,13 +1,13 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:words625/domain/katha/katha_cue_step.dart';
+import 'package:words625/domain/story/story_cue_step.dart';
 
-part 'katha_cue.freezed.dart';
-part 'katha_cue.g.dart';
+part 'story_cue.freezed.dart';
+part 'story_cue.g.dart';
 
 /// A named scene action: someone (or something) makes a move.
 @Freezed(toJson: false)
-abstract class KathaCue with _$KathaCue {
-  const factory KathaCue({
+abstract class StoryCue with _$StoryCue {
+  const factory StoryCue({
     /// The character or prop that moves.
     required String target,
 
@@ -22,9 +22,9 @@ abstract class KathaCue with _$KathaCue {
 
     /// Cues that follow this one, each so many milliseconds after it: a
     /// bowler's run-up, then the ball, the swing, the stumps, the cheer.
-    @Default([]) List<KathaCueStep> then,
-  }) = _KathaCue;
+    @Default([]) List<StoryCueStep> then,
+  }) = _StoryCue;
 
-  factory KathaCue.fromJson(Map<String, dynamic> json) =>
-      _$KathaCueFromJson(json);
+  factory StoryCue.fromJson(Map<String, dynamic> json) =>
+      _$StoryCueFromJson(json);
 }

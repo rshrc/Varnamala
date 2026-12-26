@@ -1,15 +1,15 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:words625/domain/katha/katha_line.dart';
-import 'package:words625/domain/katha/katha_scene.dart';
-import 'package:words625/domain/katha/katha_string.dart';
+import 'package:words625/domain/story/story_line.dart';
+import 'package:words625/domain/story/story_scene.dart';
+import 'package:words625/domain/story/story_string.dart';
 
-part 'katha_telling.freezed.dart';
-part 'katha_telling.g.dart';
+part 'story_telling.freezed.dart';
+part 'story_telling.g.dart';
 
-/// One language's telling of a Katha scene: the words for every beat.
+/// One language's telling of a story scene: the words for every beat.
 @Freezed(toJson: false)
-abstract class KathaTelling with _$KathaTelling {
-  const factory KathaTelling({
+abstract class StoryTelling with _$StoryTelling {
+  const factory StoryTelling({
     /// The scene this tells, such as `s1e01`.
     required String scene,
 
@@ -24,19 +24,19 @@ abstract class KathaTelling with _$KathaTelling {
     @JsonKey(name: 'review', fromJson: _isBeta) required bool isBeta,
 
     /// Titles, teases and names, by key (`s1e01.title`, `name.raju`).
-    @Default({}) Map<String, KathaString> strings,
+    @Default({}) Map<String, StoryString> strings,
 
     /// The line for each beat, by beat id.
-    @JsonKey(name: 'beats') required Map<String, KathaLine> lines,
-  }) = _KathaTelling;
+    @JsonKey(name: 'beats') required Map<String, StoryLine> lines,
+  }) = _StoryTelling;
 
-  const KathaTelling._();
+  const StoryTelling._();
 
-  factory KathaTelling.fromJson(Map<String, dynamic> json) =>
-      _$KathaTellingFromJson(json);
+  factory StoryTelling.fromJson(Map<String, dynamic> json) =>
+      _$StoryTellingFromJson(json);
 
   /// Everything wrong with this telling against [scene], empty when it fits.
-  List<String> problemsAgainst(KathaScene scene) => [
+  List<String> problemsAgainst(StoryScene scene) => [
     if (this.scene != scene.id) 'telling is for ${this.scene}, not ${scene.id}',
     for (final beat in scene.beats)
       if (!lines.containsKey(beat.id)) 'no line for beat ${beat.id}',

@@ -1,12 +1,12 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-part 'katha_prop.freezed.dart';
-part 'katha_prop.g.dart';
+part 'story_prop.freezed.dart';
+part 'story_prop.g.dart';
 
 /// Something in a panel that is not a character: a meter, a signal, a cooker.
 @Freezed(toJson: false)
-abstract class KathaProp with _$KathaProp {
-  const factory KathaProp({
+abstract class StoryProp with _$StoryProp {
+  const factory StoryProp({
     required String id,
 
     /// What to draw, such as `prop.auto_meter`.
@@ -14,8 +14,8 @@ abstract class KathaProp with _$KathaProp {
 
     /// `<character>.<part>` the prop is mounted on, such as `raju.auto`.
     String? attach,
-  }) = _KathaProp;
+  }) = _StoryProp;
 
-  factory KathaProp.fromJson(Map<String, dynamic> json) =>
-      _$KathaPropFromJson(json);
+  factory StoryProp.fromJson(Map<String, dynamic> json) =>
+      _$StoryPropFromJson(json);
 }
