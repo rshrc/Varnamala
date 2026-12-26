@@ -1,22 +1,22 @@
 import 'dart:ui';
 
-const kathaNightSky = Color(0xFF1C2A44);
+const storyNightSky = Color(0xFF1C2A44);
 
-const kathaLampLight = Color(0xFFFFD27A);
+const storyLampLight = Color(0xFFFFD27A);
 
-const kathaFlameCore = Color(0xFFFFF2C4);
+const storyFlameCore = Color(0xFFFFF2C4);
 
 // =============================================================================
 // The terrace
 // =============================================================================
 
-/// The Katha art palette: five colours plus paper, from `01-VISION.md` §10.
+/// The story art palette: five colours plus paper, from `01-VISION.md` §10.
 ///
 /// These colours belong to the *drawing* and are fixed the way pixels in a
 /// picture are fixed, so they are not theme roles. The reader around the
 /// picture - text, buttons, the spotlight band - takes its colours from the
 /// app theme like every other screen.
-abstract final class KathaInk {
+abstract final class StoryInk {
   static const paper = Color(0xFFF6F1E7);
   static const ink = Color(0xFF22262A);
   static const teal = Color(0xFF1F727E);
@@ -47,10 +47,10 @@ abstract final class KathaInk {
 
 /// The scene's fixed drawing space. The camera scales it to whatever room the
 /// reader gives the picture, so art is authored once at this size.
-const double kathaWorldWidth = 400;
+const double storyWorldWidth = 400;
 
-const double kathaWorldHeight = 260;
+const double storyWorldHeight = 260;
 
-const kathaDawnPink = Color(0xFFF2C6B0);
+const storyDawnPink = Color(0xFFF2C6B0);
 
-const kathaDawnGold = Color(0xFFF6DDA8);
+const storyDawnGold = Color(0xFFF6DDA8);
