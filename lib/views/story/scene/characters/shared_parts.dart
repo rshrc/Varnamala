@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
-import 'package:words625/views/katha/scene/engine/katha_palette.dart';
+import 'package:words625/views/story/scene/engine/story_palette.dart';
 
 /// A small steel tumbler of tea, held from the bottom.
 void drawTeaGlass(Canvas canvas, Offset hand) {
@@ -13,16 +13,16 @@ void drawTeaGlass(Canvas canvas, Offset hand) {
     ..close();
   canvas.drawPath(
     glass,
-    Paint()..color = Color.lerp(KathaInk.paper, KathaInk.ink, 0.15)!,
+    Paint()..color = Color.lerp(StoryInk.paper, StoryInk.ink, 0.15)!,
   );
   canvas.drawRect(
     Rect.fromLTRB(hand.dx - 3.3, hand.dy - 7.6, hand.dx + 3.3, hand.dy - 6),
-    Paint()..color = KathaInk.khakiShade,
+    Paint()..color = StoryInk.khakiShade,
   );
 }
 
 void drawJeans(Canvas canvas) {
-  final denim = Paint()..color = KathaInk.denim;
+  final denim = Paint()..color = StoryInk.denim;
   canvas.drawRect(const Rect.fromLTRB(-10, -34, -1.2, -3), denim);
   canvas.drawRect(const Rect.fromLTRB(1.2, -34, 10, -3), denim);
   final shoe = Paint()..color = const Color(0xFFFFFFFF);
@@ -46,11 +46,11 @@ void drawPhone(Canvas canvas, Offset hand) {
       hand.dy + 5,
       const Radius.circular(1.6),
     ),
-    Paint()..color = KathaInk.ink,
+    Paint()..color = StoryInk.ink,
   );
   canvas.drawRect(
     Rect.fromLTRB(hand.dx - 2.6, hand.dy - 5.6, hand.dx + 2.6, hand.dy + 3.4),
-    Paint()..color = Color.lerp(KathaInk.teal, KathaInk.paper, 0.5)!,
+    Paint()..color = Color.lerp(StoryInk.teal, StoryInk.paper, 0.5)!,
   );
 }
 
@@ -67,7 +67,7 @@ void drawHead(
 }) {
   final r = radius;
   final skinPaint = Paint()..color = skin;
-  final shade = Paint()..color = Color.lerp(skin, KathaInk.ink, 0.2)!;
+  final shade = Paint()..color = Color.lerp(skin, StoryInk.ink, 0.2)!;
 
   for (final side in [-1.0, 1.0]) {
     canvas.drawOval(
@@ -105,13 +105,13 @@ void drawHead(
     canvas.drawCircle(
       Offset(-r * 0.1, -r * 0.42),
       r * 0.1,
-      Paint()..color = KathaInk.brick,
+      Paint()..color = StoryInk.brick,
     );
   }
   if (glasses) {
     // Reading glasses low on the nose, so she can look over them.
     final frame = Paint()
-      ..color = KathaInk.teal
+      ..color = StoryInk.teal
       ..style = PaintingStyle.stroke
       ..strokeWidth = r * 0.08;
     final s = r / 12;
@@ -142,7 +142,7 @@ void drawHead(
       ..close();
     canvas.drawPath(
       path.shift(Offset(-1.2 * s, 0)),
-      Paint()..color = KathaInk.ink,
+      Paint()..color = StoryInk.ink,
     );
   }
 }
