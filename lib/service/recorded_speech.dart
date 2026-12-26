@@ -6,13 +6,13 @@ import 'package:flutter/foundation.dart';
 import 'package:words625/core/enums.dart';
 import 'package:words625/core/logger.dart';
 import 'package:words625/courses/course_audio/course_audio_index.dart';
-import 'package:words625/views/katha/voice/katha_take.dart';
-import 'package:words625/views/katha/voice/katha_voice.dart';
+import 'package:words625/views/story/voice/story_take.dart';
+import 'package:words625/views/story/voice/story_voice.dart';
 
 /// Plays a lesson line's recording, when it has one.
 ///
 /// [SpeechService] asks here first and reads with the device voice only when
-/// [play] says there is nothing to play. The browser plays through Katha's
+/// [play] says there is nothing to play. The browser plays through the stories'
 /// player, which already knows how to get past iPhone Safari's autoplay
 /// rules; other platforms use audioplayers. Neither player is made until
 /// something plays, so tests never touch a plugin.
@@ -21,13 +21,29 @@ class RecordedSpeech {
     : _index = index ?? CourseAudioIndex();
 
   final CourseAudioIndex _index;
-  KathaVoice? _web;
+  StoryVoice? _web;
   AudioPlayer? _native;
 
-  KathaVoice get _browser => _web ??= KathaVoice(keep: 8);
+  StoryVoice get _browser => _web ??= StoryVoice(keep: 8);
 
   /// Fetches [language]'s index ahead, so the first tap plays at once.
   void prepare(TargetLanguage language) => unawaited(_index.load(language));
+
+  // Warm only the visible question, within the browser player's cache.
+  Future<void> prepareWords(
+    TargetLanguage language,
+    Iterable<String> words,
+  ) async {
+    if (!kIsWeb) return;
+    await _index.load(language);
+    _browser.prefetch(
+      words
+          .toSet()
+          .take(8)
+          .map((word) => _index.addressOf(word, language))
+          .whereType<String>(),
+    );
+  }
 
   /// Lets a recording start after an await. Call it from the tap itself,
   /// before anything is awaited: iPhone Safari allows sound only there.
@@ -44,9 +60,9 @@ class RecordedSpeech {
     double rate = 1,
     bool untilDone = false,
   }) async {
-    final address = await _index.resolve(text, language);
-    if (address == null) return false;
     try {
+      final address = await _index.resolve(text, language);
+      if (address == null) return false;
       if (kIsWeb) {
         final take = await _browser.start(address, rate: rate);
         if (untilDone) await take.done;
@@ -59,12 +75,12 @@ class RecordedSpeech {
         if (untilDone) await finished;
       }
       return true;
-    } on KathaSuperseded {
+    } on StorySuperseded {
       // Another tap took over; that one is speaking.
       return true;
     } catch (error) {
       logger.w(
-        'Recording would not play, reading instead: $address',
+        'Recording would not play, reading instead: $text',
         error: error,
       );
       return false;
