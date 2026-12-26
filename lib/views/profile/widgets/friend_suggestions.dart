@@ -5,86 +5,98 @@ import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 // Project imports:
-import 'package:words625/core/extensions.dart';
 import 'package:words625/core/identity.dart';
 import 'package:words625/views/profile/widgets/follow_button.dart';
 import 'package:words625/views/theme.dart';
 import 'package:words625/views/widgets/identicon.dart';
+import 'package:words625/views/widgets/section_title.dart';
 
-class FriendSuggestions extends StatelessWidget {
+/// A row of learners to follow.
+///
+/// Fetched once per visit, a bounded handful, and shuffled once. It used to
+/// stream the entire `users` collection - every learner's document, live,
+/// growing with the user base - and reshuffle the row whenever anyone
+/// anywhere earned XP, so the cards jumped about under the reader's thumb.
+class FriendSuggestions extends StatefulWidget {
   const FriendSuggestions({Key? key}) : super(key: key);
+
+  /// How many learners are fetched to pick from.
+  static const pool = 24;
+
+  @override
+  State<FriendSuggestions> createState() => _FriendSuggestionsState();
+}
+
+class _FriendSuggestionsState extends State<FriendSuggestions> {
+  late final Future<List<QueryDocumentSnapshot<Map<String, dynamic>>>>
+  _suggestions = _fetch();
+
+  /// The most active learners, minus the reader, in a random order that
+  /// holds for the visit.
+  Future<List<QueryDocumentSnapshot<Map<String, dynamic>>>> _fetch() async {
+    final snapshot = await FirebaseFirestore.instance
+        .collection('users')
+        .orderBy('score', descending: true)
+        .limit(FriendSuggestions.pool)
+        .get();
+    final me = FirebaseAuth.instance.currentUser?.uid;
+    return [
+      for (final doc in snapshot.docs)
+        if (doc.id != me) doc,
+    ]..shuffle();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
-          child: Row(
-            children: [
-              Icon(
-                Icons.person_add_rounded,
-                color: context.appSuccess,
-                size: 22,
-              ),
-              const SizedBox(width: 8),
-              Text(
-                'Friend Suggestions',
-                style: Theme.of(context).textTheme.titleLarge
-                    ?.copyWith(fontWeight: FontWeight.w700),
-              ),
-            ],
-          ),
-        ),
+        const SectionTitle('Friend suggestions'),
         SizedBox(
-          height: context.height * 0.22,
-          child: StreamBuilder<QuerySnapshot>(
-            stream: FirebaseFirestore.instance.collection('users').snapshots(),
-            builder: (context, snapshot) {
-              if (snapshot.connectionState == ConnectionState.waiting) {
-                return Center(
-                  child: CircularProgressIndicator(
-                    color: context.appAccent,
-                    strokeWidth: 3,
-                  ),
-                );
-              }
+          height: 136 + MediaQuery.textScalerOf(context).scale(40),
+          child:
+              FutureBuilder<List<QueryDocumentSnapshot<Map<String, dynamic>>>>(
+                future: _suggestions,
+                builder: (context, snapshot) {
+                  if (snapshot.connectionState == ConnectionState.waiting) {
+                    return Center(
+                      child: CircularProgressIndicator(
+                        color: context.appAccent,
+                        strokeWidth: 3,
+                      ),
+                    );
+                  }
 
-              final currentUser = FirebaseAuth.instance.currentUser;
+                  final friends = snapshot.data ?? const [];
+                  if (friends.isEmpty) {
+                    return Center(
+                      child: Text(
+                        'No suggestions yet',
+                        style: Theme.of(context).textTheme.bodyMedium,
+                      ),
+                    );
+                  }
 
-              if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
-                return Center(
-                  child: Text(
-                    'No suggestions yet',
-                    style: Theme.of(context).textTheme.bodyMedium,
-                  ),
-                );
-              }
-              final friends = snapshot.data!.docs;
-              friends.shuffle();
+                  return ListView.builder(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    itemCount: friends.length,
+                    itemBuilder: (context, index) {
+                      final friendData = friends[index].data();
+                      final targetUserId = friends[index].id;
 
-              return ListView.builder(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                itemCount: friends.length,
-                itemBuilder: (context, index) {
-                  final friendData =
-                      friends[index].data() as Map<String, dynamic>;
-                  final targetUserId = friends[index].id;
-
-                  return _FriendCard(
-                    image: friendData['avatarSeed'] ?? targetUserId,
-                    name: displayHandle(
-                      storedHandle: friendData['handle'] as String?,
-                      userId: targetUserId,
-                    ),
-                    targetUserId: targetUserId,
+                      return _FriendCard(
+                        image: friendData['avatarSeed'] ?? targetUserId,
+                        name: displayHandle(
+                          storedHandle: friendData['handle'] as String?,
+                          userId: targetUserId,
+                        ),
+                        targetUserId: targetUserId,
+                      );
+                    },
                   );
                 },
-              );
-            },
-          ),
+              ),
         ),
       ],
     );
@@ -104,54 +116,31 @@ class _FriendCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 4),
-      width: context.width * 0.36,
-      decoration: BoxDecoration(
-        color: context.appSurface,
-        borderRadius: BorderRadius.circular(VarnamalaTheme.radiusLarge),
-        border: Border.all(color: context.appBorder),
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Identicon(seed: image.isEmpty ? name : image, size: 48),
-          const SizedBox(height: 8),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            child: Text(
-              name,
-              style: Theme.of(context).textTheme.titleSmall
-                  ?.copyWith(fontWeight: FontWeight.w600),
-              textAlign: TextAlign.center,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
+    return SizedBox(
+      width: 148,
+      child: Card(
+        margin: const EdgeInsets.symmetric(horizontal: 4),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(10, 14, 10, 15),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Identicon(seed: image.isEmpty ? name : image, size: 52),
+              Text(
+                name,
+                style: Theme.of(context).textTheme.titleSmall,
+                textAlign: TextAlign.center,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+              FollowButton(
+                targetUserId: targetUserId,
+                targetUserName: name,
+                targetUserProfileImage: image,
+              ),
+            ],
           ),
-          const SizedBox(height: 8),
-          FollowButton(
-            targetUserId: targetUserId,
-            targetUserName: name,
-            targetUserProfileImage: image,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class BigTitle extends StatelessWidget {
-  final String text;
-  const BigTitle({Key? key, required this.text}) : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
-      child: Text(
-        text,
-        style: Theme.of(context).textTheme.titleLarge
-            ?.copyWith(fontWeight: FontWeight.w700),
+        ),
       ),
     );
   }
