@@ -43,6 +43,6 @@ Picture recordPicture(void Function(Canvas canvas) paint) {
 }
 
 /// A tiny stand-in for flutter's easing, so this file needs no widgets.
-abstract final class KathaEase {
+abstract final class StoryEase {
   static double easeOut(double t) => 1 - (1 - t) * (1 - t);
 }
