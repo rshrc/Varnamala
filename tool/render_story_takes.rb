@@ -1,18 +1,18 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-# Records Katha scenes as one continuous take each, with ElevenLabs'
+# Records story scenes as one continuous take each, with ElevenLabs'
 # text-to-dialogue: every line of a panel performed together, in its
 # characters' voices, so an argument sounds like one.
 #
-#   ruby tool/render_katha_takes.rb --lang kn --episode s1e01 --dry-run
-#   ruby tool/render_katha_takes.rb --lang kn --episode s1e01
-#   ruby tool/render_katha_takes.rb --lang kn --episode s1e01 --retime   # re-measure, no credits
-#   ruby tool/render_katha_takes.rb --series riya-in-chennai --lang ta --episode s1e01 --panels p2
+#   ruby tool/render_story_takes.rb --lang kn --episode s1e01 --dry-run
+#   ruby tool/render_story_takes.rb --lang kn --episode s1e01
+#   ruby tool/render_story_takes.rb --lang kn --episode s1e01 --retime   # re-measure, no credits
+#   ruby tool/render_story_takes.rb --series riya-in-chennai --lang ta --episode s1e01 --panels p2
 #
 # Writes, per take (a panel; a long panel is split at a line):
-#   assets/katha/<series>/audio/<lang>/takes/<episode>-<panel>.mp3    (not in git)
-#   assets/katha/<series>/audio/<lang>/takes/<episode>-<panel>.json   what ElevenLabs
+#   assets/stories/<series>/audio/<lang>/takes/<episode>-<panel>.mp3    (not in git)
+#   assets/stories/<series>/audio/<lang>/takes/<episode>-<panel>.json   what ElevenLabs
 #       returned, minus the audio, so --retime can re-measure for free
 #   stories/<series>/takes/<lang>/<episode>.yaml    where each line starts
 #       and ends in its take, and each word's timing within the line
@@ -22,8 +22,8 @@
 # middle of the real silence between them (ffmpeg silencedetect), so a line
 # played on its own starts and stops in quiet.
 #
-# The build (tool/katha_build.rb) plays a line from its take whenever it has
-# one, and tool/katha_cdn.rb push uploads the takes beside the line
+# The build (tool/story_build.rb) plays a line from its take whenever it has
+# one, and tool/story_audio_site.rb push uploads the takes beside the line
 # recordings, which stay as the fallback.
 
 require 'base64'
@@ -32,21 +32,16 @@ require 'json'
 require 'open3'
 require 'optparse'
 require_relative 'lib/eleven_labs'
-require_relative 'lib/katha_story'
-require_relative 'lib/katha_takes'
+require_relative 'lib/stories'
+require_relative 'lib/story_takes'
 
 ROOT = File.expand_path('..', __dir__)
 PUNCTUATION = /[.,!?;:।॥۔،؟…"“”‘’]/
 
-# ElevenLabs refuses a dialogue over its character limit or with more than
-# ten voices; a panel past either is split between two lines.
-MAX_CHARS = 1800
-MAX_VOICES = 10
-
 opts = { series: 'dev-in-the-city', langs: %w[kn], episodes: nil, panels: nil, dry: false, force: false,
-         retime: false, max_credits: 3000 }
+         retime: false, max_credits: 3000, concurrency: 4 }
 OptionParser.new do |o|
-  o.banner = 'usage: ruby tool/render_katha_takes.rb --lang kn --episode s1e01 [options]'
+  o.banner = 'usage: ruby tool/render_story_takes.rb --lang kn --episode s1e01 [options]'
   o.on('--series NAME', 'dev-in-the-city (default), riya-in-chennai') { |v| opts[:series] = v }
   o.on('--lang LIST') { |v| opts[:langs] = v.split(',') }
   o.on('--panels LIST', 'only these scenes: p2,p6 (a sample)') { |v| opts[:panels] = v.split(',') }
@@ -55,16 +50,17 @@ OptionParser.new do |o|
   o.on('--force', 're-record even if unchanged') { opts[:force] = true }
   o.on('--retime', 'measure the takes already recorded again; spends nothing') { opts[:retime] = true }
   o.on('--max-credits N', Integer) { |v| opts[:max_credits] = v }
+  o.on('--concurrency N', Integer, 'takes recorded at once (default 4)') { |v| opts[:concurrency] = v }
 end.parse!
 abort 'Name the episodes: --episode s1e01' unless opts[:episodes]
 
 begin
-  KathaStory.build(opts[:series])
-rescue KathaStory::Error => e
+  Stories.build(opts[:series])
+rescue Stories::Error => e
   abort e.message
 end
-series_dir = File.join(ROOT, 'assets/katha', opts[:series])
-voices = KathaStory::Voices.load(opts[:series])
+series_dir = File.join(ROOT, 'assets/stories', opts[:series])
+voices = Stories::Voices.load(opts[:series])
 
 def word_key(native) = native.gsub(PUNCTUATION, '').strip
 
@@ -73,33 +69,17 @@ def word_key(native) = native.gsub(PUNCTUATION, '').strip
 jobs = []
 books = {}
 opts[:langs].each do |lang|
-  books[lang] = KathaStory::Takes.load(opts[:series], lang)
+  books[lang] = Stories::Takes.load(opts[:series], lang)
   opts[:episodes].each do |episode|
     scene = JSON.parse(File.read(File.join(series_dir, episode, "#{episode}.scene.json")))
     telling = JSON.parse(File.read(File.join(series_dir, episode, 'tellings', "#{lang}.telling.json")))
-    scene['beats'].group_by { |b| b['panel'] }.each do |panel, beats|
-      next if opts[:panels] && !opts[:panels].include?(panel)
+    natives = telling['beats'].transform_values { |line| line['n'] }
+    Stories::Takes.plan(episode, scene['beats'], natives, voices, lang).each do |take|
+      next if opts[:panels] && !opts[:panels].include?(take[:id].split('-').last.split('.').first)
 
-      groups = [[]]
-      beats.each do |beat|
-        line = telling['beats'].fetch(beat['id'])
-        input = { beat: beat['id'], tokens: line['tokens'],
-                  text: voices.spoken(line['n'], voices.tags(beat)), voice: voices.voice(lang, beat['speaker']) }
-        group = groups.last
-        chars = group.sum { |i| i[:text].length } + input[:text].length
-        speakers = (group.map { |i| i[:voice] } | [input[:voice]]).size
-        groups << [] if !group.empty? && (chars > MAX_CHARS || speakers > MAX_VOICES)
-        groups.last << input
-      end
-      groups.each_with_index do |inputs, n|
-        id = "#{episode}-#{panel}#{n.zero? ? '' : ".#{n + 1}"}"
-        fingerprint = KathaStory::Voices.fingerprint(
-          'dialogue', voices.model, voices.settings['stability'], voices.output_format, lang,
-          inputs.map { |i| [i[:voice], i[:text]] }
-        )
-        jobs << { lang: lang, id: id, inputs: inputs, fingerprint: fingerprint,
-                  dir: File.join(series_dir, 'audio', lang, 'takes') }
-      end
+      inputs = take[:inputs].map { |i| i.merge(tokens: telling['beats'].fetch(i[:beat])['tokens']) }
+      jobs << { lang: lang, id: take[:id], inputs: inputs, fingerprint: take[:fingerprint],
+                dir: File.join(series_dir, 'audio', lang, 'takes') }
     end
   end
 end
@@ -347,15 +327,37 @@ def measure(job, body, path)
     timings = words[i].map do |t|
       [((t[0] - from) * 1000).round.clamp(0, length), ((t[1] - from) * 1000).round.clamp(0, length)]
     end
-    [input[:beat], KathaStory::Takes::Line.new(job[:id], clip, timings, estimated ? 'estimated' : nil)]
+    [input[:beat], Stories::Takes::Line.new(job[:id], clip, timings, estimated ? 'estimated' : nil)]
   end
 end
 
 # ------------------------------------------------------------------ record
 
+# Writes a take, raised by the series' gain_db. The limiter catches the peaks
+# of a shout, so a raised take never clips.
+def write_take(path, bytes, gain, output_format)
+  return File.binwrite(path, bytes) if gain.zero?
+
+  loud = "#{path}.loud"
+  File.binwrite(loud, bytes)
+  _, log, status = Open3.capture3('ffmpeg', '-v', 'error', '-y', '-i', loud, '-af',
+                                  "volume=#{gain}dB,alimiter=limit=0.9:level=disabled",
+                                  '-b:a', "#{output_format.split('_').last}k", path)
+  raise "ffmpeg: #{log}" unless status.success?
+ensure
+  FileUtils.rm_f(loud) if loud
+end
+
+# Raising a take means encoding it again, so it is fetched at a higher
+# bitrate and only the final encode is lossy at the series' own.
+fetch_format = voices.gain_db.zero? ? voices.output_format : 'mp3_44100_192'
+
 spent = 0
 failures = []
-todo.each do |job|
+lock = Mutex.new
+queue = Queue.new
+todo.each { |job| queue << job }
+record = lambda do |job|
   FileUtils.mkdir_p(job[:dir])
   audio = File.join(job[:dir], "#{job[:id]}.mp3")
   meta = File.join(job[:dir], "#{job[:id]}.json")
@@ -365,24 +367,34 @@ todo.each do |job|
     else
       res = ElevenLabs.request(
         :post, '/v1/text-to-dialogue/with-timestamps',
-        query: { output_format: voices.output_format },
+        query: { output_format: fetch_format },
         body: { inputs: job[:inputs].map { |i| { text: i[:text], voice_id: i[:voice] } },
                 model_id: voices.model, language_code: job[:lang],
                 settings: { stability: voices.settings['stability'] } }
       )
       body = JSON.parse(res.body)
-      File.binwrite(audio, Base64.decode64(body.delete('audio_base64')))
+      write_take(audio, Base64.decode64(body.delete('audio_base64')), voices.gain_db, voices.output_format)
       File.write(meta, JSON.pretty_generate(body))
       FileUtils.rm_f(audio.sub(/\.mp3\z/, '.align.json')) # measured against the old audio
-      spent += (res['character-cost'] || job[:inputs].sum { |i| i[:text].length }).to_i
+      lock.synchronize { spent += (res['character-cost'] || job[:inputs].sum { |i| i[:text].length }).to_i }
     end
-    books[job[:lang]].record(job[:id], job[:fingerprint], measure(job, body, audio))
-    puts format('  ok  %s %-10s %2d lines, %.1fs', job[:lang], job[:id], job[:inputs].size, duration(audio))
+    lines = measure(job, body, audio)
+    lock.synchronize do
+      books[job[:lang]].record(job[:id], job[:fingerprint], lines)
+      books[job[:lang]].save
+      puts format('  ok  %s %-10s %2d lines, %.1fs', job[:lang], job[:id], job[:inputs].size, duration(audio))
+    end
   rescue StandardError => e
-    failures << "#{job[:lang]} #{job[:id]}: #{e.message}"
+    lock.synchronize { failures << "#{job[:lang]} #{job[:id]}: #{e.message}" }
   end
-  books[job[:lang]].save
 end
+Array.new(opts[:concurrency].clamp(1, 8)) do
+  Thread.new do
+    while (job = (queue.pop(true) rescue nil))
+      record.call(job)
+    end
+  end
+end.each(&:join)
 
 puts "spent #{spent} credits" unless opts[:retime]
 unless failures.empty?
