@@ -1,0 +1,72 @@
+# s2e01: Back in Chennai. Arun comes home, and aunty has been cooking since three.
+# Format: stories/README.md
+
+p1:
+  set: aunty_house_dawn
+  cast:
+    riya:    standing @ 0.2
+    kavin:   standing @ 0.46
+    lakshmi: standing @ 0.74
+  beats:
+    b01: { who: narrator, tags: [softly] }
+    b02: { who: kavin, mood: calling, icons: [person, plane], tags: [shouting excitedly], start: [kavin.cheer] }
+    b03: { who: riya, mood: weary, icons: [clock], digits: "4", tags: [sleepily, groaning], start: [riya.yawn] }
+    b04: { who: narrator, tags: [amused] }
+    b05: { who: lakshmi, mood: stern, icons: ["no", plate], tags: [fussing, busily], start: [lakshmi.point] }
+    b06: { who: riya, mood: amused, icons: [plate, question], tags: [teasing, laughing] }
+    b07: { who: lakshmi, mood: firm, icons: [plate, person], tags: [indignantly, worried] }
+    b08: { who: kavin, mood: curious, icons: [plane, question], tags: [hopefully] }
+    b09: { who: lakshmi, mood: wary, icons: [plane, "no"], tags: [hesitantly, uneasily], start: [lakshmi.sigh] }
+    b10: { who: riya, mood: happy, icons: [auto, ok], tags: [warmly, brightly], start: [riya.point] }
+
+p2:
+  set: street_auto
+  cast:
+    riya:   standing @ 0.3
+    selvam: in_auto @ 0.66
+  beats:
+    b11: narrator
+    b12: { who: selvam, mood: happy, icons: [question], tags: [delighted, surprised, curious], start: [selvam.wave] }
+    b13: { who: riya, mood: breezy, icons: [plane, rupee], tags: [casually, casually] }
+    b14: { who: selvam, mood: sly, icons: [rupee], digits: "500", tags: [slyly], start: [selvam.shrug] }
+    b15: { who: riya, mood: firm, icons: [meter, rupee], digits: "300", tags: [mock-outraged, firmly, firmly], start: [riya.fingers] }
+    b16: { who: selvam, mood: shocked, icons: [speech, heart], tags: [shocked, laughing], start: [selvam.laugh] }
+    b17: { who: riya, mood: proud, icons: [calendar], digits: "8", tags: [proudly] }
+    b18: { who: selvam, mood: amused, icons: [rupee, ok], digits: "350", tags: [laughing, laughing, warmly], start: [selvam.happy] }
+    b19: { who: narrator, tags: [amused, deadpan] }
+
+p4:
+  set: street_auto
+  cast:
+    arun:   standing_suitcase @ 0.22
+    riya:   standing @ 0.42
+    selvam: in_auto @ 0.72
+  beats:
+    b29: { who: narrator, tags: [lightly, softly] }
+    b30: { who: selvam, mood: calling, icons: [person, question], tags: [shouting joyfully, eagerly], start: [selvam.wave] }
+    b31: { who: arun, mood: shocked, icons: [auto], tags: [delighted recognition, laughing], start: [arun.shock] }
+    b32: { who: selvam, mood: proud, icons: [auto, ok], tags: [proudly, joking], start: [selvam.happy] }
+    b33: { who: arun, mood: curious, icons: [phone, person], tags: [warmly, warmly], start: [arun.think] }
+    b34: { who: riya, mood: sly, icons: [person, heart], tags: [smiling] }
+    b35: { who: arun, mood: wary, icons: [calendar, person], tags: [quietly, anxiously], start: [arun.think] }
+    b36: { who: riya, mood: firm, icons: [phone, ok], tags: [reassuring], start: [riya.nod] }
+    b37: { who: arun, mood: weary, icons: [phone, house], tags: [sadly, sadly], start: [arun.sigh] }
+    b38: { who: selvam, mood: firm, icons: [house, ok], tags: [kindly, kindly, starting up the engine], start: [selvam.nod] }
+
+p3:
+  set: aunty_house_home
+  cast:
+    riya:    standing @ 0.15
+    arun:    standing_suitcase @ 0.37
+    lakshmi: standing @ 0.62
+    kavin:   standing @ 0.85
+  beats:
+    b20: narrator
+    b21: { who: arun, mood: happy, icons: [house, heart], tags: [joyfully, joyfully], start: [arun.wave] }
+    b22: { who: narrator, tags: [softly, softly], start: [lakshmi.look] }
+    b23: { who: lakshmi, mood: stern, icons: [person, plate], tags: [scolding, scolding, tenderly], start: [lakshmi.head_shake] }
+    b24: { who: arun, mood: amused, icons: [house, clock], tags: [laughing], start: [arun.laugh] }
+    b25: { who: narrator, start: [kavin.sheepish] }
+    b26: { who: arun, mood: wary, icons: [person, question], tags: [gently, gently] }
+    b27: { who: kavin, mood: sheepish, icons: ["no"], tags: [shyly] }
+    b28: { who: kavin, mood: curious, icons: [suitcase, question], digits: "2", tags: [curious], start: [kavin.point], cliffhanger: true }
