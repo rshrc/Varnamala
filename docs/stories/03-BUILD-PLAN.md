@@ -1,7 +1,7 @@
 # Katha — Build Plan (for Claude Code)
 
 **How to use this:**
-1. Copy the `katha/` folder into the Varnamala repo at `docs/katha/`.
+1. Copy the `katha/` folder into the Varnamala repo at `docs/stories/`.
 2. In Claude Code (VSCode), paste **Prompt 0** below.
 3. Then run one phase at a time. Each phase ends with a **checkpoint**: Claude Code stops, summarises, and waits for your OK.
 
@@ -14,7 +14,7 @@ Impact levels: **S** = small/contained · **M** = moderate, touches a few module
 ```
 You are working on Varnamala (open-source Indian-language learning app, 13 languages).
 We are adding "Katha": an illustrated, animated, romanized story reader.
-Read docs/katha/01-VISION.md, 02-CONTENT-SPEC.md, 03-BUILD-PLAN.md and docs/katha/sample/*.
+Read docs/stories/01-VISION.md, 02-CONTENT-SPEC.md, 03-BUILD-PLAN.md and docs/stories/sample/*.
 
 Working rules:
 - Do ONLY the phase I name. Do not touch code outside its scope without asking.
@@ -39,7 +39,7 @@ Working rules:
 
 **Prompt:**
 ```
-Phase 0. Audit the repo and write docs/katha/ARCHITECTURE_NOTES.md covering:
+Phase 0. Audit the repo and write docs/stories/ARCHITECTURE_NOTES.md covering:
 1. Stack (framework, language, build, how it ships to web/PWA/Android/iOS).
 2. The 13 languages: where they're defined, their codes, scripts, and whether native script or roman is used today.
 3. Routing/navigation: where a new "Katha" tab/section would plug in.
@@ -93,12 +93,12 @@ Everything after this slice is the mega plan. Nothing else gets built until this
 **Deliverables**
 - `content/katha/schema/scene.schema.json` and `telling.schema.json` (JSON Schema, following 02-CONTENT-SPEC).
 - Move the sample episode into `content/katha/series/dev-in-the-city/s1e01/`.
-- `scripts/katha-validate` implementing all 10 checks in spec §4, with clear error messages.
+- `scripts/story-validate` implementing all 10 checks in spec §4, with clear error messages.
 - A typed Dart loader that returns `{scene, telling}` and derives casual spelling.
 - Unit tests: a valid sample passes; broken fixtures (missing beat, bad cue, bad chunk, unknown fn) fail with the right message.
 - The validator runs in CI.
 
-**Acceptance:** `katha-validate` passes on the sample and fails on each broken fixture.
+**Acceptance:** `story-validate` passes on the sample and fails on each broken fixture.
 
 **Checkpoint.**
 
@@ -107,7 +107,7 @@ Everything after this slice is the mega plan. Nothing else gets built until this
 ## Phase 2: Static reader v0 (M)
 
 **Deliverables**
-- A "Katha" entry point, behind a feature flag (`katha_enabled`), plus a route `/katha/:series/:episode/:lang`.
+- A "Katha" entry point, behind a feature flag (`story_enabled`), plus a route `/katha/:series/:episode/:lang`.
 - Reader layout: illustration area (a static placeholder image per panel for now) above a text area.
 - Text renders from tokens in roman (casual/precise toggle), using Literata at 20–22 px, line-height 1.6, max ~34ch.
 - **Spotlight:** current sentence at full opacity, past at 45%, upcoming at 25%; the current chunk gets a paper-highlight band.
@@ -129,7 +129,7 @@ Everything after this slice is the mega plan. Nothing else gets built until this
 **Deliverables**
 - Beat audio playback with auto-advance (optional) and a 0.75× slow mode.
 - Karaoke underline that **slides** between words (about a 120 ms ease) using token `t` timings, falling back to an even split across the clip if timings are missing.
-- **Tap-along timing tool** (dev route `/katha-tools/timing`): load a telling and its audio, then tap a key on each word while the clip plays. It writes `t` values into a downloadable JSON, with a fine-tune scrubber.
+- **Tap-along timing tool** (dev route `/story-tools/timing`): load a telling and its audio, then tap a key on each word while the clip plays. It writes `t` values into a downloadable JSON, with a fine-tune scrubber.
 - Default voice is device text-to-speech. If a human recording exists for a beat, it's used instead.
 - With text-to-speech, word timings come from the engine's word-progress callbacks where available; otherwise use the even split.
 
@@ -207,7 +207,7 @@ Grows the Slice 1 scene code into the real thing.
 - 2 kids' fables (original retellings of Panchatantra-style tales).
 - Every panel passes the mute test before its text is polished.
 - Claude Code helpers:
-  - `katha-new-episode` scaffolder.
+  - `story-new-episode` scaffolder.
   - Coverage report CLI.
   - A transliteration helper (native → precise roman, using a library plus `romanization.rules.json`), with output marked for human review.
 
