@@ -1,0 +1,68 @@
+# s2e04: A room full of dust. Paati hands over the key, and comes to see.
+# Format: stories/README.md
+
+p1:
+  set: aunty_house_home
+  cast:
+    arun:    standing @ 0.2
+    kavin:   standing @ 0.46
+    lakshmi: standing @ 0.74
+  beats:
+    b01: { who: narrator, tags: [wryly] }
+    b02: { who: arun, mood: curious, icons: [person, question], tags: [puzzled], start: [arun.think] }
+    b03: { who: kavin, mood: annoyed, icons: ["no"], tags: [sulking], start: [kavin.head_shake] }
+    b04: { who: narrator, tags: [softly] }
+    b05: { who: lakshmi, mood: firm, icons: [key, lock], tags: [gruffly, gruffly] }
+    b06: { who: kavin, mood: shocked, icons: [key, heart], tags: [overjoyed], start: [kavin.cheer] }
+    b07: { who: arun, mood: shocked, icons: [key, person], tags: [amazed, amazed], start: [arun.shock] }
+    b08: { who: lakshmi, mood: sly, icons: [person, question], tags: [dryly, dryly], start: [lakshmi.smug] }
+
+p2:
+  set: chennai_library_closed
+  cast:
+    riya:  standing @ 0.28
+    kavin: standing @ 0.52
+    arun:  standing @ 0.78
+  beats:
+    b09: { who: narrator, tags: [slowly] }
+    b10: { who: narrator, tags: [hushed, hushed] }
+    b11: { who: riya, mood: shocked, icons: [person], tags: [sneezing], start: [riya.shock] }
+    b12: { who: kavin, mood: amused, icons: [ok], tags: [giggling], start: [kavin.giggle] }
+    b13: { who: riya, mood: shocked, icons: [person, person], tags: [sneezing loudly, sneezing even louder], start: [riya.shock] }
+    b14: { who: arun, mood: happy, icons: [window, person], tags: [softly, remembering], start: [arun.point] }
+    b15: { who: arun, mood: happy, icons: [book, person], tags: [wistfully, fondly] }
+    b16: { who: kavin, mood: curious, icons: [book, question], tags: [disappointed] }
+    b17: { who: riya, mood: curious, icons: [box], tags: [curious], start: [riya.point] }
+
+p4:
+  set: chennai_library_closed
+  cast:
+    riya: standing @ 0.3
+    arun: standing @ 0.7
+  beats:
+    b25: { who: narrator, tags: [lightly, hushed] }
+    b26: { who: arun, mood: wary, icons: [book, question], tags: [doubtfully, doubtfully], start: [arun.think] }
+    b27: { who: riya, mood: annoyed, icons: [book, person], tags: [bristling, bristling], start: [riya.fume] }
+    b28: { who: arun, mood: firm, icons: [phone, ok], tags: [practical, dismissively], start: [arun.nod] }
+    b29: { who: riya, mood: firm, icons: [phone, mic], tags: ["quietly, pointedly"], start: [riya.nod] }
+    b30: { who: narrator, tags: [very quietly] }
+    b31: { who: arun, mood: weary, icons: [plane, question], tags: [tiredly, worried], start: [arun.sigh] }
+    b32: { who: riya, mood: firm, icons: [person, key], tags: [firmly, warmly], start: [riya.nod] }
+    b33: { who: arun, mood: sheepish, icons: [person], tags: [with a rueful laugh], start: [arun.sheepish] }
+    b34: { who: riya, mood: amused, icons: [heart, ok], tags: [laughing, proudly], start: [riya.laugh] }
+
+p3:
+  set: chennai_library
+  cast:
+    riya:    standing @ 0.2
+    kavin:   standing @ 0.41
+    arun:    standing @ 0.62
+    lakshmi: standing @ 0.84
+  beats:
+    b18: { who: kavin, mood: shocked, icons: [book, heart], tags: [amazed], start: [kavin.cheer] }
+    b19: { who: narrator, tags: [softly, softly] }
+    b20: { who: lakshmi, mood: weary, icons: [house, heart], tags: [voice breaking], start: [lakshmi.look] }
+    b21: { who: lakshmi, mood: happy, icons: [person, heart], tags: [softly, softly], start: [lakshmi.smile] }
+    b22: { who: riya, mood: wary, icons: [book, person], tags: [gently] }
+    b23: { who: lakshmi, mood: firm, icons: [ok], tags: [after a pause, firmly], start: [lakshmi.nod] }
+    b24: { who: narrator, tags: [ominously, ominously], cliffhanger: true }
