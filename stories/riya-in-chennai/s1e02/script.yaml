@@ -9,10 +9,10 @@ p1:
     broker: standing @ 0.7
   beats:
     b01: { who: narrator, start: [riya.think] }
-    b02: { who: broker, mood: happy, icons: [house, question], start: [broker.smug] }
-    b03: { who: riya, mood: breezy, icons: [house, ok] }
-    b04: { who: broker, mood: curious, icons: [ring, question] }
-    b05: { who: riya, mood: breezy, icons: ["no"], start: [riya.head_shake] }
+    b02: { who: broker, mood: happy, icons: [house, question], tags: [overly cheerful, smoothly, eagerly], start: [broker.smug] }
+    b03: { who: riya, mood: breezy, icons: [house, ok], tags: [politely, hopefully] }
+    b04: { who: broker, mood: curious, icons: [ring, question], tags: [nosily] }
+    b05: { who: riya, mood: breezy, icons: ["no"], tags: [matter-of-factly], start: [riya.head_shake] }
     b06: { who: broker, mood: sly, icons: [person, "no"], tags: [mock sympathy], start: [broker.shrug] }
 
 p2:
@@ -23,12 +23,33 @@ p2:
     broker: standing @ 0.68
   beats:
     b07: { who: narrator }
-    b08: { who: broker, mood: firm, icons: [house, "no"], start: [broker.point] }
-    b09: { who: riya, mood: wary, icons: [rupee, question] }
-    b10: { who: broker, mood: sly, icons: [rupee, calendar], digits: "15,000", start: [broker.smug] }
+    b08: { who: broker, mood: firm, icons: [house, "no"], tags: [sternly, flatly], start: [broker.point] }
+    b09: { who: riya, mood: wary, icons: [rupee, question], tags: [hesitantly] }
+    b10: { who: broker, mood: sly, icons: [rupee, calendar], digits: "15,000", tags: [smoothly, slyly], start: [broker.smug] }
     b11: { who: riya, mood: shocked, icons: [rupee, question], tags: [outraged], start: [riya.shock] }
     b12: { who: broker, mood: breezy, icons: [chart], tags: [shrugging], start: [broker.shrug] }
-    b13: { who: riya, mood: firm, icons: ["no"], start: [riya.head_shake] }
+    b13: { who: riya, mood: firm, icons: ["no"], tags: [firmly, curtly], start: [riya.head_shake] }
+
+p4:
+  set: pg_door
+  cast:
+    riya:    standing_bag @ 0.32
+    manager: standing @ 0.68
+  beats:
+    b31: { who: narrator, tags: [dryly] }
+    b32: { who: riya, mood: firm, icons: [suitcase, rupee], tags: [firmly, politely but firmly], start: [riya.nod] }
+    b33: { who: manager, mood: stern, icons: [rupee, "no"], tags: [bored], start: [manager.look] }
+    b34: { who: riya, mood: shocked, icons: [moon, question], tags: [shocked, outraged], start: [riya.shock] }
+    b35: { who: manager, mood: sly, icons: [ok], tags: [shrugging], start: [manager.smug] }
+    b36: { who: riya, mood: annoyed, icons: [letter, question], tags: [annoyed, sharply], start: [riya.fume] }
+    b37: { who: narrator, tags: [deadpan, deadpan] }
+    b38: { who: riya, mood: firm, icons: [window, "no"], tags: [angrily, angrily, sarcastically], start: [riya.nod] }
+    b39: { who: manager, mood: annoyed, icons: [speech, "no"], tags: [hissing, nervously] }
+    b40: { who: riya, mood: firm, icons: [person], tags: ["loudly, defiantly"], start: [riya.nod] }
+    b41: { who: manager, mood: weary, icons: [rupee], tags: [sighs, irritated, grudgingly] }
+    b42: { who: riya, mood: stern, icons: [rupee, "no"], tags: [coldly], start: [riya.head_shake] }
+    b43: { who: narrator, tags: [amused] }
+    b44: { who: riya, mood: proud, icons: [fan], tags: [triumphantly, smugly], start: [riya.happy] }
 
 p3:
   set: aunty_house
