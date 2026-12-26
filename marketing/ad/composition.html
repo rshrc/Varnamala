@@ -1,0 +1,67 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Varnamala ad</title>
+<style>
+  @font-face { font-family: Nunito; font-weight: 900; src: url(/assets/fonts/Nunito-900.ttf); }
+  @font-face { font-family: Nunito; font-weight: 800; src: url(/assets/fonts/Nunito-800.ttf); }
+  @font-face { font-family: Nunito; font-weight: 700; src: url(/assets/fonts/Nunito-700.ttf); }
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0f1438; }
+  body { font-family: Nunito, system-ui, sans-serif; font-weight: 900; -webkit-font-smoothing: antialiased; }
+  #stage { position: absolute; inset: 0; overflow: hidden; }
+  .layer { position: absolute; inset: 0; }
+  .abs { position: absolute; left: 0; top: 0; will-change: transform, opacity; }
+  #rays { opacity: 0; }
+  .tile {
+    position: absolute; left: 0; top: 0; padding: .18em .5em .42em; border-radius: .34em;
+    background: #fff; color: #0f1438; white-space: nowrap; text-align: center; line-height: 1.05;
+    box-shadow: 0 .13em 0 #c7d3ea, 0 .3em .5em rgba(5, 10, 40, .35);
+  }
+  .tile small { display: block; font-size: .2em; letter-spacing: .14em; text-transform: uppercase; color: #5a6a8c; font-weight: 800; margin-top: .25em; }
+  .headline { position: absolute; left: 0; top: 0; white-space: nowrap; line-height: 1.02; letter-spacing: -.01em; }
+  .headline .line { display: block; }
+  .headline .word { display: inline-block; margin-right: .24em; }
+  .headline.sub { font-weight: 800; letter-spacing: 0; line-height: 1.25; }
+  .headline.sub .word { margin-right: .26em; }
+  #phone {
+    position: absolute; left: 0; top: 0; width: 418px; height: 872px; border-radius: 66px;
+    background: #0b1030; padding: 16px; box-sizing: border-box;
+    box-shadow: 0 0 0 3px #2a3266 inset, 0 40px 80px rgba(5, 10, 40, .45), 0 12px 0 rgba(5, 10, 40, .25);
+  }
+  #screen { width: 386px; height: 840px; border-radius: 52px; overflow: hidden; position: relative; background: #fff; }
+  #screen img { width: 100%; height: 100%; display: block; }
+  #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+  #finger { position: absolute; left: 0; top: 0; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%;
+    background: rgba(255,255,255,.85); box-shadow: 0 4px 16px rgba(5,10,40,.35); opacity: 0; }
+  #ripple { position: absolute; left: 0; top: 0; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%;
+    border: 6px solid rgba(255,255,255,.9); box-sizing: border-box; opacity: 0; }
+  #maya { position: absolute; left: 0; top: 0; width: 640px; height: 640px; }
+  .chip { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 44px; padding: 14px 30px 18px; border-radius: 999px;
+    background: #fff; color: #0f1438; box-shadow: 0 6px 0 rgba(5,10,40,.18); }
+  #confetti { position: absolute; inset: 0; }
+  #end .wordmark { font-size: 166px; color: #fff; letter-spacing: -.02em; }
+  #end .tagline { font-size: 64px; color: #47f4c8; }
+  #end .cta { font-size: 50px; color: #0f1438; background: #ffd145; padding: 22px 54px 28px; border-radius: 999px;
+    box-shadow: 0 10px 0 #c99a12; display: inline-block; }
+  #end .url { font-size: 54px; color: #fff; }
+  #end .langs { font-size: 27px; color: rgba(255,255,255,.78); font-weight: 800; letter-spacing: .02em; width: 820px; white-space: normal; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bgBase" class="layer"></div>
+  <div id="bgWipe" class="layer"></div>
+  <canvas id="rays" class="layer" width="1920" height="1080"></canvas>
+  <div id="tiles" class="layer"></div>
+  <div id="headlines" class="layer"></div>
+  <div id="chips" class="layer"></div>
+  <div id="phone" class="abs"><div id="screen"><img id="shot" alt=""><div id="flash"></div><div id="ripple"></div><div id="finger"></div></div></div>
+  <img id="maya" class="abs" alt="">
+  <div id="end" class="layer"></div>
+  <canvas id="confetti" width="1920" height="1080"></canvas>
+  <div id="blackout" class="layer" style="background:#05081c;opacity:0"></div>
+</div>
+<script src="composition.js"></script>
+</body>
+</html>
