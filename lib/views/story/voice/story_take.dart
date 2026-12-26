@@ -1,6 +1,6 @@
 /// One recording, playing: how far it has got, and when it is over.
-class KathaTake {
-  KathaTake({required int Function() position, required this.done})
+class StoryTake {
+  StoryTake({required int Function() position, required this.done})
     : _position = position; // ignore: prefer_initializing_formals
 
   final int Function() _position;
@@ -14,9 +14,9 @@ class KathaTake {
 }
 
 /// A recording that was stopped, or replaced by another, before it began.
-class KathaSuperseded implements Exception {
-  const KathaSuperseded();
+class StorySuperseded implements Exception {
+  const StorySuperseded();
 
   @override
-  String toString() => 'KathaSuperseded';
+  String toString() => 'StorySuperseded';
 }
