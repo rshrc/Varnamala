@@ -12,6 +12,7 @@ import 'package:words625/service/locator.dart';
 class AppRouter extends RootStackRouter {
   late final AutoRouteGuard _authGuard = _FirebaseAuthGuard();
   late final AutoRouteGuard _languageGuard = _LanguageSelectionGuard();
+  late final AutoRouteGuard _argsGuard = _ArgsGuard();
 
   @override
   RouteType get defaultRouteType => const RouteType.cupertino();
@@ -25,23 +26,50 @@ class AppRouter extends RootStackRouter {
     // because maintainers are excluded from the standings.
     AutoRoute(page: LeagueDemoRoute.page, path: '/league-lab'),
     AutoRoute(page: ShowcaseRoute.page, path: '/showcase'),
-    // Katha, Slice 1: one story panel, unguarded so it can be shown around
-    // before there is a shelf to reach it from. `?lang=hi` switches telling.
-    AutoRoute(page: KathaReaderRoute.page, path: '/katha-lab'),
+    // One episode of a story, unguarded so it can be shared with somebody who
+    // has no account. `?lang=hi&episode=s1e02` picks the telling and episode.
+    AutoRoute(page: StoryReaderRoute.page, path: '/story'),
+    // The address it was first shared under.
+    RedirectRoute(path: '/katha-lab', redirectTo: '/story'),
     AutoRoute(page: OnboardingRoute.page, path: '/onboarding'),
-    AutoRoute(page: DemoLessonRoute.page),
-    AutoRoute(page: FlashcardsRoute.page),
-    AutoRoute(page: ShowcaseLessonRoute.page),
+    AutoRoute(page: DemoLessonRoute.page, guards: [_argsGuard]),
+    AutoRoute(page: FlashcardsRoute.page, guards: [_argsGuard]),
+    AutoRoute(page: ShowcaseLessonRoute.page, guards: [_argsGuard]),
     AutoRoute(page: ShowcaseCourseTreeRoute.page),
     AutoRoute(page: ShowcaseCharacterPracticeRoute.page),
     AutoRoute(page: ShowcaseMatchRoute.page),
+    RedirectRoute(path: '/login', redirectTo: '/'),
     AutoRoute(page: LoginRoute.page),
     AutoRoute(page: LangChoiceRoute.page, guards: [_authGuard]),
-    AutoRoute(page: HomeRoute.page, guards: [_authGuard, _languageGuard]),
-    AutoRoute(page: LessonRoute.page, guards: [_authGuard, _languageGuard]),
+    RedirectRoute(path: '/home/script', redirectTo: '/script'),
+    AutoRoute(
+      page: ScriptRoute.page,
+      path: '/script',
+      guards: [_authGuard, _languageGuard],
+    ),
+    // The tabs, in the order `HomeDestination` shows them. Each has its own
+    // address, so the browser's back button and a refresh both keep the tab.
+    AutoRoute(
+      page: HomeRoute.page,
+      path: '/home',
+      guards: [_authGuard, _languageGuard],
+      children: [
+        AutoRoute(page: LearnRoute.page, path: 'learn', initial: true),
+        AutoRoute(page: StoriesRoute.page, path: 'stories'),
+        AutoRoute(page: ProfileRoute.page, path: 'profile'),
+        AutoRoute(page: LeaderboardRoute.page, path: 'leagues'),
+        AutoRoute(page: ShopRoute.page, path: 'practice'),
+      ],
+    ),
+    // The address home had before its tabs were routes.
+    RedirectRoute(path: '/home-route', redirectTo: '/home'),
+    AutoRoute(
+      page: LessonRoute.page,
+      guards: [_authGuard, _languageGuard, _argsGuard],
+    ),
     AutoRoute(
       page: VowelAndConsonantLearningRoute.page,
-      guards: [_authGuard, _languageGuard],
+      guards: [_authGuard, _languageGuard, _argsGuard],
     ),
     AutoRoute(page: MatchWordsRoute.page, guards: [_authGuard, _languageGuard]),
     AutoRoute(page: SettingsRoute.page, guards: [_authGuard, _languageGuard]),
@@ -49,7 +77,27 @@ class AppRouter extends RootStackRouter {
       page: ActivityFeedRoute.page,
       guards: [_authGuard, _languageGuard],
     ),
+    // An address nobody has goes to the start rather than a blank page.
+    RedirectRoute(path: '*', redirectTo: '/'),
   ];
+}
+
+/// Sends a page home when it was opened without what it needs to show, such as
+/// a lesson's course. That is what a refresh in the middle of a lesson does.
+class _ArgsGuard extends AutoRouteGuard {
+  @override
+  Future<void> onNavigation(
+    NavigationResolver resolver,
+    StackRouter router,
+  ) async {
+    if (resolver.route.args != null) {
+      resolver.next();
+      return;
+    }
+
+    await router.replaceAll([const HomeRoute()]);
+    resolver.next(false);
+  }
 }
 
 class _LanguageSelectionGuard extends AutoRouteGuard {
@@ -64,8 +112,9 @@ class _LanguageSelectionGuard extends AutoRouteGuard {
       return;
     }
 
-    final selection = await LanguagePreferenceService(getIt<AppPrefs>())
-        .restoreForUser(user.uid);
+    final selection = await LanguagePreferenceService(
+      getIt<AppPrefs>(),
+    ).restoreForUser(user.uid);
     if (selection != null) {
       resolver.next();
       return;
