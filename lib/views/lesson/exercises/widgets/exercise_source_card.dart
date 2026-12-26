@@ -16,12 +16,14 @@ class ExerciseSourceCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final info = context.appInfo;
     return Container(
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        color: context.appInfo.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(VarnamalaTheme.radiusLarge),
-        border: Border.all(color: context.appInfo.withValues(alpha: 0.35)),
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      decoration: ShapeDecoration(
+        color: context.appTint(info),
+        shape: context
+            .appCardShape(accent: info.withValues(alpha: .4))
+            .copyWith(side: BorderSide(color: info.withValues(alpha: .3))),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -38,14 +40,18 @@ class ExerciseSourceCard extends StatelessWidget {
           if (showWordMeanings)
             TappableGlossText(
               text: text,
-              style: Theme.of(context).textTheme.titleLarge
-                  ?.copyWith(fontWeight: FontWeight.w800, height: 1.3),
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w800,
+                height: 1.3,
+              ),
             )
           else
             Text(
               text,
-              style: Theme.of(context).textTheme.titleLarge
-                  ?.copyWith(fontWeight: FontWeight.w800, height: 1.3),
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w800,
+                height: 1.3,
+              ),
             ),
         ],
       ),
