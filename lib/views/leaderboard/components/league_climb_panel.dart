@@ -8,8 +8,10 @@ import 'package:provider/provider.dart';
 // Project imports:
 import 'package:words625/application/league_provider.dart';
 import 'package:words625/core/enums.dart';
+import 'package:words625/core/extensions.dart';
 import 'package:words625/domain/league.dart';
 import 'package:words625/views/leaderboard/components/league_board.dart';
+import 'package:words625/views/leaderboard/components/league_shield.dart';
 import 'package:words625/views/theme.dart';
 
 /// The board, shown the moment a lesson ends, moving the learner into place.
@@ -73,26 +75,27 @@ class _LeagueClimbPanelState extends State<LeagueClimbPanel> {
     return LeagueProvider.rankForLeague(rewound, league, widget.language.name);
   }
 
-  /// A window around the learner, so a rank of 40 still shows the climb.
-  List<LeaderboardEntry> _window(List<LeaderboardEntry> users, String? uid) {
-    if (users.length <= widget.visiblePlaces) return users;
+  /// Where to start a window around the learner, so a rank of 40 still shows
+  /// the climb.
+  int _windowStart(List<LeaderboardEntry> users, String? uid) {
     final index = users.indexWhere((entry) => entry.userId == uid);
-    if (index < 0) return users.take(widget.visiblePlaces).toList();
-    final start = (index - (widget.visiblePlaces - 2)).clamp(
+    if (index < 0 || users.length <= widget.visiblePlaces) return 0;
+    return (index - (widget.visiblePlaces - 2)).clamp(
       0,
       users.length - widget.visiblePlaces,
     );
-    return users.sublist(start, start + widget.visiblePlaces);
   }
 
   @override
   Widget build(BuildContext context) {
     final uid = FirebaseAuth.instance.currentUser?.uid;
 
+    final userLeague = context.read<LeagueProvider>().userLeague(
+      widget.language.name,
+    );
     return StreamBuilder<String>(
-      stream: context.read<LeagueProvider>().getUserLeagueStream(
-        widget.language.name,
-      ),
+      initialData: userLeague.latest,
+      stream: userLeague.stream,
       builder: (context, leagueSnapshot) {
         final league = leagueSnapshot.data;
         if (league == null) return const SizedBox.shrink();
@@ -102,11 +105,10 @@ class _LeagueClimbPanelState extends State<LeagueClimbPanel> {
   }
 
   Widget _board(BuildContext context, String league, String? uid) {
+    final leagues = context.read<LeagueProvider>();
     return StreamBuilder<List<LeaderboardEntry>>(
-      stream: context.read<LeagueProvider>().getLeagueLeaderboard(
-        league,
-        widget.language.name,
-      ),
+      initialData: leagues.latestLeaderboard(league, widget.language.name),
+      stream: leagues.getLeagueLeaderboard(league, widget.language.name),
       builder: (context, snapshot) {
         final users = snapshot.data ?? const <LeaderboardEntry>[];
         if (users.isEmpty) return const SizedBox.shrink();
@@ -115,7 +117,8 @@ class _LeagueClimbPanelState extends State<LeagueClimbPanel> {
         final order = _showFinal
             ? finalOrder
             : _before(finalOrder, league, uid);
-        final rows = _window(order, uid);
+        final start = _windowStart(order, uid);
+        final rows = order.skip(start).take(widget.visiblePlaces).toList();
         final myRank = finalOrder.indexWhere((entry) => entry.userId == uid);
 
         return Column(
@@ -123,34 +126,25 @@ class _LeagueClimbPanelState extends State<LeagueClimbPanel> {
           children: [
             Row(
               children: [
-                Icon(
-                  Icons.emoji_events_rounded,
-                  color: context.appWarning,
-                  size: 20,
-                ),
+                LeagueShield(league, size: 28),
                 const SizedBox(width: 8),
                 Text(
-                  '${widget.language.name.toUpperCase()} LEAGUE',
-                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                    color: context.appTextSecondary,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.6,
-                  ),
+                  '${league.toTitleCase} League',
+                  style: Theme.of(context).textTheme.titleLarge,
                 ),
                 const Spacer(),
                 if (myRank >= 0)
                   Text(
                     '#${myRank + 1}',
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      color: context.appWarning,
-                      fontWeight: FontWeight.w900,
-                    ),
+                    style: Theme.of(context).textTheme.titleLarge
+                        ?.copyWith(color: context.appWarning),
                   ),
               ],
             ),
             const SizedBox(height: 12),
             LeagueBoard(
               users: rows,
+              firstRank: start + 1,
               language: widget.language,
               myUserId: uid,
               celebrate: true,
