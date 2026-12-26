@@ -4,9 +4,9 @@ import 'package:flame/components.dart';
 import 'package:flame/effects.dart';
 import 'package:flutter/animation.dart';
 import 'package:flutter/painting.dart';
-import 'package:words625/domain/katha.dart';
-import 'package:words625/views/katha/scene/bubbles/bubble_icons.dart';
-import 'package:words625/views/katha/scene/engine/katha_palette.dart';
+import 'package:words625/domain/story.dart';
+import 'package:words625/views/story/scene/bubbles/bubble_icons.dart';
+import 'package:words625/views/story/scene/engine/story_palette.dart';
 
 /// A speech bubble drawn in pictures, shown in mute mode in place of the
 /// text. It carries icons and digits only, so it says the same thing in every
@@ -15,7 +15,7 @@ class PictureBubble extends PositionComponent {
   PictureBubble({required this.bubble, required Vector2 speaker, this.lean = 0})
     : super(position: speaker, priority: 50, anchor: Anchor.bottomCenter);
 
-  final KathaBubble bubble;
+  final StoryBubble bubble;
 
   /// -1 grows the bubble out to the left of the speaker, +1 to the right, 0
   /// centres it. Bubbles lean away from the middle of the picture, so they
@@ -37,7 +37,7 @@ class PictureBubble extends PositionComponent {
           text: TextSpan(
             text: bubble.digits,
             style: const TextStyle(
-              color: KathaInk.ink,
+              color: StoryInk.ink,
               fontSize: 15,
               fontWeight: FontWeight.w800,
             ),
@@ -86,9 +86,9 @@ class PictureBubble extends PositionComponent {
       ..lineTo(_tailX, size.y)
       ..lineTo(_tailX + 6, size.y - _tail - 1)
       ..close();
-    final fill = Paint()..color = KathaInk.paper;
+    final fill = Paint()..color = StoryInk.paper;
     final outline = Paint()
-      ..color = KathaInk.ink
+      ..color = StoryInk.ink
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.6;
     canvas.drawRRect(body, fill);
