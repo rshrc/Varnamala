@@ -1,0 +1,80 @@
+# s1e08: The first boat.
+# Format: stories/README.md
+
+p1:
+  set: kochi_blue_door_open
+  cast:
+    meera:   standing @ 0.23
+    naseema: standing @ 0.74
+  beats:
+    b01: narrator
+    b02: { who: meera, mood: weary, icons: [bed, question], tags: ["sleepy, yawning", sleepy], start: [meera.sigh] }
+    b03: { who: naseema, mood: happy, icons: [plate, ok], tags: [wide awake, "excited, talking fast"], start: [naseema.smile] }
+    b04: { who: meera, mood: shocked, icons: [plate, person], tags: [laughing in disbelief], start: [meera.shock] }
+    b05: { who: naseema, mood: firm, icons: [plate, go], tags: [defensive, hurrying her], start: [naseema.point] }
+    b06: { who: meera, mood: amused, icons: [person, bolt], tags: [giggling], start: [meera.smile] }
+
+p4:
+  set: kochi_lane
+  cast:
+    meera:   standing @ 0.3
+    naseema: standing @ 0.68
+  beats:
+    b24: { who: naseema, mood: wary, icons: [speech], tags: ["rehearsing, too formal", cross with herself], start: [naseema.think] }
+    b25: { who: meera, mood: curious, icons: [speech, question], tags: [amused], start: [meera.think] }
+    b26: { who: naseema, mood: wary, icons: [speech, question], tags: [flustered, anxious], start: [naseema.think] }
+    b27: { who: meera, mood: breezy, icons: [speech, ok], tags: [casually], start: [meera.nod] }
+    b28: { who: naseema, mood: annoyed, icons: [rupee, "no"], tags: [scandalised, outraged], start: [naseema.fume] }
+    b29: { who: meera, mood: amused, icons: [heart], tags: [amused, gently], start: [meera.smile] }
+    b30: { who: naseema, mood: wary, icons: [person, question], tags: [insecure, sadly], start: [naseema.think] }
+    b31: { who: meera, mood: happy, icons: [heart], tags: [tenderly], start: [meera.smile] }
+    b32: { who: narrator, tags: [brightly] }
+    b33: { who: naseema, mood: shocked, icons: [boat, go], tags: [panicking, shouting], start: [naseema.shock] }
+
+p2:
+  set: kochi_jetty
+  cast:
+    meera:   standing @ 0.27
+    naseema: standing @ 0.72
+  beats:
+    b07: narrator
+    b08: { who: naseema, mood: curious, icons: [person, question], tags: ["hopeful, craning to see", anxious], start: [naseema.think] }
+    b09: { who: meera, mood: wary, icons: [person, boat], tags: ["searching, uncertain", hopeful], start: [meera.think] }
+    b10: { who: narrator, tags: [hushed] }
+    b11: { who: naseema, mood: weary, icons: [person, "no"], tags: ["hollow, very quiet"], start: [naseema.sigh] }
+    b12: { who: meera, mood: wary, icons: [person, question], tags: ["anxious, reassuring"], start: [meera.think] }
+    b13: { who: naseema, mood: annoyed, icons: [person, bolt], tags: [bitter, voice rising, "shouting, hurt"], start: [naseema.fume] }
+    b14: { who: meera, mood: firm, icons: [boat, person], tags: ["firm, emotional", gently pointed], start: [meera.point] }
+    b15: { who: narrator, tags: [hushed] }
+
+p5:
+  set: kochi_jetty
+  cast:
+    meera:   standing @ 0.09
+    naseema: standing @ 0.27
+    basheer: standing @ 0.8
+  beats:
+    b34: { who: narrator, tags: [hushed] }
+    b35: { who: naseema, mood: stern, icons: [tiffin, go], tags: [flatly, coldly], start: [naseema.head_shake] }
+    b36: { who: basheer, mood: curious, icons: [tiffin, question], tags: [puzzled], start: [basheer.think] }
+    b37: { who: naseema, mood: stern, icons: [person, "no"], tags: [icily, bitterly], start: [naseema.head_shake] }
+    b38: { who: meera, mood: weary, icons: [phone], tags: ["quietly, hurt"], start: [meera.sigh] }
+    b39: { who: basheer, mood: firm, icons: [clock, person], tags: [gently, very gently], start: [basheer.point] }
+    b40: { who: naseema, mood: weary, icons: ["no"], tags: [barely audible], start: [naseema.sigh] }
+    b41: { who: basheer, mood: firm, icons: [tiffin, heart], tags: [kindly, with quiet certainty], start: [basheer.point] }
+    b42: { who: narrator, tags: [softly] }
+
+p3:
+  set: kochi_jetty
+  cast:
+    meera:   standing @ 0.32
+    naseema: standing @ 0.71
+  beats:
+    b16: narrator
+    b17: { who: meera, mood: calling, icons: [phone, question], tags: [frantic], start: [meera.wave] }
+    b18: { who: kalyani, mood: annoyed, icons: [boat, go], tags: ["out of breath, furious", outraged] }
+    b19: { who: meera, mood: shocked, icons: [clock, question], tags: [confused], start: [meera.shock] }
+    b20: { who: kalyani, mood: sheepish, icons: [clock, heart], tags: [indignant, embarrassed, "softly, shy"] }
+    b21: { who: naseema, mood: amused, icons: [heart, person], tags: [crying and laughing, laughing fondly], start: [naseema.smile] }
+    b22: { who: kalyani, mood: weary, icons: [boat, "no"], tags: ["panting, in pain", worried] }
+    b23: { who: naseema, mood: firm, icons: [boat, go], tags: [suddenly calm, "resolute, full of feeling"], start: [naseema.point], cliffhanger: true }
