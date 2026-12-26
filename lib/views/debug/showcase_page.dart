@@ -1,11 +1,7 @@
-// Flutter imports:
-import 'package:flutter/material.dart';
-
-// Package imports:
 import 'package:auto_route/auto_route.dart';
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
-// Project imports:
+import 'package:words625/views/widgets/app_back_button.dart';
 import 'package:words625/application/language_provider.dart';
 import 'package:words625/core/enums.dart';
 import 'package:words625/core/extensions.dart';
@@ -17,10 +13,11 @@ import 'package:words625/routing/routing.gr.dart';
 import 'package:words625/service/locator.dart';
 import 'package:words625/views/characters/character_drawing.dart';
 import 'package:words625/views/courses/course_tree.dart';
-import 'package:words625/views/flashcards/flashcards_page.dart';
 import 'package:words625/views/lesson/lesson_screen.dart';
 import 'package:words625/views/match/match_page.dart';
+import 'package:words625/views/settings/theme_menu.dart';
 import 'package:words625/views/theme.dart';
+import 'package:words625/views/widgets/action_card.dart';
 import 'package:words625/views/widgets/beta_badge.dart';
 
 /// Every screen worth showing somebody, reachable without signing in.
@@ -78,6 +75,8 @@ class _ShowcasePageState extends State<ShowcasePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        leading: const AppBackButton(),
+        actions: const [ThemeMenu()],
         title: const Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -189,8 +188,10 @@ class ShowcaseCourseTreePage extends StatelessWidget {
   const ShowcaseCourseTreePage({super.key});
 
   @override
-  Widget build(BuildContext context) =>
-      const Scaffold(body: SafeArea(child: CourseTree()));
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(leading: const AppBackButton()),
+    body: const SafeArea(child: CourseTree()),
+  );
 }
 
 @RoutePage()
@@ -198,8 +199,7 @@ class ShowcaseCharacterPracticePage extends StatelessWidget {
   const ShowcaseCharacterPracticePage({super.key});
 
   @override
-  Widget build(BuildContext context) =>
-      const Scaffold(body: SafeArea(child: CharacterPracticeScreen()));
+  Widget build(BuildContext context) => const CharacterPracticeScreen();
 }
 
 @RoutePage()
@@ -227,59 +227,17 @@ class _Entry extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
-      child: Material(
-        color: context.appSurface,
-        borderRadius: BorderRadius.circular(VarnamalaTheme.radiusLarge),
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(VarnamalaTheme.radiusLarge),
-          child: Container(
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              border: Border.all(color: context.appBorder),
-              borderRadius: BorderRadius.circular(VarnamalaTheme.radiusLarge),
-            ),
-            child: Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(
-                    color: colour.withValues(alpha: 0.14),
-                    borderRadius: BorderRadius.circular(
-                      VarnamalaTheme.radiusMedium,
-                    ),
-                  ),
-                  child: Icon(icon, color: colour),
-                ),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        title,
-                        style: Theme.of(context).textTheme.titleSmall
-                            ?.copyWith(fontWeight: FontWeight.w800),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        subtitle,
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-                    ],
-                  ),
-                ),
-                Icon(
-                  Icons.chevron_right_rounded,
-                  color: context.appTextSecondary,
-                ),
-              ],
-            ),
-          ),
-        ),
+    return ActionCard(
+      icon: icon,
+      accent: colour,
+      title: title,
+      subtitle: subtitle,
+      margin: const EdgeInsets.only(bottom: 10),
+      trailing: Icon(
+        Icons.chevron_right_rounded,
+        color: context.appTextSecondary,
       ),
+      onTap: onTap,
     );
   }
 }
