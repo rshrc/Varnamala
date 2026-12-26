@@ -96,8 +96,9 @@ class FillBlankSentence extends StatelessWidget {
       children: [
         TappableGlossText(
           text: before,
-          style: Theme.of(context).textTheme.titleLarge
-              ?.copyWith(fontWeight: FontWeight.w700),
+          style: Theme.of(
+            context,
+          ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
         ),
         AnimatedContainer(
           duration: const Duration(milliseconds: 150),
@@ -121,8 +122,9 @@ class FillBlankSentence extends StatelessWidget {
         ),
         TappableGlossText(
           text: after,
-          style: Theme.of(context).textTheme.titleLarge
-              ?.copyWith(fontWeight: FontWeight.w700),
+          style: Theme.of(
+            context,
+          ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
         ),
       ],
     );
