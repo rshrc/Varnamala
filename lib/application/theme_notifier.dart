@@ -27,8 +27,7 @@ import 'package:words625/views/theme.dart';
 class ThemeNotifier extends Notifier<ThemeMode> {
   @override
   ThemeMode build() {
-    final storedMode = getIt<AppPrefs>()
-        .preferences
+    final storedMode = getIt<AppPrefs>().preferences
         .getString(PrefsConstants.themeMode, defaultValue: 'system')
         .getValue();
     return ThemeMode.values.firstWhere(
@@ -51,12 +50,17 @@ class ThemeNotifier extends Notifier<ThemeMode> {
       state == ThemeMode.dark ? darkTheme : lightTheme;
 
   /// The colour scheme the learner picked. Independent of [state]: every
-  /// palette ships a light and a dark build, so choosing "Marigold" does not
+  /// palette ships a light and a dark build, so choosing "Orbit" does not
   /// also decide whether it is day or night.
   AppPalette get palette => ref.read(paletteProvider);
 
   void setPalette(AppPalette newPalette) =>
       ref.read(paletteProvider.notifier).setPalette(newPalette);
+
+  void applyPreset(AppPalette palette) {
+    setPalette(palette);
+    setThemeMode(palette.suggestedMode);
+  }
 
   void toggleTheme() {
     setThemeMode(state == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark);
@@ -81,10 +85,11 @@ class PaletteNotifier extends Notifier<AppPalette> {
   @override
   AppPalette build() {
     return paletteById(
-      getIt<AppPrefs>()
-          .preferences
-          .getString(PrefsConstants.themePalette,
-              defaultValue: appPalettes.first.id)
+      getIt<AppPrefs>().preferences
+          .getString(
+            PrefsConstants.themePalette,
+            defaultValue: appPalettes.first.id,
+          )
           .getValue(),
     );
   }
