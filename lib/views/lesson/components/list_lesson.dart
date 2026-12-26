@@ -227,13 +227,17 @@ class QuestionRow extends StatelessWidget {
             child: question?.sentenceIsTargetLanguage ?? false
                 ? TappableGlossText(
                     text: question?.sentence ?? '--',
-                    style: Theme.of(context).textTheme.titleMedium
-                        ?.copyWith(fontWeight: FontWeight.w600, height: 1.4),
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w600,
+                      height: 1.4,
+                    ),
                   )
                 : Text(
                     question?.sentence ?? "--",
-                    style: Theme.of(context).textTheme.titleMedium
-                        ?.copyWith(fontWeight: FontWeight.w600, height: 1.4),
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w600,
+                      height: 1.4,
+                    ),
                   ),
           ),
         ],
@@ -285,20 +289,10 @@ class ListChoice extends StatelessWidget {
         duration: const Duration(milliseconds: 150),
         width: double.infinity,
         margin: const EdgeInsets.symmetric(horizontal: 20),
-        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
-        decoration: BoxDecoration(
-          color: backgroundColor,
-          borderRadius: BorderRadius.circular(VarnamalaTheme.radiusMedium),
-          border: Border.all(width: isSelected ? 2.0 : 1.5, color: borderColor),
-          boxShadow: isSelected
-              ? [
-                  BoxShadow(
-                    color: borderColor.withValues(alpha: 0.12),
-                    blurRadius: 8,
-                    offset: const Offset(0, 2),
-                  ),
-                ]
-              : null,
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        decoration: ShapeDecoration(
+          color: Color.alphaBlend(backgroundColor, context.appSurface),
+          shape: context.appCardShape(accent: isSelected ? borderColor : null),
         ),
         child: Text(
           title,
@@ -338,6 +332,27 @@ class SpeakButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (context.appColors.illustrated) {
+      return Wrap(
+        alignment: WrapAlignment.center,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: 6,
+        children: [
+          FilledButton.icon(
+            style: compactButton,
+            onPressed: () => _speak(SpeechPace.normal),
+            icon: const Icon(Icons.volume_up_rounded, size: 20),
+            label: const Text('Listen'),
+          ),
+          if (showSlow)
+            TextButton.icon(
+              onPressed: () => _speak(SpeechPace.slow),
+              icon: const Icon(Icons.slow_motion_video_rounded, size: 20),
+              label: const Text('Slow'),
+            ),
+        ],
+      );
+    }
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
