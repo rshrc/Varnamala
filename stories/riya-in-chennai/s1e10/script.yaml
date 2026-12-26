@@ -1,6 +1,49 @@
 # s1e10: Pongal. Who is where, and what happens, beat by beat.
 # Format: stories/README.md
 
+p3:
+  set: terrace
+  cast:
+    riya:  standing @ 0.3
+    kavin: standing @ 0.7
+  beats:
+    b20: { who: narrator, tags: [lightly, lightly] }
+    b21: { who: kavin, mood: amused, icons: [tree, question], tags: [giggling], start: [kavin.laugh] }
+    b22: { who: riya, mood: annoyed, icons: [tree], tags: [offended], start: [riya.fume] }
+    b23: { who: kavin, mood: sly, icons: [question], tags: [teasing], start: [kavin.smug] }
+    b24: { who: riya, mood: weary, icons: [person], tags: [groaning, nervously], start: [riya.sigh] }
+    b25: { who: kavin, mood: firm, icons: [pin, ok], tags: [teacherly, teacherly, strictly], start: [kavin.nod] }
+    b26: { who: riya, mood: curious, icons: [question], tags: [curious], start: [riya.think] }
+    b27: { who: kavin, mood: proud, icons: [person, heart], tags: [proudly, even more proudly], start: [kavin.smug] }
+    b28: { who: riya, mood: shocked, icons: [person], tags: [amazed], start: [riya.shock] }
+    b29: { who: kavin, mood: happy, icons: [heart], tags: [quoting her warmly], start: [kavin.laugh] }
+    b30: { who: narrator, tags: [lightly] }
+    b31: { who: riya, mood: happy, icons: [phone, house], tags: [overjoyed, overjoyed], start: [riya.happy] }
+    b32: { who: narrator, tags: [quietly] }
+
+p4:
+  set: aunty_house_home
+  cast:
+    riya:    standing @ 0.24
+    kavin:   standing @ 0.5
+    lakshmi: standing @ 0.76
+  beats:
+    b33: { who: narrator, tags: [puzzled, puzzled, puzzled] }
+    b34: { who: riya, mood: curious, icons: [suitcase, question], tags: [puzzled], start: [riya.think] }
+    b35: { who: kavin, mood: sheepish, icons: ["no"], tags: ["mumbling, avoiding her eyes"], start: [kavin.sheepish] }
+    b36: { who: lakshmi, mood: stern, icons: [speech], tags: [sternly, sternly], start: [lakshmi.look] }
+    b37: { who: kavin, mood: annoyed, icons: [suitcase, person], tags: [bursting out, bursting out], start: [kavin.fume] }
+    b38: { who: riya, mood: shocked, icons: [question], tags: [bewildered], start: [riya.shock] }
+    b39: { who: kavin, mood: annoyed, icons: [suitcase, "no"], tags: [tearful and angry], start: [kavin.fume] }
+    b40: { who: kavin, mood: weary, icons: [plane, person], tags: [crying, crying], start: [kavin.sigh] }
+    b41: { who: narrator, tags: [softly] }
+    b42: { who: riya, mood: happy, icons: [house, calendar], tags: [tenderly, tenderly], start: [riya.happy] }
+    b43: { who: riya, mood: firm, icons: [house, heart], tags: ["firmly, with love", sincerely], start: [riya.nod] }
+    b44: { who: kavin, mood: wary, icons: [question], tags: [sniffling], start: [kavin.think] }
+    b45: { who: riya, mood: sly, icons: [tree, person], tags: [teasing softly] }
+    b46: { who: narrator, tags: [softly, warmly] }
+    b47: { who: kavin, mood: happy, icons: [book, traffic], tags: [shyly, bossy again], start: [kavin.laugh] }
+
 p1:
   set: aunty_house_dawn
   cast:
@@ -37,5 +80,19 @@ p2:
     b15: { who: karthik, mood: amused, icons: [speech, ok], tags: [amazed], start: [karthik.laugh] }
     b16: { who: riya, mood: proud, icons: [person, heart], tags: [proudly] }
     b17: { who: lakshmi, mood: happy, icons: [heart, person], tags: [tenderly], start: [lakshmi.nod] }
+
+p5:
+  set: aunty_house_pongal
+  cast:
+    riya:    standing @ 0.2
+    lakshmi: standing @ 0.42
+    kavin:   standing @ 0.6
+    karthik: standing @ 0.86
+  beats:
+    b48: { who: narrator, tags: [warmly, warmly, warmly] }
+    b49: { who: karthik, mood: amused, icons: [plate, question], tags: [teasing], start: [karthik.laugh] }
+    b50: { who: riya, mood: proud, icons: [plate, ok], tags: [laughing, proudly], start: [riya.happy] }
+    b51: { who: lakshmi, mood: firm, icons: [plate], tags: [insisting, mock-strict], start: [lakshmi.nod] }
+    b52: { who: narrator, tags: [softly, softly] }
     b18: { who: narrator }
     b19: { who: arun, mood: happy, icons: [plane, heart], tags: [excited], cliffhanger: true }
