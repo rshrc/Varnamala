@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
-import 'package:words625/views/katha/scene/engine/rig_part.dart';
+import 'package:words625/views/story/scene/engine/rig_part.dart';
 
 /// An arm, pivoting at the shoulder, with a fixed bend at the elbow. Angle 0
 /// hangs straight down.
