@@ -114,43 +114,19 @@ class ExerciseTokenChip extends StatelessWidget {
       button: onTap != null,
       label: text,
       hint: semanticHint,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 110),
-        curve: Curves.easeOutCubic,
-        decoration: BoxDecoration(
-          color: selected
-              ? context.appInfo.withValues(alpha: 0.16)
-              : context.appSurface,
-          borderRadius: BorderRadius.circular(VarnamalaTheme.radiusSmall),
-          border: Border.all(
-            color: selected ? context.appInfo : context.appBorder,
-            width: selected ? 2 : 1.5,
-          ),
-          boxShadow: selected
-              ? [
-                  BoxShadow(
-                    color: context.appInfo.withValues(alpha: 0.16),
-                    blurRadius: 8,
-                    offset: const Offset(0, 3),
-                  ),
-                ]
-              : null,
-        ),
-        child: Material(
-          color: Colors.transparent,
-          borderRadius: BorderRadius.circular(VarnamalaTheme.radiusSmall),
-          child: InkWell(
-            onTap: onTap,
-            borderRadius: BorderRadius.circular(VarnamalaTheme.radiusSmall),
-            child: Container(
-              constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
-              padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 10),
-              child: Text(
-                text,
-                style: Theme.of(context).textTheme.titleSmall
-                    ?.copyWith(fontWeight: FontWeight.w800),
-              ),
-            ),
+      child: Card(
+        margin: EdgeInsets.zero,
+        clipBehavior: Clip.antiAlias,
+        color: selected ? context.appTint(context.appAccent, .14) : null,
+        shape: context
+            .appCardShape(accent: selected ? context.appAccent : null)
+            .copyWith(radius: AppRadius.medium),
+        child: InkWell(
+          onTap: onTap,
+          child: Container(
+            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+            padding: const EdgeInsets.fromLTRB(14, 10, 14, 13),
+            child: Text(text, style: Theme.of(context).textTheme.titleMedium),
           ),
         ),
       ),
