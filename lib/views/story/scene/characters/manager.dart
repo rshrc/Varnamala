@@ -1,12 +1,12 @@
 import 'dart:ui';
 
 import 'package:flame/components.dart';
-import 'package:words625/views/katha/scene/characters/shared_parts.dart';
-import 'package:words625/views/katha/scene/engine/cutout_rig.dart';
-import 'package:words625/views/katha/scene/engine/face.dart';
-import 'package:words625/views/katha/scene/engine/katha_palette.dart';
-import 'package:words625/views/katha/scene/engine/limb.dart';
-import 'package:words625/views/katha/scene/engine/rig_part.dart';
+import 'package:words625/views/story/scene/characters/shared_parts.dart';
+import 'package:words625/views/story/scene/engine/cutout_rig.dart';
+import 'package:words625/views/story/scene/engine/face.dart';
+import 'package:words625/views/story/scene/engine/story_palette.dart';
+import 'package:words625/views/story/scene/engine/limb.dart';
+import 'package:words625/views/story/scene/engine/rig_part.dart';
 
 /// The PG manager: fifties, has seen a hundred tenants come and go. A white
 /// veshti with a thin marigold border, a cream half-sleeve shirt, reading
@@ -23,7 +23,7 @@ CutoutRig buildManager({
   bool broker = false,
 }) {
   const headRadius = 13.5;
-  const skin = KathaInk.skinDeep;
+  const skin = StoryInk.skinDeep;
   final face = Face(
     facing: facing,
     radius: headRadius,
@@ -43,9 +43,9 @@ CutoutRig buildManager({
     ),
   );
   final shirt = broker
-      ? KathaInk.marigold
-      : Color.lerp(KathaInk.paper, KathaInk.marigold, 0.16)!;
-  final cuff = Color.lerp(shirt, KathaInk.ink, 0.1)!;
+      ? StoryInk.marigold
+      : Color.lerp(StoryInk.paper, StoryInk.marigold, 0.16)!;
+  final cuff = Color.lerp(shirt, StoryInk.ink, 0.1)!;
   // The register is under the arm away from the one he points with.
   final registerLeft = facing < 0;
   final leftArm = Limb(
@@ -74,7 +74,7 @@ CutoutRig buildManager({
   );
   return CutoutRig(
     actorId: id,
-    linkColor: KathaInk.marigoldShade,
+    linkColor: StoryInk.marigoldShade,
     position: feet,
     headRadius: headRadius,
     legs: RigPart(draw: (canvas, _) => _drawVeshti(canvas)),
@@ -92,7 +92,7 @@ CutoutRig buildManager({
 
 /// Bald on top, a fringe of grey-black round the sides and back.
 void _managerHair(Canvas canvas, double r) {
-  final hair = Paint()..color = Color.lerp(KathaInk.ink, KathaInk.paper, 0.18)!;
+  final hair = Paint()..color = Color.lerp(StoryInk.ink, StoryInk.paper, 0.18)!;
   for (final side in [-1.0, 1.0]) {
     canvas.drawPath(
       Path()
@@ -110,7 +110,7 @@ void _managerHair(Canvas canvas, double r) {
     );
   }
   // Grey at the temples.
-  final grey = Paint()..color = KathaInk.paper.withValues(alpha: 0.5);
+  final grey = Paint()..color = StoryInk.paper.withValues(alpha: 0.5);
   for (final side in [-1.0, 1.0]) {
     canvas.drawRect(
       Rect.fromLTWH(
@@ -129,7 +129,7 @@ void _managerHair(Canvas canvas, double r) {
     1.1,
     false,
     Paint()
-      ..color = KathaInk.paper.withValues(alpha: 0.35)
+      ..color = StoryInk.paper.withValues(alpha: 0.35)
       ..style = PaintingStyle.stroke
       ..strokeWidth = r * 0.1
       ..strokeCap = StrokeCap.round,
@@ -137,7 +137,7 @@ void _managerHair(Canvas canvas, double r) {
 }
 
 void _drawShirt(Canvas canvas, Color shirt, {bool chain = false}) {
-  const skin = KathaInk.skinDeep;
+  const skin = StoryInk.skinDeep;
   canvas.drawRect(const Rect.fromLTRB(-4, -95, 4, -87), Paint()..color = skin);
   // A comfortable middle.
   final body = Path()
@@ -153,7 +153,7 @@ void _drawShirt(Canvas canvas, Color shirt, {bool chain = false}) {
   canvas.clipPath(body);
   canvas.drawRect(
     const Rect.fromLTRB(9, -92, 22, -40),
-    Paint()..color = KathaInk.ink.withValues(alpha: 0.1),
+    Paint()..color = StoryInk.ink.withValues(alpha: 0.1),
   );
   canvas.restore();
   canvas.drawPath(
@@ -165,11 +165,11 @@ void _drawShirt(Canvas canvas, Color shirt, {bool chain = false}) {
     Paint()..color = skin,
   );
   final seam = Paint()
-    ..color = KathaInk.ink.withValues(alpha: 0.25)
+    ..color = StoryInk.ink.withValues(alpha: 0.25)
     ..strokeWidth = 1;
   canvas.drawLine(const Offset(0, -83), const Offset(0, -45), seam);
   for (final y in [-76.0, -66.0, -56.0]) {
-    canvas.drawCircle(Offset(0, y), 1, Paint()..color = KathaInk.marigoldShade);
+    canvas.drawCircle(Offset(0, y), 1, Paint()..color = StoryInk.marigoldShade);
   }
   if (chain) {
     // The gold chain, outside the collar where it can be seen.
@@ -179,7 +179,7 @@ void _drawShirt(Canvas canvas, Color shirt, {bool chain = false}) {
       2.64,
       false,
       Paint()
-        ..color = KathaInk.marigoldShade
+        ..color = StoryInk.marigoldShade
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.6,
     );
@@ -189,19 +189,19 @@ void _drawShirt(Canvas canvas, Color shirt, {bool chain = false}) {
   canvas.drawRRect(
     RRect.fromLTRBR(-13, -78, -5.5, -70, const Radius.circular(1)),
     Paint()
-      ..color = KathaInk.ink.withValues(alpha: 0.22)
+      ..color = StoryInk.ink.withValues(alpha: 0.22)
       ..style = PaintingStyle.stroke,
   );
   canvas.drawRect(
     const Rect.fromLTRB(-10.6, -81, -9.4, -73),
-    Paint()..color = KathaInk.teal,
+    Paint()..color = StoryInk.teal,
   );
 }
 
 /// A white veshti to the ankle, a thin marigold border at the hem and down
 /// the front fold, and leather chappals.
 void _drawVeshti(Canvas canvas) {
-  final cloth = Color.lerp(KathaInk.paper, const Color(0xFFFFFFFF), 0.6)!;
+  final cloth = Color.lerp(StoryInk.paper, const Color(0xFFFFFFFF), 0.6)!;
   canvas.drawPath(
     Path()
       ..moveTo(-16, -46)
@@ -213,12 +213,12 @@ void _drawVeshti(Canvas canvas) {
   );
   // The fold where it is tucked, falling down the front.
   final fold = Paint()
-    ..color = KathaInk.ink.withValues(alpha: 0.12)
+    ..color = StoryInk.ink.withValues(alpha: 0.12)
     ..strokeWidth = 1.1;
   canvas.drawLine(const Offset(-3, -45), const Offset(-1, -6), fold);
   canvas.drawLine(const Offset(5, -44), const Offset(6, -6), fold);
   final border = Paint()
-    ..color = KathaInk.marigold
+    ..color = StoryInk.marigold
     ..strokeWidth = 1.8;
   canvas.drawLine(const Offset(-15, -5.4), const Offset(15, -5.4), border);
   canvas.drawLine(
@@ -229,13 +229,13 @@ void _drawVeshti(Canvas canvas) {
   // The waist, rolled.
   canvas.drawRect(
     const Rect.fromLTRB(-16, -47, 16, -43.6),
-    Paint()..color = Color.lerp(cloth, KathaInk.ink, 0.08)!,
+    Paint()..color = Color.lerp(cloth, StoryInk.ink, 0.08)!,
   );
-  final sole = Paint()..color = KathaInk.brickShade;
+  final sole = Paint()..color = StoryInk.brickShade;
   for (final x in [-13.0, 1.0]) {
     canvas.drawOval(
       Rect.fromLTRB(x + 1, -5, x + 11, -0.6),
-      Paint()..color = KathaInk.skinDeep,
+      Paint()..color = StoryInk.skinDeep,
     );
     canvas.drawRRect(
       RRect.fromLTRBR(x, -1.4, x + 12.5, 0.8, const Radius.circular(1.2)),
@@ -243,7 +243,7 @@ void _drawVeshti(Canvas canvas) {
     );
     canvas.drawRect(
       Rect.fromLTRB(x + 3, -3.8, x + 9, -2.4),
-      Paint()..color = KathaInk.brick,
+      Paint()..color = StoryInk.brick,
     );
   }
 }
@@ -257,14 +257,14 @@ void _drawRegister(Canvas canvas, Offset hand) {
     hand.dy + 6,
     const Radius.circular(1.2),
   );
-  canvas.drawRRect(book, Paint()..color = KathaInk.brickShade);
+  canvas.drawRRect(book, Paint()..color = StoryInk.brickShade);
   canvas.drawRect(
     Rect.fromLTRB(hand.dx - 4, hand.dy - 14, hand.dx - 1.6, hand.dy + 4),
-    Paint()..color = KathaInk.paper.withValues(alpha: 0.75),
+    Paint()..color = StoryInk.paper.withValues(alpha: 0.75),
   );
   canvas.drawRect(
     Rect.fromLTRB(hand.dx - 4, hand.dy - 6, hand.dx + 4, hand.dy - 4),
-    Paint()..color = KathaInk.marigold,
+    Paint()..color = StoryInk.marigold,
   );
 }
 
@@ -278,7 +278,7 @@ void _brokerHair(Canvas canvas, double r) {
       ..lineTo(r * 0.88, -r * 0.3)
       ..quadraticBezierTo(r * 0.2, -r * 0.92, -r * 0.88, -r * 0.3)
       ..close(),
-    Paint()..color = KathaInk.ink,
+    Paint()..color = StoryInk.ink,
   );
   canvas.drawArc(
     Rect.fromCircle(center: Offset(0, -r * 0.3), radius: r * 0.82),
@@ -286,7 +286,7 @@ void _brokerHair(Canvas canvas, double r) {
     1.6,
     false,
     Paint()
-      ..color = KathaInk.paper.withValues(alpha: 0.3)
+      ..color = StoryInk.paper.withValues(alpha: 0.3)
       ..style = PaintingStyle.stroke
       ..strokeWidth = r * 0.08,
   );
