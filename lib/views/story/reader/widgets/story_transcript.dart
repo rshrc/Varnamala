@@ -1,31 +1,31 @@
 import 'package:flutter/material.dart';
-import 'package:words625/domain/katha.dart';
-import 'package:words625/views/katha/reader/katha_reader_controller.dart';
-import 'package:words625/views/katha/reader/widgets/katha_line_view.dart';
-import 'package:words625/views/katha/scene/staging/katha_link_color.dart';
+import 'package:words625/domain/story.dart';
+import 'package:words625/views/story/reader/story_reader_controller.dart';
+import 'package:words625/views/story/reader/widgets/story_line_view.dart';
+import 'package:words625/views/story/scene/staging/story_link_color.dart';
 
 /// The current panel's lines. A run of lines from one person sits under one
 /// name, and each line sits on the side its speaker stands on. Keeps the
 /// line being spoken in view.
-class KathaTranscript extends StatefulWidget {
-  const KathaTranscript({super.key, required this.controller});
+class StoryTranscript extends StatefulWidget {
+  const StoryTranscript({super.key, required this.controller});
 
-  final KathaReaderController controller;
+  final StoryReaderController controller;
 
   @override
-  State<KathaTranscript> createState() => _KathaTranscriptState();
+  State<StoryTranscript> createState() => _StoryTranscriptState();
 }
 
-class _KathaTranscriptState extends State<KathaTranscript> {
+class _StoryTranscriptState extends State<StoryTranscript> {
   late final Map<String, GlobalKey> _lineKeys = {
     for (final beat in widget.controller.beats) beat.id: GlobalKey(),
   };
   int _shownIndex = -1;
 
-  KathaReaderController get _controller => widget.controller;
+  StoryReaderController get _controller => widget.controller;
 
   @override
-  void didUpdateWidget(KathaTranscript old) {
+  void didUpdateWidget(StoryTranscript old) {
     super.didUpdateWidget(old);
     _scrollToCurrent();
   }
@@ -65,41 +65,61 @@ class _KathaTranscriptState extends State<KathaTranscript> {
         if (beat.panel == panel.id) i,
     ];
     return ListView(
-      padding: const EdgeInsets.fromLTRB(4, 4, 4, 16),
+      padding: const EdgeInsets.only(top: 4, bottom: 16),
       children: [
         for (final (n, i) in shown.indexed)
           KeyedSubtree(
             key: _lineKeys[c.beats[i].id],
-            child: KathaLineView(
-              speaker: _speakerName(c.beats[i]),
-              showSpeaker:
-                  n == 0 || c.beats[shown[n - 1]].speaker != c.beats[i].speaker,
-              side: sides[c.beats[i].speaker] ?? KathaLineSide.centre,
-              line: c.lineFor(c.beats[i]),
-              state: _stateOf(i),
-              activeChunk: c.chunk,
-              spelling: c.spelling,
-              showTranslation: c.translations,
-              linkColorFor: (cue) =>
-                  kathaLinkColor(panel, c.story.scene.cues[cue]),
-              onWordTap: c.tapWord,
-              onWordHeld: c.sayWord,
+            child: _line(
+              (activeChunk) => StoryLineView(
+                speaker: _speakerName(c.beats[i]),
+                showSpeaker:
+                    n == 0 ||
+                    c.beats[shown[n - 1]].speaker != c.beats[i].speaker,
+                side: sides[c.beats[i].speaker] ?? StoryLineSide.centre,
+                line: c.lineFor(c.beats[i]),
+                state: _stateOf(i),
+                activeChunk: activeChunk,
+                spelling: c.spelling,
+                showTranslation: c.translations,
+                linkColorFor: (cue) =>
+                    storyLinkColor(panel, c.story.scene.cues[cue]),
+                onWordTap: c.tapWord,
+                onWordHeld: c.sayWord,
+              ),
+              speaking: _stateOf(i) == StoryLineState.current,
             ),
           ),
       ],
     );
   }
 
-  KathaLineState _stateOf(int i) {
+  /// A line of the transcript. The one being spoken follows the controller's
+  /// word position, and only it is rebuilt word by word, behind its own
+  /// repaint boundary; the rest draw once per line.
+  Widget _line(
+    Widget Function(int activeChunk) build, {
+    required bool speaking,
+  }) {
+    if (!speaking) return build(-1);
+    return RepaintBoundary(
+      child: ValueListenableBuilder<int>(
+        valueListenable: _controller.chunkListenable,
+        builder: (context, chunk, _) => build(chunk),
+      ),
+    );
+  }
+
+  StoryLineState _stateOf(int i) {
     final c = _controller;
-    if (!c.started || i > c.index) return KathaLineState.upcoming;
-    if (i < c.index || c.finished) return KathaLineState.past;
-    return KathaLineState.current;
+    if (!c.started || i > c.index) return StoryLineState.upcoming;
+    if (i < c.index || c.finished) return StoryLineState.past;
+    return StoryLineState.current;
   }
 
   /// Which side of the page each speaker in [panel] takes: whoever stands
   /// further left in the picture speaks from the left. Narration is centred.
-  Map<String, KathaLineSide> _sidesIn(KathaPanel panel) {
+  Map<String, StoryLineSide> _sidesIn(StoryPanel panel) {
     final speakers = {
       for (final beat in _controller.story.scene.beatsIn(panel.id))
         if (!beat.isNarration) beat.speaker,
@@ -109,17 +129,17 @@ class _KathaTranscriptState extends State<KathaTranscript> {
           ..sort((a, b) => a.x.compareTo(b.x));
     if (placed.length == 1) {
       final only = placed.single;
-      return {only.id: only.x < 0.5 ? KathaLineSide.left : KathaLineSide.right};
+      return {only.id: only.x < 0.5 ? StoryLineSide.left : StoryLineSide.right};
     }
     return {
       for (final (i, c) in placed.indexed)
-        c.id: i < placed.length / 2 ? KathaLineSide.left : KathaLineSide.right,
+        c.id: i < placed.length / 2 ? StoryLineSide.left : StoryLineSide.right,
     };
   }
 
   /// The speaker as the telling names them (`name.raju`: "Raju Autowala"),
   /// so a language can localise its cast. Falls back to the scene id.
-  String _speakerName(KathaBeat beat) {
+  String _speakerName(StoryBeat beat) {
     if (beat.isNarration) return '';
     final named = _controller.story.telling.strings['name.${beat.speaker}'];
     if (named != null) return named.roman;
