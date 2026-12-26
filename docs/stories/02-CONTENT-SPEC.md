@@ -11,7 +11,7 @@ content/katha/
         hi.telling.json         # Hindi text, tokens, audio refs
         kn.telling.json         # Kannada
         ta.telling.json         # …one per language
-    audio/<lang>/s1e01-b01.mp3 …    # recorded lines (tool/render_katha_audio.rb)
+    audio/<lang>/s1e01-b01.mp3 …    # recorded lines (tool/render_story_audio.rb)
     audio/<lang>/words/            # one recording per word form, plus index.json
     voices.yaml (stories/)         # casting, model, delivery -> tag defaults
   assets/                       # shared art (SVG parts, backgrounds), sfx, ambient
@@ -38,7 +38,7 @@ A worked example is in `sample/`: `s1e01.scene.json` plus a **Hindi** and a **Ka
 | `cast{}` | How each character sounds: `{"raju": {"gender": "male", "pitch": 0.84, "rate": 0.94}}`. Language-neutral, so one casting serves every telling. Characters get different device voices where the device has several for the language; where it has only one (usually a woman's), men are pitched down and pitch sets them apart |
 | `cues{}` | Named scene actions: `"raju.shrug": {target, anim, ms, sfx?, then?}`. **This is the shared vocabulary between art and text.** `then` chains cues in time, `[{cue, after}]` in ms: a bowler's run-up, then the ball, the swing and the stumps, fired by one beat |
 | `beats[]` | Ordered story moments: `id`, `panel`, `speaker`, `on_start[]` / `on_end[]` cues, `cliffhanger?`, `bubble?` |
-| `beats[].delivery` | How the line is said: `calling`, `breezy`, `wary`, `firm`, `sly`, `shocked`, `amused`, `weary`, `stern`. The same in every language, so it lives in the scene. The reader maps it to a pitch and pace for the device voice (`lib/views/katha/katha_delivery.dart`) |
+| `beats[].delivery` | How the line is said: `calling`, `breezy`, `wary`, `firm`, `sly`, `shocked`, `amused`, `weary`, `stern`. The same in every language, so it lives in the scene. The reader maps it to a pitch and pace for the device voice (`lib/views/story/story_delivery.dart`) |
 | `beats[].tags` | Optional direction for recorded voices: ElevenLabs v3 audio tags such as `whispers`, `sighs`, `shocked`. One tag directs the whole line; a list gives one per sentence and must match the sentence count in every telling. Sent with the text when recording, never shown. Without it, the line's `delivery` picks a default tag from `voices.yaml` |
 | `beats[].bubble` | The picture bubble shown in mute mode: `{icons: [...], digits?}`. Icons and digits only, so it is language-neutral. Icons so far: `auto`, `question`, `rupee`, `meter`, `meter_broken`, `ok` |
 | `gist_cards` | Picture cards for the Gist check (an order or pick task), referencing panel and cue frames |
@@ -133,6 +133,6 @@ The precise mode is stored and casual mode is derived at render time.
 1. Claude Code writes the beat sheet: 8–15 beats, cliffhanger, memento, steal-this-line.
 2. Claude Code builds the scene: panels, cues, gist cards, and any missing art as SVG code.
 3. Claude Code writes the tellings, marked `beta`.
-4. Voice: `ruby tool/render_katha_audio.rb` records every line and word with ElevenLabs v3 (cached; `--dry-run` shows the cost). Anything unrecorded falls back to device text-to-speech from the `n` field.
+4. Voice: `ruby tool/render_story_audio.rb` records every line and word with ElevenLabs v3 (cached; `--dry-run` shows the cost). Anything unrecorded falls back to device text-to-speech from the `n` field.
 5. CI validation, then mute-mode check, then ship.
 6. Community fixes arrive as GitHub issues or pull requests; a checked telling moves to `approved`.
