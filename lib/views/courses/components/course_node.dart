@@ -12,12 +12,14 @@ import 'package:words625/core/extensions.dart';
 import 'package:words625/domain/course/course.dart';
 import 'package:words625/routing/routing.gr.dart';
 import 'package:words625/views/courses/components/community_sheet.dart';
-import 'package:words625/views/courses/components/course_discussion_badge.dart';
+import 'package:words625/views/courses/components/course_badge.dart';
 import 'package:words625/views/courses/components/course_node_face.dart';
 import 'package:words625/views/courses/components/course_practice_picker.dart';
 import 'package:words625/views/courses/components/course_start_flag.dart';
 import 'package:words625/views/courses/components/golden_course_shine.dart';
 import 'package:words625/views/theme.dart';
+
+import 'course_stop.dart';
 
 export 'package:words625/views/courses/components/course_node_layout.dart';
 
@@ -36,6 +38,7 @@ class CourseNode extends StatefulWidget {
     this.isLocked = false,
     this.unlockedBy,
     this.onReturn,
+    this.onHint,
     Key? key,
   }) : super(key: key);
 
@@ -57,6 +60,7 @@ class CourseNode extends StatefulWidget {
 
   /// Called after the lesson closes so the path can restate progress.
   final VoidCallback? onReturn;
+  final VoidCallback? onHint;
 
   @override
   State<CourseNode> createState() => CourseNodeState();
@@ -108,6 +112,7 @@ class CourseNodeState extends State<CourseNode> {
       context,
       language: context.read<LanguageProvider>().selectedLanguage,
       courseName: widget.course.courseName,
+      courseId: widget.course.courseId,
     );
   }
 
@@ -115,6 +120,21 @@ class CourseNodeState extends State<CourseNode> {
   Widget build(BuildContext context) {
     final complete = courseIsComplete(widget.course);
     final progress = const InteractiveCourseProgress().read(widget.course);
+    if (context.appColors.illustrated) {
+      return CourseStop(
+        title: widget.course.courseName.toTitleCase,
+        courseId: widget.course.courseId,
+        index: widget.pathIndex,
+        current: widget.isCurrent,
+        locked: widget.isLocked,
+        complete: complete,
+        done: progress.completedPlayableLessons,
+        total: progress.totalPlayableLessons,
+        onOpen: openLesson,
+        onDiscuss: openCommunity,
+        onHint: widget.onHint,
+      );
+    }
     // The node's colour comes from the active palette, not from the colour
     // baked into the course JSON: the path is the main screen, and it has to
     // change when the learner changes theme.
@@ -159,9 +179,9 @@ class CourseNodeState extends State<CourseNode> {
               ),
             ),
             Positioned(
-              left: -4,
-              top: 2,
-              child: CourseDiscussionBadge(onTap: openCommunity),
+              left: -14,
+              top: -12,
+              child: CourseBadge.discussion(onTap: openCommunity),
             ),
           ],
         ),
