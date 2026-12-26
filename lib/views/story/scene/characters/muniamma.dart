@@ -1,12 +1,12 @@
 import 'dart:ui';
 
 import 'package:flame/components.dart';
-import 'package:words625/views/katha/scene/characters/shared_parts.dart';
-import 'package:words625/views/katha/scene/engine/cutout_rig.dart';
-import 'package:words625/views/katha/scene/engine/face.dart';
-import 'package:words625/views/katha/scene/engine/katha_palette.dart';
-import 'package:words625/views/katha/scene/engine/limb.dart';
-import 'package:words625/views/katha/scene/engine/rig_part.dart';
+import 'package:words625/views/story/scene/characters/shared_parts.dart';
+import 'package:words625/views/story/scene/engine/cutout_rig.dart';
+import 'package:words625/views/story/scene/engine/face.dart';
+import 'package:words625/views/story/scene/engine/story_palette.dart';
+import 'package:words625/views/story/scene/engine/limb.dart';
+import 'package:words625/views/story/scene/engine/rig_part.dart';
 
 /// Muniamma: the vegetable seller at the corner, fifties, loud, kind, and
 /// never wrong about a price. Sitting on her mat behind her heaps, so only
@@ -19,7 +19,7 @@ CutoutRig buildMuniamma({
   double facing = 1,
 }) {
   const headRadius = 13.6;
-  final skin = Color.lerp(KathaInk.skinDeep, KathaInk.ink, 0.08)!;
+  final skin = Color.lerp(StoryInk.skinDeep, StoryInk.ink, 0.08)!;
   final face = Face(
     facing: facing,
     radius: headRadius,
@@ -38,7 +38,7 @@ CutoutRig buildMuniamma({
       bindi: true,
     ),
   );
-  final bangle = Color.lerp(KathaInk.leaf, KathaInk.paper, 0.15)!;
+  final bangle = Color.lerp(StoryInk.leaf, StoryInk.paper, 0.15)!;
   final near = Limb(
     position: Vector2(facing * 14, -30),
     restAngle: -facing * 0.9,
@@ -47,7 +47,7 @@ CutoutRig buildMuniamma({
     upper: 15,
     fore: 15,
     sleeveLength: 8,
-    sleeve: KathaInk.brick,
+    sleeve: StoryInk.brick,
     cuff: bangle,
     skin: skin,
     priority: 3,
@@ -61,7 +61,7 @@ CutoutRig buildMuniamma({
     upper: 15,
     fore: 15,
     sleeveLength: 8,
-    sleeve: KathaInk.brick,
+    sleeve: StoryInk.brick,
     cuff: bangle,
     skin: skin,
     priority: 0,
@@ -69,7 +69,7 @@ CutoutRig buildMuniamma({
   final (left, right) = facing < 0 ? (near, far) : (far, near);
   return CutoutRig(
     actorId: id,
-    linkColor: KathaInk.marigoldShade,
+    linkColor: StoryInk.marigoldShade,
     position: seat,
     headRadius: headRadius,
     legs: null,
@@ -88,7 +88,7 @@ CutoutRig buildMuniamma({
 /// Oiled and parted, pulled into a big bun at the back, a string of jasmine
 /// wound round it, and a gold stud in the nose.
 void _muniammaHair(Canvas canvas, double r, double facing) {
-  final ink = Paint()..color = KathaInk.ink;
+  final ink = Paint()..color = StoryInk.ink;
   canvas.drawCircle(Offset(-facing * r * 0.86, -r * 0.3), r * 0.5, ink);
   final jasmine = Paint()..color = const Color(0xFFFFFFFF);
   for (var i = 0; i < 7; i++) {
@@ -114,20 +114,20 @@ void _muniammaHair(Canvas canvas, double r, double facing) {
     Offset(0, -r * 1.14),
     Offset(0, -r * 0.84),
     Paint()
-      ..color = KathaInk.brick
+      ..color = StoryInk.brick
       ..strokeWidth = r * 0.07,
   );
   // The nose stud, on the side she faces.
   canvas.drawCircle(
     Offset(facing * r * 0.28, r * 0.36),
     r * 0.07,
-    Paint()..color = KathaInk.marigold,
+    Paint()..color = StoryInk.marigold,
   );
 }
 
 void _drawSeatedSaree(Canvas canvas, Color skin, double facing) {
   canvas.drawRect(const Rect.fromLTRB(-4, -39, 4, -31), Paint()..color = skin);
-  final saree = KathaInk.marigold;
+  final saree = StoryInk.marigold;
   final body = Path()
     ..moveTo(-10, -34)
     ..quadraticBezierTo(-17, -33, -17.5, -26)
@@ -141,12 +141,12 @@ void _drawSeatedSaree(Canvas canvas, Color skin, double facing) {
   canvas.clipPath(body);
   canvas.drawRect(
     Rect.fromLTRB(facing > 0 ? -21 : 9, -36, facing > 0 ? -9 : 21, 8),
-    Paint()..color = KathaInk.ink.withValues(alpha: 0.12),
+    Paint()..color = StoryInk.ink.withValues(alpha: 0.12),
   );
   canvas.restore();
   // The pallu tucked in at the waist, its border running over the shoulder.
   final border = Paint()
-    ..color = KathaInk.brick
+    ..color = StoryInk.brick
     ..strokeWidth = 3
     ..strokeCap = StrokeCap.round;
   canvas.drawLine(Offset(-facing * 10, -34), Offset(facing * 14, 2), border);
@@ -164,18 +164,18 @@ void _drawTomato(Canvas canvas, Offset hand) {
   canvas.drawCircle(
     hand.translate(0, -4),
     4.4,
-    Paint()..color = KathaInk.brick,
+    Paint()..color = StoryInk.brick,
   );
   canvas.drawCircle(
     hand.translate(-1.4, -5.4),
     1.1,
-    Paint()..color = KathaInk.paper.withValues(alpha: 0.5),
+    Paint()..color = StoryInk.paper.withValues(alpha: 0.5),
   );
   canvas.drawLine(
     hand.translate(0, -8.4),
     hand.translate(1.6, -10),
     Paint()
-      ..color = KathaInk.leaf
+      ..color = StoryInk.leaf
       ..strokeWidth = 1.4,
   );
 }
