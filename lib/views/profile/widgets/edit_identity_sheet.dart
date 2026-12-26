@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:auto_route/auto_route.dart';
 
 // Package imports:
-import 'package:chiclet/chiclet.dart';
 import 'package:provider/provider.dart';
 
 // Project imports:
@@ -99,16 +98,6 @@ class _EditIdentitySheetState extends State<_EditIdentitySheet> {
                     onPressed: identity.shuffleAvatar,
                     icon: const Icon(Icons.casino_rounded, size: 20),
                     label: const Text('New avatar'),
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: context.appInfo,
-                      padding: const EdgeInsets.symmetric(vertical: 14),
-                      side: BorderSide(
-                        color: context.appInfo.withValues(alpha: 0.55),
-                      ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                    ),
                   ),
                 ),
               ],
@@ -134,19 +123,9 @@ class _EditIdentitySheetState extends State<_EditIdentitySheet> {
             const SizedBox(height: 16),
             const _PrivacyNote(),
             const SizedBox(height: 22),
-            ChicletAnimatedButton(
-              width: double.infinity,
-              height: 50,
-              backgroundColor: context.appAccent,
+            FilledButton(
               onPressed: identity.isSaving ? null : _save,
-              child: Text(
-                identity.isSaving ? 'Saving...' : 'Save',
-                style: TextStyle(
-                  color: Theme.of(context).colorScheme.onPrimary,
-                  fontWeight: FontWeight.w800,
-                  fontSize: 16,
-                ),
-              ),
+              child: Text(identity.isSaving ? 'Saving…' : 'Save'),
             ),
           ],
         ),
