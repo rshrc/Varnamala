@@ -74,12 +74,12 @@ serviceAccountKey.json
 # Locally generated README and community feature captures
 screenshots/feature/
 
-# Katha: the app's JSON is compiled from stories/ by tool/katha_build.rb
-/assets/katha/*/s[0-9]*e[0-9]*/
-# Katha recordings are served from Cloudflare Pages (tool/katha_cdn.rb). What
-# was recorded is in stories/<series>/recordings/; `ruby tool/katha_cdn.rb pull`
+# Stories: the app's JSON is compiled from stories/ by tool/story_build.rb
+/assets/stories/*/s[0-9]*e[0-9]*/
+# Story recordings are served from Cloudflare Pages (tool/story_audio_site.rb). What
+# was recorded is in stories/<series>/recordings/; `ruby tool/story_audio_site.rb pull`
 # downloads the MP3s
-/assets/katha/*/audio/
+/assets/stories/*/audio/
 # Demo media is served from Cloudflare Pages (tool/media_cdn.rb); only the list is in git
 /media/*
 !/media/index.yaml
@@ -91,3 +91,6 @@ screenshots/feature/
 # ElevenLabs key, local only
 /sound_key.sh
 /cloudflare.sh
+
+# The marketing ad: frames, footage and audio are rebuilt by its scripts.
+/marketing/ad/build/
