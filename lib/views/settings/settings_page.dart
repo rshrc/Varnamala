@@ -4,10 +4,13 @@ import 'package:flutter/material.dart';
 // Package imports:
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 import 'package:streaming_shared_preferences/streaming_shared_preferences.dart';
 
 // Project imports:
+import 'package:words625/views/widgets/app_back_button.dart';
+import 'package:words625/application/audio_controller.dart';
 import 'package:words625/application/theme_notifier.dart';
 import 'package:words625/application/theme_provider.dart';
 import 'package:words625/core/migration_flags.dart';
@@ -15,6 +18,8 @@ import 'package:words625/core/responsive.dart';
 import 'package:words625/di/injection.dart';
 import 'package:words625/service/locator.dart';
 import 'package:words625/views/auth/components/logout_button.dart';
+import 'package:words625/views/settings/open_source_card.dart';
+import 'package:words625/views/settings/whats_new_card.dart';
 import 'package:words625/views/theme.dart';
 
 @RoutePage()
@@ -31,52 +36,81 @@ class SettingsPage extends ConsumerWidget {
       currentThemeMode = ref.watch(themeModeProvider);
       setThemeMode = ref.read(themeModeProvider.notifier).setThemeMode;
       currentPalette = ref.watch(paletteProvider);
-      setPalette = ref.read(paletteProvider.notifier).setPalette;
+      setPalette = ref.read(themeModeProvider.notifier).applyPreset;
     } else {
       final theme = context.watch<ThemeProvider>();
       currentThemeMode = theme.themeMode;
       setThemeMode = theme.setThemeMode;
       currentPalette = theme.palette;
-      setPalette = theme.setPalette;
+      setPalette = theme.applyPreset;
     }
     final demoCount = getIt<AppPrefs>().preferences
         .getInt(PrefsConstants.demoCount, defaultValue: 0)
         .getValue();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Settings')),
+      appBar: AppBar(
+        leading: const AppBackButton(),
+        title: const Text('Settings'),
+      ),
       body: ContentBounds(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
           children: [
             _SettingsCard(
-              title: 'Appearance',
+              title: 'Theme',
+              child: Row(
+                children: [
+                  for (final palette in appPalettes) ...[
+                    if (palette != appPalettes.first) const SizedBox(width: 12),
+                    Expanded(
+                      child: ChoiceChip(
+                        showCheckmark: false,
+                        selected: currentPalette.id == palette.id,
+                        side: currentPalette.id == palette.id
+                            ? BorderSide(
+                                color: Theme.of(context).colorScheme.primary,
+                                width: 2,
+                              )
+                            : null,
+                        onSelected: (selected) {
+                          if (selected) setPalette(palette);
+                        },
+                        labelPadding: EdgeInsets.zero,
+                        label: SizedBox(
+                          width: double.infinity,
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              SvgPicture.asset(
+                                palette.scene == AppScene.orbit
+                                    ? 'assets/images/scene_saturn.svg'
+                                    : 'assets/images/scene_lagoon.svg',
+                                height: 58,
+                                excludeFromSemantics: true,
+                              ),
+                              Text(palette.name),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
+            _SettingsCard(
+              title: 'Brightness',
               child: SegmentedButton<ThemeMode>(
-                segments: [
-                  ButtonSegment(
-                    value: ThemeMode.system,
-                    icon: Icon(
-                      Icons.brightness_auto_rounded,
-                      color: context.appInfo,
-                    ),
-                    label: const Text('System'),
-                  ),
-                  ButtonSegment(
-                    value: ThemeMode.light,
-                    icon: Icon(
-                      Icons.light_mode_rounded,
-                      color: context.appWarning,
-                    ),
-                    label: const Text('Light'),
-                  ),
-                  ButtonSegment(
-                    value: ThemeMode.dark,
-                    icon: Icon(
-                      Icons.dark_mode_rounded,
-                      color: context.appViolet,
-                    ),
-                    label: const Text('Dark'),
-                  ),
+                expandedInsets: EdgeInsets.zero,
+                style: SegmentedButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                ),
+                segments: const [
+                  ButtonSegment(value: ThemeMode.system, label: Text('System')),
+                  ButtonSegment(value: ThemeMode.light, label: Text('Light')),
+                  ButtonSegment(value: ThemeMode.dark, label: Text('Dark')),
                 ],
                 selected: {currentThemeMode},
                 onSelectionChanged: (selection) {
@@ -87,21 +121,64 @@ class SettingsPage extends ConsumerWidget {
             ),
             const SizedBox(height: 14),
             _SettingsCard(
-              title: 'Colour theme',
-              child: _PalettePicker(
-                selected: currentPalette,
-                onSelected: setPalette,
+              title: 'Audio',
+              child: PreferenceBuilder<bool>(
+                preference: getIt<AppPrefs>().preferences.getBool(
+                  AudioController.preferenceKey,
+                  defaultValue: true,
+                ),
+                builder: (context, enabled) => SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  secondary: Icon(
+                    enabled
+                        ? Icons.volume_up_rounded
+                        : Icons.volume_off_rounded,
+                  ),
+                  title: const Text('Sound effects'),
+                  subtitle: const Text(
+                    'Answer feedback, lesson celebrations and Maya’s call',
+                  ),
+                  value: enabled,
+                  onChanged: (value) => getIt<AppPrefs>().setBool(
+                    AudioController.preferenceKey,
+                    value: value,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
+            _SettingsCard(
+              title: 'Handwriting',
+              child: PreferenceBuilder<bool>(
+                preference: getIt<AppPrefs>().preferences.getBool(
+                  PrefsConstants.strokeGuides,
+                  defaultValue: true,
+                ),
+                builder: (context, enabled) => SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  secondary: const Icon(Icons.gesture_rounded),
+                  title: const Text('Stroke guides'),
+                  subtitle: const Text(
+                    'Show where to start and which way to draw Kannada letters.',
+                  ),
+                  value: enabled,
+                  onChanged: (value) => getIt<AppPrefs>().setBool(
+                    PrefsConstants.strokeGuides,
+                    value: value,
+                  ),
+                ),
               ),
             ),
             const SizedBox(height: 14),
             _SettingsCard(
               title: 'Learning path',
+
               child: PreferenceBuilder<bool>(
                 preference: getIt<AppPrefs>().preferences.getBool(
                   PrefsConstants.unlockAllLevels,
                   defaultValue: false,
                 ),
-                builder: (context, unlocked) => SwitchListTile.adaptive(
+                builder: (context, unlocked) => SwitchListTile(
                   contentPadding: EdgeInsets.zero,
                   secondary: Icon(
                     unlocked
@@ -142,6 +219,10 @@ class SettingsPage extends ConsumerWidget {
                 ),
               ),
             ),
+            const SizedBox(height: 14),
+            const OpenSourceCard(),
+            const SizedBox(height: 14),
+            const WhatsNewCard(),
             const SizedBox(height: 14),
             const _SettingsCard(
               title: 'Account',
@@ -189,11 +270,11 @@ class SettingsPage extends ConsumerWidget {
           actions: [
             TextButton(
               onPressed: () => dialogContext.router.pop(false),
-              child: const Text('KEEP LOCKED'),
+              child: const Text('Keep locked'),
             ),
             FilledButton(
               onPressed: () => dialogContext.router.pop(true),
-              child: const Text('UNLOCK ALL'),
+              child: const Text('Unlock all'),
             ),
           ],
         ),
@@ -222,159 +303,17 @@ class _SettingsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: colors.surface,
-        borderRadius: BorderRadius.circular(VarnamalaTheme.radiusLarge),
-        border: Border.all(color: colors.outlineVariant),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            title,
-            style: Theme.of(context).textTheme.titleMedium
-                ?.copyWith(fontWeight: FontWeight.w700),
-          ),
-          const SizedBox(height: 14),
-          child,
-        ],
-      ),
-    );
-  }
-}
-
-/// A swatch per palette, showing the actual colours rather than only a name -
-/// nobody can pick "Terracotta" from a word.
-class _PalettePicker extends StatelessWidget {
-  const _PalettePicker({required this.selected, required this.onSelected});
-
-  final AppPalette selected;
-  final ValueChanged<AppPalette> onSelected;
-
-  @override
-  Widget build(BuildContext context) {
-    final brightness = Theme.of(context).brightness;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'Every theme has a light and a dark version, so this and the setting '
-          'above are independent.',
-          style: Theme.of(context).textTheme.bodySmall
-              ?.copyWith(color: context.appTextSecondary),
-        ),
-        const SizedBox(height: 14),
-        Wrap(
-          spacing: 12,
-          runSpacing: 12,
+    return Card(
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 19),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            for (final palette in appPalettes)
-              _PaletteSwatch(
-                palette: palette,
-                brightness: brightness,
-                isSelected: palette.id == selected.id,
-                onTap: () => onSelected(palette),
-              ),
+            Text(title, style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: 14),
+            child,
           ],
-        ),
-        const SizedBox(height: 12),
-        Text(
-          selected.description,
-          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-            color: context.appTextSecondary,
-            fontStyle: FontStyle.italic,
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _PaletteSwatch extends StatelessWidget {
-  const _PaletteSwatch({
-    required this.palette,
-    required this.brightness,
-    required this.isSelected,
-    required this.onTap,
-  });
-
-  final AppPalette palette;
-  final Brightness brightness;
-  final bool isSelected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    // Built in the brightness the learner is actually looking at, so the
-    // swatch previews the real thing rather than an approximation of it.
-    final scheme = buildAppTheme(palette, brightness).colorScheme;
-
-    return Semantics(
-      button: true,
-      selected: isSelected,
-      label: '${palette.name} theme',
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(VarnamalaTheme.radiusLarge),
-        child: SizedBox(
-          width: 84,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 180),
-                height: 56,
-                decoration: BoxDecoration(
-                  color: scheme.surface,
-                  borderRadius: BorderRadius.circular(
-                    VarnamalaTheme.radiusLarge,
-                  ),
-                  border: Border.all(
-                    color: isSelected ? context.appAccent : context.appBorder,
-                    width: isSelected ? 2.5 : 1.2,
-                  ),
-                ),
-                child: Center(
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      for (final color in [
-                        scheme.primary,
-                        scheme.secondary,
-                        scheme.tertiary,
-                      ])
-                        Container(
-                          width: 16,
-                          height: 16,
-                          margin: const EdgeInsets.symmetric(horizontal: 2),
-                          decoration: BoxDecoration(
-                            color: color,
-                            shape: BoxShape.circle,
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                palette.name,
-                maxLines: 2,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 11,
-                  height: 1.2,
-                  fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                  color: isSelected
-                      ? context.appAccent
-                      : context.appTextSecondary,
-                ),
-              ),
-            ],
-          ),
         ),
       ),
     );
