@@ -2,20 +2,20 @@ import 'dart:async';
 import 'dart:collection';
 import 'dart:js_interop';
 
-import 'package:words625/views/katha/voice/katha_take.dart';
+import 'package:words625/views/story/voice/story_take.dart';
 
-/// Plays Katha's recordings in the browser, without gaps and in sync.
+/// Plays the stories' recordings in the browser, without gaps and in sync.
 ///
 /// - **Fetched ahead.** [prefetch] downloads the next lines into memory while
 ///   the current one plays, so starting a line never waits on the network.
-/// - **Timed by the player.** A [KathaTake] reports the audio element's own
+/// - **Timed by the player.** A [StoryTake] reports the audio element's own
 ///   position, so word highlights cannot run ahead of a line that is still
 ///   buffering, or lag one that started early.
 /// - **One element, unlocked once.** iPhone Safari lets an audio element play
 ///   on its own only after a tap has played it; [unlock] does that on the
 ///   first tap, and every later line reuses the same element.
-class KathaVoice {
-  KathaVoice({this.keep = 12});
+class StoryVoice {
+  StoryVoice({this.keep = 12});
 
   /// How many fetched recordings to hold in memory: a line is ~20 KB.
   final int keep;
@@ -46,7 +46,7 @@ class KathaVoice {
   /// `from`, and the take is "done" at `to`. A clip that begins where the
   /// previous one stopped carries straight on, so lines of one scene play
   /// as the continuous recording they are.
-  Future<KathaTake> start(
+  Future<StoryTake> start(
     String url, {
     double rate = 1,
     List<int>? clip,
@@ -60,7 +60,7 @@ class KathaVoice {
     stop();
     final generation = _generation;
     final source = await _fetched(url) ?? url;
-    if (generation != _generation) throw const KathaSuperseded();
+    if (generation != _generation) throw const StorySuperseded();
 
     final started = _started = Completer<void>();
     final ended = _ended = Completer<void>();
@@ -110,10 +110,10 @@ class KathaVoice {
     } catch (_) {
       detach();
       if (!ended.isCompleted) ended.complete();
-      if (generation != _generation) throw const KathaSuperseded();
+      if (generation != _generation) throw const StorySuperseded();
       rethrow;
     }
-    if (generation != _generation) throw const KathaSuperseded();
+    if (generation != _generation) throw const StorySuperseded();
     if (to != null) {
       // Checked every few ms rather than on 'timeupdate', which browsers fire
       // only four times a second. The line ends in the silence before the
@@ -125,7 +125,7 @@ class KathaVoice {
         if (!ended.isCompleted) ended.complete();
       });
     }
-    return KathaTake(
+    return StoryTake(
       position: () => (_audio.currentTime * 1000).round() - from,
       done: ended.future,
     );
@@ -145,7 +145,7 @@ class KathaVoice {
       } finally {
         _audio.removeEventListener('loadedmetadata', onLoaded);
       }
-      if (generation != _generation) throw const KathaSuperseded();
+      if (generation != _generation) throw const StorySuperseded();
     }
     _audio.currentTime = ms / 1000;
   }
@@ -213,7 +213,7 @@ class KathaVoice {
     _audio.pause();
     final started = _started;
     if (started != null && !started.isCompleted) {
-      started.completeError(const KathaSuperseded());
+      started.completeError(const StorySuperseded());
     }
     final ended = _ended;
     if (ended != null && !ended.isCompleted) ended.complete();
