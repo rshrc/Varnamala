@@ -1,5 +1,6 @@
 // Flutter imports:
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 // Package imports:
@@ -111,7 +112,7 @@ void main() {
 
       for (final label in [
         'Learn',
-        'Script',
+        'Stories',
         'Profile',
         'Leagues',
         'Practice',
@@ -154,7 +155,7 @@ void main() {
       double iconCentre(IconData icon) =>
           tester.getCenter(find.byIcon(icon).first).dx;
 
-      final destination = iconCentre(Icons.school_rounded);
+      final destination = tester.getCenter(find.byType(SvgPicture).first).dx;
       expect(iconCentre(Icons.style_rounded), closeTo(destination, 0.5));
       expect(iconCentre(Icons.settings_rounded), closeTo(destination, 0.5));
     });
