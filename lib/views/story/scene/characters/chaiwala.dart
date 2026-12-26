@@ -1,12 +1,12 @@
 import 'dart:ui';
 
 import 'package:flame/components.dart';
-import 'package:words625/views/katha/scene/characters/shared_parts.dart';
-import 'package:words625/views/katha/scene/engine/cutout_rig.dart';
-import 'package:words625/views/katha/scene/engine/face.dart';
-import 'package:words625/views/katha/scene/engine/katha_palette.dart';
-import 'package:words625/views/katha/scene/engine/limb.dart';
-import 'package:words625/views/katha/scene/engine/rig_part.dart';
+import 'package:words625/views/story/scene/characters/shared_parts.dart';
+import 'package:words625/views/story/scene/engine/cutout_rig.dart';
+import 'package:words625/views/story/scene/engine/face.dart';
+import 'package:words625/views/story/scene/engine/story_palette.dart';
+import 'package:words625/views/story/scene/engine/limb.dart';
+import 'package:words625/views/story/scene/engine/rig_part.dart';
 
 /// Chai Anna: runs the stall, remembers every order, has seen every kind of
 /// newcomer. Balding, a grey moustache, a white vest, a towel on his shoulder
@@ -14,7 +14,7 @@ import 'package:words625/views/katha/scene/engine/rig_part.dart';
 /// up; the counter hides the rest.
 CutoutRig buildChaiwala({required String id, required Vector2 waist}) {
   const headRadius = 13.5;
-  const skin = KathaInk.skinDeep;
+  const skin = StoryInk.skinDeep;
   final face = Face(
     facing: -1,
     radius: headRadius,
@@ -61,7 +61,7 @@ CutoutRig buildChaiwala({required String id, required Vector2 waist}) {
   );
   return CutoutRig(
     actorId: id,
-    linkColor: KathaInk.leaf,
+    linkColor: StoryInk.leaf,
     position: waist,
     headRadius: headRadius,
     torso: RigPart(draw: (canvas, _) => _drawChaiwalaTorso(canvas)),
@@ -75,7 +75,7 @@ CutoutRig buildChaiwala({required String id, required Vector2 waist}) {
 
 /// Bald on top, a fringe of grey at the sides, and the pencil.
 void _chaiwalaHair(Canvas canvas, double r) {
-  final grey = Paint()..color = Color.lerp(KathaInk.ink, KathaInk.paper, 0.55)!;
+  final grey = Paint()..color = Color.lerp(StoryInk.ink, StoryInk.paper, 0.55)!;
   for (final side in [-1.0, 1.0]) {
     canvas.drawPath(
       Path()
@@ -106,13 +106,13 @@ void _chaiwalaHair(Canvas canvas, double r) {
   canvas.rotate(-0.5);
   canvas.drawRRect(
     RRect.fromLTRBR(-1.2, -r * 0.8, 1.2, 0, const Radius.circular(1)),
-    Paint()..color = KathaInk.marigold,
+    Paint()..color = StoryInk.marigold,
   );
   canvas.restore();
 }
 
 void _drawChaiwalaTorso(Canvas canvas) {
-  const skin = KathaInk.skinDeep;
+  const skin = StoryInk.skinDeep;
   canvas.drawRect(
     const Rect.fromLTRB(-4.5, -38, 4.5, -30),
     Paint()..color = skin,
@@ -139,7 +139,7 @@ void _drawChaiwalaTorso(Canvas canvas) {
     ..close();
   canvas.drawPath(vest, Paint()..color = const Color(0xFFFFFFFF));
   final rib = Paint()
-    ..color = KathaInk.ink.withValues(alpha: 0.08)
+    ..color = StoryInk.ink.withValues(alpha: 0.08)
     ..strokeWidth = 0.8;
   for (var x = -10.0; x <= 10; x += 3) {
     canvas.drawLine(Offset(x, -22), Offset(x, 6), rib);
@@ -150,10 +150,10 @@ void _drawChaiwalaTorso(Canvas canvas) {
   canvas.rotate(-0.1);
   canvas.drawRRect(
     RRect.fromLTRBR(-4, -1, 4, 20, const Radius.circular(1.4)),
-    Paint()..color = KathaInk.marigold,
+    Paint()..color = StoryInk.marigold,
   );
   final check = Paint()
-    ..color = KathaInk.brick.withValues(alpha: 0.7)
+    ..color = StoryInk.brick.withValues(alpha: 0.7)
     ..strokeWidth = 0.9;
   for (var y = 3.0; y < 19; y += 4.5) {
     canvas.drawLine(Offset(-4, y), Offset(4, y), check);
@@ -163,7 +163,7 @@ void _drawChaiwalaTorso(Canvas canvas) {
 
 /// The tea pot, a long-spouted aluminium kettle.
 void _drawTeaPot(Canvas canvas, Offset hand) {
-  final metal = Paint()..color = Color.lerp(KathaInk.paper, KathaInk.ink, 0.3)!;
+  final metal = Paint()..color = Color.lerp(StoryInk.paper, StoryInk.ink, 0.3)!;
   canvas.drawRRect(
     RRect.fromLTRBR(
       hand.dx - 6,
