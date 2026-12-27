@@ -332,6 +332,10 @@ class SpeakButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Text-only languages have nothing to play.
+    if (language case final language? when !language.isSpoken) {
+      return const SizedBox.shrink();
+    }
     if (context.appColors.illustrated) {
       return Wrap(
         alignment: WrapAlignment.center,

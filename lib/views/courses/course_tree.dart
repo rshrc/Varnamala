@@ -10,6 +10,7 @@ import 'package:provider/provider.dart';
 import 'package:streaming_shared_preferences/streaming_shared_preferences.dart';
 
 // Project imports:
+import 'package:words625/views/courses/components/picture_practice_menu.dart';
 import 'package:words625/application/course_provider.dart';
 import 'package:words625/application/language_provider.dart';
 import 'package:words625/courses/courses.dart';
@@ -114,7 +115,7 @@ class CourseTreeState extends State<CourseTree> {
               defaultValue: false,
             ),
             builder: (context, unlockAll) {
-              final headerCount = unlockAll ? 2 : 1;
+              final headerCount = unlockAll ? 3 : 2;
               // The path wanders left and right of centre by a fraction of
               // whatever width it is given, so an unbounded one flings its
               // nodes to opposite edges of a desktop window. Holding it to a
@@ -136,6 +137,14 @@ class CourseTreeState extends State<CourseTree> {
                     builder: (context) {
                       if (unlockAll && index == 0) {
                         return const UnlockedCoursePathNotice();
+                      }
+
+                      if (index == headerCount - 1) {
+                        return PicturePracticeMenu(
+                          language: context
+                              .watch<LanguageProvider>()
+                              .selectedLanguage,
+                        );
                       }
 
                       if (index < headerCount) {

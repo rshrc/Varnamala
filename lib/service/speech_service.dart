@@ -111,6 +111,8 @@ class SpeechService {
     bool waitUntilSpoken = false,
   }) async {
     if (text.trim().isEmpty) return;
+    // Read by an English voice, Navajo would teach the wrong sounds.
+    if (language != null && !language.isSpoken) return;
     final recordable = language != null && casting == null;
     // Before any await: this is still the tap, which iPhone Safari requires.
     if (recordable) _recordings.unlock();
@@ -124,7 +126,7 @@ class SpeechService {
           untilDone: waitUntilSpoken,
         );
         if (played) return;
-        if (!text.trim().contains(' ')) {
+        if (text.trim().split(' ').length <= 2) {
           final words = await loadWordScripts(rootBundle, language);
           text = words?[text.trim()] as String? ?? text;
         }

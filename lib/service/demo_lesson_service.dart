@@ -55,7 +55,7 @@ class DemoLessonService {
   }
 
   Future<DemoQuestion> loadRandomQuestion() async {
-    final info = supportedLanguages[_random.nextInt(supportedLanguages.length)];
+    final info = openLanguages[_random.nextInt(openLanguages.length)];
     final path = 'assets/courses/${info.language.name}/basics.json';
     final json = jsonDecode(await _bundle.loadString(path)) as Map;
     final levels = (json['levels'] as List).cast<Map>();

@@ -10,11 +10,11 @@ import 'package:auto_route/auto_route.dart';
 import 'package:provider/provider.dart';
 
 // Project imports:
+import 'package:words625/courses/picture_practice.dart';
 import 'package:words625/routing/leave_page.dart';
 import 'package:words625/views/app_motion.dart';
 import 'package:words625/application/audio_controller.dart';
 import 'package:words625/application/interactive_lesson_engine.dart';
-import 'package:words625/application/language_provider.dart';
 import 'package:words625/application/level_provider.dart';
 import 'package:words625/application/lesson/course_exercise_factory.dart';
 import 'package:words625/application/lesson/interactive_course_progress.dart';
@@ -165,7 +165,9 @@ class LessonPageState extends State<LessonPage> {
     // A word level has no sentences to take apart, so it is built from
     // pictures instead. See [VocabularyExerciseFactory].
     if (level.isVocabulary) {
-      final concepts = conceptCatalogue.cached;
+      final concepts =
+          PicturePractice.conceptsFor(widget.course, level) ??
+          conceptCatalogue.cached;
       if (concepts == null) {
         // First word lesson of the session: wait for the catalogue, which the
         // loading state in _buildInteractive already covers.
@@ -452,18 +454,19 @@ class LessonPageState extends State<LessonPage> {
                 ),
         ),
         actions: [
-          IconButton(
-            tooltip: 'Report a mistake in this question',
-            onPressed: generated.sourceSentence.isEmpty
-                ? null
-                : () => showReportSheet(
-                    context,
-                    language: context.read<LanguageProvider>().selectedLanguage,
-                    courseName: widget.course.courseName,
-                    sentence: generated.sourceSentence,
-                  ),
-            icon: Icon(Icons.flag_outlined, color: context.appWarning),
-          ),
+          if (_language?.isOpen == true)
+            IconButton(
+              tooltip: 'Report a mistake in this question',
+              onPressed: generated.sourceSentence.isEmpty
+                  ? null
+                  : () => showReportSheet(
+                      context,
+                      language: _language!,
+                      courseName: widget.course.courseName,
+                      sentence: generated.sourceSentence,
+                    ),
+              icon: Icon(Icons.flag_outlined, color: context.appWarning),
+            ),
         ],
       ),
       body: SafeArea(

@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 // Project imports:
 import 'package:words625/courses/word_dictionary.dart';
+import 'package:words625/core/enums.dart';
 import 'package:words625/core/stable_hash.dart';
 import 'package:words625/core/text_normalization.dart';
 import 'package:words625/domain/course/course.dart';
@@ -219,6 +220,7 @@ class CourseExerciseFactory {
         target: target,
         clue: clue,
         dictionary: context.dictionary,
+        standardSpelling: context.language.hasStandardSpelling,
         id: id,
         adaptiveRetry: retry,
       ),
@@ -337,6 +339,7 @@ class CourseExerciseFactory {
     required String target,
     required String clue,
     required Map<String, String> dictionary,
+    required bool standardSpelling,
     required String id,
     required InteractiveExercise? adaptiveRetry,
   }) {
@@ -352,6 +355,7 @@ class CourseExerciseFactory {
       wordMeaning: blank.gloss,
       // Lets the matcher refuse a near miss that is really a different word.
       dictionary: dictionary,
+      standardSpelling: standardSpelling,
       explanation: '${blank.answer} — ${blank.gloss}',
       adaptiveRetry: adaptiveRetry,
     );
@@ -408,7 +412,8 @@ class CourseExerciseFactory {
     Map<String, String> dictionary,
   ) {
     final matches = RegExp(
-      r"[A-Za-z0-9]+(?:['-][A-Za-z0-9]+)*",
+      r"[\p{L}\p{M}\p{N}]+(?:['’-][\p{L}\p{M}\p{N}]+)*",
+      unicode: true,
     ).allMatches(target).toList();
     final normalizedCounts = <String, int>{};
     for (final match in matches) {
@@ -453,7 +458,8 @@ class CourseExerciseFactory {
     final tokenized = options
         .map(
           (option) => RegExp(
-            r"[A-Za-z0-9]+(?:['-][A-Za-z0-9]+)*",
+            r"[\p{L}\p{M}\p{N}]+(?:['’-][\p{L}\p{M}\p{N}]+)*",
+            unicode: true,
           ).allMatches(option).toList(),
         )
         .toList();

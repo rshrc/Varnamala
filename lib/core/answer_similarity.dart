@@ -36,11 +36,25 @@ enum TypedAnswerVerdict {
 /// typed word that the language actually teaches, with a meaning of its own, is
 /// never accepted as a misspelling of a different word. *mane* (house) must not
 /// swallow *mana* (mind), and *illa* (no) must not swallow *ella* (all).
+///
+/// [standardSpelling] is for languages with one correct spelling (Spanish,
+/// German, Navajo...). There the sound-folding above would be wrong — it
+/// makes *pero* (but) and *perro* (dog) one word — so answers are compared
+/// on their letters instead, and a missing accent is a near miss: accepted,
+/// with the correct spelling shown.
 TypedAnswerVerdict judgeTypedAnswer({
   required String typed,
   required Iterable<String> accepted,
   Map<String, String> dictionary = const {},
+  bool standardSpelling = false,
 }) {
+  if (standardSpelling) {
+    return _judgeSpelled(
+      typed: typed,
+      accepted: accepted,
+      dictionary: dictionary,
+    );
+  }
   final typedKey = romanizationKey(typed);
   if (typedKey.isEmpty) return TypedAnswerVerdict.wrong;
 
@@ -61,6 +75,96 @@ TypedAnswerVerdict judgeTypedAnswer({
 
   return nearMiss ? TypedAnswerVerdict.nearMiss : TypedAnswerVerdict.wrong;
 }
+
+TypedAnswerVerdict _judgeSpelled({
+  required String typed,
+  required Iterable<String> accepted,
+  required Map<String, String> dictionary,
+}) {
+  final typedKey = spellingKey(typed);
+  if (typedKey.isEmpty) return TypedAnswerVerdict.wrong;
+  final typedBare = withoutAccents(typedKey);
+
+  var nearMiss = false;
+  for (final answer in accepted) {
+    final answerKey = spellingKey(answer);
+    if (answerKey.isEmpty) continue;
+    if (typedKey == answerKey) return TypedAnswerVerdict.exact;
+    final answerBare = withoutAccents(answerKey);
+    // Only the accents differ: *esta* for *está*. Right word, worth a note,
+    // even where the bare form is a word of its own (*si*, *sí*).
+    if (typedBare == answerBare) {
+      nearMiss = true;
+      continue;
+    }
+    if (_isNearMiss(typedBare, answerBare) &&
+        !_namesADifferentWord(
+          typed: typed,
+          answer: answer,
+          dictionary: dictionary,
+        )) {
+      nearMiss = true;
+    }
+  }
+
+  return nearMiss ? TypedAnswerVerdict.nearMiss : TypedAnswerVerdict.wrong;
+}
+
+/// A word in a standard spelling reduced to its letters: lowercased, with
+/// punctuation and spacing gone and every apostrophe written one way, so
+/// *¿Cómo?* and *cómo* are the same answer.
+String spellingKey(String value) => value
+    .toLowerCase()
+    .replaceAll(RegExp('[’ʼ`´]'), "'")
+    .replaceAll(RegExp(r"[^\p{L}\p{M}\p{N}']", unicode: true), '');
+
+/// [spellingKey] with accents, tildes and hooks taken off: the letters a
+/// learner on a keyboard without them would type.
+String withoutAccents(String key) {
+  final buffer = StringBuffer();
+  for (final rune in key.runes) {
+    final char = String.fromCharCode(rune);
+    buffer.write(_accentFolds[char] ?? char);
+  }
+  return buffer
+      .toString()
+      .replaceAll(RegExp(r'\p{M}', unicode: true), '')
+      .replaceAll("'", '');
+}
+
+const Map<String, String> _accentFolds = {
+  'à': 'a',
+  'á': 'a',
+  'â': 'a',
+  'ã': 'a',
+  'ä': 'a',
+  'å': 'a',
+  'ą': 'a',
+  'è': 'e',
+  'é': 'e',
+  'ê': 'e',
+  'ë': 'e',
+  'ę': 'e',
+  'ì': 'i',
+  'í': 'i',
+  'î': 'i',
+  'ï': 'i',
+  'į': 'i',
+  'ò': 'o',
+  'ó': 'o',
+  'ô': 'o',
+  'õ': 'o',
+  'ö': 'o',
+  'ǫ': 'o',
+  'ù': 'u',
+  'ú': 'u',
+  'û': 'u',
+  'ü': 'u',
+  'ñ': 'n',
+  'ç': 'c',
+  'ß': 'ss',
+  'ł': 'l',
+};
 
 /// Folds a romanized word onto the spelling-independent sound it stands for.
 ///

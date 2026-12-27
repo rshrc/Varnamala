@@ -20,6 +20,9 @@ abstract class FillBlankTextExercise
     required List<String> acceptedAnswers,
     String? wordMeaning,
     @Default({}) Map<String, String> dictionary,
+
+    /// Judge on the letters, not the sound: see [judgeTypedAnswer].
+    @Default(false) bool standardSpelling,
     String? clueArt,
     InteractiveExercise? adaptiveRetry,
   }) = _FillBlankTextExercise;
@@ -33,6 +36,7 @@ abstract class FillBlankTextExercise
           typed: response.text,
           accepted: acceptedAnswers,
           dictionary: dictionary,
+          standardSpelling: standardSpelling,
         );
 
   @override
