@@ -1,0 +1,721 @@
+{
+  "course": "basics",
+  "title": "Basics",
+  "description": "The handful of sentences everything else is built on.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "Saying who you are",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cómo te llamas?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Estoy muy bien.",
+            "Me llamo {name}.",
+            "Soy de aquí."
+          ],
+          "correctAnswer": "Me llamo {name}.",
+          "translatedSentence": "My name is {name}."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Soy de la India.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am from India.",
+            "I live in India.",
+            "I am going to India."
+          ],
+          "correctAnswer": "I am from India."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Eres estudiante?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, tengo hambre.",
+            "No, es mi casa.",
+            "Sí, soy estudiante."
+          ],
+          "correctAnswer": "Sí, soy estudiante.",
+          "translatedSentence": "Yes, I am a student."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Me llamo Ana.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My name is Ana.",
+            "I call Ana.",
+            "Ana is my friend."
+          ],
+          "correctAnswer": "My name is Ana."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cómo estás?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Soy de México.",
+            "Me llamo Luis.",
+            "Estoy bien, gracias."
+          ],
+          "correctAnswer": "Estoy bien, gracias.",
+          "translatedSentence": "I am fine, thank you."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Soy maestro.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am a doctor.",
+            "I have a teacher.",
+            "I am a teacher."
+          ],
+          "correctAnswer": "I am a teacher."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Quién eres?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Son las tres.",
+            "Soy Carlos, el amigo de Ana.",
+            "Es una mesa."
+          ],
+          "correctAnswer": "Soy Carlos, el amigo de Ana.",
+          "translatedSentence": "I am Carlos, Ana's friend."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Estoy cansado.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am tired.",
+            "I am hungry.",
+            "I am happy."
+          ],
+          "correctAnswer": "I am tired."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Hablas español?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, es grande.",
+            "No, es tarde.",
+            "Sí, un poco."
+          ],
+          "correctAnswer": "Sí, un poco.",
+          "translatedSentence": "Yes, a little."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Yes, no, this, that",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Esto es tu libro?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, es mi libro.",
+            "Sí, es mi hermana.",
+            "No, no tengo sed."
+          ],
+          "correctAnswer": "Sí, es mi libro.",
+          "translatedSentence": "Yes, it is my book."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Eso no es mío.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "This is mine.",
+            "That is not mine.",
+            "That is yours."
+          ],
+          "correctAnswer": "That is not mine."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Es tu casa?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "No, es la casa de mi tía.",
+            "No, es un perro.",
+            "Sí, son las dos."
+          ],
+          "correctAnswer": "No, es la casa de mi tía.",
+          "translatedSentence": "No, it is my aunt's house."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Esta llave es de Pedro.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "This key is Pedro's.",
+            "This key is for the door.",
+            "Pedro has no key."
+          ],
+          "correctAnswer": "This key is Pedro's."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Quieres agua?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, es azul.",
+            "Sí, por favor.",
+            "No, soy de aquí."
+          ],
+          "correctAnswer": "Sí, por favor.",
+          "translatedSentence": "Yes, please."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Aquel carro es nuevo.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "This car is old.",
+            "That car over there is new.",
+            "My car is new."
+          ],
+          "correctAnswer": "That car over there is new."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Esto es café?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "No, es mi padre.",
+            "Sí, es martes.",
+            "No, es té."
+          ],
+          "correctAnswer": "No, es té.",
+          "translatedSentence": "No, it is tea."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Sí, es verdad.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "No, it is a lie.",
+            "Yes, it is green.",
+            "Yes, it is true."
+          ],
+          "correctAnswer": "Yes, it is true."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Esa silla está libre?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, me gusta.",
+            "No, son caros.",
+            "Sí, siéntate."
+          ],
+          "correctAnswer": "Sí, siéntate.",
+          "translatedSentence": "Yes, sit down."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "Everyday verbs",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Qué comes?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Bebo leche.",
+            "Como arroz con frijoles.",
+            "Vivo en Lima."
+          ],
+          "correctAnswer": "Como arroz con frijoles.",
+          "translatedSentence": "I am eating rice with beans."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Bebo café cada mañana.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I make coffee every night.",
+            "I drink coffee every morning.",
+            "I want coffee this morning."
+          ],
+          "correctAnswer": "I drink coffee every morning."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Dónde vives?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Trabajo mucho.",
+            "Vivo en Guadalajara.",
+            "Tengo dos hermanos."
+          ],
+          "correctAnswer": "Vivo en Guadalajara.",
+          "translatedSentence": "I live in Guadalajara."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ella trabaja en un banco.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "She lives near a bank.",
+            "She works in a bank.",
+            "She is going to the bank."
+          ],
+          "correctAnswer": "She works in a bank."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Qué haces ahora?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Leo un libro.",
+            "Soy alto.",
+            "Mañana voy."
+          ],
+          "correctAnswer": "Leo un libro.",
+          "translatedSentence": "I am reading a book."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Nosotros hablamos inglés.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We speak English.",
+            "They speak English.",
+            "We are learning English."
+          ],
+          "correctAnswer": "We speak English."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Escuchas música?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, como mucho.",
+            "Sí, escucho música en el carro.",
+            "No, vivo sola."
+          ],
+          "correctAnswer": "Sí, escucho música en el carro.",
+          "translatedSentence": "Yes, I listen to music in the car."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mi hermano duerme mucho.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My brother eats a lot.",
+            "My brother sleeps a lot.",
+            "My brother works a lot."
+          ],
+          "correctAnswer": "My brother sleeps a lot."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Ves la luna?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, está muy bonita hoy.",
+            "Sí, tengo frío.",
+            "No, se llama Rosa."
+          ],
+          "correctAnswer": "Sí, está muy bonita hoy.",
+          "translatedSentence": "Yes, it is very pretty today."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "What, where, who",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Qué es eso?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Está en la mesa.",
+            "Es mi tío Juan.",
+            "Es un regalo para mi mamá."
+          ],
+          "correctAnswer": "Es un regalo para mi mamá.",
+          "translatedSentence": "It is a present for my mom."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "¿Dónde está el baño?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Where is the bathroom?",
+            "When is the bath?",
+            "Where is the kitchen?"
+          ],
+          "correctAnswer": "Where is the bathroom?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Quién es ese señor?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Es mi abuelo.",
+            "Es muy tarde.",
+            "Está aquí."
+          ],
+          "correctAnswer": "Es mi abuelo.",
+          "translatedSentence": "He is my grandfather."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "¿Cuándo llegas?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Where are you arriving?",
+            "When do you arrive?",
+            "Why are you late?"
+          ],
+          "correctAnswer": "When do you arrive?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Dónde están mis llaves?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Están en tu bolsa.",
+            "Son de metal.",
+            "Es mi llave."
+          ],
+          "correctAnswer": "Están en tu bolsa.",
+          "translatedSentence": "They are in your bag."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "¿Por qué estás triste?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Why are you tired?",
+            "When were you sad?",
+            "Why are you sad?"
+          ],
+          "correctAnswer": "Why are you sad?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cuál es tu color favorito?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Tengo un carro rojo.",
+            "Me gusta el verde.",
+            "Mi casa es grande."
+          ],
+          "correctAnswer": "Me gusta el verde.",
+          "translatedSentence": "I like green."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "¿Cómo se dice esto en español?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Do you speak Spanish?",
+            "What does this mean in English?",
+            "How do you say this in Spanish?"
+          ],
+          "correctAnswer": "How do you say this in Spanish?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Con quién vives?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Vivo en el centro.",
+            "Vivo con mis padres.",
+            "Vivo muy feliz."
+          ],
+          "correctAnswer": "Vivo con mis padres.",
+          "translatedSentence": "I live with my parents."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "Saying no",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Tienes hermanos?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "No, soy hijo único.",
+            "No, no tengo hambre.",
+            "Sí, tengo veinte años."
+          ],
+          "correctAnswer": "No, soy hijo único.",
+          "translatedSentence": "No, I am an only child."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "No entiendo.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I don't know.",
+            "I don't understand.",
+            "I don't agree."
+          ],
+          "correctAnswer": "I don't understand."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Te gusta el picante?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "No, no tengo tiempo.",
+            "Sí, está lejos.",
+            "No, no me gusta nada."
+          ],
+          "correctAnswer": "No, no me gusta nada.",
+          "translatedSentence": "No, I don't like it at all."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Nunca como carne.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I never eat meat.",
+            "I always eat meat.",
+            "I don't cook meat."
+          ],
+          "correctAnswer": "I never eat meat."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Vienes a la fiesta?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "No, no es mío.",
+            "Sí, es mi hermano.",
+            "No puedo, tengo que trabajar."
+          ],
+          "correctAnswer": "No puedo, tengo que trabajar.",
+          "translatedSentence": "I can't, I have to work."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "No hay nadie en casa.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Everybody is at home.",
+            "There is nothing at home.",
+            "There is nobody at home."
+          ],
+          "correctAnswer": "There is nobody at home."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Ya comiste?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Todavía no.",
+            "Ya no vivo aquí.",
+            "No, soy de Perú."
+          ],
+          "correctAnswer": "Todavía no.",
+          "translatedSentence": "Not yet."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ya no fumo.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I have never smoked.",
+            "I smoke a little.",
+            "I don't smoke any more."
+          ],
+          "correctAnswer": "I don't smoke any more."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Sabes dónde está Lucía?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "No, no la he visto hoy.",
+            "No, no sé nadar.",
+            "Sí, es muy alta."
+          ],
+          "correctAnswer": "No, no la he visto hoy.",
+          "translatedSentence": "No, I haven't seen her today."
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "title": "Putting it together",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Qué vas a hacer este fin de semana?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Voy a visitar a mis abuelos en Puebla.",
+            "Fui al cine con Ana.",
+            "Trabajo de lunes a viernes."
+          ],
+          "correctAnswer": "Voy a visitar a mis abuelos en Puebla.",
+          "translatedSentence": "I am going to visit my grandparents in Puebla."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Aprendo español porque quiero viajar a México.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I speak Spanish because I lived in Mexico.",
+            "I am learning Spanish because I want to travel to Mexico.",
+            "I am learning Spanish but I don't want to travel."
+          ],
+          "correctAnswer": "I am learning Spanish because I want to travel to Mexico."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Por qué no viniste ayer?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Porque estaba enfermo y me quedé en casa.",
+            "Porque mañana tengo examen.",
+            "Porque vivo muy cerca."
+          ],
+          "correctAnswer": "Porque estaba enfermo y me quedé en casa.",
+          "translatedSentence": "Because I was sick and I stayed at home."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Si llueve mañana, no vamos al parque.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "If it rains tomorrow, we won't go to the park.",
+            "It rained yesterday, so we didn't go to the park.",
+            "When it rains, we go to the park."
+          ],
+          "correctAnswer": "If it rains tomorrow, we won't go to the park."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Me puedes ayudar con esta caja?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Claro, ¿adónde la llevamos?",
+            "No, no me gusta el pastel.",
+            "Sí, tengo dos cajas en casa."
+          ],
+          "correctAnswer": "Claro, ¿adónde la llevamos?",
+          "translatedSentence": "Of course, where are we taking it?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mi hermana y yo vivimos juntas desde enero.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My sister and I have lived together since January.",
+            "My sister lived with me in January.",
+            "My sister and I will live together in January."
+          ],
+          "correctAnswer": "My sister and I have lived together since January."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Hace cuánto estudias español?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Estudio en la biblioteca.",
+            "Mañana empiezo a estudiar.",
+            "Hace seis meses, pero todavía hablo despacio."
+          ],
+          "correctAnswer": "Hace seis meses, pero todavía hablo despacio.",
+          "translatedSentence": "For six months, but I still speak slowly."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Antes vivía en Delhi, pero ahora vivo en Monterrey.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I used to live in Delhi, but now I live in Monterrey.",
+            "I live in Delhi, but I will move to Monterrey.",
+            "I have never lived in Delhi or Monterrey."
+          ],
+          "correctAnswer": "I used to live in Delhi, but now I live in Monterrey."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Qué te parece la ciudad?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Mañana voy a la ciudad.",
+            "Vivo en una ciudad pequeña.",
+            "Me encanta, aunque hay mucho tráfico."
+          ],
+          "correctAnswer": "Me encanta, aunque hay mucho tráfico.",
+          "translatedSentence": "I love it, although there is a lot of traffic."
+        }
+      ]
+    }
+  ]
+}

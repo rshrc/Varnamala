@@ -1,0 +1,527 @@
+{
+  "course": "food",
+  "title": "Food & Drink",
+  "description": "Ask for food, choose a drink and talk about a meal.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "A drink",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Imatataq upyanki?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yakuta upyani.",
+            "Wasiman rini.",
+            "T'antata mikhuni."
+          ],
+          "correctAnswer": "Yakuta upyani.",
+          "translatedSentence": "I drink water."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Lichita upyani.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I want cold water.",
+            "I drink milk.",
+            "I want warm water."
+          ],
+          "correctAnswer": "I drink milk."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mamayqa matita upyan.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I want warm water.",
+            "I do not drink milk.",
+            "My mother drinks herbal tea."
+          ],
+          "correctAnswer": "My mother drinks herbal tea."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Yakuta munankichu?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, yakuta munani.",
+            "Qusqupi tiyani.",
+            "Yachachiqmi kani."
+          ],
+          "correctAnswer": "Arí, yakuta munani.",
+          "translatedSentence": "Yes, I want water."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Chiri yakuta munani.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I want herbal tea.",
+            "I want cold water.",
+            "I drink milk."
+          ],
+          "correctAnswer": "I want cold water."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Q'uñi yakuta munani.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I drink milk.",
+            "My mother drinks herbal tea.",
+            "I want warm water."
+          ],
+          "correctAnswer": "I want warm water."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Manam lichita upyanichu.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I do not drink milk.",
+            "My mother drinks herbal tea.",
+            "I want cold water."
+          ],
+          "correctAnswer": "I do not drink milk."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Matita munani.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I want cold water.",
+            "I want herbal tea.",
+            "I want warm water."
+          ],
+          "correctAnswer": "I want herbal tea."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Breakfast",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Imatataq mikhunki?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Wasiman rishani.",
+            "Lichita upyani.",
+            "T'antata mikhuni."
+          ],
+          "correctAnswer": "T'antata mikhuni.",
+          "translatedSentence": "I eat bread."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Runtuta mikhuni.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I eat an egg.",
+            "I drink milk in the morning.",
+            "The child eats bread."
+          ],
+          "correctAnswer": "I eat an egg."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Iskay runtuta munani.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The child eats bread.",
+            "I want two eggs.",
+            "This bread is tasty."
+          ],
+          "correctAnswer": "I want two eggs."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "T'antata munankichu?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Payqa puñushan.",
+            "Qhatuman rini.",
+            "Arí, t'antata munani."
+          ],
+          "correctAnswer": "Arí, t'antata munani.",
+          "translatedSentence": "Yes, I want bread."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Tutamanta lichita upyani.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I drink milk in the morning.",
+            "I want one egg.",
+            "I eat an egg."
+          ],
+          "correctAnswer": "I drink milk in the morning."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Wawaqa t'antata mikhun.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I eat an egg.",
+            "The child eats bread.",
+            "I want two eggs."
+          ],
+          "correctAnswer": "The child eats bread."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Kay t'antaqa misk'im.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I want two eggs.",
+            "I drink milk in the morning.",
+            "This bread is tasty."
+          ],
+          "correctAnswer": "This bread is tasty."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Huk runtuta munani.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I want one egg.",
+            "I drink milk in the morning.",
+            "The child eats bread."
+          ],
+          "correctAnswer": "I want one egg."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "Cooking",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Pitaq wayk'ushan?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Wasiqa hatunmi.",
+            "Taytaymi wayk'ushan.",
+            "Yakuqa chirin."
+          ],
+          "correctAnswer": "Taytaymi wayk'ushan.",
+          "translatedSentence": "My father is cooking."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Papata wayk'uni.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "They cook rice.",
+            "I want salt.",
+            "I cook potatoes."
+          ],
+          "correctAnswer": "I cook potatoes."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mamayqa challwata wayk'un.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My mother cooks fish.",
+            "I want salt.",
+            "You are cooking."
+          ],
+          "correctAnswer": "My mother cooks fish."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Payqa arusta wayk'un.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "You are cooking.",
+            "They cook rice.",
+            "I am cooking."
+          ],
+          "correctAnswer": "They cook rice."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Imatataq wayk'unki?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yakuta upyani.",
+            "Wasiman rini.",
+            "Papata wayk'uni."
+          ],
+          "correctAnswer": "Papata wayk'uni.",
+          "translatedSentence": "I cook potatoes."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Kachita munani.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I want salt.",
+            "I cook potatoes.",
+            "My mother cooks fish."
+          ],
+          "correctAnswer": "I want salt."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Qamqa wayk'ushanki.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My mother cooks fish.",
+            "You are cooking.",
+            "They cook rice."
+          ],
+          "correctAnswer": "You are cooking."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ñuqaqa wayk'ushani.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "They cook rice.",
+            "I want salt.",
+            "I am cooking."
+          ],
+          "correctAnswer": "I am cooking."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "At the market",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Maypitaq papa kashan?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Qhatupi kashan.",
+            "Mikhushani kunan.",
+            "Puñushan wawaqa."
+          ],
+          "correctAnswer": "Qhatupi kashan.",
+          "translatedSentence": "It is at the market."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Papata rantini.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I buy three apples.",
+            "I buy potatoes.",
+            "I buy a lot of potatoes."
+          ],
+          "correctAnswer": "I buy potatoes."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mansanata munani.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I buy a lot of potatoes.",
+            "I buy milk.",
+            "I want an apple."
+          ],
+          "correctAnswer": "I want an apple."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Kimsa mansanata rantini.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I buy three apples.",
+            "I buy milk.",
+            "I buy two loaves of bread."
+          ],
+          "correctAnswer": "I buy three apples."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Hayk'a runtutataq munanki?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Qusqupi tiyani.",
+            "Tawa runtuta munani.",
+            "Payqa puñushan."
+          ],
+          "correctAnswer": "Tawa runtuta munani.",
+          "translatedSentence": "I want four eggs."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Achka papata rantini.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I buy potatoes.",
+            "I want an apple.",
+            "I buy a lot of potatoes."
+          ],
+          "correctAnswer": "I buy a lot of potatoes."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Lichita rantini.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I buy milk.",
+            "I want an apple.",
+            "I buy three apples."
+          ],
+          "correctAnswer": "I buy milk."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Iskay t'antata rantini.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I buy three apples.",
+            "I buy two loaves of bread.",
+            "I buy a lot of potatoes."
+          ],
+          "correctAnswer": "I buy two loaves of bread."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "At the table",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Challwata mikhunkichu?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Wasiman rini.",
+            "Qusqupi tiyani.",
+            "Arí, challwata mikhuni."
+          ],
+          "correctAnswer": "Arí, challwata mikhuni.",
+          "translatedSentence": "Yes, I eat fish."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mikhunaqa q'uñim.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The food is warm.",
+            "I eat rice.",
+            "The potato is very tasty."
+          ],
+          "correctAnswer": "The food is warm."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Kunan mikhushani.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The potato is very tasty.",
+            "I am eating now.",
+            "I want meat."
+          ],
+          "correctAnswer": "I am eating now."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Arusta mikhuni.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I want meat.",
+            "I do not want fish.",
+            "I eat rice."
+          ],
+          "correctAnswer": "I eat rice."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Yarqasqachu kashanki?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, yarqasqa kashani.",
+            "Wayra hamun.",
+            "Payqa yachachiqmi."
+          ],
+          "correctAnswer": "Arí, yarqasqa kashani.",
+          "translatedSentence": "Yes, I am hungry."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Papaqa ancha misk'im.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The food is warm.",
+            "The potato is very tasty.",
+            "I am eating now."
+          ],
+          "correctAnswer": "The potato is very tasty."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Aychata munani.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am eating now.",
+            "I eat rice.",
+            "I want meat."
+          ],
+          "correctAnswer": "I want meat."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Manam challwata munanichu.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I do not want fish.",
+            "I eat rice.",
+            "The potato is very tasty."
+          ],
+          "correctAnswer": "I do not want fish."
+        }
+      ]
+    }
+  ]
+}

@@ -148,7 +148,7 @@ class _WordOptions extends StatelessWidget {
                     text: option.text,
                     compact: grid,
                     script: snapshot.data?[option.text] as String?,
-                    listen: language == null
+                    listen: language == null || !language.isSpoken
                         ? null
                         : () => getIt<SpeechService>().speak(
                             option.text,
@@ -183,9 +183,8 @@ class _Prompt extends StatelessWidget {
           Text(
             '“${exercise.promptLabel}”?',
             textAlign: TextAlign.center,
-            style: Theme.of(
-              context,
-            ).textTheme.headlineSmall?.copyWith(color: context.appAccent),
+            style: Theme.of(context).textTheme.headlineSmall
+                ?.copyWith(color: context.appAccent),
           ),
           const SizedBox(height: 12),
           SizedBox.square(
@@ -193,9 +192,8 @@ class _Prompt extends StatelessWidget {
             child: DecoratedBox(
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: Theme.of(
-                  context,
-                ).colorScheme.primary.withValues(alpha: .08),
+                color: Theme.of(context).colorScheme.primary
+                    .withValues(alpha: .08),
                 border: context.appColors.scene == AppScene.orbit
                     ? Border.all(
                         color: context.appAccent.withValues(alpha: .35),
@@ -247,9 +245,8 @@ class _Prompt extends StatelessWidget {
           Text(
             exercise.promptLabel!,
             textAlign: TextAlign.center,
-            style: Theme.of(
-              context,
-            ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
+            style: Theme.of(context).textTheme.headlineSmall
+                ?.copyWith(fontWeight: FontWeight.w800),
           ),
       ],
     );

@@ -1,0 +1,721 @@
+{
+  "course": "health",
+  "title": "Health",
+  "description": "Say what is wrong and understand the advice.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "I am not well",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Qué te pasa?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Me siento mal, me duele la cabeza.",
+            "Me paso la sal.",
+            "Pasa por aquí."
+          ],
+          "correctAnswer": "Me siento mal, me duele la cabeza.",
+          "translatedSentence": "I feel ill, I have a headache."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Estoy enfermo desde ayer.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I was ill the day before yesterday.",
+            "I have been ill since yesterday.",
+            "I will be off sick tomorrow."
+          ],
+          "correctAnswer": "I have been ill since yesterday."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Tienes fiebre?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, treinta y ocho y medio.",
+            "Sí, tengo fiebre de fútbol.",
+            "No, tengo frío en la cocina."
+          ],
+          "correctAnswer": "Sí, treinta y ocho y medio.",
+          "translatedSentence": "Yes, thirty-eight and a half."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Hoy no voy a trabajar porque estoy mal.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am going to work today even though I am ill.",
+            "I didn't go to work because I was tired.",
+            "I am not going to work today because I am ill."
+          ],
+          "correctAnswer": "I am not going to work today because I am ill."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Te sientes mejor?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Me siento en la silla.",
+            "Sí, me siento aquí.",
+            "Un poco, ya no tengo tos."
+          ],
+          "correctAnswer": "Un poco, ya no tengo tos.",
+          "translatedSentence": "A bit, I don't have a cough any more."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Me duele mucho el estómago.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My back hurts a lot.",
+            "My stomach hurts a lot.",
+            "My stomach hurts a little."
+          ],
+          "correctAnswer": "My stomach hurts a lot."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Por qué estás tan pálido?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "No dormí nada anoche.",
+            "Soy de aquí.",
+            "Estoy en casa."
+          ],
+          "correctAnswer": "No dormí nada anoche.",
+          "translatedSentence": "I didn't sleep at all last night."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Tengo gripa.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I have a cold drink.",
+            "I have the flu.",
+            "I have a fever."
+          ],
+          "correctAnswer": "I have the flu."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Llamo al médico?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, por favor, me siento muy mal.",
+            "Sí, el médico es alto.",
+            "No, no tengo celular."
+          ],
+          "correctAnswer": "Sí, por favor, me siento muy mal.",
+          "translatedSentence": "Yes, please, I feel really ill."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Parts of the body",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Dónde te duele?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Me duele mucho.",
+            "Me duele desde ayer.",
+            "Aquí, en la rodilla derecha."
+          ],
+          "correctAnswer": "Aquí, en la rodilla derecha.",
+          "translatedSentence": "Here, in my right knee."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Me corté el dedo con el cuchillo.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I cut my hand with the scissors.",
+            "I cut my finger with the knife.",
+            "I hurt my finger with the door."
+          ],
+          "correctAnswer": "I cut my finger with the knife."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Te lastimaste la espalda?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, la espalda es larga.",
+            "Sí, cargando una caja pesada.",
+            "No, no tengo caja."
+          ],
+          "correctAnswer": "Sí, cargando una caja pesada.",
+          "translatedSentence": "Yes, carrying a heavy box."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Tengo los ojos rojos.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My eyes are red.",
+            "My eyes are tired.",
+            "My eyes are brown."
+          ],
+          "correctAnswer": "My eyes are red."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Te duelen los oídos?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, oigo música.",
+            "Sí, sobre todo el izquierdo.",
+            "No, no tengo orejas grandes."
+          ],
+          "correctAnswer": "Sí, sobre todo el izquierdo.",
+          "translatedSentence": "Yes, especially the left one."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Me torcí el tobillo jugando fútbol.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I broke my leg playing football.",
+            "I hurt my wrist playing tennis.",
+            "I twisted my ankle playing football."
+          ],
+          "correctAnswer": "I twisted my ankle playing football."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Qué te pasó en la mano?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Me quemé cocinando.",
+            "Mi mano es grande.",
+            "Tengo dos manos."
+          ],
+          "correctAnswer": "Me quemé cocinando.",
+          "translatedSentence": "I burned myself cooking."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Me duele la garganta cuando trago.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My teeth hurt when I eat.",
+            "My throat hurts when I swallow.",
+            "My throat hurts when I talk."
+          ],
+          "correctAnswer": "My throat hurts when I swallow."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Te duele el pecho?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "No, solo me cuesta respirar.",
+            "No, el pecho es mío.",
+            "Sí, tengo pecho."
+          ],
+          "correctAnswer": "No, solo me cuesta respirar.",
+          "translatedSentence": "No, I just find it hard to breathe."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "At the doctor",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cuáles son sus síntomas?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Tengo tos y fiebre desde el lunes.",
+            "Mis síntomas son míos.",
+            "Tengo cita a las tres."
+          ],
+          "correctAnswer": "Tengo tos y fiebre desde el lunes.",
+          "translatedSentence": "I have had a cough and fever since Monday."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "El doctor me recetó un jarabe.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The doctor prescribed me a syrup.",
+            "The doctor gave me an injection.",
+            "The doctor told me to rest."
+          ],
+          "correctAnswer": "The doctor prescribed me a syrup."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Es alérgico a algún medicamento?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, me gustan los gatos.",
+            "Sí, a la penicilina.",
+            "No, no tengo medicina en casa."
+          ],
+          "correctAnswer": "Sí, a la penicilina.",
+          "translatedSentence": "Yes, to penicillin."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Tiene que hacerse unos análisis de sangre.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "You have to have some blood tests.",
+            "You have to give blood.",
+            "Your blood tests are fine."
+          ],
+          "correctAnswer": "You have to have some blood tests."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cuánto tiempo lleva así?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Así soy yo.",
+            "Llevo una bolsa.",
+            "Casi una semana."
+          ],
+          "correctAnswer": "Casi una semana.",
+          "translatedSentence": "Almost a week."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Respire hondo, por favor.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Hold your breath, please.",
+            "Breathe deeply, please.",
+            "Breathe slowly, please."
+          ],
+          "correctAnswer": "Breathe deeply, please."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Es grave, doctora?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "No, es una infección leve.",
+            "Sí, soy doctora.",
+            "No, no es mi doctora."
+          ],
+          "correctAnswer": "No, es una infección leve.",
+          "translatedSentence": "No, it's a mild infection."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Le voy a tomar la presión.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am going to take your blood pressure.",
+            "I am going to take your temperature.",
+            "I am going to give you a pill."
+          ],
+          "correctAnswer": "I am going to take your blood pressure."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Necesito una radiografía?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, me gusta la radio.",
+            "Sí, para ver si hay fractura.",
+            "No, no tengo foto."
+          ],
+          "correctAnswer": "Sí, para ver si hay fractura.",
+          "translatedSentence": "Yes, to see if there's a fracture."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "At the pharmacy",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Tiene algo para la tos?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, tengo tos.",
+            "Sí, este jarabe es muy bueno.",
+            "No, no tengo tiempo."
+          ],
+          "correctAnswer": "Sí, este jarabe es muy bueno.",
+          "translatedSentence": "Yes, this syrup is very good."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Tome una pastilla cada ocho horas.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Take eight tablets every hour.",
+            "Take one tablet every eight hours.",
+            "Take one tablet at eight o'clock."
+          ],
+          "correctAnswer": "Take one tablet every eight hours."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Necesito receta para esto?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, la receta es de pastel.",
+            "No, se vende sin receta.",
+            "No, no necesito nada."
+          ],
+          "correctAnswer": "No, se vende sin receta.",
+          "translatedSentence": "No, it's sold without a prescription."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "No tome alcohol con esta medicina.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Don't drink alcohol with this medicine.",
+            "Take this medicine with alcohol.",
+            "This medicine has alcohol in it."
+          ],
+          "correctAnswer": "Don't drink alcohol with this medicine."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Se toma antes o después de comer?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Se toma en la boca.",
+            "Antes vivía aquí.",
+            "Después de comer, con un vaso de agua."
+          ],
+          "correctAnswer": "Después de comer, con un vaso de agua.",
+          "translatedSentence": "After eating, with a glass of water."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Necesito curitas y alcohol.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I need painkillers and water.",
+            "I need plasters and rubbing alcohol.",
+            "I need plasters and cotton."
+          ],
+          "correctAnswer": "I need plasters and rubbing alcohol."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Tiene algo para el dolor de cabeza?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Me duele la cabeza a mí también.",
+            "Paracetamol o ibuprofeno, ¿cuál prefiere?",
+            "No, no tengo cabeza."
+          ],
+          "correctAnswer": "Paracetamol o ibuprofeno, ¿cuál prefiere?",
+          "translatedSentence": "Paracetamol or ibuprofen, which do you prefer?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Esta crema es para las picaduras de mosquito.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "This cream is for sunburn.",
+            "This cream attracts mosquitoes.",
+            "This cream is for mosquito bites."
+          ],
+          "correctAnswer": "This cream is for mosquito bites."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cuántas veces al día?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Tres veces, durante cinco días.",
+            "Al día siguiente.",
+            "Hoy es día."
+          ],
+          "correctAnswer": "Tres veces, durante cinco días.",
+          "translatedSentence": "Three times, for five days."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "Fever, cold and injury",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Por qué estornudas tanto?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Porque es martes.",
+            "Estornudo bien.",
+            "Soy alérgico al polvo."
+          ],
+          "correctAnswer": "Soy alérgico al polvo.",
+          "translatedSentence": "I'm allergic to dust."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Tengo la nariz tapada.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My nose is blocked.",
+            "My nose is running.",
+            "My nose is broken."
+          ],
+          "correctAnswer": "My nose is blocked."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Te caíste?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, me resbalé en la escalera.",
+            "Sí, me caes bien.",
+            "No, no tengo escalera."
+          ],
+          "correctAnswer": "Sí, me resbalé en la escalera.",
+          "translatedSentence": "Yes, I slipped on the stairs."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ponte hielo en la rodilla.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Put a bandage on your knee.",
+            "Put heat on your knee.",
+            "Put ice on your knee."
+          ],
+          "correctAnswer": "Put ice on your knee."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Te bajó la fiebre?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, bajé las escaleras.",
+            "No, la fiebre es mala.",
+            "Sí, ya tengo treinta y seis y medio."
+          ],
+          "correctAnswer": "Sí, ya tengo treinta y seis y medio.",
+          "translatedSentence": "Yes, now I'm at thirty-six and a half."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Me picó una abeja en el brazo.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "A mosquito bit me on the leg.",
+            "A bee stung me on the arm.",
+            "A dog bit me on the arm."
+          ],
+          "correctAnswer": "A bee stung me on the arm."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Te sangra la herida?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, tengo sangre.",
+            "No, no tengo curitas.",
+            "Ya no, pero me duele."
+          ],
+          "correctAnswer": "Ya no, pero me duele.",
+          "translatedSentence": "Not any more, but it hurts."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Creo que me rompí el brazo.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I think I sprained my wrist.",
+            "I think I broke my arm.",
+            "I know I broke my leg."
+          ],
+          "correctAnswer": "I think I broke my arm."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Te vacunaste contra la gripa?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, tengo gripa.",
+            "No, no tengo vaca.",
+            "Sí, en octubre."
+          ],
+          "correctAnswer": "Sí, en octubre.",
+          "translatedSentence": "Yes, in October."
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "title": "Rest and getting better",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Qué te dijo el médico?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Que es médico.",
+            "Que descanse tres días y tome mucha agua.",
+            "Me dijo hola."
+          ],
+          "correctAnswer": "Que descanse tres días y tome mucha agua.",
+          "translatedSentence": "To rest for three days and drink lots of water."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ya me siento mucho mejor.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I still feel very ill.",
+            "I already feel much better.",
+            "I feel a little worse."
+          ],
+          "correctAnswer": "I already feel much better."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Vas a ir a la escuela mañana?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Si no tengo fiebre, sí.",
+            "Sí, la escuela es grande.",
+            "No, mañana es mañana."
+          ],
+          "correctAnswer": "Si no tengo fiebre, sí.",
+          "translatedSentence": "If I don't have a fever, yes."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Necesitas dormir más y comer mejor.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "You need to sleep less and eat more.",
+            "You need to sleep more and eat better.",
+            "You need to exercise more."
+          ],
+          "correctAnswer": "You need to sleep more and eat better."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cómo sigue tu abuelo?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Mucho mejor, ya salió del hospital.",
+            "Sigue a mi papá.",
+            "Es muy alto."
+          ],
+          "correctAnswer": "Mucho mejor, ya salió del hospital.",
+          "translatedSentence": "Much better, he has left hospital."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Que te mejores pronto.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Get well soon.",
+            "You got better quickly.",
+            "I hope you're better than me."
+          ],
+          "correctAnswer": "Get well soon."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Ya puedes caminar?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, pero todavía con muletas.",
+            "Sí, camino al parque.",
+            "No, no tengo zapatos."
+          ],
+          "correctAnswer": "Sí, pero todavía con muletas.",
+          "translatedSentence": "Yes, but still with crutches."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Hacer ejercicio me ayuda a dormir.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Exercise helps me sleep.",
+            "Sleep helps me exercise.",
+            "Exercise keeps me awake."
+          ],
+          "correctAnswer": "Exercise helps me sleep."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Dejaste de fumar?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, dejé el carro.",
+            "Sí, hace seis meses y me siento otra persona.",
+            "No, no tengo fuego."
+          ],
+          "correctAnswer": "Sí, hace seis meses y me siento otra persona.",
+          "translatedSentence": "Yes, six months ago, and I feel like a different person."
+        }
+      ]
+    }
+  ]
+}

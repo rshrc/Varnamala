@@ -13,8 +13,11 @@ import 'package:words625/domain/exercise/interactive_exercise.dart';
 
 const factory = VocabularyExerciseFactory();
 
-CourseExerciseContext contextFor(int levelNumber) => CourseExerciseContext(
-  language: TargetLanguage.kannada,
+CourseExerciseContext contextFor(
+  int levelNumber, {
+  TargetLanguage language = TargetLanguage.kannada,
+}) => CourseExerciseContext(
+  language: language,
   courseId: 'words',
   levelNumber: levelNumber,
   dictionary: const {},
@@ -58,11 +61,11 @@ void main() {
         wordCourses += 1;
         for (final level in course.levels!) {
           final words = level.words!;
-          expect(words, hasLength(12));
+          expect(words.length, inInclusiveRange(7, 12));
 
           for (final stage in LessonStageKind.values) {
             final built = factory.buildStage(
-              context: contextFor(level.level!),
+              context: contextFor(level.level!, language: language),
               words: words,
               concepts: concepts,
               stage: stage,
@@ -109,6 +112,9 @@ void main() {
                       TextExerciseResponse(typed.acceptedAnswers.first),
                     ),
                     isTrue,
+                    reason:
+                        '${language.name} ${exercise.id} rejected its own '
+                        'answer "${typed.acceptedAnswers.first}"',
                   );
                   expect(
                     typed.spellingCorrection(

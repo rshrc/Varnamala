@@ -1,0 +1,527 @@
+{
+  "course": "food",
+  "title": "Food & Drink",
+  "description": "Ask for food, choose a drink and talk about a meal.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "Feeling hungry",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ulambile yini?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yebo, ngilambile.",
+            "Hamba kahle.",
+            "Sawubona, baba."
+          ],
+          "correctAnswer": "Yebo, ngilambile.",
+          "translatedSentence": "Yes, I am hungry."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngilambile kakhulu.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The child is hungry.",
+            "I am very hungry.",
+            "I want food now."
+          ],
+          "correctAnswer": "I am very hungry."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Asilambile manje.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I want food now.",
+            "We want water.",
+            "We are not hungry now."
+          ],
+          "correctAnswer": "We are not hungry now."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ingane ilambile.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The child is hungry.",
+            "We want water.",
+            "I am not thirsty now."
+          ],
+          "correctAnswer": "The child is hungry."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngifuna ukudla manje.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am not thirsty now.",
+            "I want food now.",
+            "I am very hungry."
+          ],
+          "correctAnswer": "I want food now."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Womile yini?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Igama lami nguThandi.",
+            "Ngihlala eGoli.",
+            "Yebo, ngicela amanzi."
+          ],
+          "correctAnswer": "Yebo, ngicela amanzi.",
+          "translatedSentence": "Yes, water please."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Sifuna amanzi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We want water.",
+            "We are not hungry now.",
+            "The child is hungry."
+          ],
+          "correctAnswer": "We want water."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Angomile manje.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The child is hungry.",
+            "I am not thirsty now.",
+            "I want food now."
+          ],
+          "correctAnswer": "I am not thirsty now."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Drinks",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Uphuza ini?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ngiya ekhaya.",
+            "Ngidla isinkwa.",
+            "Ngiphuza itiye."
+          ],
+          "correctAnswer": "Ngiphuza itiye.",
+          "translatedSentence": "I am drinking tea."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngiphuza amanzi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I drink water.",
+            "The child drinks milk.",
+            "Tea with milk, please."
+          ],
+          "correctAnswer": "I drink water."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Umama uphuza ikhofi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Tea with milk, please.",
+            "Mother drinks coffee.",
+            "I do not drink coffee."
+          ],
+          "correctAnswer": "Mother drinks coffee."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ingane iphuza ubisi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I do not drink coffee.",
+            "The water is cold.",
+            "The child drinks milk."
+          ],
+          "correctAnswer": "The child drinks milk."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngicela itiye ngobisi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Tea with milk, please.",
+            "The water is cold.",
+            "I drink water."
+          ],
+          "correctAnswer": "Tea with milk, please."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ufuna ushukela?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ngivela eGoli.",
+            "Cha, ngiyabonga.",
+            "Ngiyafunda manje."
+          ],
+          "correctAnswer": "Cha, ngiyabonga.",
+          "translatedSentence": "No, thank you."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Angiphuzi ikhofi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Mother drinks coffee.",
+            "The child drinks milk.",
+            "I do not drink coffee."
+          ],
+          "correctAnswer": "I do not drink coffee."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Amanzi ayabanda.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The water is cold.",
+            "The child drinks milk.",
+            "Tea with milk, please."
+          ],
+          "correctAnswer": "The water is cold."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "At breakfast",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Udlani ekuseni?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ulale kahle.",
+            "Ngidla amaqanda.",
+            "Ngihlala lapha."
+          ],
+          "correctAnswer": "Ngidla amaqanda.",
+          "translatedSentence": "I eat eggs."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngidla isinkwa ekuseni.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "One egg, please.",
+            "Father is eating a banana.",
+            "I eat bread in the morning."
+          ],
+          "correctAnswer": "I eat bread in the morning."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngithanda ibhotela.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I like butter.",
+            "Father is eating a banana.",
+            "The bread is tasty."
+          ],
+          "correctAnswer": "I like butter."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngicela iqanda elilodwa.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The bread is tasty.",
+            "One egg, please.",
+            "We eat together."
+          ],
+          "correctAnswer": "One egg, please."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ubaba udla ubhanana.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We eat together.",
+            "I eat bread in the morning.",
+            "Father is eating a banana."
+          ],
+          "correctAnswer": "Father is eating a banana."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ufuna isinkwa?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yebo, ngicela isinkwa.",
+            "Lona ngumngane wami.",
+            "Usekhaya manje."
+          ],
+          "correctAnswer": "Yebo, ngicela isinkwa.",
+          "translatedSentence": "Yes, bread please."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Isinkwa simnandi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I like butter.",
+            "The bread is tasty.",
+            "One egg, please."
+          ],
+          "correctAnswer": "The bread is tasty."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Sidla ndawonye.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "One egg, please.",
+            "Father is eating a banana.",
+            "We eat together."
+          ],
+          "correctAnswer": "We eat together."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "In the kitchen",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ubani ophekayo?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Umama uyapheka.",
+            "Ngiphuza amanzi.",
+            "Uphi uSipho?"
+          ],
+          "correctAnswer": "Umama uyapheka.",
+          "translatedSentence": "Mother is cooking."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngipheka irayisi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I wash my hands.",
+            "I cook rice.",
+            "Salt, please."
+          ],
+          "correctAnswer": "I cook rice."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Sipheka imifino.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Salt, please.",
+            "The food is very hot.",
+            "We cook vegetables."
+          ],
+          "correctAnswer": "We cook vegetables."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngigeza izandla.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I wash my hands.",
+            "The food is very hot.",
+            "The food is ready."
+          ],
+          "correctAnswer": "I wash my hands."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngicela usawoti.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The food is ready.",
+            "Salt, please.",
+            "I cook rice."
+          ],
+          "correctAnswer": "Salt, please."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Uphi usawoti?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ngidla iqanda.",
+            "Siyaphila nathi.",
+            "Usetafuleni manje."
+          ],
+          "correctAnswer": "Usetafuleni manje.",
+          "translatedSentence": "It is on the table now."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ukudla kushisa kakhulu.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The food is very hot.",
+            "We cook vegetables.",
+            "I wash my hands."
+          ],
+          "correctAnswer": "The food is very hot."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ukudla sekulungile.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I wash my hands.",
+            "The food is ready.",
+            "Salt, please."
+          ],
+          "correctAnswer": "The food is ready."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "Sharing a meal",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Uthanda inhlanzi?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ngihlala lapha.",
+            "Uphi uThandi?",
+            "Yebo, ngiyayithanda."
+          ],
+          "correctAnswer": "Yebo, ngiyayithanda.",
+          "translatedSentence": "Yes, I like it."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngithanda izithelo.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I like fruit.",
+            "Cold water, please.",
+            "We eat rice and fish."
+          ],
+          "correctAnswer": "I like fruit."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Angiyidli inyama.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We eat rice and fish.",
+            "I do not eat meat.",
+            "The food is delicious."
+          ],
+          "correctAnswer": "I do not eat meat."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngicela amanzi abandayo.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The food is delicious.",
+            "Thank you for the food.",
+            "Cold water, please."
+          ],
+          "correctAnswer": "Cold water, please."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Sidla irayisi nenhlanzi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We eat rice and fish.",
+            "Thank you for the food.",
+            "I like fruit."
+          ],
+          "correctAnswer": "We eat rice and fish."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Usuthi yini?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ngivela lapha.",
+            "Yebo, sengisuthi.",
+            "Uphi ubaba?"
+          ],
+          "correctAnswer": "Yebo, sengisuthi.",
+          "translatedSentence": "Yes, I am full now."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ukudla kumnandi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I do not eat meat.",
+            "Cold water, please.",
+            "The food is delicious."
+          ],
+          "correctAnswer": "The food is delicious."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngiyabonga ngokudla.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Thank you for the food.",
+            "Cold water, please.",
+            "We eat rice and fish."
+          ],
+          "correctAnswer": "Thank you for the food."
+        }
+      ]
+    }
+  ]
+}

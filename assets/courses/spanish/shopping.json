@@ -1,0 +1,721 @@
+{
+  "course": "shopping",
+  "title": "Shopping",
+  "description": "Buy things, ask the price, and push back on it.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "How much is this",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cuánto cuesta esta camisa?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Es de algodón.",
+            "Es azul.",
+            "Cuatrocientos pesos."
+          ],
+          "correctAnswer": "Cuatrocientos pesos.",
+          "translatedSentence": "Four hundred pesos."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Está en oferta esta semana.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "It's sold out this week.",
+            "It's new this week.",
+            "It's on sale this week."
+          ],
+          "correctAnswer": "It's on sale this week."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cuánto es por los dos?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Son dos.",
+            "Los dos son míos.",
+            "Por los dos le dejo en trescientos."
+          ],
+          "correctAnswer": "Por los dos le dejo en trescientos.",
+          "translatedSentence": "For both I'll let you have them for three hundred."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Los precios están en la etiqueta.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The prices are on the wall.",
+            "The prices are on the label.",
+            "The label has no price."
+          ],
+          "correctAnswer": "The prices are on the label."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Me dice el precio de esto?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ciento veinte pesos el kilo.",
+            "Esto es un mango.",
+            "Le digo mañana."
+          ],
+          "correctAnswer": "Ciento veinte pesos el kilo.",
+          "translatedSentence": "A hundred and twenty pesos a kilo."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Todo cuesta diez pesos.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Everything costs a hundred pesos.",
+            "Nothing costs ten pesos.",
+            "Everything costs ten pesos."
+          ],
+          "correctAnswer": "Everything costs ten pesos."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cuánto vale este collar?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Vale la pena.",
+            "Ese es de plata, vale mil.",
+            "El collar es bonito."
+          ],
+          "correctAnswer": "Ese es de plata, vale mil.",
+          "translatedSentence": "That one's silver, it's a thousand."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Es más barato en el mercado.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "It's more expensive at the market.",
+            "It's not sold at the market.",
+            "It's cheaper at the market."
+          ],
+          "correctAnswer": "It's cheaper at the market."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Tiene precio fijo?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, lo fijo en la pared.",
+            "Sí, aquí no hay regateo.",
+            "No, no tengo precio."
+          ],
+          "correctAnswer": "Sí, aquí no hay regateo.",
+          "translatedSentence": "Yes, there's no haggling here."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Asking the shopkeeper",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Tiene pilas?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, ¿de qué tamaño?",
+            "Sí, tengo pila de libros.",
+            "No, no tengo hambre."
+          ],
+          "correctAnswer": "Sí, ¿de qué tamaño?",
+          "translatedSentence": "Yes, what size?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Busco un regalo para mi mamá.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am looking for a present for my mom.",
+            "I bought a present for my mom.",
+            "My mom is looking for a present."
+          ],
+          "correctAnswer": "I am looking for a present for my mom."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Dónde están los cereales?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Están ricos.",
+            "Los como en la mañana.",
+            "En el pasillo cinco."
+          ],
+          "correctAnswer": "En el pasillo cinco.",
+          "translatedSentence": "In aisle five."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "¿Me puede mostrar ese reloj?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Can you fix that watch?",
+            "Can you sell me that clock?",
+            "Can you show me that watch?"
+          ],
+          "correctAnswer": "Can you show me that watch?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Les quedan más tallas?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, me queda bien.",
+            "Solo en mediana, lo siento.",
+            "No, no tengo tiempo."
+          ],
+          "correctAnswer": "Solo en mediana, lo siento.",
+          "translatedSentence": "Only medium, sorry."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "¿A qué hora cierran?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "What time do you open?",
+            "What time do you close?",
+            "Are you closed today?"
+          ],
+          "correctAnswer": "What time do you close?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Venden tarjetas de celular?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, de todas las compañías.",
+            "Sí, mi celular es nuevo.",
+            "No, vendo verduras."
+          ],
+          "correctAnswer": "Sí, de todas las compañías.",
+          "translatedSentence": "Yes, for all the companies."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Me lo llevo.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I'll leave it.",
+            "I'll take it.",
+            "I'll think about it."
+          ],
+          "correctAnswer": "I'll take it."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Me lo envuelve para regalo?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, es un regalo.",
+            "Claro, ¿con moño?",
+            "No, no tengo papel."
+          ],
+          "correctAnswer": "Claro, ¿con moño?",
+          "translatedSentence": "Of course, with a bow?"
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "Bargaining the price",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Está muy caro, ¿me hace un descuento?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Se lo dejo en ciento ochenta, último precio.",
+            "Sí, está caro.",
+            "No, no tengo tiempo."
+          ],
+          "correctAnswer": "Se lo dejo en ciento ochenta, último precio.",
+          "translatedSentence": "I'll let you have it for a hundred and eighty, final price."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Si compro tres, ¿me los deja más baratos?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "If I buy three, I'll pay more.",
+            "If I buy three, will you let me have them cheaper?",
+            "Three cost the same as one."
+          ],
+          "correctAnswer": "If I buy three, will you let me have them cheaper?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cuánto me da por los dos?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Le doy doscientos por los dos.",
+            "Le doy las gracias.",
+            "Doy dos."
+          ],
+          "correctAnswer": "Le doy doscientos por los dos.",
+          "translatedSentence": "I'll give you two hundred for both."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "En el otro puesto está más barato.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "It's cheaper at the other stall.",
+            "It's more expensive at the other stall.",
+            "The other stall is closed."
+          ],
+          "correctAnswer": "It's cheaper at the other stall."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Es su último precio?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, es mi último día.",
+            "No, es el primero de mayo.",
+            "Sí, güerita, ya no le puedo bajar."
+          ],
+          "correctAnswer": "Sí, güerita, ya no le puedo bajar.",
+          "translatedSentence": "Yes, love, I can't go any lower."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "No me alcanza el dinero.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I have too much money.",
+            "I don't have enough money.",
+            "I lost my money."
+          ],
+          "correctAnswer": "I don't have enough money."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Y si me llevo la docena?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Una docena son doce.",
+            "Sí, son doce.",
+            "Entonces se la dejo a noventa."
+          ],
+          "correctAnswer": "Entonces se la dejo a noventa.",
+          "translatedSentence": "Then I'll let you have it for ninety."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Gracias, lo voy a pensar.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Thanks, I'll think about it.",
+            "Thanks, I'll take it.",
+            "Thanks, it's perfect."
+          ],
+          "correctAnswer": "Thanks, I'll think about it."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Bueno, ¿qué tal ciento cincuenta?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ciento cincuenta es un número.",
+            "Ándele, pues, se lo dejo.",
+            "Me lo llevo mañana."
+          ],
+          "correctAnswer": "Ándele, pues, se lo dejo.",
+          "translatedSentence": "Go on then, it's yours."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "Sizes and quantities",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Qué talla usa?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Mediana en camisa y treinta y dos en pantalón.",
+            "Uso camisa.",
+            "Me queda bien."
+          ],
+          "correctAnswer": "Mediana en camisa y treinta y dos en pantalón.",
+          "translatedSentence": "Medium in shirts and thirty-two in trousers."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Esta camisa me queda chica.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "This shirt is too big for me.",
+            "This shirt fits me well.",
+            "This shirt is too small for me."
+          ],
+          "correctAnswer": "This shirt is too small for me."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Me da un kilo de jitomate?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, el jitomate es rojo.",
+            "No, no tengo kilo.",
+            "¿Bien maduros o para mañana?"
+          ],
+          "correctAnswer": "¿Bien maduros o para mañana?",
+          "translatedSentence": "Really ripe, or for tomorrow?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Necesito una talla más grande.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I need a bigger size.",
+            "I need a smaller size.",
+            "I need the same size."
+          ],
+          "correctAnswer": "I need a bigger size."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Qué número calza?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Calzo zapatos.",
+            "Del veinticinco.",
+            "Tengo dos pies."
+          ],
+          "correctAnswer": "Del veinticinco.",
+          "translatedSentence": "A twenty-five."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Deme medio kilo de queso.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Give me half a kilo of cheese.",
+            "Give me a kilo and a half of cheese.",
+            "Give me some cheese, please."
+          ],
+          "correctAnswer": "Give me half a kilo of cheese."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Le queda bien el pantalón?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Me queda tiempo.",
+            "Me queda un poco largo.",
+            "Sí, es un pantalón."
+          ],
+          "correctAnswer": "Me queda un poco largo.",
+          "translatedSentence": "It's a bit long on me."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Este paquete trae seis botellas.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "This pack has six bottles.",
+            "This pack has sixteen bottles.",
+            "This bottle costs six."
+          ],
+          "correctAnswer": "This pack has six bottles."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Puedo probármelo?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, pruebe la sopa.",
+            "Sí, los probadores están al fondo.",
+            "No, no tengo talla."
+          ],
+          "correctAnswer": "Sí, los probadores están al fondo.",
+          "translatedSentence": "Yes, the fitting rooms are at the back."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "Paying and change",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cómo va a pagar?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Con tarjeta, por favor.",
+            "Voy a pagar mañana.",
+            "Pago yo, gracias."
+          ],
+          "correctAnswer": "Con tarjeta, por favor.",
+          "translatedSentence": "By card, please."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "No tengo billetes chicos.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I don't have big notes.",
+            "I don't have small notes.",
+            "I don't have any coins."
+          ],
+          "correctAnswer": "I don't have small notes."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Tiene cambio de quinientos?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, tengo quinientos años.",
+            "Sí, aquí tiene su cambio.",
+            "No, no cambio nada."
+          ],
+          "correctAnswer": "Sí, aquí tiene su cambio.",
+          "translatedSentence": "Yes, here's your change."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Me dio mal el cambio.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "You gave me the right change.",
+            "You gave me the wrong change.",
+            "You didn't give me any change."
+          ],
+          "correctAnswer": "You gave me the wrong change."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Me da el ticket, por favor?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, tengo boleto.",
+            "Claro, ahí va en la bolsa.",
+            "No, no tengo tren."
+          ],
+          "correctAnswer": "Claro, ahí va en la bolsa.",
+          "translatedSentence": "Of course, it's in the bag."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "¿Puedo pagar con transferencia?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Can I pay in cash?",
+            "Can I pay by bank transfer?",
+            "Can I pay later?"
+          ],
+          "correctAnswer": "Can I pay by bank transfer?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Quiere bolsa?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, la bolsa es mía.",
+            "No, traigo la mía.",
+            "No, no tengo hambre."
+          ],
+          "correctAnswer": "No, traigo la mía.",
+          "translatedSentence": "No, I've brought my own."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Se me olvidó la cartera en casa.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I found my wallet at home.",
+            "I left my wallet at home.",
+            "My wallet is in my bag."
+          ],
+          "correctAnswer": "I left my wallet at home."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Me cobra, por favor?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, por favor.",
+            "Son doscientos cuarenta.",
+            "Cobro mucho."
+          ],
+          "correctAnswer": "Son doscientos cuarenta.",
+          "translatedSentence": "That's two hundred and forty."
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "title": "Returns and complaints",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Quiero devolver estos zapatos.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "¿Trae el ticket?",
+            "¿Le quedan bien?",
+            "¿De qué color?"
+          ],
+          "correctAnswer": "¿Trae el ticket?",
+          "translatedSentence": "Do you have the receipt?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "La licuadora no funciona.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The blender works well.",
+            "The blender is new.",
+            "The blender doesn't work."
+          ],
+          "correctAnswer": "The blender doesn't work."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Por qué lo quiere devolver?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Lo quiero mucho.",
+            "Es muy barato.",
+            "Tiene un hoyo en la manga."
+          ],
+          "correctAnswer": "Tiene un hoyo en la manga.",
+          "translatedSentence": "It has a hole in the sleeve."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Me cobraron dos veces.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I paid twice as much.",
+            "They didn't charge me.",
+            "I was charged twice."
+          ],
+          "correctAnswer": "I was charged twice."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Me puede cambiar esta talla?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, la talla es chica.",
+            "Sí, pero solo hay en grande.",
+            "No, no me gusta cambiar."
+          ],
+          "correctAnswer": "Sí, pero solo hay en grande.",
+          "translatedSentence": "Yes, but there's only large."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Quiero hablar con el gerente.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I want to talk to the owner.",
+            "The manager wants to talk to me.",
+            "I want to talk to the manager."
+          ],
+          "correctAnswer": "I want to talk to the manager."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Me devuelven el dinero?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "No, pero le damos un vale.",
+            "Sí, el dinero es mío.",
+            "No, ya me voy."
+          ],
+          "correctAnswer": "No, pero le damos un vale.",
+          "translatedSentence": "No, but we'll give you a voucher."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "La fruta estaba podrida.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The fruit was rotten.",
+            "The fruit was unripe.",
+            "The fruit was delicious."
+          ],
+          "correctAnswer": "The fruit was rotten."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "El pedido llegó incompleto.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, el pedido es grande.",
+            "Gracias por su compra.",
+            "Disculpe, le enviamos lo que falta hoy mismo."
+          ],
+          "correctAnswer": "Disculpe, le enviamos lo que falta hoy mismo.",
+          "translatedSentence": "Sorry, we'll send what's missing today."
+        }
+      ]
+    }
+  ]
+}

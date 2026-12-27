@@ -9,7 +9,11 @@ Future<Map<String, dynamic>>? loadWordScripts(
   AssetBundle bundle,
   TargetLanguage? language,
 ) => switch (language) {
-  TargetLanguage.kannada || TargetLanguage.tamil => bundle.loadStructuredData(
+  TargetLanguage.kannada ||
+  TargetLanguage.tamil ||
+  TargetLanguage.telugu ||
+  TargetLanguage.malayalam ||
+  TargetLanguage.odia => bundle.loadStructuredData(
     'assets/courses/${language!.name}/word_scripts.json',
     (data) async => jsonDecode(data) as Map<String, dynamic>,
   ),

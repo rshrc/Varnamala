@@ -24,6 +24,12 @@ Map<String, String> getLanguageSounds(TargetLanguage language) =>
       TargetLanguage.tamil => tamilSounds,
       TargetLanguage.telugu => teluguSounds,
       TargetLanguage.urdu => urduSounds,
+      TargetLanguage.spanish => spanishSounds,
+      TargetLanguage.italian => italianSounds,
+      TargetLanguage.german => germanSounds,
+      TargetLanguage.navajo => navajoSounds,
+      TargetLanguage.quechua => quechuaSounds,
+      TargetLanguage.zulu => zuluSounds,
     });
 
 Map<String, String> getLanguageVowels(TargetLanguage language) =>
@@ -41,6 +47,12 @@ Map<String, String> getLanguageVowels(TargetLanguage language) =>
       TargetLanguage.tamil => tamilVowels,
       TargetLanguage.telugu => teluguVowels,
       TargetLanguage.urdu => urduVowels,
+      TargetLanguage.spanish => spanishVowels,
+      TargetLanguage.italian => italianVowels,
+      TargetLanguage.german => germanVowels,
+      TargetLanguage.navajo => navajoVowels,
+      TargetLanguage.quechua => quechuaVowels,
+      TargetLanguage.zulu => zuluVowels,
     });
 
 Map<String, String> getLanguageConsonants(TargetLanguage language) =>
@@ -58,4 +70,10 @@ Map<String, String> getLanguageConsonants(TargetLanguage language) =>
       TargetLanguage.tamil => tamilConsonants,
       TargetLanguage.telugu => teluguConsonants,
       TargetLanguage.urdu => urduConsonants,
+      TargetLanguage.spanish => spanishConsonants,
+      TargetLanguage.italian => italianConsonants,
+      TargetLanguage.german => germanConsonants,
+      TargetLanguage.navajo => navajoConsonants,
+      TargetLanguage.quechua => quechuaConsonants,
+      TargetLanguage.zulu => zuluConsonants,
     });

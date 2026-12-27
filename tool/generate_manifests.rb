@@ -31,7 +31,7 @@ module GenerateManifests
   COURSES = [
     # First words comes before Basics on purpose: learners were being asked to
     # assemble sentences out of vocabulary nobody had taught them. It teaches
-    # sixty everyday words against pictures, and no sentences at all.
+    # everyday words against pictures, and no sentences at all.
     ['words',         'First words',     'book2',     120],
     ['basics',        'Basics',          'egg',       174],
     ['greetings',     'Greetings',       'hand',       45],
@@ -70,8 +70,23 @@ module GenerateManifests
     'gujarati' => ['ગુજરાતી', 'Romanized Gujarati'],
     'marathi' => ['मराठी', 'Romanized Marathi'],
     'urdu' => ['اردو', 'Roman Urdu'],
-    'sanskrit' => ['संस्कृतम्', 'Romanized spoken Sanskrit']
-  }.freeze
+  'sanskrit' => ['संस्कृतम्', 'Romanized spoken Sanskrit'],
+  'spanish' => ['Español', 'Standard Spanish spelling'],
+  'italian' => ['Italiano', 'Standard Italian spelling'],
+  'german' => ['Deutsch', 'Standard German spelling'],
+  'navajo' => ['Diné bizaad', 'Standard Navajo orthography'],
+  'quechua' => ['Runasimi', 'Southern Quechua unified alphabet'],
+  'zulu' => ['isiZulu', 'Standard isiZulu orthography']
+}.freeze
+
+# Languages that open with a starter set instead of all sixteen courses:
+# written without a native speaker to hand, so kept to what can be checked
+# well, and text-only because no voice reads them.
+STARTERS = {
+  'navajo' => %w[words basics greetings food],
+  'quechua' => %w[words basics greetings food],
+  'zulu' => %w[words basics greetings food]
+}.freeze
 
   module_function
 
@@ -124,7 +139,9 @@ module GenerateManifests
     "0xff#{rgb.map { |channel| format('%02X', (channel * 255).round) }.join}"
   end
 
-  def tree
+  def tree(only = nil)
+    return only.map { |id| [id] } if only
+
     ids = COURSES.map(&:first)
     raise 'tree shape must cover every course' unless TREE_SHAPE.sum == ids.size
 
@@ -138,14 +155,15 @@ module GenerateManifests
 
   def main
     LANGUAGES.each do |language, (native, romanization)|
+      next unless ARGV.empty? || ARGV.include?(language)
       directory = Courses::COURSES_DIR / language
       directory.mkpath
       manifest = {
         'language' => language,
         'nativeName' => native,
         'romanization' => romanization,
-        'tree' => tree,
-        'courses' => COURSES.map do |id, title, icon, hue|
+        'tree' => tree(STARTERS[language]),
+        'courses' => COURSES.select { |id, *| STARTERS[language].nil? || STARTERS[language].include?(id) }.map do |id, title, icon, hue|
           { 'id' => id, 'title' => title, 'icon' => icon, 'color' => course_color(hue) }
         end
       }

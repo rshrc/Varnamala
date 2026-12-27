@@ -1,0 +1,534 @@
+{
+  "course": "greetings",
+  "title": "Greetings",
+  "description": "Open and close a conversation, and greet elders with respect.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "Hello and how are you",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Allillanchu, Rosa?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Qusqumanta kani.",
+            "T'antata munani.",
+            "Allillanmi, qamrí?"
+          ],
+          "correctAnswer": "Allillanmi, qamrí?",
+          "translatedSentence": "I'm well, and you?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Rimaykullayki, mamay.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Hello, ma'am.",
+            "Goodbye, ma'am.",
+            "Thank you, ma'am."
+          ],
+          "correctAnswer": "Hello, ma'am."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Imaynallam kashanki?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Wasiyman rini.",
+            "Allillanmi, sulpayki.",
+            "Manam, iskay."
+          ],
+          "correctAnswer": "Allillanmi, sulpayki.",
+          "translatedSentence": "I'm fine, thanks."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Napaykuyki, taytay.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Goodbye, sir.",
+            "I greet you, sir.",
+            "Thank you, sir."
+          ],
+          "correctAnswer": "I greet you, sir."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Allillanchu, masiy?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, allillanmi. Qamrí?",
+            "Manam, para.",
+            "Iskay sulis."
+          ],
+          "correctAnswer": "Arí, allillanmi. Qamrí?",
+          "translatedSentence": "Yes, I'm fine. And you?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ñuqapas allillanmi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I'm fine too.",
+            "I'm not well.",
+            "You're fine too."
+          ],
+          "correctAnswer": "I'm fine too."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mana allinchu kashani.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I'm not well.",
+            "I'm very well.",
+            "I'm at home."
+          ],
+          "correctAnswer": "I'm not well."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Imaynallam aylluyki?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ñuqaqa yachachiqmi.",
+            "Llapanmi allillan.",
+            "Tupananchikkama."
+          ],
+          "correctAnswer": "Llapanmi allillan.",
+          "translatedSentence": "Everyone is fine."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Morning, afternoon, night",
+      "questions": [
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Allin p'unchay, yachachiq.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Good morning, teacher.",
+            "Good night, teacher.",
+            "Goodbye, teacher."
+          ],
+          "correctAnswer": "Good morning, teacher."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Allin p'unchay!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Allin tuta, puñuy.",
+            "Allin p'unchay, mamay.",
+            "Tupananchikkama."
+          ],
+          "correctAnswer": "Allin p'unchay, mamay.",
+          "translatedSentence": "Good morning, ma'am."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Allin sukha, taytay.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Good morning, sir.",
+            "Good night, sir.",
+            "Good afternoon, sir."
+          ],
+          "correctAnswer": "Good afternoon, sir."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Allin tuta, wawa. Allinta puñuy.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Good morning, child. Wake up.",
+            "Good night, child. Sleep well.",
+            "Good afternoon, child. Eat well."
+          ],
+          "correctAnswer": "Good night, child. Sleep well."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Allinta puñurqankichu?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Manam, t'antata munani.",
+            "Iskay chunka watayuq.",
+            "Arí, allintam puñurqani."
+          ],
+          "correctAnswer": "Arí, allintam puñurqani.",
+          "translatedSentence": "Yes, I slept well."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Kunan tutaqa killa k'anchashan.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Today the sun is shining.",
+            "Tonight it's raining.",
+            "Tonight the moon is shining."
+          ],
+          "correctAnswer": "Tonight the moon is shining."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Allin sukha! Maymantataq hamushanki?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Allin tuta.",
+            "Manam, sulpayki.",
+            "Chakramanta, taytay."
+          ],
+          "correctAnswer": "Chakramanta, taytay.",
+          "translatedSentence": "From the field, sir."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Paqarin tutamanta tupasun.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We met this morning.",
+            "We'll meet early tomorrow morning.",
+            "We'll meet tonight."
+          ],
+          "correctAnswer": "We'll meet early tomorrow morning."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "Names and where from",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Imataq sutiyki?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sutiymi Kusi.",
+            "Qusqupi tiyani.",
+            "Allillanmi."
+          ],
+          "correctAnswer": "Sutiymi Kusi.",
+          "translatedSentence": "My name is Kusi."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ñuqaq sutiyqa Wayra.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Your name is Wayra.",
+            "My name is Wayra.",
+            "Her name is Wayra."
+          ],
+          "correctAnswer": "My name is Wayra."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Maymanta kanki?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Punumanta kani.",
+            "Punuman rishani.",
+            "Arí, kani."
+          ],
+          "correctAnswer": "Punumanta kani.",
+          "translatedSentence": "I'm from Puno."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Indiamanta kani, Bangalore llaqtamanta.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I'm going to India, to Bangalore.",
+            "I live in Bangalore now.",
+            "I'm from India, from the city of Bangalore."
+          ],
+          "correctAnswer": "I'm from India, from the city of Bangalore."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Imataq paypa sutin?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Payqa hatunmi.",
+            "Manam yachanichu maypi.",
+            "Paypa sutinqa Inés."
+          ],
+          "correctAnswer": "Paypa sutinqa Inés.",
+          "translatedSentence": "Her name is Inés."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ñuqaqa Ayacuchomanta kani, ichaqa Limapi tiyani.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I'm from Ayacucho, but I live in Lima.",
+            "I live in Ayacucho, but I'm from Lima.",
+            "I'm going from Ayacucho to Lima."
+          ],
+          "correctAnswer": "I'm from Ayacucho, but I live in Lima."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Runasimita rimankichu?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, pisillatam rimani.",
+            "Manam, t'antata munani.",
+            "Allin tuta."
+          ],
+          "correctAnswer": "Arí, pisillatam rimani.",
+          "translatedSentence": "Yes, I speak a little."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Anchata kusikuni.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I'm very happy.",
+            "I'm very sad.",
+            "I'm very tired."
+          ],
+          "correctAnswer": "I'm very happy."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "Thank you and goodbye",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Sulpayki, mamay.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Mana imamanta.",
+            "Allin p'unchay, allillanchu?",
+            "Iskay sulis."
+          ],
+          "correctAnswer": "Mana imamanta.",
+          "translatedSentence": "You're welcome."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Anchata sulpayki yanapawasqaykimanta.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Thank you very much for helping me.",
+            "Thank you for the food.",
+            "Please help me."
+          ],
+          "correctAnswer": "Thank you very much for helping me."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tupananchikkama, mamay!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Allin p'unchay, allillanchu?",
+            "Tupananchikkama, wawallay.",
+            "Arí, munani."
+          ],
+          "correctAnswer": "Tupananchikkama, wawallay.",
+          "translatedSentence": "See you, my dear child."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Paqarinkama, masiy!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "See you next year, my friend!",
+            "See you tomorrow, my friend!",
+            "Good morning, my friend!"
+          ],
+          "correctAnswer": "See you tomorrow, my friend!"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ripunaymi kashan, tutañam.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I have to stay, it's early.",
+            "I'm coming, it's morning.",
+            "I have to go, it's already night."
+          ],
+          "correctAnswer": "I have to go, it's already night."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ripushanim, tupananchikkama.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Allinta ripuy!",
+            "Allillanmi, qamrí?",
+            "Iskay chunka."
+          ],
+          "correctAnswer": "Allinta ripuy!",
+          "translatedSentence": "Have a good trip!"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Huk p'unchaw kutimusaq.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I'll never come back.",
+            "I came back yesterday.",
+            "I'll come back another day."
+          ],
+          "correctAnswer": "I'll come back another day."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ama qunqawankichu.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Don't call me.",
+            "Don't wait for me.",
+            "Don't forget me."
+          ],
+          "correctAnswer": "Don't forget me."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "Respect for elders",
+      "questions": [
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Napaykuyki, hatun mama.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I greet you, grandmother.",
+            "Goodbye, grandmother.",
+            "Thank you, grandfather."
+          ],
+          "correctAnswer": "I greet you, grandmother."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Taytay, yanapasqaykichu?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Manam, Qusqumanta kani.",
+            "Allin tuta, puñuy.",
+            "Arí, wawallay, sulpayki."
+          ],
+          "correctAnswer": "Arí, wawallay, sulpayki.",
+          "translatedSentence": "Yes, my dear child, thank you."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Awkilluyqa achka willakuykunata yachan.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My grandpa tells no stories.",
+            "My grandma knows many songs.",
+            "My grandpa knows many stories."
+          ],
+          "correctAnswer": "My grandpa knows many stories."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Mamay, tiyaykuy kaypi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Iskay wawayuqmi kani.",
+            "Manam, para chayamushan.",
+            "Sulpayki, wawallay."
+          ],
+          "correctAnswer": "Sulpayki, wawallay.",
+          "translatedSentence": "Thank you, my dear child."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Awichaypa wasinman rishani.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I'm coming from grandma's house.",
+            "I'm going to my grandma's house.",
+            "Grandma is going to my house."
+          ],
+          "correctAnswer": "I'm going to my grandma's house."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Imaynallam kashanki, taytay?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "T'antata munani.",
+            "Manam, hatunmi.",
+            "Allillanmi, wawallay, qamrí?"
+          ],
+          "correctAnswer": "Allillanmi, wawallay, qamrí?",
+          "translatedSentence": "I'm well, my dear child, and you?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Machu taytakunaqa ancha yachayniyuqmi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The elders are very tired.",
+            "The elders are very wise.",
+            "The children are very wise."
+          ],
+          "correctAnswer": "The elders are very wise."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Awichaywan p'unchawnin rimani.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I talk with my grandma every day.",
+            "I visit my grandma once a year.",
+            "My grandma talks every day."
+          ],
+          "correctAnswer": "I talk with my grandma every day."
+        }
+      ]
+    }
+  ]
+}

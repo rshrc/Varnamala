@@ -1,0 +1,721 @@
+{
+  "course": "colours",
+  "title": "Colours",
+  "description": "Describe and choose things by colour.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "The basic colours",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿De qué color es tu carro?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Es rojo.",
+            "Es rápido.",
+            "Es mío."
+          ],
+          "correctAnswer": "Es rojo.",
+          "translatedSentence": "It's red."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "El cielo está muy azul hoy.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The sea is very blue today.",
+            "The sky is very blue today.",
+            "The sky is very grey today."
+          ],
+          "correctAnswer": "The sky is very blue today."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Te gusta el amarillo?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, el plátano es una fruta.",
+            "No, no tengo.",
+            "Sí, es mi color favorito."
+          ],
+          "correctAnswer": "Sí, es mi color favorito.",
+          "translatedSentence": "Yes, it's my favourite colour."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mi gato es negro con manchas blancas.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My cat is white with black spots.",
+            "My cat is black with white spots.",
+            "My dog is black with white spots."
+          ],
+          "correctAnswer": "My cat is black with white spots."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿De qué color son tus ojos?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Son dos.",
+            "Son cafés.",
+            "Son muy bonitos."
+          ],
+          "correctAnswer": "Son cafés.",
+          "translatedSentence": "They're brown."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Las hojas son verdes en primavera.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The leaves are yellow in autumn.",
+            "The flowers are green in spring.",
+            "The leaves are green in spring."
+          ],
+          "correctAnswer": "The leaves are green in spring."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Hay rosas blancas?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, la rosa es una flor.",
+            "No, solo rojas y rosadas.",
+            "No, no tengo jardín."
+          ],
+          "correctAnswer": "No, solo rojas y rosadas.",
+          "translatedSentence": "No, only red and pink."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "No me gusta el color gris.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I like the colour grey.",
+            "I don't like the colour grey.",
+            "I don't like the colour green."
+          ],
+          "correctAnswer": "I don't like the colour grey."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Qué color quieres?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Quiero dos.",
+            "El morado, por favor.",
+            "Quiero ir."
+          ],
+          "correctAnswer": "El morado, por favor.",
+          "translatedSentence": "The purple one, please."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Describing objects",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cuál es tu mochila?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "La azul con rayas blancas.",
+            "Está en la escuela.",
+            "Es grande."
+          ],
+          "correctAnswer": "La azul con rayas blancas.",
+          "translatedSentence": "The blue one with white stripes."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Tengo una bicicleta naranja.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I have an orange bicycle.",
+            "I want an orange bicycle.",
+            "I have an orange car."
+          ],
+          "correctAnswer": "I have an orange bicycle."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cómo es tu casa?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Es pequeña y está pintada de amarillo.",
+            "Es mía.",
+            "Está cerca."
+          ],
+          "correctAnswer": "Es pequeña y está pintada de amarillo.",
+          "translatedSentence": "It's small and painted yellow."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "La mesa de la cocina es de madera clara.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The kitchen table is dark wood.",
+            "The kitchen door is light wood.",
+            "The kitchen table is light wood."
+          ],
+          "correctAnswer": "The kitchen table is light wood."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿De qué color es el taxi en Ciudad de México?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Es un taxi grande.",
+            "Es caro.",
+            "Rosa y blanco."
+          ],
+          "correctAnswer": "Rosa y blanco.",
+          "translatedSentence": "Pink and white."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mi abuelo tiene el pelo blanco.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My grandfather has black hair.",
+            "My grandfather has no hair.",
+            "My grandfather has white hair."
+          ],
+          "correctAnswer": "My grandfather has white hair."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿El vestido es rojo o vino?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Es más bien vino, oscuro.",
+            "Es de seda.",
+            "Es de mi hermana."
+          ],
+          "correctAnswer": "Es más bien vino, oscuro.",
+          "translatedSentence": "It's more burgundy, dark."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Los plátanos ya están amarillos.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The bananas are still green.",
+            "The bananas are already brown.",
+            "The bananas are already yellow."
+          ],
+          "correctAnswer": "The bananas are already yellow."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cuál es el libro de español?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "El de mi maestra, en casa.",
+            "Es un buen libro.",
+            "El de la portada verde."
+          ],
+          "correctAnswer": "El de la portada verde.",
+          "translatedSentence": "The one with the green cover."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "Choosing a colour",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Lo tiene en otro color?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, tengo otro.",
+            "No, no hay color.",
+            "Sí, en negro y en azul marino."
+          ],
+          "correctAnswer": "Sí, en negro y en azul marino.",
+          "translatedSentence": "Yes, in black and in navy blue."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Prefiero el verde oscuro.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I prefer dark green.",
+            "I prefer light green.",
+            "I don't like dark green."
+          ],
+          "correctAnswer": "I prefer dark green."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Qué color le queda mejor?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "El azul es un color.",
+            "El azul te queda precioso.",
+            "Me queda lejos."
+          ],
+          "correctAnswer": "El azul te queda precioso.",
+          "translatedSentence": "Blue looks lovely on you."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Quiero pintar mi cuarto de blanco.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I want to paint my room blue.",
+            "I want to paint my room white.",
+            "My room is painted white."
+          ],
+          "correctAnswer": "I want to paint my room white."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Rojo o negro?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Negro, combina con todo.",
+            "Rojo es mi hermano.",
+            "Sí, por favor."
+          ],
+          "correctAnswer": "Negro, combina con todo.",
+          "translatedSentence": "Black, it goes with everything."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Este color es muy llamativo.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "This colour is very dull.",
+            "This colour is very striking.",
+            "This colour is very dark."
+          ],
+          "correctAnswer": "This colour is very striking."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cuál te gusta más?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Me gusta comer.",
+            "El de flores amarillas.",
+            "Más o menos."
+          ],
+          "correctAnswer": "El de flores amarillas.",
+          "translatedSentence": "The one with yellow flowers."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ese tono de azul no me convence.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "That shade of blue doesn't convince me.",
+            "That shade of blue is perfect.",
+            "I love that shade of blue."
+          ],
+          "correctAnswer": "That shade of blue doesn't convince me."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿De qué color pintamos la puerta?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "La puerta está cerrada.",
+            "De un verde como el de las hojas.",
+            "De madera."
+          ],
+          "correctAnswer": "De un verde como el de las hojas.",
+          "translatedSentence": "A green like the leaves."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "Colours of clothes",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Qué te vas a poner para la boda?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Me voy a poner contento.",
+            "Voy en taxi.",
+            "Un sari rojo con dorado."
+          ],
+          "correctAnswer": "Un sari rojo con dorado.",
+          "translatedSentence": "A red sari with gold."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Llevo una camisa blanca y pantalones negros.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am wearing a black shirt and white trousers.",
+            "I am wearing a white shirt and black trousers.",
+            "I bought a white shirt and black trousers."
+          ],
+          "correctAnswer": "I am wearing a white shirt and black trousers."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Dónde está mi suéter gris?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Es de lana.",
+            "Está frío.",
+            "En el cajón de abajo."
+          ],
+          "correctAnswer": "En el cajón de abajo.",
+          "translatedSentence": "In the bottom drawer."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "En los funerales la gente se viste de negro.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "At funerals people dress in black.",
+            "At weddings people dress in black.",
+            "At funerals people dress in white."
+          ],
+          "correctAnswer": "At funerals people dress in black."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Esos zapatos cafés son nuevos?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, los compré el sábado.",
+            "Sí, el café está caliente.",
+            "No, son zapatos."
+          ],
+          "correctAnswer": "Sí, los compré el sábado.",
+          "translatedSentence": "Yes, I bought them on Saturday."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Me encanta tu falda verde.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I love your green shirt.",
+            "I love your green skirt.",
+            "I don't like your green skirt."
+          ],
+          "correctAnswer": "I love your green skirt."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Qué color usan en la escuela?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Usan lápices.",
+            "Uniforme azul marino y blanco.",
+            "Usan el autobús."
+          ],
+          "correctAnswer": "Uniforme azul marino y blanco.",
+          "translatedSentence": "A navy blue and white uniform."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "El uniforme del equipo es amarillo.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The team's kit is blue.",
+            "The team's kit is yellow.",
+            "The school uniform is yellow."
+          ],
+          "correctAnswer": "The team's kit is yellow."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿La corbata roja o la azul?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Las corbatas son caras.",
+            "La azul, es más seria.",
+            "Sí, por favor."
+          ],
+          "correctAnswer": "La azul, es más seria.",
+          "translatedSentence": "The blue one, it's more serious."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "Colours around town",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cuál es tu casa?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "La de la puerta verde, junto a la tienda.",
+            "La casa es bonita.",
+            "Está lejos de mi casa."
+          ],
+          "correctAnswer": "La de la puerta verde, junto a la tienda.",
+          "translatedSentence": "The one with the green door, next to the shop."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "El semáforo está en rojo.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The traffic light is green.",
+            "The traffic light is red.",
+            "The traffic light is broken."
+          ],
+          "correctAnswer": "The traffic light is red."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Qué autobús tomo?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "El blanco con raya azul.",
+            "El autobús llega.",
+            "Tomo agua."
+          ],
+          "correctAnswer": "El blanco con raya azul.",
+          "translatedSentence": "The white one with a blue stripe."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Las casas de Guanajuato son de muchos colores.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The houses in Guanajuato are all white.",
+            "The streets of Guanajuato are very colourful.",
+            "The houses in Guanajuato are many colours."
+          ],
+          "correctAnswer": "The houses in Guanajuato are many colours."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Ya cambió el semáforo?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, el semáforo es nuevo.",
+            "No, no hay carro.",
+            "Sí, ya está en verde, avanza."
+          ],
+          "correctAnswer": "Sí, ya está en verde, avanza.",
+          "translatedSentence": "Yes, it's green now, go."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "La iglesia tiene una cúpula dorada.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The church has a golden dome.",
+            "The church has a silver dome.",
+            "The church has a blue dome."
+          ],
+          "correctAnswer": "The church has a golden dome."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Dónde está la farmacia?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "La farmacia vende medicinas.",
+            "Es el edificio con la cruz verde.",
+            "Está abierta."
+          ],
+          "correctAnswer": "Es el edificio con la cruz verde.",
+          "translatedSentence": "It's the building with the green cross."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "En otoño los parques se ponen naranjas.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "In spring the parks turn green.",
+            "In autumn the parks turn orange.",
+            "In autumn the parks close."
+          ],
+          "correctAnswer": "In autumn the parks turn orange."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Viste las flores moradas en la calle?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, la calle es larga.",
+            "No, no tengo flores.",
+            "Sí, son jacarandas, florecen en marzo."
+          ],
+          "correctAnswer": "Sí, son jacarandas, florecen en marzo.",
+          "translatedSentence": "Yes, they're jacarandas, they bloom in March."
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "title": "Lighter, darker, suits you",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Te gusta este azul?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, me gusta el cielo.",
+            "No, no es mío.",
+            "Sí, pero lo prefiero más claro."
+          ],
+          "correctAnswer": "Sí, pero lo prefiero más claro.",
+          "translatedSentence": "Yes, but I prefer it lighter."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Este rosa es demasiado fuerte para mí.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "This pink is too loud for me.",
+            "This pink is too pale for me.",
+            "This pink is perfect for me."
+          ],
+          "correctAnswer": "This pink is too loud for me."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Me queda bien el amarillo?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, el amarillo es claro.",
+            "No, no me queda tiempo.",
+            "Sí, te ilumina la cara."
+          ],
+          "correctAnswer": "Sí, te ilumina la cara.",
+          "translatedSentence": "Yes, it brightens your face."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Necesito un tono más oscuro de café.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I need a lighter shade of brown.",
+            "I need a darker shade of brown.",
+            "I need a darker coffee."
+          ],
+          "correctAnswer": "I need a darker shade of brown."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Qué color me recomiendas para la sala?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Un beige claro, para que se vea más grande.",
+            "La sala es grande.",
+            "Recomiendo el restaurante."
+          ],
+          "correctAnswer": "Un beige claro, para que se vea más grande.",
+          "translatedSentence": "A light beige, so it looks bigger."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Con el sol, la camisa se puso más clara.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "In the sun, the shirt got darker.",
+            "The shirt is too light for the sun.",
+            "In the sun, the shirt got lighter."
+          ],
+          "correctAnswer": "In the sun, the shirt got lighter."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Este verde no es muy chillón?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, es verde.",
+            "Un poco, mejor elige el verde olivo.",
+            "No, no lloro."
+          ],
+          "correctAnswer": "Un poco, mejor elige el verde olivo.",
+          "translatedSentence": "A little, better choose the olive green."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "El negro te hace ver más delgado.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Black makes you look taller.",
+            "Black makes you look older.",
+            "Black makes you look slimmer."
+          ],
+          "correctAnswer": "Black makes you look slimmer."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Combina el café con el azul marino?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, tomo café.",
+            "No, el mar es azul.",
+            "Sí, quedan muy elegantes juntos."
+          ],
+          "correctAnswer": "Sí, quedan muy elegantes juntos.",
+          "translatedSentence": "Yes, they look very elegant together."
+        }
+      ]
+    }
+  ]
+}

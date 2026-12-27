@@ -1,0 +1,721 @@
+{
+  "course": "introductions",
+  "title": "Introductions",
+  "description": "Introduce yourself and get someone to open up.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "Name and hometown",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Hallo, ich bin {name}. Und du?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Freut mich, ich bin Jonas.",
+            "Mir geht's gut, danke.",
+            "Ich wohne im Zentrum."
+          ],
+          "correctAnswer": "Freut mich, ich bin Jonas.",
+          "translatedSentence": "Nice to meet you, I'm Jonas."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ich komme aus Bangalore, im Süden von Indien.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I come from Bangalore, in the south of India.",
+            "I live in Bangalore, in the north of India.",
+            "I'm going to Bangalore, in India."
+          ],
+          "correctAnswer": "I come from Bangalore, in the south of India."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Woher aus Deutschland kommst du?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ich bin groß und blond.",
+            "Ich bin Ingenieur.",
+            "Aus Hamburg, ganz im Norden."
+          ],
+          "correctAnswer": "Aus Hamburg, ganz im Norden.",
+          "translatedSentence": "From Hamburg, right up in the north."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Meine Stadt ist klein, aber schön.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My town is big and ugly.",
+            "My village is small and quiet.",
+            "My town is small, but beautiful."
+          ],
+          "correctAnswer": "My town is small, but beautiful."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wie schreibt man deinen Namen?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ich heiße Katrin.",
+            "Ich habe einen Namen.",
+            "Mit K: Katrin."
+          ],
+          "correctAnswer": "Mit K: Katrin.",
+          "translatedSentence": "With a K: Katrin."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ich bin in Pune geboren, aber in Mumbai aufgewachsen.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I live in Pune, but work in Mumbai.",
+            "I was born in Mumbai and grew up in Pune.",
+            "I was born in Pune, but grew up in Mumbai."
+          ],
+          "correctAnswer": "I was born in Pune, but grew up in Mumbai."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Und wie ist dein Nachname?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Mein Nachname ist Fischer.",
+            "Mein Spitzname ist Fischi.",
+            "Ich komme aus Fischer."
+          ],
+          "correctAnswer": "Mein Nachname ist Fischer.",
+          "translatedSentence": "My surname is Fischer."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Alle nennen mich Basti.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I call everyone Basti.",
+            "Everyone calls me Basti.",
+            "Nobody calls me Basti."
+          ],
+          "correctAnswer": "Everyone calls me Basti."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Bist du von hier?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Nein, ich bin vor einem Jahr hergezogen.",
+            "Ja, ich bin hier.",
+            "Nein, hier gibt es keins."
+          ],
+          "correctAnswer": "Nein, ich bin vor einem Jahr hergezogen.",
+          "translatedSentence": "No, I moved here a year ago."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Age and work",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wie alt bist du?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ich bin Lehrerin.",
+            "Ich bin achtundzwanzig.",
+            "Ich bin seit Montag hier."
+          ],
+          "correctAnswer": "Ich bin achtundzwanzig.",
+          "translatedSentence": "I'm twenty-eight."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ich arbeite als Krankenpfleger in einer Klinik.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I work as a doctor in a school.",
+            "I'm looking for work in a clinic.",
+            "I work as a nurse in a clinic."
+          ],
+          "correctAnswer": "I work as a nurse in a clinic."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Was machst du beruflich?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ich bin Softwareentwicklerin.",
+            "Ich mache Sport.",
+            "Ich bin dreißig."
+          ],
+          "correctAnswer": "Ich bin Softwareentwicklerin.",
+          "translatedSentence": "I'm a software developer."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mein Bruder studiert Maschinenbau in Aachen.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My brother studies mechanical engineering in Aachen.",
+            "My brother teaches maths in Aachen.",
+            "My brother works in a factory in Aachen."
+          ],
+          "correctAnswer": "My brother studies mechanical engineering in Aachen."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Studierst du oder arbeitest du?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ich studiere nicht gern Mathe.",
+            "Beides, ich jobbe nebenbei im Café.",
+            "Ich arbeite nicht am Sonntag."
+          ],
+          "correctAnswer": "Beides, ich jobbe nebenbei im Café.",
+          "translatedSentence": "Both, I work part-time in a café."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ich mache eine Ausbildung zur Bäckerin.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I'm a baker's daughter.",
+            "I'm training to be a baker.",
+            "I buy bread at the bakery."
+          ],
+          "correctAnswer": "I'm training to be a baker."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Seit wann arbeitest du hier?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Seit drei Jahren.",
+            "Bis drei Uhr.",
+            "Um drei."
+          ],
+          "correctAnswer": "Seit drei Jahren.",
+          "translatedSentence": "For three years."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ich bin schon in Rente.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I'm still at school.",
+            "I'm already late.",
+            "I'm already retired."
+          ],
+          "correctAnswer": "I'm already retired."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Gefällt dir deine Arbeit?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, ich habe Hunger.",
+            "Nein, ich habe keinen Bruder.",
+            "Ja, meine Kollegen sind super."
+          ],
+          "correctAnswer": "Ja, meine Kollegen sind super.",
+          "translatedSentence": "Yes, my colleagues are great."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "Languages you speak",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Sprichst du Deutsch?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, ich bin Deutschland.",
+            "Nein, ich esse nicht.",
+            "Ja, ein bisschen."
+          ],
+          "correctAnswer": "Ja, ein bisschen.",
+          "translatedSentence": "Yes, a little."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ich lerne seit sechs Monaten Deutsch.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I've been learning German for six months.",
+            "I learned German six years ago.",
+            "I'll learn German in six months."
+          ],
+          "correctAnswer": "I've been learning German for six months."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Welche Sprachen sprichst du?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ich spreche sehr laut.",
+            "Hindi, Englisch und jetzt Deutsch.",
+            "Ich wohne in Köln."
+          ],
+          "correctAnswer": "Hindi, Englisch und jetzt Deutsch.",
+          "translatedSentence": "Hindi, English and now German."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Kannst du bitte langsamer sprechen?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Can you speak louder, please?",
+            "Can you write it down, please?",
+            "Can you speak more slowly, please?"
+          ],
+          "correctAnswer": "Can you speak more slowly, please?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wo hast du so gut Deutsch gelernt?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "In der Volkshochschule.",
+            "In der Küche.",
+            "Im Supermarkt, um acht."
+          ],
+          "correctAnswer": "In der Volkshochschule.",
+          "translatedSentence": "At the adult education centre."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ich verstehe den Dialekt hier nicht.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I don't like the food here.",
+            "I don't understand the dialect here.",
+            "I can't find the street here."
+          ],
+          "correctAnswer": "I don't understand the dialect here."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Was heißt das auf Deutsch?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Das ist mein Kühlschrank.",
+            "Ich habe keinen Kühlschrank.",
+            "Das heißt Kühlschrank."
+          ],
+          "correctAnswer": "Das heißt Kühlschrank.",
+          "translatedSentence": "That's called a fridge."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mein Deutsch ist noch nicht so gut.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My German is already perfect.",
+            "My German teacher is good.",
+            "My German isn't so good yet."
+          ],
+          "correctAnswer": "My German isn't so good yet."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wie sagt man thank you auf Deutsch?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Man sagt bitte nicht.",
+            "Man sagt es morgen.",
+            "Man sagt danke."
+          ],
+          "correctAnswer": "Man sagt danke.",
+          "translatedSentence": "You say danke."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "Asking about someone",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wer ist die Frau da drüben?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sie ist da drüben.",
+            "Ja, sie ist eine Frau.",
+            "Das ist Lena, meine Nachbarin."
+          ],
+          "correctAnswer": "Das ist Lena, meine Nachbarin.",
+          "translatedSentence": "That's Lena, my neighbour."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Er wohnt seit zehn Jahren in Berlin.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "He has lived in Berlin for ten years.",
+            "He lived in Berlin ten years ago.",
+            "He moves to Berlin in ten years."
+          ],
+          "correctAnswer": "He has lived in Berlin for ten years."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Kennst du Herrn Yilmaz?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, er ist sehr Kiosk.",
+            "Ja, er hat den Kiosk an der Ecke.",
+            "Nein, ich wohne nicht hier."
+          ],
+          "correctAnswer": "Ja, er hat den Kiosk an der Ecke.",
+          "translatedSentence": "Yes, he has the kiosk on the corner."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Sie ist sehr nett und hilfsbereit.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "She is very tired and hungry.",
+            "She is very busy and strict.",
+            "She is very nice and helpful."
+          ],
+          "correctAnswer": "She is very nice and helpful."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Hast du Geschwister?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, eine ältere Schwester.",
+            "Ja, ich habe Zeit.",
+            "Nein, ich bin Einzelzimmer."
+          ],
+          "correctAnswer": "Ja, eine ältere Schwester.",
+          "translatedSentence": "Yes, an older sister."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Was sind deine Hobbys?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "What is your job?",
+            "Where are your parents?",
+            "What are your hobbies?"
+          ],
+          "correctAnswer": "What are your hobbies?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Was machst du in deiner Freizeit?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ich gehe gern wandern.",
+            "Ich arbeite im Büro.",
+            "Meine Freizeit ist klein."
+          ],
+          "correctAnswer": "Ich gehe gern wandern.",
+          "translatedSentence": "I like going hiking."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ihr Mann ist auch Lehrer.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Her husband is a teacher too.",
+            "Her husband is not a teacher.",
+            "Her son is also a teacher."
+          ],
+          "correctAnswer": "Her husband is a teacher too."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Bist du verheiratet?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Nein, aber ich habe eine Freundin.",
+            "Ja, ich bin achtzig.",
+            "Nein, ich bin aus Indien."
+          ],
+          "correctAnswer": "Nein, aber ich habe eine Freundin.",
+          "translatedSentence": "No, but I have a girlfriend."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "This is my friend",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Darf ich vorstellen? Das ist mein Freund Ali.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Tschüss Ali, gute Nacht!",
+            "Hallo Ali, freut mich!",
+            "Ja, ich bin Ali."
+          ],
+          "correctAnswer": "Hallo Ali, freut mich!",
+          "translatedSentence": "Hi Ali, nice to meet you!"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Wir kennen uns aus der Uni.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We meet at the university.",
+            "We know each other from university.",
+            "We are going to university together."
+          ],
+          "correctAnswer": "We know each other from university."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Woher kennt ihr euch?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ich kenne euch nicht.",
+            "Aus dem Sportverein.",
+            "Wir sind zu Hause."
+          ],
+          "correctAnswer": "Aus dem Sportverein.",
+          "translatedSentence": "From the sports club."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Sie ist meine beste Freundin seit der Grundschule.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "She has been my best friend since primary school.",
+            "She was my teacher in primary school.",
+            "She is my new friend from work."
+          ],
+          "correctAnswer": "She has been my best friend since primary school."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Das ist meine Kollegin, Frau Braun.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Gute Reise, Frau Braun.",
+            "Ich bin auch braun.",
+            "Guten Tag, Frau Braun, sehr erfreut."
+          ],
+          "correctAnswer": "Guten Tag, Frau Braun, sehr erfreut.",
+          "translatedSentence": "Good afternoon, Mrs Braun, pleased to meet you."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Wir wohnen zusammen in einer WG.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We work together in an office.",
+            "We live alone in a flat.",
+            "We live together in a shared flat."
+          ],
+          "correctAnswer": "We live together in a shared flat."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Kommt dein Freund auch mit?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, er kommt später nach.",
+            "Ja, er ist mein Freund.",
+            "Nein, er ist zu Hause geboren."
+          ],
+          "correctAnswer": "Ja, er kommt später nach.",
+          "translatedSentence": "Yes, he'll come along later."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ich habe viel von dir gehört.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I've told you a lot.",
+            "I haven't heard from you.",
+            "I've heard a lot about you."
+          ],
+          "correctAnswer": "I've heard a lot about you."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ihr seht euch ähnlich. Seid ihr Geschwister?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, wir sehen uns morgen.",
+            "Nein, wir sind aus Holz.",
+            "Nein, nur gute Freunde."
+          ],
+          "correctAnswer": "Nein, nur gute Freunde.",
+          "translatedSentence": "No, just good friends."
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "title": "Numbers and staying in touch",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Kann ich deine Nummer haben?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, ich bin Nummer eins.",
+            "Klar, null eins sieben zwei...",
+            "Nein, ich habe kein Haus."
+          ],
+          "correctAnswer": "Klar, null eins sieben zwei...",
+          "translatedSentence": "Sure, zero one seven two..."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Schreib mir einfach eine Nachricht.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Just send me a message.",
+            "Just call me tomorrow.",
+            "Don't write to me."
+          ],
+          "correctAnswer": "Just send me a message."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Bist du auf WhatsApp?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, schreib mir da.",
+            "Ja, ich bin auf dem Sofa.",
+            "Nein, ich bin aus Bonn."
+          ],
+          "correctAnswer": "Ja, schreib mir da.",
+          "translatedSentence": "Yes, message me there."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Wie ist deine E-Mail-Adresse?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "What is your email address?",
+            "What is your home address?",
+            "What is your phone number?"
+          ],
+          "correctAnswer": "What is your email address?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wann kann ich dich anrufen?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ich rufe dich nicht.",
+            "Am besten abends nach sieben.",
+            "Ja, ruf mich an."
+          ],
+          "correctAnswer": "Am besten abends nach sieben.",
+          "translatedSentence": "Best in the evening after seven."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ich schicke dir meine Adresse.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I'll send you my address.",
+            "I'll visit your address.",
+            "I forgot your address."
+          ],
+          "correctAnswer": "I'll send you my address."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wo wohnst du genau?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ich wohne genau.",
+            "In der Gartenstraße zwölf.",
+            "Seit zwölf Jahren."
+          ],
+          "correctAnswer": "In der Gartenstraße zwölf.",
+          "translatedSentence": "At Gartenstraße twelve."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Lass uns in Kontakt bleiben.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Let's meet tomorrow.",
+            "Let's stay in touch.",
+            "Let's not talk any more."
+          ],
+          "correctAnswer": "Let's stay in touch."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Meine Nummer hat sich geändert.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Okay, ich ändere mich.",
+            "Ja, die Nummer ist eins.",
+            "Okay, ich speichere die neue."
+          ],
+          "correctAnswer": "Okay, ich speichere die neue.",
+          "translatedSentence": "Okay, I'll save the new one."
+        }
+      ]
+    }
+  ]
+}

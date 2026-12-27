@@ -2,6 +2,8 @@
 import 'package:flutter_test/flutter_test.dart';
 
 // Project imports:
+import 'package:words625/application/lesson/vocabulary_exercise_factory.dart';
+import 'package:words625/domain/exercise/interactive_exercise.dart';
 import 'package:words625/core/answer_similarity.dart';
 import 'package:words625/core/enums.dart';
 import 'package:words625/courses/concept_catalogue.dart';
@@ -19,7 +21,7 @@ void main() {
   setUpAll(() async {
     concepts = await ConceptCatalogue().load();
     wordCourses = {};
-    for (final language in TargetLanguage.values) {
+    for (final language in TargetLanguage.values.where((l) => l.isOpen)) {
       final groups = await CourseRepository().courses(
         language,
         firstName: 'Rishi',
@@ -35,48 +37,48 @@ void main() {
   test('every language has a word course', () {
     expect(
       wordCourses.keys.toSet(),
-      TargetLanguage.values.toSet(),
+      TargetLanguage.values.where((l) => l.isOpen).toSet(),
       reason: 'First words is missing for some languages',
     );
   });
 
-  test('no two words in a level fold to the same spelling', () {
-    // This is the sharp one. judgeTypedAnswer accepts anything whose
-    // romanizationKey matches the answer's, so two words in one level sharing
-    // a key would mean typing "milk" is marked correct when the picture is
-    // water. The whole level is one exercise pool, so the clash has to be
-    // ruled out per level rather than per exercise.
-    final clashes = <String>[];
-
+  test('typing a different word from the same level is always wrong', () {
     for (final entry in wordCourses.entries) {
       for (final level in entry.value.levels!) {
-        final byKey = <String, List<String>>{};
-        for (final word in level.words!) {
-          byKey
-              .putIfAbsent(romanizationKey(word.word), () => [])
-              .add(word.word);
-        }
-        byKey.forEach((key, words) {
-          if (words.length > 1) {
-            clashes.add(
-              '${entry.key.name} L${level.level}: ${words.join(" / ")} '
-              'all fold to "$key"',
+        final words = level.words!;
+        for (final word in words) {
+          final generated = const VocabularyExerciseFactory().generate(
+            context: CourseExerciseContext(
+              language: entry.key,
+              courseId: 'words',
+              levelNumber: level.level!,
+              dictionary: const {},
+            ),
+            word: word,
+            pool: words,
+            concepts: concepts,
+            kind: VocabularyExerciseKind.typeWord,
+            position: 0,
+          );
+          for (final other in words.where((w) => w.concept != word.concept)) {
+            expect(
+              generated.exercise.isCorrect(TextExerciseResponse(other.word)),
+              isFalse,
+              reason: '${entry.key}: ${other.word} accepted for ${word.word}',
             );
           }
-        });
+        }
       }
     }
-
-    expect(clashes, isEmpty, reason: clashes.join('\n'));
   });
 
-  test('every word course teaches all sixty concepts exactly once', () {
+  test('every word course teaches all concepts exactly once', () {
     for (final entry in wordCourses.entries) {
       final taught = <String>[];
       for (final level in entry.value.levels!) {
         taught.addAll(level.words!.map((word) => word.concept));
       }
-      expect(taught, hasLength(60), reason: '${entry.key.name} word count');
+      expect(taught, hasLength(85), reason: '${entry.key.name} word count');
       expect(
         taught.toSet(),
         concepts.keys.toSet(),
@@ -120,7 +122,8 @@ void main() {
       for (final level in entry.value.levels!) {
         for (final word in level.words!) {
           final label = concepts[word.concept]!.label;
-          if (romanizationKey(word.word) == romanizationKey(label)) {
+          if (romanizationKey(word.word) == romanizationKey(label) &&
+              !(_cognates[entry.key]?.contains(word.concept) ?? false)) {
             untranslated.add(
               '${entry.key.name}: ${word.concept} = ${word.word}',
             );
@@ -132,3 +135,13 @@ void main() {
     expect(untranslated, isEmpty, reason: untranslated.join('\n'));
   });
 }
+
+/// Words that really are spelled as in English, so matching the label is
+/// the right answer rather than a placeholder left in. Only languages with a
+/// standard spelling can have these; a romanized word never legitimately
+/// equals its English label.
+const _cognates = {
+  TargetLanguage.spanish: {'mango', 'no'},
+  TargetLanguage.italian: {'banana', 'mango', 'no'},
+  TargetLanguage.german: {'mango', 'baby', 'hand', 'arm', 'finger', 'butter'},
+};

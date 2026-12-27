@@ -8,6 +8,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:streaming_shared_preferences/streaming_shared_preferences.dart';
 
 // Project imports:
+import 'package:words625/core/enums.dart';
+import 'package:words625/courses/picture_practice.dart';
 import 'package:words625/application/audio_controller.dart';
 import 'package:words625/di/injection.dart';
 import 'package:words625/domain/course/course.dart';
@@ -52,6 +54,35 @@ void main() {
     // The concept catalogue is read from the bundle, so the first frame is a
     // spinner and the exercises arrive on the next one.
     await tester.pumpAndSettle();
+  }
+
+  for (final module in PicturePractice.values) {
+    testWidgets('${module.name} opens and grades a picture answer in Kannada', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(320, 640);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final course = await module.load(TargetLanguage.kannada);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: buildAppTheme(paletteById('orbit'), Brightness.dark),
+          home: LessonPage(course: course),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final colour = module == PicturePractice.colours;
+      expect(find.text(colour ? 'ಕೆಂಪು' : 'ಸೊನ್ನೆ'), findsOneWidget);
+      final choice = find.text(colour ? 'kempu' : 'sonne');
+      await tester.ensureVisible(choice);
+      await tester.pumpAndSettle();
+      await tester.tap(choice);
+      await tester.pump();
+      await tester.tap(find.text('Check answer'));
+      await tester.pumpAndSettle();
+      expect(find.text('Continue'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
   }
 
   for (final id in ['lagoon', 'orbit']) {

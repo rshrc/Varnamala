@@ -1,0 +1,721 @@
+{
+  "course": "travel",
+  "title": "Travel",
+  "description": "Get from one place to another and ask for help doing it.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "Buses and trains",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Este autobús va al centro?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, es un autobús.",
+            "No, tome el que dice Zócalo.",
+            "No, voy a pie."
+          ],
+          "correctAnswer": "No, tome el que dice Zócalo.",
+          "translatedSentence": "No, take the one that says Zócalo."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "El tren sale del andén tres.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The train leaves from platform three.",
+            "The train arrives at platform three.",
+            "The bus leaves from stop three."
+          ],
+          "correctAnswer": "The train leaves from platform three."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Dónde está la parada del autobús?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Para aquí.",
+            "En la esquina, frente al banco.",
+            "Es azul."
+          ],
+          "correctAnswer": "En la esquina, frente al banco.",
+          "translatedSentence": "On the corner, opposite the bank."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Vamos en metro, es más rápido.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Let's go by bus, it's cheaper.",
+            "Let's walk, it's faster.",
+            "Let's go by metro, it's faster."
+          ],
+          "correctAnswer": "Let's go by metro, it's faster."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cada cuánto pasa el autobús?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Pasa por aquí.",
+            "Cada quince minutos.",
+            "Pasa mañana."
+          ],
+          "correctAnswer": "Cada quince minutos.",
+          "translatedSentence": "Every fifteen minutes."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Me bajo en la próxima estación.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I get on at the next station.",
+            "I get off at the next station.",
+            "I got off at the last station."
+          ],
+          "correctAnswer": "I get off at the next station."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Este asiento está ocupado?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "No, siéntese.",
+            "No, estoy ocupado.",
+            "Sí, es un asiento."
+          ],
+          "correctAnswer": "No, siéntese.",
+          "translatedSentence": "No, sit down."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "El último metro sale a medianoche.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The last metro leaves at midnight.",
+            "The first metro leaves at midnight.",
+            "The metro doesn't run at midnight."
+          ],
+          "correctAnswer": "The last metro leaves at midnight."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Hay que cambiar de línea?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, en la estación Hidalgo.",
+            "Sí, la línea es larga.",
+            "No, no hay dinero."
+          ],
+          "correctAnswer": "Sí, en la estación Hidalgo.",
+          "translatedSentence": "Yes, at Hidalgo station."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Tickets and timings",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Un boleto a Guadalajara, por favor.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "¿Cuántos años tiene?",
+            "¿De qué color?",
+            "¿Sencillo o redondo?"
+          ],
+          "correctAnswer": "¿Sencillo o redondo?",
+          "translatedSentence": "One way or return?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "El vuelo sale a las seis de la mañana.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The flight leaves at six in the morning.",
+            "The flight arrives at six in the morning.",
+            "The flight leaves at six in the evening."
+          ],
+          "correctAnswer": "The flight leaves at six in the morning."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿A qué hora llega el tren a Sevilla?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Llega en tren.",
+            "Sevilla es bonita.",
+            "A las dos y cuarto, si no hay retraso."
+          ],
+          "correctAnswer": "A las dos y cuarto, si no hay retraso.",
+          "translatedSentence": "At quarter past two, if there's no delay."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Compré los boletos por internet.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I lost the tickets online.",
+            "I will buy the tickets at the station.",
+            "I bought the tickets online."
+          ],
+          "correctAnswer": "I bought the tickets online."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cuánto dura el viaje?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Unas cinco horas en autobús.",
+            "Dura mucho el dinero.",
+            "Viajo con mi hermana."
+          ],
+          "correctAnswer": "Unas cinco horas en autobús.",
+          "translatedSentence": "About five hours by bus."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "¿Hay descuento para estudiantes?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Do students pay more?",
+            "Are there many students?",
+            "Is there a student discount?"
+          ],
+          "correctAnswer": "Is there a student discount?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Dónde está la taquilla?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "La taquilla vende tacos.",
+            "Está cerrada la puerta.",
+            "Ahí, junto a la entrada principal."
+          ],
+          "correctAnswer": "Ahí, junto a la entrada principal.",
+          "translatedSentence": "There, next to the main entrance."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Necesito un asiento junto a la ventana.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I need a window seat.",
+            "I need an aisle seat.",
+            "I need a seat by the door."
+          ],
+          "correctAnswer": "I need a window seat."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿El boleto incluye la maleta?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Solo una maleta de mano.",
+            "Sí, la maleta es grande.",
+            "No, no tengo boleto."
+          ],
+          "correctAnswer": "Solo una maleta de mano.",
+          "translatedSentence": "Only one hand-luggage bag."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "Asking for directions",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Disculpe, ¿dónde está el museo?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "El museo es viejo.",
+            "Abre a las diez de la mañana.",
+            "Siga derecho y gire a la izquierda."
+          ],
+          "correctAnswer": "Siga derecho y gire a la izquierda.",
+          "translatedSentence": "Go straight on and turn left."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Está a dos cuadras de aquí.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "It's two hours from here.",
+            "It's two blocks from here.",
+            "It's twenty blocks from here."
+          ],
+          "correctAnswer": "It's two blocks from here."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Está lejos la playa?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, la playa es bonita.",
+            "No, son diez minutos caminando.",
+            "No, no sé nadar."
+          ],
+          "correctAnswer": "No, son diez minutos caminando.",
+          "translatedSentence": "No, it's ten minutes' walk."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Gire a la derecha en el semáforo.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Turn left at the traffic light.",
+            "Stop at the traffic light.",
+            "Turn right at the traffic light."
+          ],
+          "correctAnswer": "Turn right at the traffic light."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cómo llego al aeropuerto?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "El aeropuerto es grande.",
+            "Llego mañana.",
+            "Lo más fácil es en taxi."
+          ],
+          "correctAnswer": "Lo más fácil es en taxi.",
+          "translatedSentence": "The easiest way is by taxi."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Creo que estamos perdidos.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I think we have arrived.",
+            "I think we are late.",
+            "I think we are lost."
+          ],
+          "correctAnswer": "I think we are lost."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Me lo puede mostrar en el mapa?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Claro, estamos aquí y usted va acá.",
+            "El mapa es nuevo.",
+            "No, no tengo mapa."
+          ],
+          "correctAnswer": "Claro, estamos aquí y usted va acá.",
+          "translatedSentence": "Of course, we're here and you're going there."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "El hotel está enfrente del parque.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The hotel is inside the park.",
+            "The hotel is behind the park.",
+            "The hotel is opposite the park."
+          ],
+          "correctAnswer": "The hotel is opposite the park."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Hay un cajero por aquí?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, el cajero es amable.",
+            "Sí, dentro del supermercado.",
+            "No, no tengo tarjeta."
+          ],
+          "correctAnswer": "Sí, dentro del supermercado.",
+          "translatedSentence": "Yes, inside the supermarket."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "Taxis and rides",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿A dónde lo llevo?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Lléveme mucho.",
+            "Soy de aquí.",
+            "A la calle Juárez, número diez."
+          ],
+          "correctAnswer": "A la calle Juárez, número diez.",
+          "translatedSentence": "To number ten, Juárez Street."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "¿Cuánto me cobra hasta el centro?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "How far is it to the centre?",
+            "How much do you charge to the centre?",
+            "How long does it take to the centre?"
+          ],
+          "correctAnswer": "How much do you charge to the centre?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Puede ir más despacio, por favor?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, voy al centro.",
+            "No, no tengo prisa.",
+            "Claro, disculpe."
+          ],
+          "correctAnswer": "Claro, disculpe.",
+          "translatedSentence": "Of course, sorry."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Pedí un Uber, llega en cinco minutos.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I took an Uber five minutes ago.",
+            "The Uber is five minutes late.",
+            "I ordered an Uber, it arrives in five minutes."
+          ],
+          "correctAnswer": "I ordered an Uber, it arrives in five minutes."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Aquí está bien?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, aquí me bajo, gracias.",
+            "Sí, estoy bien.",
+            "No, no tengo dinero."
+          ],
+          "correctAnswer": "Sí, aquí me bajo, gracias.",
+          "translatedSentence": "Yes, I'll get out here, thanks."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Hay mucho tráfico en la avenida.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "There is no traffic on the avenue.",
+            "There is a lot of traffic on the avenue.",
+            "The avenue is closed."
+          ],
+          "correctAnswer": "There is a lot of traffic on the avenue."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Acepta tarjeta?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, la tarjeta es mía.",
+            "No, no acepto regalos.",
+            "No, solo efectivo."
+          ],
+          "correctAnswer": "No, solo efectivo.",
+          "translatedSentence": "No, cash only."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Se me olvidó la mochila en el taxi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I left my backpack in the taxi.",
+            "I found a backpack in the taxi.",
+            "My backpack is in the boot."
+          ],
+          "correctAnswer": "I left my backpack in the taxi."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Sabe cómo llegar o le pongo el GPS?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Póngalo, por favor, no conozco bien la zona.",
+            "Sí, sé nadar.",
+            "No, no tengo carro."
+          ],
+          "correctAnswer": "Póngalo, por favor, no conozco bien la zona.",
+          "translatedSentence": "Put it on, please, I don't know the area well."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "Checking into a room",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Buenas tardes, tengo una reservación.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "¿A nombre de quién?",
+            "¿A qué hora sale el tren?",
+            "¿Quiere un café?"
+          ],
+          "correctAnswer": "¿A nombre de quién?",
+          "translatedSentence": "In whose name?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "La habitación tiene vista al mar.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The room has a garden view.",
+            "The room has a sea view.",
+            "The room is next to the sea."
+          ],
+          "correctAnswer": "The room has a sea view."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Incluye el desayuno?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, de siete a diez en el restaurante.",
+            "Sí, desayuno huevos.",
+            "No, no tengo hambre."
+          ],
+          "correctAnswer": "Sí, de siete a diez en el restaurante.",
+          "translatedSentence": "Yes, from seven to ten in the restaurant."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "¿A qué hora es la salida?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "What time is check-in?",
+            "What time is check-out?",
+            "What time does the bus leave?"
+          ],
+          "correctAnswer": "What time is check-out?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Me da la contraseña del wifi?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, el wifi es rápido.",
+            "Está en la tarjeta de su llave.",
+            "No, no tengo celular."
+          ],
+          "correctAnswer": "Está en la tarjeta de su llave.",
+          "translatedSentence": "It's on your key card."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "El aire acondicionado no funciona.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The air conditioning is too cold.",
+            "The air conditioning doesn't work.",
+            "The heating doesn't work."
+          ],
+          "correctAnswer": "The air conditioning doesn't work."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Puedo dejar mi maleta aquí?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, la maleta es mía.",
+            "No, no viajo.",
+            "Sí, se la guardamos en recepción."
+          ],
+          "correctAnswer": "Sí, se la guardamos en recepción.",
+          "translatedSentence": "Yes, we'll keep it for you at reception."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Quisiera una habitación más tranquila.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I would like a bigger room.",
+            "I would like a cheaper room.",
+            "I would like a quieter room."
+          ],
+          "correctAnswer": "I would like a quieter room."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cuántas noches se queda?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Me quedo contento.",
+            "Tres personas.",
+            "Tres noches, hasta el jueves."
+          ],
+          "correctAnswer": "Tres noches, hasta el jueves.",
+          "translatedSentence": "Three nights, until Thursday."
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "title": "Delays and lost bags",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Señores pasajeros, el vuelo tiene un retraso.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "¡Qué bien, gracias!",
+            "¿Cuánto tiempo, más o menos?",
+            "Sí, me gusta volar."
+          ],
+          "correctAnswer": "¿Cuánto tiempo, más o menos?",
+          "translatedSentence": "How long, roughly?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Perdí mi conexión a Madrid.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I got my connection to Madrid.",
+            "My flight to Madrid was early.",
+            "I missed my connection to Madrid."
+          ],
+          "correctAnswer": "I missed my connection to Madrid."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Mi maleta no llegó.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Llene este formulario, por favor.",
+            "¡Qué bonita maleta!",
+            "Sí, llegó el avión."
+          ],
+          "correctAnswer": "Llene este formulario, por favor.",
+          "translatedSentence": "Fill in this form, please."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "El tren está detenido por una falla.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The train is stopped because of a fault.",
+            "The train is late because of the rain.",
+            "The train is full because of a holiday."
+          ],
+          "correctAnswer": "The train is stopped because of a fault."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cuándo sale el próximo vuelo?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "El vuelo es largo.",
+            "Salgo con mi familia.",
+            "Mañana a las ocho, le damos hotel."
+          ],
+          "correctAnswer": "Mañana a las ocho, le damos hotel.",
+          "translatedSentence": "Tomorrow at eight, we'll give you a hotel."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Cancelaron el autobús por la tormenta.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The bus arrived despite the storm.",
+            "The bus was late because of the storm.",
+            "They cancelled the bus because of the storm."
+          ],
+          "correctAnswer": "They cancelled the bus because of the storm."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cómo es su maleta?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Es mía.",
+            "Es negra, mediana, con una cinta roja.",
+            "Está en el avión."
+          ],
+          "correctAnswer": "Es negra, mediana, con una cinta roja.",
+          "translatedSentence": "It's black, medium-sized, with a red ribbon."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Me robaron la cartera en la estación.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I found a wallet at the station.",
+            "I left my wallet at the station.",
+            "My wallet was stolen at the station."
+          ],
+          "correctAnswer": "My wallet was stolen at the station."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Me pueden cambiar a otro vuelo?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, vuelo mucho.",
+            "Sí, hay lugar en el de las cinco.",
+            "No, no tengo maleta."
+          ],
+          "correctAnswer": "Sí, hay lugar en el de las cinco.",
+          "translatedSentence": "Yes, there's room on the five o'clock one."
+        }
+      ]
+    }
+  ]
+}

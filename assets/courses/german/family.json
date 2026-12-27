@@ -1,0 +1,721 @@
+{
+  "course": "family",
+  "title": "Family",
+  "description": "Talk about the people at home the way people actually do.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "Mama, Papa, Geschwister",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wie viele Geschwister hast du?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ich habe zwei Autos.",
+            "Zwei Brüder und eine Schwester.",
+            "Ich bin zwanzig."
+          ],
+          "correctAnswer": "Zwei Brüder und eine Schwester.",
+          "translatedSentence": "Two brothers and a sister."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Meine Mama kocht am besten.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My mum doesn't cook.",
+            "My dad cooks best.",
+            "My mum cooks best."
+          ],
+          "correctAnswer": "My mum cooks best."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ist das dein Papa auf dem Foto?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, das Foto ist neu.",
+            "Ja, als er jung war.",
+            "Nein, ich habe Hunger."
+          ],
+          "correctAnswer": "Ja, als er jung war.",
+          "translatedSentence": "Yes, when he was young."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mein kleiner Bruder nervt manchmal.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My little brother is never home.",
+            "My big brother helps me sometimes.",
+            "My little brother is annoying sometimes."
+          ],
+          "correctAnswer": "My little brother is annoying sometimes."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Bist du die Älteste?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Nein, ich bin die Jüngste.",
+            "Ja, ich bin alt.",
+            "Nein, ich bin die Größte."
+          ],
+          "correctAnswer": "Nein, ich bin die Jüngste.",
+          "translatedSentence": "No, I'm the youngest."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Meine Schwester und ich streiten oft.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My sister and I often argue.",
+            "My sister and I often laugh.",
+            "My sister and I never talk."
+          ],
+          "correctAnswer": "My sister and I often argue."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wohnst du noch bei deinen Eltern?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, sie sind meine Eltern.",
+            "Nein, ich bin mit zwanzig ausgezogen.",
+            "Nein, ich wohne in der Küche."
+          ],
+          "correctAnswer": "Nein, ich bin mit zwanzig ausgezogen.",
+          "translatedSentence": "No, I moved out at twenty."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Meine Eltern sind seit dreißig Jahren verheiratet.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My parents married thirty years ago today.",
+            "My parents have been married for thirty years.",
+            "My parents are thirty years old."
+          ],
+          "correctAnswer": "My parents have been married for thirty years."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wie heißt dein Bruder?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Er ist mein Bruder.",
+            "Er wohnt in Kiel.",
+            "Er heißt Max."
+          ],
+          "correctAnswer": "Er heißt Max.",
+          "translatedSentence": "He's called Max."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Whose is it",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wessen Jacke ist das?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Die ist warm.",
+            "Die gehört meiner Schwester.",
+            "Das ist eine Jacke."
+          ],
+          "correctAnswer": "Die gehört meiner Schwester.",
+          "translatedSentence": "It belongs to my sister."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Das ist das Auto von meinem Vater.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "That's my car, father.",
+            "My father doesn't have a car.",
+            "That's my father's car."
+          ],
+          "correctAnswer": "That's my father's car."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ist das dein Handy?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, das ist ein Handy.",
+            "Nein, ich rufe dich an.",
+            "Nein, das ist Papas Handy."
+          ],
+          "correctAnswer": "Nein, das ist Papas Handy.",
+          "translatedSentence": "No, that's Dad's phone."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Omas Garten ist voller Blumen.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Grandma buys flowers in the garden.",
+            "Grandma's garden is full of flowers.",
+            "Grandma has no garden."
+          ],
+          "correctAnswer": "Grandma's garden is full of flowers."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Gehört der Hund euch?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, er heißt Bello.",
+            "Ja, er ist ein Hund.",
+            "Nein, wir gehören hier."
+          ],
+          "correctAnswer": "Ja, er heißt Bello.",
+          "translatedSentence": "Yes, he's called Bello."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Das Zimmer meines Bruders ist immer unordentlich.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My brother's room is always messy.",
+            "My brother is always in his room.",
+            "My room is always tidy."
+          ],
+          "correctAnswer": "My brother's room is always messy."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wem gehören diese Schuhe?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Die sind von meinem Sohn.",
+            "Die sind neu.",
+            "Die sind im Schrank."
+          ],
+          "correctAnswer": "Die sind von meinem Sohn.",
+          "translatedSentence": "Those are my son's."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Unser Haus ist alt, aber gemütlich.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Our house is old, but cosy.",
+            "Our house is new and cold.",
+            "Your house is old, but cosy."
+          ],
+          "correctAnswer": "Our house is old, but cosy."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ist das eure Wohnung?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, wir wohnen seit Mai hier.",
+            "Ja, sie ist im Mai.",
+            "Nein, wir sind eure."
+          ],
+          "correctAnswer": "Ja, wir wohnen seit Mai hier.",
+          "translatedSentence": "Yes, we've lived here since May."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "Marriage and children",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Seit wann seid ihr verheiratet?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Seit morgen früh.",
+            "Seit fünf Jahren.",
+            "Bis fünf Uhr."
+          ],
+          "correctAnswer": "Seit fünf Jahren.",
+          "translatedSentence": "For five years."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Wir bekommen im Sommer ein Baby.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We had a baby last summer.",
+            "We're having a baby in the summer.",
+            "We bought a baby bed in summer."
+          ],
+          "correctAnswer": "We're having a baby in the summer."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wie alt sind deine Kinder?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Mein Sohn ist vier und meine Tochter sieben.",
+            "Meine Kinder sind in der Schule.",
+            "Ich habe keine Zeit."
+          ],
+          "correctAnswer": "Mein Sohn ist vier und meine Tochter sieben.",
+          "translatedSentence": "My son is four and my daughter seven."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Meine Tochter geht in den Kindergarten.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My daughter goes to nursery.",
+            "My daughter goes to university.",
+            "My daughter is a nursery teacher."
+          ],
+          "correctAnswer": "My daughter goes to nursery."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wie habt ihr euch kennengelernt?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Wir kennen uns gut.",
+            "Ich lerne Deutsch.",
+            "Bei der Arbeit, vor acht Jahren."
+          ],
+          "correctAnswer": "Bei der Arbeit, vor acht Jahren.",
+          "translatedSentence": "At work, eight years ago."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mein Mann bringt die Kinder zur Schule.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My husband takes the children to school.",
+            "My husband picks the children up from work.",
+            "My husband is a teacher at the school."
+          ],
+          "correctAnswer": "My husband takes the children to school."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wann ist die Hochzeit?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Die Hochzeit ist schön.",
+            "Im Juni, in Österreich.",
+            "Ich bin verheiratet."
+          ],
+          "correctAnswer": "Im Juni, in Österreich.",
+          "translatedSentence": "In June, in Austria."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Sie ist schwanger mit Zwillingen.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "She has two older sisters.",
+            "She is pregnant with twins.",
+            "She is a twin."
+          ],
+          "correctAnswer": "She is pregnant with twins."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Möchtet ihr mal Kinder?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, vielleicht in ein paar Jahren.",
+            "Ja, die Kinder sind hier.",
+            "Nein, wir möchten Kaffee."
+          ],
+          "correctAnswer": "Ja, vielleicht in ein paar Jahren.",
+          "translatedSentence": "Yes, maybe in a few years."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "Grandparents and cousins",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Leben deine Großeltern noch?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, sie leben in Bayern geboren.",
+            "Nein, ich lebe allein.",
+            "Ja, meine Oma wird neunzig."
+          ],
+          "correctAnswer": "Ja, meine Oma wird neunzig.",
+          "translatedSentence": "Yes, my grandma is turning ninety."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Am Sonntag gibt es bei Oma Kaffee und Kuchen.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "On Sunday Grandma buys coffee and cake.",
+            "On Sunday there's coffee and cake at Grandma's.",
+            "On Sunday there's no cake at Grandma's."
+          ],
+          "correctAnswer": "On Sunday there's coffee and cake at Grandma's."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wo wohnt dein Opa?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "In einem kleinen Dorf in Tirol.",
+            "Er ist achtzig.",
+            "Er ist mein Opa."
+          ],
+          "correctAnswer": "In einem kleinen Dorf in Tirol.",
+          "translatedSentence": "In a small village in Tyrol."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mein Cousin wohnt in Wien.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My cousin lives in Vienna.",
+            "My cousin is visiting Vienna.",
+            "My uncle lives in Vienna."
+          ],
+          "correctAnswer": "My cousin lives in Vienna."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Siehst du deine Cousinen oft?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, sie sind schön.",
+            "Nur an Weihnachten.",
+            "Nein, ich sehe gut."
+          ],
+          "correctAnswer": "Nur an Weihnachten.",
+          "translatedSentence": "Only at Christmas."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mein Onkel erzählt immer dieselben Witze.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My uncle never tells jokes.",
+            "My uncle always tells the same jokes.",
+            "My aunt always tells funny stories."
+          ],
+          "correctAnswer": "My uncle always tells the same jokes."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wer ist das neben deiner Tante?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Das ist ihr neuer Freund.",
+            "Das ist neben mir.",
+            "Sie ist meine Tante."
+          ],
+          "correctAnswer": "Das ist ihr neuer Freund.",
+          "translatedSentence": "That's her new boyfriend."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Opa hat mir das Radfahren beigebracht.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Grandpa bought me a bike.",
+            "Grandpa taught me to ride a bike.",
+            "I taught Grandpa to ride a bike."
+          ],
+          "correctAnswer": "Grandpa taught me to ride a bike."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Feiert ihr Omas Geburtstag zusammen?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, Oma hat Geburtstag gehabt.",
+            "Ja, die ganze Familie kommt.",
+            "Nein, wir feiern nicht Oma."
+          ],
+          "correctAnswer": "Ja, die ganze Familie kommt.",
+          "translatedSentence": "Yes, the whole family is coming."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "What they do",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Was macht dein Vater beruflich?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Er macht das gern.",
+            "Er ist Busfahrer.",
+            "Er ist zu Hause geboren."
+          ],
+          "correctAnswer": "Er ist Busfahrer.",
+          "translatedSentence": "He's a bus driver."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Meine Mutter arbeitet bei der Post.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My mother sends a letter by post.",
+            "My mother works at the post office.",
+            "My mother worked at the post office."
+          ],
+          "correctAnswer": "My mother works at the post office."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Arbeitet deine Schwester noch in der Bank?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, die Bank ist geschlossen.",
+            "Nein, sie sitzt auf der Bank.",
+            "Nein, sie hat jetzt einen eigenen Laden."
+          ],
+          "correctAnswer": "Nein, sie hat jetzt einen eigenen Laden.",
+          "translatedSentence": "No, she has her own shop now."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mein Bruder ist arbeitslos und sucht einen Job.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My brother has a new job.",
+            "My brother is unemployed and looking for a job.",
+            "My brother works too much."
+          ],
+          "correctAnswer": "My brother is unemployed and looking for a job."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Was studiert deine Cousine?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sie studiert gern.",
+            "Sie ist meine Cousine.",
+            "Medizin, in Heidelberg."
+          ],
+          "correctAnswer": "Medizin, in Heidelberg.",
+          "translatedSentence": "Medicine, in Heidelberg."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mein Opa war früher Bergmann.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My grandpa used to climb mountains.",
+            "My grandpa used to be a miner.",
+            "My grandpa is a mountain guide."
+          ],
+          "correctAnswer": "My grandpa used to be a miner."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Und deine Mutter?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sie ist meine Mutter.",
+            "Ja, sie hat eine.",
+            "Sie ist Hausfrau und kümmert sich um uns."
+          ],
+          "correctAnswer": "Sie ist Hausfrau und kümmert sich um uns.",
+          "translatedSentence": "She's a housewife and looks after us."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Meine Tante ist Ärztin im Krankenhaus.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My aunt is a patient in hospital.",
+            "My aunt is a doctor at the hospital.",
+            "My aunt visits the doctor."
+          ],
+          "correctAnswer": "My aunt is a doctor at the hospital."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Hilft dein Sohn im Haushalt?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, er ist im Haus.",
+            "Ja, er räumt die Spülmaschine aus.",
+            "Nein, er hält nichts."
+          ],
+          "correctAnswer": "Ja, er räumt die Spülmaschine aus.",
+          "translatedSentence": "Yes, he empties the dishwasher."
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "title": "News from home",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wie geht's deiner Familie?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Meine Familie ist groß.",
+            "Ja, ich habe eine.",
+            "Allen geht's gut, danke."
+          ],
+          "correctAnswer": "Allen geht's gut, danke.",
+          "translatedSentence": "Everyone's fine, thanks."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Meine Schwester hat sich verlobt.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My sister got divorced.",
+            "My sister got engaged.",
+            "My sister moved away."
+          ],
+          "correctAnswer": "My sister got engaged."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Hast du was von deinem Bruder gehört?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, er hört gut.",
+            "Nein, er hat keinen Bruder.",
+            "Ja, er hat gestern angerufen."
+          ],
+          "correctAnswer": "Ja, er hat gestern angerufen.",
+          "translatedSentence": "Yes, he called yesterday."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Wir telefonieren jeden Sonntag mit meinen Eltern.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We visit my parents every Sunday.",
+            "We phone my parents every Sunday.",
+            "My parents never phone on Sundays."
+          ],
+          "correctAnswer": "We phone my parents every Sunday."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Meine Oma ist im Krankenhaus.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oh, schön, viel Spaß.",
+            "Oh nein, ich hoffe, es geht ihr bald besser.",
+            "Ja, das Krankenhaus ist groß."
+          ],
+          "correctAnswer": "Oh nein, ich hoffe, es geht ihr bald besser.",
+          "translatedSentence": "Oh no, I hope she's better soon."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mein Cousin hat ein Baby bekommen, ein Mädchen.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My cousin is looking after a girl.",
+            "My cousin has had a baby, a girl.",
+            "My cousin has two girls."
+          ],
+          "correctAnswer": "My cousin has had a baby, a girl."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Meine Eltern kommen uns im Mai besuchen.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Toll, ich bin im Mai.",
+            "Schade, Mai ist ein Monat.",
+            "Toll, dann zeigst du ihnen die Stadt!"
+          ],
+          "correctAnswer": "Toll, dann zeigst du ihnen die Stadt!",
+          "translatedSentence": "Great, then you'll show them the city!"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Bei uns zu Hause ist immer was los.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Nobody is ever at home.",
+            "Our home is always quiet.",
+            "There's always something going on at our house."
+          ],
+          "correctAnswer": "There's always something going on at our house."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Mein Bruder hat die Prüfung bestanden!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Super, herzlichen Glückwunsch an ihn!",
+            "Schade, nächstes Mal.",
+            "Gute Besserung!"
+          ],
+          "correctAnswer": "Super, herzlichen Glückwunsch an ihn!",
+          "translatedSentence": "Great, congratulations to him!"
+        }
+      ]
+    }
+  ]
+}

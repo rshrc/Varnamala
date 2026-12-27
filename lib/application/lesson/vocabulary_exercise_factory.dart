@@ -2,6 +2,8 @@
 import 'dart:math' as math;
 
 // Project imports:
+import 'package:words625/core/answer_similarity.dart';
+import 'package:words625/core/enums.dart';
 import 'package:words625/core/stable_hash.dart';
 import 'package:words625/courses/concept_catalogue.dart';
 import 'package:words625/domain/course/course.dart';
@@ -141,6 +143,11 @@ class VocabularyExerciseFactory {
     required VocabularyExerciseKind kind,
     required int position,
   }) {
+    // A language nobody can voice yet gets the word shown instead of heard.
+    if (kind == VocabularyExerciseKind.listenToPicture &&
+        !context.language.isSpoken) {
+      kind = VocabularyExerciseKind.wordToPicture;
+    }
     final sourceId = _wordId(context, word);
     final id = '$sourceId:${kind.name}:$position';
     final label = _label(word, concepts);
@@ -150,6 +157,15 @@ class VocabularyExerciseFactory {
     final exercise = switch (kind) {
       VocabularyExerciseKind.typeWord => _typeWord(
         word: word,
+        // The loose matcher collapses Hindi pet/peeth and Telugu aidu/edu.
+        // Keep these words distinct without tightening unrelated answers.
+        standardSpelling:
+            context.language.hasStandardSpelling ||
+            pool.any(
+              (other) =>
+                  other.concept != word.concept &&
+                  romanizationKey(other.word) == romanizationKey(word.word),
+            ),
         label: label,
         concepts: concepts,
         pool: pool,
@@ -266,6 +282,7 @@ class VocabularyExerciseFactory {
 
   FillBlankTextExercise _typeWord({
     required VocabularyWord word,
+    required bool standardSpelling,
     required String label,
     required Map<String, Concept> concepts,
     required List<VocabularyWord> pool,
@@ -284,6 +301,7 @@ class VocabularyExerciseFactory {
     // Every other word in the level, so a near miss that is really one of
     // them is refused rather than forgiven.
     dictionary: {for (final other in pool) other.word: _label(other, concepts)},
+    standardSpelling: standardSpelling,
     explanation: '${word.word} - $label',
     adaptiveRetry: adaptiveRetry,
   );

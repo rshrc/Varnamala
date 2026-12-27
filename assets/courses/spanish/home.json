@@ -1,0 +1,721 @@
+{
+  "course": "home",
+  "title": "At Home",
+  "description": "The vocabulary of the place you actually live in.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "Rooms of a house",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cuántos cuartos tiene tu casa?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Tiene mucha gente.",
+            "Tiene ventanas.",
+            "Tres recámaras, sala, cocina y dos baños."
+          ],
+          "correctAnswer": "Tres recámaras, sala, cocina y dos baños.",
+          "translatedSentence": "Three bedrooms, a living room, a kitchen and two bathrooms."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "La cocina es pequeña pero luminosa.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The kitchen is big but dark.",
+            "The bathroom is small but bright.",
+            "The kitchen is small but bright."
+          ],
+          "correctAnswer": "The kitchen is small but bright."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Dónde está tu mamá?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Está bien.",
+            "Es mi mamá.",
+            "En la cocina, haciendo la comida."
+          ],
+          "correctAnswer": "En la cocina, haciendo la comida.",
+          "translatedSentence": "In the kitchen, making lunch."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mi cuarto da a la calle.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My room faces the garden.",
+            "My room is on the street.",
+            "My room faces the street."
+          ],
+          "correctAnswer": "My room faces the street."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Tienes jardín?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, vivo en Lima.",
+            "No, no tengo hermanos.",
+            "No, pero tengo un balcón con plantas."
+          ],
+          "correctAnswer": "No, pero tengo un balcón con plantas.",
+          "translatedSentence": "No, but I have a balcony with plants."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "El baño está al fondo del pasillo.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The bathroom is at the end of the corridor.",
+            "The bathroom is next to the kitchen.",
+            "The bathroom is upstairs."
+          ],
+          "correctAnswer": "The bathroom is at the end of the corridor."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Vives en casa o en departamento?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "En un departamento en el cuarto piso.",
+            "Vivo con mis papás.",
+            "Vivo bien."
+          ],
+          "correctAnswer": "En un departamento en el cuarto piso.",
+          "translatedSentence": "In a flat on the fourth floor."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Comemos en el comedor los domingos.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We eat in the kitchen on Sundays.",
+            "We eat out on Sundays.",
+            "We eat in the dining room on Sundays."
+          ],
+          "correctAnswer": "We eat in the dining room on Sundays."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Hay elevador en tu edificio?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "No, y vivo en el quinto.",
+            "Sí, mi edificio es alto.",
+            "No, no tengo edificio."
+          ],
+          "correctAnswer": "No, y vivo en el quinto.",
+          "translatedSentence": "No, and I live on the fifth floor."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Everyday things",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Dónde está el control de la tele?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "La tele es grande.",
+            "No veo la tele.",
+            "Debajo del cojín del sillón."
+          ],
+          "correctAnswer": "Debajo del cojín del sillón.",
+          "translatedSentence": "Under the sofa cushion."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Se fundió el foco de la cocina.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The kitchen light is on.",
+            "The kitchen fridge broke.",
+            "The kitchen light bulb has gone."
+          ],
+          "correctAnswer": "The kitchen light bulb has gone."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Me prestas una toalla?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, la toalla es azul.",
+            "No, no me baño.",
+            "Están en el armario del baño."
+          ],
+          "correctAnswer": "Están en el armario del baño.",
+          "translatedSentence": "They're in the bathroom cupboard."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Necesitamos una escoba nueva.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We need a new bucket.",
+            "We bought a new broom.",
+            "We need a new broom."
+          ],
+          "correctAnswer": "We need a new broom."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Dónde pongo las llaves?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "En el gancho junto a la puerta.",
+            "Las llaves son de metal.",
+            "Pongo la mesa."
+          ],
+          "correctAnswer": "En el gancho junto a la puerta.",
+          "translatedSentence": "On the hook by the door."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "El refri hace un ruido raro.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The fridge is very quiet.",
+            "The fridge is making a strange noise.",
+            "The washing machine is making a strange noise."
+          ],
+          "correctAnswer": "The fridge is making a strange noise."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Hay almohadas extra?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, duermo mucho.",
+            "No, no tengo cama.",
+            "Sí, en el clóset de arriba."
+          ],
+          "correctAnswer": "Sí, en el clóset de arriba.",
+          "translatedSentence": "Yes, in the upstairs wardrobe."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Apaga la luz cuando salgas.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Turn on the light when you come in.",
+            "Leave the light on when you go out.",
+            "Turn off the light when you go out."
+          ],
+          "correctAnswer": "Turn off the light when you go out."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Tienes un cargador de celular?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, está enchufado junto a la cama.",
+            "Sí, tengo celular.",
+            "No, no cargo nada."
+          ],
+          "correctAnswer": "Sí, está enchufado junto a la cama.",
+          "translatedSentence": "Yes, it's plugged in next to the bed."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "Cleaning and cooking",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Quién barre hoy?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Hoy es lunes.",
+            "Barrer es fácil.",
+            "Me toca a mí, tú lavaste ayer."
+          ],
+          "correctAnswer": "Me toca a mí, tú lavaste ayer.",
+          "translatedSentence": "It's my turn, you washed up yesterday."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Tengo que lavar la ropa.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I have to iron the clothes.",
+            "I have to do the laundry.",
+            "I have to buy clothes."
+          ],
+          "correctAnswer": "I have to do the laundry."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Ya tendiste la cama?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, la cama es grande.",
+            "Todavía no, ahorita la tiendo.",
+            "No, no tengo cama."
+          ],
+          "correctAnswer": "Todavía no, ahorita la tiendo.",
+          "translatedSentence": "Not yet, I'll make it right now."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Saca la basura, por favor.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Take the rubbish out, please.",
+            "Bring the rubbish in, please.",
+            "Don't touch the rubbish, please."
+          ],
+          "correctAnswer": "Take the rubbish out, please."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Dónde está la aspiradora?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "La aspiradora es ruidosa.",
+            "Aspiro mucho.",
+            "En el cuarto de lavado."
+          ],
+          "correctAnswer": "En el cuarto de lavado.",
+          "translatedSentence": "In the laundry room."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Los platos sucios están en el fregadero.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The clean dishes are in the cupboard.",
+            "The dirty dishes are on the table.",
+            "The dirty dishes are in the sink."
+          ],
+          "correctAnswer": "The dirty dishes are in the sink."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Me ayudas a doblar la ropa?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "La ropa es mía.",
+            "Claro, ponla en la cama.",
+            "Sí, doblo en la esquina."
+          ],
+          "correctAnswer": "Claro, ponla en la cama.",
+          "translatedSentence": "Of course, put it on the bed."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Hay que trapear el piso de la cocina.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The kitchen floor is clean.",
+            "The kitchen floor needs mopping.",
+            "We have to paint the kitchen floor."
+          ],
+          "correctAnswer": "The kitchen floor needs mopping."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Prendo el horno?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, a ciento ochenta grados.",
+            "Sí, el horno es nuevo.",
+            "No, no tengo hambre."
+          ],
+          "correctAnswer": "Sí, a ciento ochenta grados.",
+          "translatedSentence": "Yes, at a hundred and eighty degrees."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "Where things are",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Dónde está mi celular?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Encima de la mesa de la sala.",
+            "Está apagado.",
+            "Es negro."
+          ],
+          "correctAnswer": "Encima de la mesa de la sala.",
+          "translatedSentence": "On top of the living room table."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Los zapatos van debajo de la cama.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The shoes go on the bed.",
+            "The shoes are next to the bed.",
+            "The shoes go under the bed."
+          ],
+          "correctAnswer": "The shoes go under the bed."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Has visto mis lentes?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, veo bien.",
+            "No, no tengo ojos.",
+            "Están junto al lavabo."
+          ],
+          "correctAnswer": "Están junto al lavabo.",
+          "translatedSentence": "They're next to the washbasin."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "El gato duerme detrás del sillón.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The cat sleeps on the sofa.",
+            "The cat sleeps behind the sofa.",
+            "The cat sleeps under the bed."
+          ],
+          "correctAnswer": "The cat sleeps behind the sofa."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Dónde guardas el arroz?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "En el estante de arriba, a la izquierda.",
+            "Lo guardo yo.",
+            "Como arroz."
+          ],
+          "correctAnswer": "En el estante de arriba, a la izquierda.",
+          "translatedSentence": "On the top shelf, on the left."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "La foto de mis abuelos está en la pared.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The photo of my grandparents is on the table.",
+            "The photo of my grandparents is on the wall.",
+            "My grandparents' house has photos."
+          ],
+          "correctAnswer": "The photo of my grandparents is on the wall."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Las tijeras están en el cajón?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, cortan bien.",
+            "No, las dejé en el escritorio.",
+            "No, no tengo cajón."
+          ],
+          "correctAnswer": "No, las dejé en el escritorio.",
+          "translatedSentence": "No, I left them on the desk."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mi casa está entre una farmacia y una panadería.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My house is between a pharmacy and a bakery.",
+            "My house is opposite a pharmacy.",
+            "My house is behind a bakery."
+          ],
+          "correctAnswer": "My house is between a pharmacy and a bakery."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Dónde dejaste el paraguas?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Llueve mucho.",
+            "Es un paraguas negro.",
+            "Afuera, en la entrada."
+          ],
+          "correctAnswer": "Afuera, en la entrada.",
+          "translatedSentence": "Outside, at the entrance."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "Guests at home",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¡Hola! ¿Se puede?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, se puede comer.",
+            "No, no se puede saber.",
+            "¡Claro, pasen, pasen!"
+          ],
+          "correctAnswer": "¡Claro, pasen, pasen!",
+          "translatedSentence": "Of course, come in, come in!"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Siéntense, por favor, están en su casa.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sit down, please, make yourselves at home.",
+            "Stand up, please, you are at home.",
+            "Please leave, this is my house."
+          ],
+          "correctAnswer": "Sit down, please, make yourselves at home."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Les ofrezco algo de tomar?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, ofrezco mucho.",
+            "Un agua de jamaica, si tienes.",
+            "No, no tomo el autobús."
+          ],
+          "correctAnswer": "Un agua de jamaica, si tienes.",
+          "translatedSentence": "A hibiscus water, if you have some."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mis suegros vienen a cenar el sábado.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My in-laws are coming to dinner on Saturday.",
+            "My in-laws came to dinner on Saturday.",
+            "We are having dinner at my in-laws' on Saturday."
+          ],
+          "correctAnswer": "My in-laws are coming to dinner on Saturday."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Te quedas a dormir?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, duermo bien.",
+            "Gracias, pero mañana trabajo temprano.",
+            "No, no tengo cama."
+          ],
+          "correctAnswer": "Gracias, pero mañana trabajo temprano.",
+          "translatedSentence": "Thanks, but I work early tomorrow."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Les preparé el cuarto de huéspedes.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The guest room is not ready.",
+            "I am staying in the guest room.",
+            "I've got the guest room ready for you."
+          ],
+          "correctAnswer": "I've got the guest room ready for you."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cuándo nos visitas?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Visito museos.",
+            "El próximo mes, sin falta.",
+            "Mañana fui."
+          ],
+          "correctAnswer": "El próximo mes, sin falta.",
+          "translatedSentence": "Next month, without fail."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Gracias por la invitación, la comida estuvo deliciosa.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Thanks for the invitation, the food was delicious.",
+            "Thanks for coming, the food was delicious.",
+            "The invitation was late, but the food was delicious."
+          ],
+          "correctAnswer": "Thanks for the invitation, the food was delicious."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ya nos vamos, se hizo tarde.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Buenos días.",
+            "Se hizo la comida.",
+            "Gracias por venir, vuelvan pronto."
+          ],
+          "correctAnswer": "Gracias por venir, vuelvan pronto.",
+          "translatedSentence": "Thanks for coming, come back soon."
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "title": "Rent and repairs",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cuánto pagas de renta?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Pago con tarjeta.",
+            "Ocho mil pesos al mes, con agua incluida.",
+            "La renta es mía."
+          ],
+          "correctAnswer": "Ocho mil pesos al mes, con agua incluida.",
+          "translatedSentence": "Eight thousand pesos a month, water included."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Se rompió la llave del lavabo.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The washbasin tap is broken.",
+            "The washbasin is blocked.",
+            "The washbasin key is lost."
+          ],
+          "correctAnswer": "The washbasin tap is broken."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cuándo viene el plomero?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Es un buen plomero.",
+            "El lunes en la mañana.",
+            "El plomero es de aquí."
+          ],
+          "correctAnswer": "El lunes en la mañana.",
+          "translatedSentence": "On Monday morning."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "El dueño quiere subir la renta.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The landlord wants to lower the rent.",
+            "The landlord wants to sell the house.",
+            "The landlord wants to raise the rent."
+          ],
+          "correctAnswer": "The landlord wants to raise the rent."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Hay humedad en la pared?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, la pared es blanca.",
+            "Sí, en el cuarto de atrás, cuando llueve.",
+            "No, no hay pared."
+          ],
+          "correctAnswer": "Sí, en el cuarto de atrás, cuando llueve.",
+          "translatedSentence": "Yes, in the back room, when it rains."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Hay que pagar el depósito de dos meses.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The deposit is one month.",
+            "There is no deposit.",
+            "You have to pay a two-month deposit."
+          ],
+          "correctAnswer": "You have to pay a two-month deposit."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Me arregla la puerta del baño?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, el baño es grande.",
+            "Sí, mañana traigo herramientas.",
+            "No, no tengo baño."
+          ],
+          "correctAnswer": "Sí, mañana traigo herramientas.",
+          "translatedSentence": "Yes, tomorrow I'll bring tools."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "No hay agua caliente desde ayer.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "There has been no hot water since yesterday.",
+            "There has been no cold water since yesterday.",
+            "The hot water came back yesterday."
+          ],
+          "correctAnswer": "There has been no hot water since yesterday."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿El contrato es por un año?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, un año tiene doce meses.",
+            "No, no tengo dinero.",
+            "Sí, y se puede renovar."
+          ],
+          "correctAnswer": "Sí, y se puede renovar.",
+          "translatedSentence": "Yes, and it can be renewed."
+        }
+      ]
+    }
+  ]
+}

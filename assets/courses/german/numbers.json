@@ -1,0 +1,721 @@
+{
+  "course": "numbers",
+  "title": "Numbers",
+  "description": "Counting, prices and quantities in real sentences.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "One to ten",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wie viele Kinder hast du?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Drei, zwei Jungen und ein Mädchen.",
+            "Ich bin drei.",
+            "Um drei Uhr."
+          ],
+          "correctAnswer": "Drei, zwei Jungen und ein Mädchen.",
+          "translatedSentence": "Three, two boys and a girl."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ich habe zwei Katzen und einen Hund.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I have two dogs and one cat.",
+            "I have three cats.",
+            "I have two cats and one dog."
+          ],
+          "correctAnswer": "I have two cats and one dog."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wie viele Brötchen möchten Sie?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ich möchte Brötchen.",
+            "Sechs Uhr.",
+            "Sechs, bitte."
+          ],
+          "correctAnswer": "Sechs, bitte.",
+          "translatedSentence": "Six, please."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Der Zug fährt von Gleis acht.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The train leaves from platform eight.",
+            "The train arrives at eight.",
+            "The train has eight carriages."
+          ],
+          "correctAnswer": "The train leaves from platform eight."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wie viele Stockwerke hat das Haus?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Fünf, wir wohnen ganz oben.",
+            "Das Haus ist fünf.",
+            "Ja, es hat Stockwerke."
+          ],
+          "correctAnswer": "Fünf, wir wohnen ganz oben.",
+          "translatedSentence": "Five, we live right at the top."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Wir sind zu viert.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "There are four of us.",
+            "We are four years old.",
+            "We are at number four."
+          ],
+          "correctAnswer": "There are four of us."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wie viele Tage hat eine Woche?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sieben, von Montag bis Sonntag.",
+            "Montag.",
+            "Eine Woche."
+          ],
+          "correctAnswer": "Sieben, von Montag bis Sonntag.",
+          "translatedSentence": "Seven, from Monday to Sunday."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Zählt bis zehn!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Count to ten!",
+            "Wait ten minutes!",
+            "Ten people are counting."
+          ],
+          "correctAnswer": "Count to ten!"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Hast du einen Euro für mich?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Nein, leider nur zwanzig Cent.",
+            "Ja, ich bin ein Euro.",
+            "Nein, ich habe Hunger."
+          ],
+          "correctAnswer": "Nein, leider nur zwanzig Cent.",
+          "translatedSentence": "No, unfortunately only twenty cents."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Eleven to a hundred",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wie alt ist dein Opa?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Er wird dreiundachtzig.",
+            "Er ist sehr alt geworden.",
+            "Er wohnt in Ulm."
+          ],
+          "correctAnswer": "Er wird dreiundachtzig.",
+          "translatedSentence": "He's turning eighty-three."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "In Deutsch sagt man zuerst die Einer: einundzwanzig.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "In German you say the tens first: twenty-one.",
+            "In German twenty-one is a short word.",
+            "In German you say the ones first: one-and-twenty."
+          ],
+          "correctAnswer": "In German you say the ones first: one-and-twenty."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "In welchem Zimmer wohnen Sie?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Im Zimmer mit Bad.",
+            "In Zimmer siebenundvierzig.",
+            "Seit siebenundvierzig Tagen."
+          ],
+          "correctAnswer": "In Zimmer siebenundvierzig.",
+          "translatedSentence": "In room forty-seven."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "In unserer Klasse sind sechsundzwanzig Schüler.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "There are sixty-two pupils in our class.",
+            "There are twenty pupils in six classes.",
+            "There are twenty-six pupils in our class."
+          ],
+          "correctAnswer": "There are twenty-six pupils in our class."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Welche Hausnummer?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Das Haus ist groß.",
+            "Nummer neunzehn, das gelbe Haus.",
+            "Die Nummer ist schön."
+          ],
+          "correctAnswer": "Nummer neunzehn, das gelbe Haus.",
+          "translatedSentence": "Number nineteen, the yellow house."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Die Linie zwölf fährt zum Bahnhof.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Line twenty goes to the station.",
+            "Line twelve goes to the station.",
+            "Line twelve doesn't go to the station."
+          ],
+          "correctAnswer": "Line twelve goes to the station."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wie schnell darf man hier fahren?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Hier fährt man Auto.",
+            "Nur dreißig, hier ist eine Schule.",
+            "Sehr schön."
+          ],
+          "correctAnswer": "Nur dreißig, hier ist eine Schule.",
+          "translatedSentence": "Only thirty, there's a school here."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Meine Oma ist fünfundneunzig und noch fit.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My grandma is ninety-five and still fit.",
+            "My grandma is fifty-nine and fit.",
+            "My grandma was ninety-five."
+          ],
+          "correctAnswer": "My grandma is ninety-five and still fit."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wie viele Seiten hat das Buch?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Das Buch ist gut.",
+            "Fast vierhundert.",
+            "Es hat ein Buch."
+          ],
+          "correctAnswer": "Fast vierhundert.",
+          "translatedSentence": "Almost four hundred."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "How much does it cost",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Was kostet das?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Das ist ein Hemd.",
+            "Es kostet gut.",
+            "Zwölf Euro neunzig."
+          ],
+          "correctAnswer": "Zwölf Euro neunzig.",
+          "translatedSentence": "Twelve euros ninety."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Das ist zu teuer für mich.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "That's cheap for me.",
+            "That's too expensive for me.",
+            "That's too big for me."
+          ],
+          "correctAnswer": "That's too expensive for me."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wie viel kostet eine Fahrkarte nach München?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Nach München fährt der Zug.",
+            "Mit der BahnCard neunundvierzig Euro.",
+            "Um neun Uhr."
+          ],
+          "correctAnswer": "Mit der BahnCard neunundvierzig Euro.",
+          "translatedSentence": "With the BahnCard forty-nine euros."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Auf die Flasche gibt es fünfundzwanzig Cent Pfand.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The bottle costs twenty-five euros.",
+            "There's a twenty-five cent deposit on the bottle.",
+            "There's no deposit on the bottle."
+          ],
+          "correctAnswer": "There's a twenty-five cent deposit on the bottle."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Was macht das zusammen?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Wir machen zusammen.",
+            "Das macht achtzehn fünfzig.",
+            "Das ist zusammen."
+          ],
+          "correctAnswer": "Das macht achtzehn fünfzig.",
+          "translatedSentence": "That comes to eighteen fifty."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Das Angebot gilt nur heute.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The offer starts tomorrow.",
+            "The offer is only valid today.",
+            "The shop is only open today."
+          ],
+          "correctAnswer": "The offer is only valid today."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ist das im Angebot?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, das ist ein Angebot gekauft.",
+            "Ja, zwanzig Prozent billiger.",
+            "Nein, ich bin im Laden."
+          ],
+          "correctAnswer": "Ja, zwanzig Prozent billiger.",
+          "translatedSentence": "Yes, twenty percent cheaper."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Die Miete kostet tausend Euro warm.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The rent is a thousand euros including heating.",
+            "The rent is a hundred euros.",
+            "The heating costs a thousand euros."
+          ],
+          "correctAnswer": "The rent is a thousand euros including heating."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Kann ich mit Karte zahlen?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, die Karte ist rot.",
+            "Leider nur bar, ab zehn Euro mit Karte.",
+            "Nein, ich zahle."
+          ],
+          "correctAnswer": "Leider nur bar, ab zehn Euro mit Karte.",
+          "translatedSentence": "Unfortunately cash only, card from ten euros."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "Age and quantity",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wie alt bist du geworden?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ich bin alt geworden gestern.",
+            "Gestern dreißig, leider.",
+            "Ja, ich bin."
+          ],
+          "correctAnswer": "Gestern dreißig, leider.",
+          "translatedSentence": "Thirty yesterday, unfortunately."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ein Kilo Äpfel, bitte.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "A kilo of oranges, please.",
+            "One apple, please.",
+            "A kilo of apples, please."
+          ],
+          "correctAnswer": "A kilo of apples, please."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wie viel Milch brauchst du?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ich brauche Milch.",
+            "Einen halben Liter.",
+            "Ja, ich trinke Milch."
+          ],
+          "correctAnswer": "Einen halben Liter.",
+          "translatedSentence": "Half a litre."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ich hätte gern zweihundert Gramm Käse.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I'd like two kilos of cheese.",
+            "I'd like two hundred grams of cheese.",
+            "I'd like twenty grams of cheese."
+          ],
+          "correctAnswer": "I'd like two hundred grams of cheese."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ab wie viel Jahren darf man hier Auto fahren?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Mit achtzehn, mit Begleitung schon ab siebzehn.",
+            "Mit dem Auto.",
+            "Ja, man darf."
+          ],
+          "correctAnswer": "Mit achtzehn, mit Begleitung schon ab siebzehn.",
+          "translatedSentence": "At eighteen, accompanied from seventeen."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Wir brauchen ein Dutzend Eier.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We need two eggs.",
+            "We have a dozen eggs.",
+            "We need a dozen eggs."
+          ],
+          "correctAnswer": "We need a dozen eggs."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wie viele Leute kommen zur Party?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Die Party ist gut.",
+            "Am Samstag.",
+            "Ungefähr zwanzig."
+          ],
+          "correctAnswer": "Ungefähr zwanzig.",
+          "translatedSentence": "About twenty."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Meine Tochter ist anderthalb Jahre alt.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My daughter is two years old.",
+            "My daughter is fifteen years old.",
+            "My daughter is one and a half years old."
+          ],
+          "correctAnswer": "My daughter is one and a half years old."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wie viele Flaschen Wasser nehmen wir?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Wasser ist nass.",
+            "Ich nehme den Bus.",
+            "Einen Kasten, das ist billiger."
+          ],
+          "correctAnswer": "Einen Kasten, das ist billiger.",
+          "translatedSentence": "A crate, it's cheaper."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "Telling the time",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wie spät ist es?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Es ist spät geworden.",
+            "Viertel nach drei.",
+            "Ja, es ist."
+          ],
+          "correctAnswer": "Viertel nach drei.",
+          "translatedSentence": "Quarter past three."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Es ist halb acht, also sieben Uhr dreißig.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "It's half past seven, so seven thirty.",
+            "It's half past eight, so eight thirty.",
+            "It's eight o'clock."
+          ],
+          "correctAnswer": "It's half past seven, so seven thirty."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wann fährt der nächste Bus?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "In zehn Minuten.",
+            "Der Bus ist gelb.",
+            "Mit dem Bus."
+          ],
+          "correctAnswer": "In zehn Minuten.",
+          "translatedSentence": "In ten minutes."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Halb neun heißt auf Deutsch acht Uhr dreißig.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Halb neun in German means nine thirty.",
+            "Halb neun in German means eight thirty.",
+            "Halb neun means nine o'clock."
+          ],
+          "correctAnswer": "Halb neun in German means eight thirty."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Um wie viel Uhr treffen wir uns?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Um Viertel vor sieben am Kino.",
+            "Wir treffen uns gut.",
+            "Am Kino ist es spät."
+          ],
+          "correctAnswer": "Um Viertel vor sieben am Kino.",
+          "translatedSentence": "At quarter to seven at the cinema."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Der Laden macht um zwanzig Uhr zu.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The shop opens at eight.",
+            "The shop closes at eight in the evening.",
+            "The shop closes at two."
+          ],
+          "correctAnswer": "The shop closes at eight in the evening."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ist es schon so spät?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, es ist Montag.",
+            "Ja, gleich Mitternacht.",
+            "Nein, ich bin spät."
+          ],
+          "correctAnswer": "Ja, gleich Mitternacht.",
+          "translatedSentence": "Yes, almost midnight."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mein Wecker klingelt um sechs.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My alarm is broken.",
+            "I wake up at seven.",
+            "My alarm goes off at six."
+          ],
+          "correctAnswer": "My alarm goes off at six."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wie lange dauert der Film?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Zwei Stunden und zehn Minuten.",
+            "Der Film ist lang.",
+            "Um zehn."
+          ],
+          "correctAnswer": "Zwei Stunden und zehn Minuten.",
+          "translatedSentence": "Two hours and ten minutes."
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "title": "More, less and total",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ist das genug Kuchen für alle?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, der Kuchen ist alle.",
+            "Nein, ich bin genug.",
+            "Nein, wir brauchen noch einen."
+          ],
+          "correctAnswer": "Nein, wir brauchen noch einen.",
+          "translatedSentence": "No, we need another one."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Er verdient mehr als ich.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "He earns less than me.",
+            "He earns as much as me.",
+            "He earns more than me."
+          ],
+          "correctAnswer": "He earns more than me."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wie viel ist zwanzig plus fünfzehn?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Das ist zwanzig.",
+            "Das macht fünfunddreißig.",
+            "Das ist plus."
+          ],
+          "correctAnswer": "Das macht fünfunddreißig.",
+          "translatedSentence": "That makes thirty-five."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Im Winter kommen weniger Touristen.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Fewer tourists come in winter.",
+            "More tourists come in winter.",
+            "No tourists come in summer."
+          ],
+          "correctAnswer": "Fewer tourists come in winter."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wie viele seid ihr insgesamt?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Wir sind gesamt.",
+            "Insgesamt zwölf, mit den Kindern.",
+            "Ja, wir sind da."
+          ],
+          "correctAnswer": "Insgesamt zwölf, mit den Kindern.",
+          "translatedSentence": "Twelve in total, with the children."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Die Hälfte der Klasse ist krank.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The whole class is ill.",
+            "Nobody in the class is ill.",
+            "Half the class is ill."
+          ],
+          "correctAnswer": "Half the class is ill."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Möchtest du mehr Soße?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, ich bin Soße.",
+            "Nur ein bisschen, danke.",
+            "Nein, ich möchte."
+          ],
+          "correctAnswer": "Nur ein bisschen, danke.",
+          "translatedSentence": "Just a little, thanks."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Das ist doppelt so teuer wie letztes Jahr.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "That's half the price of last year.",
+            "That's twice as expensive as last year.",
+            "That's the same price as last year."
+          ],
+          "correctAnswer": "That's twice as expensive as last year."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wie viel bekommst du von mir?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Fünfzehn Euro, die Hälfte vom Taxi.",
+            "Ich bekomme ein Taxi.",
+            "Du bekommst Hunger."
+          ],
+          "correctAnswer": "Fünfzehn Euro, die Hälfte vom Taxi.",
+          "translatedSentence": "Fifteen euros, half the taxi."
+        }
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-**Varnamala** is a Flutter-based language learning app for thirteen Indian languages (Assamese, Bengali, Gujarati, Hindi, Kannada, Malayalam, Marathi, Nepali, Odia, Sanskrit, Tamil, Telugu, Urdu) inspired by Duolingo. The app uses Firebase for backend services and follows a clean architecture pattern.
+**Varnamala** is a Flutter-based language learning app inspired by Duolingo. It teaches thirteen South Asian languages (Assamese, Bengali, Gujarati, Hindi, Kannada, Malayalam, Marathi, Nepali, Odia, Sanskrit, Tamil, Telugu, Urdu) and three European ones (Spanish, Italian, German); Navajo, Quechua and Zulu are drafted and wait for a native speaker's review. The app uses Firebase for backend services and follows a clean architecture pattern.
 
 ---
 
@@ -83,9 +83,9 @@ users/
 - [x] Leaderboard (top 30, per language)
 - [x] Character/alphabet practice
 - [x] Practice tab (flashcards, Match Madness, streak repair, outfits)
-- [x] Multi-language support (13 languages x 16 courses)
+- [x] Multi-language support (16 languages x 16 courses; Navajo, Quechua and Zulu drafted, 4 courses each)
 - [x] Tap-a-word dictionary hints inside lesson sentences
-- [x] First words: a 60-word picture course before the sentences, all 13 languages
+- [x] First words: 85 illustrated words, plus optional Colours and Numbers practice
 - [x] Typed answers judged on the word, not its spelling
 
 ### 🔴 Features Needed (Firebase-Based)
@@ -288,16 +288,17 @@ will usually read it as English too, or refuse.
 Genuinely fixing pronunciation needs the **native script** to reach the engine.
 Three ways, in increasing order of cost:
 
-1. **Author it.** Add a `script` field beside `word` in `words.json` - 60 words
-   x 13 languages. Cheap, exact, and needs a native-speaker pass. It would also
-   let the course *show* the real script, which learners want.
+1. **Author it.** The script hints for First words and picture practice come
+   from `course_audio/<language>/words.yaml` and `pictures.yaml`. Rebuild the
+   bundled hints with `ruby tool/word_scripts.rb`. See `lib/service/word_scripts.dart`
+   for the languages that support these hints.
 2. **Transliterate at runtime.** Brahmic scripts are code-point aligned
    (Devanagari U+0900, Bengali U+0980, Kannada U+0C80 ...), so one
    romanization-to-Devanagari mapping plus an offset covers eight of the nine
    script families. Tamil has a smaller consonant inventory and Urdu is
    Perso-Arabic, so both need their own path.
 3. **Bundle recordings.** Perfect, and the only option that fixes prosody, but
-   it is 780 audio files before a single sentence is covered.
+   it takes one recording per word before a single sentence is covered.
 
 Whichever lands, keep the fallback: `SpeechService.hasNativeVoice` reports
 whether the device can actually read the language, because Kannada and Odia
@@ -426,12 +427,12 @@ dictionary. Editing a lesson never means touching Dart.
 
 ```
 assets/courses/
-  concepts.json      the 60 shared word-course ideas: English label + picture
+  concepts.json      the 85 shared word-course ideas: English label + picture
   tamil/
     manifest.json    course order, tree layout, icon + colour per course
     dictionary.json  romanized word -> English gloss (tap-a-word hints)
     notes.json       Mala's roadside asides, one per course
-    words.json       "schema": 2 - 5 levels, 12 words each, no sentences
+    words.json       "schema": 2 - 8 levels, 85 words, no sentences
     basics.json      5-6 levels, 8-10 questions each
     greetings.json
     ...              16 courses per language
@@ -519,6 +520,21 @@ recall. It was removed; arranging *words* into a sentence does the real job.
 
 Not yet implemented: word matching, speaking.
 
+### Languages with a standard spelling, and languages not yet open
+
+Spanish, Italian, German, Navajo, Quechua and Zulu are written in their own Latin
+spelling, not romanized, so `TargetLanguage.hasStandardSpelling` sends typed
+answers to letter-based judging: exact spelling is right, a missing accent is
+a near miss, and `validate_courses.rb` holds them to the Latin block instead
+of ASCII. Navajo, Quechua and Zulu are also `isSpoken == false`: no ElevenLabs
+voice and no device voice, so no speak buttons and no listening exercises.
+
+`TargetLanguage.isOpen` controls public availability. Navajo, Quechua and
+Zulu remain under Coming soon in production until fluent speakers review
+the material in `docs/review/`. In debug builds, `isSelectable` lets testers
+select these courses through the regular picker. Draft language preferences
+stay on the device. Test starter courses with `test/starter_courses_test.dart`.
+
 ### Typed answers are judged on the word, not the spelling
 
 Romanized Indian languages have no single correct spelling — *dhanyavaad*,
@@ -551,7 +567,7 @@ ruby tool/normalize_titles.rb --apply     # level titles to sentence case
 ruby tool/generate_manifests.rb           # regenerate every manifest.json (and the palette)
 ruby tool/generate_emblems.rb             # regenerate the language-picker emblems
 ruby tool/find_untranslated_glosses.rb    # entries whose gloss is just the word again
-ruby tool/fetch_vocab_art.rb              # download the 60 First words pictures
+ruby tool/fetch_vocab_art.rb              # fetch missing First words pictures
 ruby tool/render_course_audio.rb check    # every line lessons speak has native script
 ruby tool/course_audio_cdn.rb status      # recorded lesson audio, per language
 flutter test test/course_repository_test.dart
@@ -700,7 +716,7 @@ flutter clean && flutter pub get && flutter pub run build_runner build --delete-
 | `lib/domain/course/course.dart` | Course/Level/Question models |
 | `lib/courses/course_repository.dart` | Loads course JSON from assets, caches per language |
 | `lib/courses/word_dictionary.dart` | Word-tap gloss lookup |
-| `lib/courses/concept_catalogue.dart` | The 60 shared word-course concepts and their pictures |
+| `lib/courses/concept_catalogue.dart` | The 85 shared word-course concepts and their pictures |
 | `lib/core/answer_similarity.dart` | Judges a typed answer on the word, not its spelling |
 | `lib/application/lesson/course_exercise_factory.dart` | Sentence courses -> interactions |
 | `lib/application/lesson/vocabulary_exercise_factory.dart` | `words.json` -> picture interactions |

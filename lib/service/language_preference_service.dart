@@ -73,7 +73,7 @@ class LanguagePreferenceService {
     required String? userId,
   }) async {
     await saveLocally(language);
-    if (userId != null) {
+    if (userId != null && language.isOpen) {
       unawaited(_syncToAccount(userId, language));
     }
   }
@@ -105,7 +105,7 @@ class LanguagePreferenceService {
 TargetLanguage? parseLanguage(Object? value) {
   if (value is! String) return null;
   for (final language in TargetLanguage.values) {
-    if (language.name == value) return language;
+    if (language.isSelectable && language.name == value) return language;
   }
   return null;
 }

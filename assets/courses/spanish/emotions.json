@@ -1,0 +1,721 @@
+{
+  "course": "emotions",
+  "title": "Feelings",
+  "description": "Say how you feel and respond when someone else does.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "Happy and sad",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Por qué estás tan feliz?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "¡Aprobé el examen de manejo!",
+            "Estoy en casa.",
+            "Soy de Chile."
+          ],
+          "correctAnswer": "¡Aprobé el examen de manejo!",
+          "translatedSentence": "I passed my driving test!"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Estoy muy contento de verte.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am very sad to see you.",
+            "I am very happy to see you.",
+            "I am very surprised to see you."
+          ],
+          "correctAnswer": "I am very happy to see you."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Estás bien? Te ves triste.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Extraño a mi familia.",
+            "Me veo en el espejo.",
+            "Sí, estoy en la casa."
+          ],
+          "correctAnswer": "Extraño a mi familia.",
+          "translatedSentence": "I miss my family."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mi abuela lloró de alegría.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My grandmother cried with sadness.",
+            "My grandmother cried with joy.",
+            "My grandmother laughed with joy."
+          ],
+          "correctAnswer": "My grandmother cried with joy."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cómo te sientes hoy?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Mejor que ayer, gracias.",
+            "Me siento en el sofá.",
+            "Hoy es lunes."
+          ],
+          "correctAnswer": "Mejor que ayer, gracias.",
+          "translatedSentence": "Better than yesterday, thanks."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Qué alegría que vinieron.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "What a shame you came.",
+            "How lovely that you called.",
+            "How lovely that you came."
+          ],
+          "correctAnswer": "How lovely that you came."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Te gustó la sorpresa?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "¡Me encantó, no me la esperaba!",
+            "Sí, la sorpresa es grande.",
+            "No, no tengo sorpresa."
+          ],
+          "correctAnswer": "¡Me encantó, no me la esperaba!",
+          "translatedSentence": "I loved it, I wasn't expecting it!"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ando de buen humor hoy.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I'm in a good mood today.",
+            "I'm in a bad mood today.",
+            "I was in a good mood yesterday."
+          ],
+          "correctAnswer": "I'm in a good mood today."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Por qué lloras?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Lloro con los ojos.",
+            "Porque la película está muy triste.",
+            "Porque es domingo."
+          ],
+          "correctAnswer": "Porque la película está muy triste.",
+          "translatedSentence": "Because the film is really sad."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Tired and angry",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Estás cansado?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, estoy casado.",
+            "Agotado, trabajé doce horas.",
+            "No, no tengo sueño."
+          ],
+          "correctAnswer": "Agotado, trabajé doce horas.",
+          "translatedSentence": "Exhausted, I worked twelve hours."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Estoy harto del tráfico.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I love the traffic.",
+            "I am fed up with the traffic.",
+            "I am stuck in traffic."
+          ],
+          "correctAnswer": "I am fed up with the traffic."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Por qué estás enojado?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Porque son las tres.",
+            "Estoy en la oficina.",
+            "Porque mi vecino pone música a las tres de la mañana."
+          ],
+          "correctAnswer": "Porque mi vecino pone música a las tres de la mañana.",
+          "translatedSentence": "Because my neighbour plays music at three in the morning."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "No me hables, estoy de malas.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Talk to me, I'm in a good mood.",
+            "Don't talk to me, I'm in a bad mood.",
+            "Don't talk to me, I'm busy."
+          ],
+          "correctAnswer": "Don't talk to me, I'm in a bad mood."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Dormiste poco?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Casi nada, el bebé lloró toda la noche.",
+            "Dormí en la cama.",
+            "Duermo con mi perro."
+          ],
+          "correctAnswer": "Casi nada, el bebé lloró toda la noche.",
+          "translatedSentence": "Hardly at all, the baby cried all night."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Me molesta que llegues tarde.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I don't mind that you arrive late.",
+            "It bothers me that you leave early.",
+            "It bothers me that you arrive late."
+          ],
+          "correctAnswer": "It bothers me that you arrive late."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Sigues enojada conmigo?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ya no, pero no lo vuelvas a hacer.",
+            "Sí, sigo a mi hermana.",
+            "No, estoy en casa."
+          ],
+          "correctAnswer": "Ya no, pero no lo vuelvas a hacer.",
+          "translatedSentence": "Not any more, but don't do it again."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Estoy muerto de sueño.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am scared to death.",
+            "I am dead tired.",
+            "I am dying of hunger."
+          ],
+          "correctAnswer": "I am dead tired."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Qué te pasa? Estás muy serio.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Nada, solo estoy preocupado por el trabajo.",
+            "Soy serio de nombre.",
+            "Me pasa el autobús."
+          ],
+          "correctAnswer": "Nada, solo estoy preocupado por el trabajo.",
+          "translatedSentence": "Nothing, I'm just worried about work."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "How are you feeling",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Estás nerviosa por la entrevista?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, la entrevista es mañana.",
+            "Un poco, pero estoy preparada.",
+            "No, no tengo hambre."
+          ],
+          "correctAnswer": "Un poco, pero estoy preparada.",
+          "translatedSentence": "A little, but I'm prepared."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Tengo miedo de los perros grandes.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am scared of big dogs.",
+            "I love big dogs.",
+            "Big dogs are scared of me."
+          ],
+          "correctAnswer": "I am scared of big dogs."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Te sientes solo aquí?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, vivo aquí.",
+            "No, me siento en la silla.",
+            "A veces, sobre todo los domingos."
+          ],
+          "correctAnswer": "A veces, sobre todo los domingos.",
+          "translatedSentence": "Sometimes, especially on Sundays."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Estoy emocionado por el viaje.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am excited about the trip.",
+            "I am worried about the trip.",
+            "I am tired after the trip."
+          ],
+          "correctAnswer": "I am excited about the trip."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Estás preocupado por algo?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, algo es algo.",
+            "Por mi mamá, está enferma.",
+            "No, no tengo bolsa."
+          ],
+          "correctAnswer": "Por mi mamá, está enferma.",
+          "translatedSentence": "About my mom, she's ill."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Me siento un poco perdido en esta ciudad.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I feel completely at home in this city.",
+            "I feel a bit lost in this city.",
+            "I got lost in this city."
+          ],
+          "correctAnswer": "I feel a bit lost in this city."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Tienes vergüenza?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, no conozco a nadie aquí.",
+            "Sí, tengo dos.",
+            "No, tengo hambre."
+          ],
+          "correctAnswer": "Sí, no conozco a nadie aquí.",
+          "translatedSentence": "Yes, I don't know anyone here."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Estoy orgullosa de ti.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am angry with you.",
+            "I am proud of you.",
+            "I am worried about you."
+          ],
+          "correctAnswer": "I am proud of you."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cómo te sentiste en tu primer día?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Me senté en la primera silla.",
+            "Nervioso al principio, pero todos fueron amables.",
+            "Fue lunes."
+          ],
+          "correctAnswer": "Nervioso al principio, pero todos fueron amables.",
+          "translatedSentence": "Nervous at first, but everyone was kind."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "Comforting a friend",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Me dejó mi novia.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "¡Qué bien, felicidades!",
+            "Lo siento mucho, ¿quieres hablar?",
+            "Sí, mi novia es alta."
+          ],
+          "correctAnswer": "Lo siento mucho, ¿quieres hablar?",
+          "translatedSentence": "I'm so sorry, do you want to talk?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Todo va a salir bien.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Everything went badly.",
+            "Nothing will work out.",
+            "Everything is going to be fine."
+          ],
+          "correctAnswer": "Everything is going to be fine."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Perdí mi trabajo.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ánimo, vas a encontrar algo mejor.",
+            "¡Qué suerte!",
+            "Yo también trabajo."
+          ],
+          "correctAnswer": "Ánimo, vas a encontrar algo mejor.",
+          "translatedSentence": "Chin up, you'll find something better."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Aquí estoy para lo que necesites.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I'm here for whatever you need.",
+            "I need you here.",
+            "I'm not here if you need me."
+          ],
+          "correctAnswer": "I'm here for whatever you need."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Mi perro está enfermo.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Mi perro es negro.",
+            "Sí, tengo perro.",
+            "Ay, pobrecito, ¿ya lo llevaste al veterinario?"
+          ],
+          "correctAnswer": "Ay, pobrecito, ¿ya lo llevaste al veterinario?",
+          "translatedSentence": "Oh, poor thing, have you taken him to the vet?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "No llores, ya pasó.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Don't cry, it's over now.",
+            "Cry, it's not over.",
+            "Don't laugh, it happened."
+          ],
+          "correctAnswer": "Don't cry, it's over now."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Estoy muy estresado con los exámenes.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Tómate un descanso, vamos por un helado.",
+            "El examen es difícil.",
+            "Estoy en clase."
+          ],
+          "correctAnswer": "Tómate un descanso, vamos por un helado.",
+          "translatedSentence": "Take a break, let's go for an ice cream."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Te entiendo perfectamente.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I don't understand you at all.",
+            "You understand me perfectly.",
+            "I understand you perfectly."
+          ],
+          "correctAnswer": "I understand you perfectly."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Falleció mi abuelo.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Mi más sentido pésame. Lo siento mucho.",
+            "¡Felicidades!",
+            "Qué bueno, ¿y tú?"
+          ],
+          "correctAnswer": "Mi más sentido pésame. Lo siento mucho.",
+          "translatedSentence": "My deepest condolences. I am so sorry."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "Likes and wishes",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Qué te gusta hacer?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Me gusta el lunes.",
+            "Hago la cama.",
+            "Me encanta bailar y cocinar."
+          ],
+          "correctAnswer": "Me encanta bailar y cocinar.",
+          "translatedSentence": "I love dancing and cooking."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Me gustaría aprender a nadar.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I learned to swim.",
+            "I don't like swimming.",
+            "I would like to learn to swim."
+          ],
+          "correctAnswer": "I would like to learn to swim."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Te gustan las películas de terror?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, la película es larga.",
+            "No, me dan mucho miedo.",
+            "No, no tengo tele."
+          ],
+          "correctAnswer": "No, me dan mucho miedo.",
+          "translatedSentence": "No, they scare me a lot."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ojalá no llueva mañana.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I hope it rains tomorrow.",
+            "It didn't rain tomorrow.",
+            "I hope it doesn't rain tomorrow."
+          ],
+          "correctAnswer": "I hope it doesn't rain tomorrow."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Qué es lo que más te gusta de México?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "México es grande.",
+            "La gente y la comida, sin duda.",
+            "Me gusta mucho el mapa."
+          ],
+          "correctAnswer": "La gente y la comida, sin duda.",
+          "translatedSentence": "The people and the food, no doubt."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Odio levantarme temprano.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I love getting up early.",
+            "I hate getting up early.",
+            "I hate going to bed late."
+          ],
+          "correctAnswer": "I hate getting up early."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Qué deseas para tu cumpleaños?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Solo pasar el día con mi familia.",
+            "Es mi cumpleaños.",
+            "Cumplo años."
+          ],
+          "correctAnswer": "Solo pasar el día con mi familia.",
+          "translatedSentence": "Just to spend the day with my family."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Me muero de ganas de ver a mis papás.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I don't want to see my parents.",
+            "I saw my parents yesterday.",
+            "I'm dying to see my parents."
+          ],
+          "correctAnswer": "I'm dying to see my parents."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Prefieres la playa o la montaña?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "La playa es azul.",
+            "Prefiero el martes.",
+            "La montaña, no aguanto el calor."
+          ],
+          "correctAnswer": "La montaña, no aguanto el calor.",
+          "translatedSentence": "The mountains, I can't stand the heat."
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "title": "Opinions and apologies",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Qué opinas de la película?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Me pareció un poco larga, pero buena.",
+            "Opino mañana.",
+            "La película es en el cine."
+          ],
+          "correctAnswer": "Me pareció un poco larga, pero buena.",
+          "translatedSentence": "I thought it was a bit long, but good."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Creo que tienes razón.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I think you are right.",
+            "I think you are wrong.",
+            "You think I am right."
+          ],
+          "correctAnswer": "I think you are right."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Perdóname, no quise ofenderte.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "¡Qué bien, gracias!",
+            "Perdón, ¿quién eres?",
+            "Está bien, te perdono."
+          ],
+          "correctAnswer": "Está bien, te perdono.",
+          "translatedSentence": "It's OK, I forgive you."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "No estoy de acuerdo contigo.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I agree with you.",
+            "I don't agree with you.",
+            "I don't get on with you."
+          ],
+          "correctAnswer": "I don't agree with you."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Te molestó lo que dije?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Un poco, pero ya se me pasó.",
+            "Dijiste hola.",
+            "No, no tengo molestias."
+          ],
+          "correctAnswer": "Un poco, pero ya se me pasó.",
+          "translatedSentence": "A bit, but I'm over it now."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Siento mucho lo de ayer.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I'm really sorry about yesterday.",
+            "I really enjoyed yesterday.",
+            "I feel ill since yesterday."
+          ],
+          "correctAnswer": "I'm really sorry about yesterday."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Crees que vale la pena?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, vale cien pesos.",
+            "Sí, aunque cueste trabajo.",
+            "No, no tengo pena."
+          ],
+          "correctAnswer": "Sí, aunque cueste trabajo.",
+          "translatedSentence": "Yes, even if it takes effort."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "En mi opinión, deberíamos esperar.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "In my opinion, we should leave now.",
+            "In my opinion, we should wait.",
+            "They think we should wait."
+          ],
+          "correctAnswer": "In my opinion, we should wait."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Me perdonas por llegar tarde otra vez?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Te perdono, pero la próxima vez avísame.",
+            "Sí, llego tarde siempre.",
+            "No, no tengo reloj."
+          ],
+          "correctAnswer": "Te perdono, pero la próxima vez avísame.",
+          "translatedSentence": "I forgive you, but next time let me know."
+        }
+      ]
+    }
+  ]
+}

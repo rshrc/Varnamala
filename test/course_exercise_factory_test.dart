@@ -152,13 +152,13 @@ void main() {
     });
   });
 
-  test('all bundled questions generate across all 13 languages', () async {
+  test('all bundled questions generate in every open language', () async {
     var questionCount = 0;
     var courseCount = 0;
     var authoredLevelCount = 0;
     var playableLessonCount = 0;
 
-    for (final language in TargetLanguage.values) {
+    for (final language in TargetLanguage.values.where((l) => l.isOpen)) {
       final repository = CourseRepository();
       final groups = await repository.courses(language, firstName: 'Rishi');
       final dictionary = repository.cachedDictionary(language)!;
@@ -248,8 +248,8 @@ void main() {
       }
     }
 
-    expect(courseCount, 195);
-    expect(questionCount, 10530);
+    expect(courseCount, 240);
+    expect(questionCount, 12960);
     expect(playableLessonCount, authoredLevelCount * 3);
   });
 }

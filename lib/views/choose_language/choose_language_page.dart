@@ -8,12 +8,15 @@ import 'package:provider/provider.dart';
 
 // Project imports:
 import 'package:words625/application/language_provider.dart';
+import 'package:words625/core/enums.dart';
 import 'package:words625/core/language_info.dart';
+import 'package:words625/core/language_region.dart';
 import 'package:words625/core/responsive.dart';
 import 'package:words625/core/upcoming_language.dart';
 import 'package:words625/courses/courses.dart';
 import 'package:words625/views/choose_language/components/app_bar.dart';
 import 'package:words625/views/choose_language/components/continue_button.dart';
+import 'package:words625/views/choose_language/components/language_region_tile.dart';
 import 'package:words625/views/choose_language/components/upcoming_language_tile.dart';
 import 'package:words625/views/choose_language/components/upcoming_languages_header.dart';
 import 'package:words625/views/theme.dart';
@@ -64,20 +67,26 @@ class LangChoicePage extends StatelessWidget {
                 child: CustomScrollView(
                   physics: const BouncingScrollPhysics(),
                   slivers: [
-                    SliverGrid.builder(
-                      gridDelegate: grid,
-                      itemCount: supportedLanguages.length,
-                      itemBuilder: (context, index) =>
-                          LanguageOptionTile(supportedLanguages[index]),
-                    ),
+                    for (final section in _available.entries)
+                      LanguageRegionTile(
+                        key: ValueKey('available-${section.key.name}'),
+                        region: section.key,
+                        count: section.value.length,
+                        grid: grid,
+                        itemBuilder: (context, index) =>
+                            LanguageOptionTile(section.value[index]),
+                      ),
                     const SliverToBoxAdapter(child: UpcomingLanguagesHeader()),
-                    SliverGrid.builder(
-                      gridDelegate: grid,
-                      itemCount: upcomingLanguages.length,
-                      itemBuilder: (context, index) =>
-                          UpcomingLanguageTile(upcomingLanguages[index]),
-                    ),
-                    const SliverToBoxAdapter(child: SizedBox(height: 8)),
+                    for (final section in _upcoming.entries)
+                      LanguageRegionTile(
+                        key: ValueKey('upcoming-${section.key.name}'),
+                        upcoming: true,
+                        region: section.key,
+                        count: section.value.length,
+                        grid: grid,
+                        itemBuilder: (context, index) =>
+                            UpcomingLanguageTile(section.value[index]),
+                      ),
                   ],
                 ),
               ),
@@ -99,8 +108,6 @@ class LanguageOptionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Only whether *this* tile is the chosen one: a tap then rebuilds the tile
-    // losing the selection and the tile gaining it, not all thirteen.
     final isSelected = context.select<LanguageProvider, bool>(
       (languageState) =>
           languageState.canConfirmSelection &&
@@ -164,7 +171,9 @@ class LanguageOptionTile extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      info.region,
+                      info.language.isOpen
+                          ? info.region
+                          : '${info.region} · Draft',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
@@ -182,4 +191,39 @@ class LanguageOptionTile extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Coming soon: the languages still to be added, and those already in the
+/// app whose courses are still being written, A to Z.
+final List<UpcomingLanguage> _comingSoon = [
+  for (final info in supportedLanguages)
+    if (!info.language.isSelectable)
+      UpcomingLanguage(
+        id: info.language.name,
+        englishName: info.englishName,
+        nativeName: info.nativeName,
+        region: info.region,
+        group: info.group,
+      ),
+  ...upcomingLanguages,
+]..sort((a, b) => a.englishName.compareTo(b.englishName));
+
+final _available = _byRegion(
+  supportedLanguages.where((info) => info.language.isSelectable).toList(),
+  (info) => info.group,
+);
+final _upcoming = _byRegion(_comingSoon, (info) => info.group);
+
+Map<LanguageRegion, List<T>> _byRegion<T>(
+  List<T> languages,
+  LanguageRegion Function(T) group,
+) {
+  final sections = <LanguageRegion, List<T>>{};
+  for (final language in languages) {
+    (sections[group(language)] ??= []).add(language);
+  }
+  return {
+    for (final region in LanguageRegion.values)
+      if (sections.containsKey(region)) region: sections[region]!,
+  };
 }
