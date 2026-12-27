@@ -1,0 +1,88 @@
+# s1e07: Varadalu. The flood night, a light in the old city, and a suitcase with avakaya in it.
+# Format: stories/README.md
+
+p1:
+  set: hyd_flood_street
+  cast:
+    simran: standing @ 0.32
+    chaitu: standing @ 0.62
+  beats:
+    b01: { who: narrator, tags: [urgent, "urgent, grim", grim] }
+    b02: { who: chaitu, mood: urgent, icons: [rain, "no"], tags: ["shouting over the rain", "shouting, urgent", "urgent, protective"], start: [chaitu.point] }
+    b03: { who: simran, mood: scared, icons: [water, "no"], tags: ["shouting, scared", "scared, careful"], start: [simran.shock] }
+    b04: { who: narrator, tags: [tense, "warmly, tense", brisk, "moved, brisk"] }
+    b05: { who: chaitu, mood: urgent, icons: [auto, question], tags: ["shouting, to the driver"], start: [chaitu.wave] }
+    b06: { who: narrator, tags: [hushed, "hushed, hopeful"] }
+    b07: { who: simran, mood: hopeful, icons: [tea, bolt], tags: ["excited, breathless", "hopeful, breathless"], start: [simran.point] }
+    b08: { who: chaitu, mood: grim, icons: [rain, tea], tags: ["grim, remembering", "warmly, a little hope"], start: [chaitu.sigh] }
+    b09: { who: simran, mood: determined, icons: [person, heart], tags: [determined, "determined, sure", "fierce, sure"], start: [simran.nod] }
+
+p2:
+  set: irani_cafe_night
+  cast:
+    simran: standing @ 0.2
+    chaitu: standing @ 0.4
+    rao:    standing @ 0.62
+    salim:  standing @ 0.85
+  beats:
+    b10: { who: narrator, tags: ["relieved, warm", warm, "relieved, softly"] }
+    b11: { who: rao, mood: surprised, icons: [water, question], tags: [surprised, "surprised, warm", "scolding, touched"], start: [rao.shock] }
+    b12: { who: simran, mood: relieved, icons: [phone, "no"], tags: ["relieved, scolding", "scolding, breathless", urgent], start: [simran.fume] }
+    b13: { who: rao, mood: amused, icons: [phone, ok], tags: ["dry, amused", "warm, amused"], start: [rao.smile] }
+    b14: { who: salim, mood: proud, icons: [book, person], tags: [warmly, "warm, proud"], start: [salim.nod] }
+    b15: { who: rao, mood: wise, icons: [book, heart], tags: ["softly, reciting", "softly, wise"], start: [rao.think] }
+    b16: { who: chaitu, mood: awed, icons: [poster, heart], tags: ["awed, quietly", "awed, dreamy"], start: [chaitu.smile] }
+    b17: { who: salim, mood: moved, icons: [tea, heart], tags: ["moved, quietly", "moved, a catch in his voice"], start: [salim.sigh] }
+    b18: { who: simran, mood: quick, icons: [phone, clock], tags: [quick, quick], start: [simran.wave] }
+    b19: { who: narrator, tags: [tense, "relieved, softly"] }
+
+p3:
+  set: padma_house_rain
+  cast:
+    padma:  standing @ 0.4
+    sravya: standing @ 0.66
+  beats:
+    b20: { who: narrator, tags: [quietly, softly, "softly, tense"] }
+    b21: { who: padma, mood: frightened, icons: [moon, person], tags: ["quietly, frightened"], start: [padma.sigh] }
+    b22: { who: sravya, mood: brave, icons: [person, ok], tags: ["gently, reassuring", "gently, brave"], start: [sravya.nod] }
+    b23: { who: padma, mood: lonely, icons: [house, plane], tags: ["quietly, lonely", "quietly, lonely", "breaking a little", "softly, lost"], start: [padma.head_shake] }
+    b24: { who: sravya, mood: fierce, icons: [heart, plane], tags: ["tearful, fierce", "tearful, sure"], start: [sravya.point] }
+    b25: { who: narrator, tags: [suddenly, "hopeful, tense"] }
+    b26: { who: padma, mood: desperate, icons: [phone, question], tags: [desperate, "desperate, quick", desperate], start: [padma.shock] }
+    b27: { who: narrator, tags: ["softly, relieved", "amused, relieved"] }
+    b28: { who: padma, mood: furious, icons: [tea, heart], tags: ["crying and scolding", "furious, relieved", "tearful, fierce"], start: [padma.fume] }
+
+p4:
+  set: padma_house_dawn
+  cast:
+    simran: standing @ 0.2
+    padma:  standing @ 0.42
+    rao:    standing @ 0.64
+    chaitu: standing @ 0.86
+  beats:
+    b29: { who: narrator, tags: [quietly, "quietly, tired", "brisk, warm"] }
+    b30: { who: padma, mood: stern, icons: [water, tiffin], tags: ["stern, to Rao", stern, softening], start: [padma.point] }
+    b31: { who: rao, mood: meek, icons: [tiffin, heart], tags: ["meek, amused", "meek, hungry"], start: [rao.smile] }
+    b32: { who: narrator, tags: [softly, "softly, moved", "moved, warm"] }
+    b33: { who: chaitu, mood: cheeky, icons: [phone, ring], tags: [teasing, "teasing, delighted", cheeky], start: [chaitu.cheer] }
+    b34: { who: padma, mood: flustered, icons: [plate, house], tags: ["flustered, scolding", "flustered, brisk", "warm, brisk", brisk], start: [padma.wave] }
+    b35: { who: simran, mood: amazed, icons: [plate, heart], tags: [amazed, "amazed, admiring"], start: [simran.shock] }
+    b36: { who: padma, mood: firm, icons: [plate, heart], tags: ["firmly, simply", firmly, "proud, warm"], start: [padma.nod] }
+    b37: { who: rao, mood: proud, icons: [book, heart], tags: ["softly, proud"], start: [rao.nod] }
+
+p5:
+  set: terrace
+  cast:
+    simran: standing @ 0.3
+    padma:  standing @ 0.6
+    sravya: standing @ 0.86
+  beats:
+    b38: { who: narrator, tags: [softly, "softly, bright", "suddenly tense", tense] }
+    b39: { who: simran, mood: frightened, icons: [phone, heart], tags: ["on the phone, alarmed", "on the phone, frightened", frightened, "determined, shaking"], start: [simran.shock] }
+    b40: { who: sravya, mood: worried, icons: [person, question], tags: [worried, "worried, soft"], start: [sravya.think] }
+    b41: { who: simran, mood: tearful, icons: [heart, plane], tags: ["quietly, frightened", tearful, "tearful, decided"], start: [simran.sigh] }
+    b42: { who: padma, mood: brisk, icons: [suitcase, ok], tags: ["brisk, taking charge", "brisk, commanding"], start: [padma.point] }
+    b43: { who: narrator, tags: [brisk, "warmly, brisk"] }
+    b44: { who: simran, mood: confused, icons: [bottle, question], tags: ["confused, tearful", "trailing off"], start: [simran.think] }
+    b45: { who: padma, mood: calm, icons: [bottle, heart], tags: [calmly, "calm, a twinkle"], start: [padma.smile] }
+    b46: { who: simran, mood: stunned, icons: [suitcase, heart], tags: [stunned, "stunned, overjoyed"], start: [simran.shock], cliffhanger: true }

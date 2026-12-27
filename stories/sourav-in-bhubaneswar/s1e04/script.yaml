@@ -1,0 +1,87 @@
+# s1e04: Machha (fish).
+# Format: stories/README.md
+
+p1:
+  set: cuttack_home_night
+  cast:
+    sourav: standing @ 0.3
+    lipsa:  standing @ 0.7
+  beats:
+    b01: { who: narrator, tags: [quietly, quietly] }
+    b02: { who: lipsa, mood: hushed, icons: [moon, bed], tags: [whispering, whispering], start: [lipsa.point] }
+    b03: { who: sourav, mood: awkward, icons: [auto], tags: [awkward, "hesitant, whispering"], start: [sourav.sigh] }
+    b04: { who: lipsa, mood: firm, icons: [house, heart], tags: ["whispering, incredulous", "firm, whispering", "proudly, whispering"], start: [lipsa.head_shake] }
+    b05: { who: narrator, tags: [warmly] }
+    b06: { who: sourav, mood: curious, icons: [plate, question], tags: [curious, curious], start: [sourav.think] }
+    b07: { who: lipsa, mood: proud, icons: [plate, diya], tags: [proudly, proudly], start: [lipsa.smile] }
+    b08: { who: sourav, mood: sincere, icons: [heart], tags: ["mouth full, happy", "quietly, sincerely"], start: [sourav.nod] }
+    b09: { who: lipsa, mood: amused, icons: [fish, clock], tags: [dryly, "matter-of-fact", "matter-of-fact"], start: [lipsa.smile] }
+    b10: { who: sourav, mood: puzzled, icons: [fish, question], tags: [baffled, baffled], start: [sourav.shock] }
+    b11: { who: lipsa, mood: sly, icons: [zzz], tags: ["knowingly, amused", "softly, teasing"], start: [lipsa.wave] }
+
+p2:
+  set: fish_market
+  cast:
+    sourav: standing @ 0.3
+    hari:   standing @ 0.7
+  beats:
+    b12: { who: narrator, tags: [lively, lively, "lively, building"] }
+    b13: { who: hari, mood: cheerful, icons: [person, ok], tags: [calling out, calling out, cheerfully], start: [hari.wave] }
+    b14: { who: sourav, mood: amazed, icons: [person, question], tags: [amazed, amazed, baffled], start: [sourav.shock] }
+    b15: { who: hari, mood: amused, icons: [phone, fish], tags: [amused, amused, "chuckling, imitating an old lady"], start: [hari.point] }
+    b16: { who: sourav, mood: delighted, icons: [fish, heart], tags: [delighted, "excited, puffed up", "confidently, showing off"], start: [sourav.cheer] }
+    b17: { who: narrator, tags: [amused] }
+    b18: { who: sourav, mood: businesslike, icons: [fish, rupee], tags: [businesslike, "acting shocked", "firm, haggling"], start: [sourav.point] }
+    b19: { who: hari, mood: alarmed, icons: ["no"], tags: ["alarmed whisper", alarmed whisper], start: [hari.shock] }
+    b20: { who: narrator, tags: [amused, triumphant] }
+    b21: { who: sourav, mood: triumphant, icons: [fish, ok], tags: [triumphant, "proudly, grinning"], start: [sourav.cheer] }
+    b22: { who: hari, mood: impressed, icons: [fish, heart], tags: [impressed, warmly, "cheerfully, generous"], start: [hari.nod] }
+
+p3:
+  set: aunty_house_home
+  cast:
+    sourav:   standing @ 0.25
+    sarojini: standing @ 0.55
+    bapi:     standing @ 0.82
+  beats:
+    b23: { who: narrator, tags: [warmly, wry] }
+    b24: { who: sarojini, mood: suspicious, icons: [moon, question], tags: [suspicious, "suspicious, eyebrows raised"], start: [sarojini.think] }
+    b25: { who: sourav, mood: flustered, icons: ["no", go], tags: [flustered, flustered, "flustered, insisting"], start: [sourav.shock] }
+    b26: { who: bapi, mood: teasing, icons: [person, flame], tags: [teasing, giggling] , start: [bapi.point] }
+    b27: { who: sarojini, mood: amused, icons: [fish, question], tags: ["amused, letting it go", curious], start: [sarojini.smile] }
+    b28: { who: sourav, mood: warm, icons: [fish, heart], tags: ["warmly, homesick", warmly], start: [sourav.smile] }
+    b29: { who: sarojini, mood: surprised, icons: [fish, ok], tags: [surprised, "delighted, surprised"], start: [sarojini.shock] }
+    b30: { who: bapi, mood: excited, icons: [plate, bolt], tags: [excited, excited], start: [bapi.cheer] }
+    b31: { who: narrator, tags: [dramatic, "dramatic, amused"] }
+
+p4:
+  set: home_dining
+  cast:
+    sourav:   standing @ 0.2
+    sarojini: standing @ 0.45
+    bapi:     standing @ 0.65
+    lipsa:    standing @ 0.85
+  beats:
+    b32: { who: narrator, tags: [brisk, amused] }
+    b33: { who: lipsa, mood: dry, icons: [briefcase], tags: [dryly, dryly], start: [lipsa.point] }
+    b34: { who: sarojini, mood: warm, icons: [plate, person], tags: [warmly, "warmly, commanding"], start: [sarojini.wave] }
+    b35: { who: narrator, tags: [solemn] }
+    b36: { who: lipsa, mood: teasing, icons: [plate, heart], tags: [solemn, solemn, teasing], start: [lipsa.think] }
+    b37: { who: sourav, mood: indignant, icons: ["no"], tags: [mock outrage], start: [sourav.fume] }
+    b38: { who: sarojini, mood: wistful, icons: [fish, heart], tags: [wistful, "softly, smiling", "softly, moved"], start: [sarojini.sigh] }
+    b39: { who: lipsa, mood: gentle, icons: [sweets, ok], tags: [gently, "a small smile"], start: [lipsa.smile] }
+
+p5:
+  set: terrace_night
+  cast:
+    sourav:   standing @ 0.3
+    bapi:     standing @ 0.6
+    sarojini: standing @ 0.9
+  beats:
+    b40: { who: narrator, tags: [quietly, quietly] }
+    b41: { who: sourav, mood: gentle, icons: [rupee, question], tags: [gently, "gently, teasing"], start: [sourav.think] }
+    b42: { who: bapi, mood: sad, icons: [calendar, plane], tags: [quietly, "quietly, sad", "small voice"], start: [bapi.sigh] }
+    b43: { who: bapi, mood: hopeful, icons: [person, heart], tags: [hopeful, shy] }
+    b44: { who: sourav, mood: moved, icons: [ok, heart], tags: [moved, firmly], start: [sourav.nod] }
+    b45: { who: narrator, tags: [suddenly tense] }
+    b46: { who: sarojini, mood: stern, icons: [book, "no"], tags: [sharply, sharply, "stern, alarmed"], start: [sarojini.fume], cliffhanger: true }

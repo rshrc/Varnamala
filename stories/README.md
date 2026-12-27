@@ -54,7 +54,7 @@ These are the keys a beat can take:
 |---|---|
 | `who` | the speaker: someone in the series cast, or `narrator` |
 | `mood` | how it is delivered; picks the voice's default emotion tag in `voices.yaml` |
-| `tags` | the ElevenLabs emotion tags to use instead, one per sentence |
+| `tags` | one direction for the line or one per sentence. Use `""` for a sentence spoken without a new direction. |
 | `icons`, `digits` | the picture-only speech bubble |
 | `start`, `end` | cues fired when the line starts and ends |
 | `cliffhanger` | `true` on the episode's last hook |

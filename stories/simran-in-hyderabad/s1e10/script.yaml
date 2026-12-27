@@ -1,0 +1,94 @@
+# s1e10: Sankranti. Lohri and Bhogi on one night, a bull that nods, a house key, and a kite with its string cut.
+# Format: stories/README.md
+
+p1:
+  set: terrace_lohri
+  cast:
+    simran:   standing @ 0.16
+    harpreet: standing @ 0.34
+    biji:     standing @ 0.66
+    padma:    standing @ 0.85
+  beats:
+    b01: { who: narrator, tags: [warmly, "warmly, festive", "softly, uneasy"] }
+    b02: { who: harpreet, mood: festive, icons: [flame, sweets], tags: [festive, "teaching, bright", joyful], start: [harpreet.cheer] }
+    b03: { who: padma, mood: delighted, icons: [flame, calendar], tags: [delighted, "amazed, warm"], start: [padma.shock] }
+    b04: { who: biji, mood: amused, icons: [flame, heart], tags: [amused, "wise, teasing", "wise, warm"], start: [biji.smile] }
+    b05: { who: narrator, tags: [softly, "softly, tender"] }
+    b06: { who: harpreet, mood: gentle, icons: [phone, question], tags: [gentle, "gentle, probing"], start: [harpreet.think] }
+    b07: { who: simran, mood: torn, icons: [house, question], tags: ["torn, quiet", "torn, honest", "small, lost"], start: [simran.sigh] }
+    b08: { who: padma, mood: gentle, icons: [heart, ok], tags: ["gentle, firm", "warm, letting go"], start: [padma.nod] }
+    b09: { who: biji, mood: approving, icons: [heart, sweets], tags: ["warm, approving", "teasing, warm"], start: [biji.point] }
+
+p2:
+  set: muggu_lane
+  cast:
+    sravya: standing @ 0.14
+    padma:  standing @ 0.33
+    biji:   standing @ 0.52
+    simran: standing @ 0.7
+  beats:
+    b10: { who: narrator, tags: [bright, "bright, festive", lively] }
+    b11: { who: padma, mood: proud, icons: [sun, ok], tags: [proud, "proud, challenging"], start: [padma.point] }
+    b12: { who: biji, mood: sly, icons: [heart, bolt], tags: [sly, "sly, confident"], start: [biji.nod] }
+    b13: { who: sravya, mood: amazed, icons: [question, heart], tags: [amazed, "delighted, giggling"], start: [sravya.shock] }
+    b14: { who: narrator, tags: [warmly, "warmly, amused"] }
+    b15: { who: simran, mood: curious, icons: [question, cow], tags: [curious, "curious, delighted"], start: [simran.think] }
+    b16: { who: padma, mood: amused, icons: [cow, ok], tags: ["teaching, warm", amused], start: [padma.smile] }
+    b17: { who: sravya, mood: daring, icons: [cow, question], tags: ["playful, daring", "hopeful, hushed"], start: [sravya.point] }
+    b18: { who: narrator, tags: [hushed, "hushed, building", delighted] }
+    b19: { who: simran, mood: moved, icons: [cow, heart], tags: ["amused, shaky", moved], start: [simran.smile] }
+
+p3:
+  set: padma_house_home
+  cast:
+    simran:   standing @ 0.18
+    padma:    standing @ 0.4
+    ravi:     standing @ 0.62
+    harpreet: standing @ 0.85
+  beats:
+    b20: { who: narrator, tags: [warmly, "warmly, savouring"] }
+    b21: { who: ravi, mood: delighted, icons: [plate, sweets], tags: [amazed, "nostalgic, warm", "pleading, comic"], start: [ravi.cheer] }
+    b22: { who: harpreet, mood: curious, icons: [question, plate], tags: [curious, "impressed, warm"], start: [harpreet.think] }
+    b23: { who: padma, mood: warm, icons: [heart, house], tags: [warm, "softly, meaningful"], start: [padma.smile] }
+    b24: { who: narrator, tags: [softly, "softly, moved"] }
+    b25: { who: padma, mood: tender, icons: [key, heart], tags: [tender, "tender, firm", "tearful, steady"], start: [padma.wave] }
+    b26: { who: simran, mood: choked, icons: [key, heart], tags: [choked, "choked, tearful"], start: [simran.sigh] }
+    b27: { who: ravi, mood: amused, icons: [ok, heart], tags: ["dry, amused", "warm, wise"], start: [ravi.smile] }
+    b28: { who: harpreet, mood: gentle, icons: [heart, house], tags: ["soft, letting go"], start: [harpreet.nod] }
+
+p4:
+  set: terrace_kites
+  cast:
+    simran: standing @ 0.16
+    chaitu: standing @ 0.38
+    ravi:   standing @ 0.6
+    biji:   standing @ 0.84
+  beats:
+    b29: { who: narrator, tags: [lively, "lively, bright", amused] }
+    b30: { who: chaitu, mood: boastful, icons: [bolt, ok], tags: [boastful, "boastful, loud", challenging], start: [chaitu.point] }
+    b31: { who: ravi, mood: competitive, icons: [bolt, heart], tags: ["amused, competitive", "competitive, grand"], start: [ravi.cheer] }
+    b32: { who: narrator, tags: [tense, "tense, sudden", dramatic] }
+    b33: { who: chaitu, mood: sheepish, icons: [bolt, question], tags: ["shouting, triumphant", sheepish], start: [chaitu.shock] }
+    b34: { who: simran, mood: dismayed, icons: ["no", sun], tags: [dismayed, "sad, watching"], start: [simran.shock] }
+    b35: { who: biji, mood: wise, icons: [heart, sun], tags: ["wise, gentle", "wise, warm", "tender, meaningful"], start: [biji.point] }
+    b36: { who: narrator, tags: [softly, "softly, decided"] }
+    b37: { who: simran, mood: decided, icons: [house, ok], tags: ["clear, decided", "warm, sure"], start: [simran.nod] }
+    b38: { who: chaitu, mood: overjoyed, icons: [heart, bolt], tags: ["overjoyed, shouting"], start: [chaitu.cheer] }
+
+p5:
+  set: irani_cafe_night
+  cast:
+    simran:   standing @ 0.12
+    shyamala: standing @ 0.3
+    chaitu:   standing @ 0.48
+    padma:    standing @ 0.67
+    biji:     standing @ 0.87
+  beats:
+    b39: { who: narrator, tags: [warmly, "warmly, festive", proud] }
+    b40: { who: shyamala, mood: teasing, icons: [mic, ok], tags: ["proud, teasing", "dry, amused"], start: [shyamala.point] }
+    b41: { who: chaitu, mood: proud, icons: [heart, mic], tags: ["sheepish, proud", "bright, announcing"], start: [chaitu.wave] }
+    b42: { who: narrator, tags: [softly, "softly, moved", "warmly, proud"] }
+    b43: { who: padma, mood: proud, icons: [heart, bottle], tags: ["tearful, proud", "warm, joking"], start: [padma.smile] }
+    b44: { who: simran, mood: moved, icons: [house, heart], tags: ["warm, reflective", moved, "softly, sure"], start: [simran.smile] }
+    b45: { who: narrator, tags: [light, "sudden, bright"] }
+    b46: { who: biji, mood: delighted, icons: [plane, heart], tags: ["grand, delighted", "teasing, commanding", "joyful, final"], start: [biji.cheer], cliffhanger: true }

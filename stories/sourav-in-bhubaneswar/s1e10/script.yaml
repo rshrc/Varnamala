@@ -1,0 +1,93 @@
+# s1e10: Boita Bandana. Kartika Purnima dawn, little boats with lamps, and
+# everyone setting out somewhere.
+# Format: stories/README.md
+
+p1:
+  set: aunty_house_home
+  cast:
+    sourav:   standing @ 0.2
+    sarojini: standing @ 0.42
+    bapi:     standing @ 0.64
+    baba:     standing @ 0.86
+  beats:
+    b01: { who: narrator, tags: [hushed, hushed, "warmly, amused"] }
+    b02: { who: sarojini, mood: busy, icons: [boat, diya], tags: [brisk, "brisk, warm"], start: [sarojini.point] }
+    b03: { who: baba, mood: sleepy, icons: [boat, question], tags: ["sleepy, grumbling", sleepy], start: [baba.think] }
+    b04: { who: sarojini, mood: proud, icons: [boat, plane], tags: ["proudly, storytelling", storytelling, "softly, reverent"], start: [sarojini.nod] }
+    b05: { who: bapi, mood: excited, icons: [go, bolt], tags: [excited, "excited, proud"], start: [bapi.cheer] }
+    b06: { who: sourav, mood: fond, icons: [boat, heart], tags: [fondly], start: [sourav.smile] }
+    b07: { who: baba, mood: hungry, icons: [fish, question], tags: [hopeful, "hungry, grumbling"], start: [baba.point] }
+    b08: { who: sarojini, mood: scandalised, icons: [fish, "no"], tags: [scandalised, scandalised, "firm, proud"], start: [sarojini.shock] }
+    b09: { who: baba, mood: horrified, icons: [fish, bolt], tags: [horrified, "horrified, comic"], start: [baba.shock] }
+    b10: { who: bapi, mood: teasing, icons: [person, ok], tags: [teasing, "teasing, proud"], start: [bapi.point] }
+
+p2:
+  set: river_ghat_dawn
+  cast:
+    sourav:   standing @ 0.2
+    sarojini: standing @ 0.42
+    bapi:     standing @ 0.64
+    baba:     standing @ 0.86
+  beats:
+    b11: { who: narrator, tags: [softly, softly, awed, "softly, awed"] }
+    b12: { who: sarojini, mood: chanting, icons: [boat, diya], tags: ["chanting softly, like a lullaby"], start: [sarojini.wave] }
+    b13: { who: sourav, mood: curious, icons: [question], tags: ["curious, softly"], start: [sourav.think] }
+    b14: { who: sarojini, mood: tender, icons: [calendar, heart], tags: [tenderly, "tenderly, smiling"], start: [sarojini.smile] }
+    b15: { who: bapi, mood: praying, icons: [diya, heart], tags: ["whispering a prayer"] }
+    b16: { who: narrator, tags: [tenderly, softly] }
+    b17: { who: sarojini, mood: wistful, icons: [boat, letter], tags: [wistful, "softly, smiling", "softly, shy"], start: [sarojini.sigh] }
+    b18: { who: bapi, mood: delighted, icons: [letter, heart], tags: ["delighted, giggling"], start: [bapi.shock] }
+    b19: { who: baba, mood: gruff, icons: [letter, person], tags: ["gruff, warm", "sly, teasing"], start: [baba.point] }
+    b20: { who: sourav, mood: embarrassed, icons: ["no"], tags: ["embarrassed, groaning"], start: [sourav.head_shake] }
+
+p3:
+  set: river_ghat_dawn
+  cast:
+    sourav: standing @ 0.35
+    lipsa:  standing @ 0.65
+  beats:
+    b21: { who: narrator, tags: [warmly, warmly] }
+    b22: { who: lipsa, mood: breathless, icons: [clock, auto], tags: [breathless, breathless, "breathless, rueful"], start: [lipsa.wave] }
+    b23: { who: sourav, mood: teasing, icons: [auto, ok], tags: [teasing, "teasing, grinning"], start: [sourav.smile] }
+    b24: { who: lipsa, mood: serious, icons: [plane, ok], tags: ["serious now", quietly], start: [lipsa.nod] }
+    b25: { who: sourav, mood: bracing, icons: [question], tags: ["bracing himself"], start: [sourav.think] }
+    b26: { who: lipsa, mood: firm, icons: [house, heart], tags: [firmly, "firm, clear", "warmly, proud", "softly, sure"], start: [lipsa.point] }
+    b27: { who: sourav, mood: relieved, icons: [heart, ok], tags: [relieved, "sincere, warm"], start: [sourav.nod] }
+    b28: { who: lipsa, mood: curious, icons: [house, question], tags: [curious, "curious, gently"], start: [lipsa.think] }
+    b29: { who: sourav, mood: thoughtful, icons: [house, heart], tags: [thoughtfully, "softly, sure", "smiling, gently"], start: [sourav.smile] }
+    b30: { who: lipsa, mood: smiling, icons: [boat, heart], tags: ["smiling, warm"], start: [lipsa.smile] }
+
+p4:
+  set: bbsr_station
+  cast:
+    sourav:   standing @ 0.2
+    sarojini: standing @ 0.42
+    bapi:     standing @ 0.64
+    baba:     standing @ 0.86
+  beats:
+    b31: { who: narrator, tags: [quietly, quietly, "quietly, heavy"] }
+    b32: { who: sarojini, mood: tearful, icons: [tiffin, phone], tags: ["holding back tears", "holding back tears", "voice breaking"], start: [sarojini.point] }
+    b33: { who: bapi, mood: brave, icons: [heart, question], tags: [bravely, "bravely, teasing"], start: [bapi.nod] }
+    b34: { who: sarojini, mood: crying, icons: ["no"], tags: ["crying, pretending not to", "crying, insisting"], start: [sarojini.head_shake] }
+    b35: { who: baba, mood: gruff, icons: [sweets, person], tags: ["gruff, kind", "gruff, warm"], start: [baba.point] }
+    b36: { who: sourav, mood: promising, icons: [go, heart], tags: [warmly, "firmly, promising"], start: [sourav.nod] }
+    b37: { who: narrator, tags: [softly, "softly, moved"] }
+    b38: { who: bapi, mood: shouting, icons: [diya, heart], tags: ["shouting, joyful"], start: [bapi.wave] }
+
+p5:
+  set: bali_jatra
+  cast:
+    sourav:   standing @ 0.14
+    lipsa:    standing @ 0.32
+    sarojini: standing @ 0.5
+    hari:     standing @ 0.68
+    baba:     standing @ 0.86
+  beats:
+    b39: { who: narrator, tags: [festive, festive, "proudly, festive"] }
+    b40: { who: hari, mood: proud, icons: [sweets, ok], tags: [calling out, "proud, cheerful"], start: [hari.wave] }
+    b41: { who: narrator, tags: [amused, "amused, warm"] }
+    b42: { who: lipsa, mood: delighted, icons: [poster, heart], tags: ["reading aloud, delighted"], start: [lipsa.point] }
+    b43: { who: baba, mood: humble, icons: [sweets, question], tags: ["humbly, a little shy", "warmly, offering"], start: [baba.nod] }
+    b44: { who: sarojini, mood: amused, icons: [sweets, diya], tags: [graciously, "sly, teasing"], start: [sarojini.smile] }
+    b45: { who: hari, mood: teasing, icons: [sweets, question], tags: [teasing, "grandly, teasing"], start: [hari.point] }
+    b46: { who: sourav, mood: warm, icons: [sweets, heart], tags: ["warmly, thoughtful", "joyful, everyone together"], start: [sourav.cheer], cliffhanger: true }

@@ -1,0 +1,90 @@
+# s1e05: Biryani. Saving an Irani café with a dead woman's recipe.
+# Format: stories/README.md
+
+p1:
+  set: irani_cafe
+  cast:
+    simran: standing @ 0.25
+    chaitu: standing @ 0.5
+    salim:  standing @ 0.78
+  beats:
+    b01: { who: narrator, tags: [quietly, sadly, sadly] }
+    b02: { who: simran, mood: alarmed, icons: [poster, question], tags: [alarmed, "alarmed, worried", worried], start: [simran.shock] }
+    b03: { who: salim, mood: defeated, icons: [calendar, house], tags: ["quietly, defeated", "bitter, tired"], start: [salim.sigh] }
+    b04: { who: salim, mood: proud, icons: [person, plane], tags: ["slowly, remembering", "proud, quiet"], start: [salim.smile] }
+    b05: { who: chaitu, mood: indignant, icons: [house, heart], tags: [indignant, "passionate, indignant"], start: [chaitu.fume] }
+    b06: { who: simran, mood: determined, icons: [bolt, person], tags: [determined, "determined, quick"], start: [simran.point] }
+    b07: { who: salim, mood: resigned, icons: [calendar, "no"], tags: [flat, "tired, shrugging", gently, "gently, resigned"], start: [salim.head_shake] }
+    b08: { who: chaitu, mood: eager, icons: [plate, phone], tags: ["eager, an idea", "excited, building", excited, "sure, excited"], start: [chaitu.cheer] }
+    b09: { who: salim, mood: sad, icons: [book, heart], tags: [surprised, softly, "quietly, sad", "quietly, a small hope"], start: [salim.think] }
+
+p2:
+  set: padma_house_home
+  cast:
+    simran: standing @ 0.22
+    padma:  standing @ 0.45
+    rao:    standing @ 0.68
+    sravya: standing @ 0.9
+  beats:
+    b10: { who: narrator, tags: [brisk, "amused, brisk"] }
+    b11: { who: padma, mood: serious, icons: [plate, flame], tags: [serious, "serious, teaching", "serious, firm"], start: [padma.point] }
+    b12: { who: rao, mood: proud, icons: [plate, heart], tags: [proudly, "proud, nostalgic"], start: [rao.smile] }
+    b13: { who: padma, mood: dry, icons: [house, "no"], tags: ["dry, firm", "dry, teasing"], start: [padma.head_shake] }
+    b14: { who: simran, mood: worried, icons: [book, question], tags: [worried, worried, "worried, sighing"], start: [simran.sigh] }
+    b15: { who: rao, mood: proud, icons: [book, ok], tags: ["quietly, a surprise", "proudly, remembering", "warmly, proud"], start: [rao.nod] }
+    b16: { who: sravya, mood: amazed, icons: [book, question], tags: [amazed, "amazed, teasing", teasing], start: [sravya.shock] }
+    b17: { who: rao, mood: wise, icons: [person, heart], tags: ["warmly, wise", "warmly, wise"], start: [rao.smile] }
+    b18: { who: padma, mood: decisive, icons: [calendar, chili], tags: [decisive, "firm, a twinkle", brisk, "proud, decisive"], start: [padma.nod] }
+    b19: { who: sravya, mood: excited, icons: [phone, heart], tags: [excited, "excited, quick", overjoyed], start: [sravya.cheer] }
+
+p3:
+  set: kitchen
+  cast:
+    simran: standing @ 0.25
+    padma:  standing @ 0.5
+    salim:  standing @ 0.75
+  beats:
+    b20: { who: narrator, tags: [warmly, warmly, "slowly, savouring"] }
+    b21: { who: simran, mood: focused, icons: [phone, plate], tags: ["reading from her phone", "reading, careful", "reading, careful"], start: [simran.think] }
+    b22: { who: salim, mood: tender, icons: [plate, flame], tags: [softly, "softly, remembering", "teaching, gentle", "teaching, gentle"], start: [salim.nod] }
+    b23: { who: narrator, tags: [softly, "softly, moved"] }
+    b24: { who: salim, mood: tender, icons: [heart, plate], tags: ["quietly, tender", "smiling through tears"], start: [salim.smile] }
+    b25: { who: padma, mood: gentle, icons: [heart], tags: [gently, "gently, warm"], start: [padma.smile] }
+    b26: { who: simran, mood: eager, icons: [bottle, heart], tags: [eager, excited, "excited, proud"], start: [simran.cheer] }
+    b27: { who: padma, mood: amused, icons: [bottle, ok], tags: ["skeptical, amused", "dry, giving in", "warmly, wise"], start: [padma.nod] }
+    b28: { who: narrator, tags: [slowly, "slowly, warm", "warmly, savouring"] }
+
+p4:
+  set: irani_cafe
+  cast:
+    simran: standing @ 0.2
+    chaitu: standing @ 0.43
+    salim:  standing @ 0.66
+    padma:  standing @ 0.88
+  beats:
+    b29: { who: narrator, tags: [lively, "lively, amazed", lively] }
+    b30: { who: chaitu, mood: overjoyed, icons: [phone, bolt], tags: [breathless, "overjoyed, breathless", overjoyed], start: [chaitu.cheer] }
+    b31: { who: simran, mood: delighted, icons: [phone, heart], tags: [delighted, "delighted, teasing"], start: [simran.cheer] }
+    b32: { who: salim, mood: moved, icons: [tea, person], tags: ["moved, pointing", "warm, moved", "warm, moved"], start: [salim.point] }
+    b33: { who: narrator, tags: [tense, tense, "tense, hushed"] }
+    b34: { who: padma, mood: firm, icons: [plate, ok], tags: ["quietly, firm", "dry, sure"], start: [padma.point] }
+    b35: { who: narrator, tags: [slowly, "slowly, building", "amused, warm"] }
+    b36: { who: salim, mood: nervous, icons: [plate, question], tags: ["nervous, hopeful", "quietly, proud"], start: [salim.think] }
+    b37: { who: narrator, tags: ["slowly, warm", "warmly, a surprise", "triumphant, warm"] }
+    b38: { who: chaitu, mood: triumphant, icons: [tea, heart], tags: ["cheering, shouting", cheering], start: [chaitu.cheer] }
+
+p5:
+  set: terrace_night
+  cast:
+    simran: standing @ 0.25
+    chaitu: standing @ 0.5
+    padma:  standing @ 0.78
+  beats:
+    b39: { who: narrator, tags: [softly, "softly, content"] }
+    b40: { who: simran, mood: happy, icons: [house, heart], tags: ["quietly, happy", "warmly, sure"], start: [simran.smile] }
+    b41: { who: padma, mood: sly, icons: [person, question], tags: [approving, "suddenly businesslike", "sly, firm"], start: [padma.wave] }
+    b42: { who: chaitu, mood: nervous, icons: [question, "no"], tags: [nervous, "nervous, quick", "defensive, panicky"], start: [chaitu.shock] }
+    b43: { who: padma, mood: pleased, icons: [phone, ring], tags: ["calmly, delivering news", "calm, pleased", "pleased, final"], start: [padma.smile] }
+    b44: { who: chaitu, mood: horrified, icons: [ring, "no"], tags: [horrified, "panicked, pleading", "panicked, pleading"], start: [chaitu.fume] }
+    b45: { who: simran, mood: gleeful, icons: [ring, heart], tags: ["delighted, teasing", "teasing, gleeful", gleeful], start: [simran.cheer] }
+    b46: { who: padma, mood: sly, icons: [phone, question], tags: ["sly, slowly", sly, deadpan], start: [padma.smile], cliffhanger: true }

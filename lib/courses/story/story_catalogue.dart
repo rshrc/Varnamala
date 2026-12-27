@@ -111,7 +111,47 @@ abstract final class StoryCatalogue {
     ],
   );
 
-  static const all = [devInTheCity, riyaInChennai, meeraInKochi];
+  static const souravInBhubaneswar = StorySeries(
+    id: 'sourav-in-bhubaneswar',
+    title: 'Sourav in Bhubaneswar',
+    hero: 'Sourav',
+    city: 'Bhubaneswar',
+    tellings: ['or'],
+    seasons: [
+      [
+        's1e01',
+        's1e02',
+        's1e03',
+        's1e04',
+        's1e05',
+        's1e06',
+        's1e07',
+        's1e08',
+        's1e09',
+        's1e10',
+      ],
+    ],
+  );
+
+  /// Episodes are listed as their scenes are recorded.
+  static const simranInHyderabad = StorySeries(
+    id: 'simran-in-hyderabad',
+    title: 'Simran in Hyderabad',
+    hero: 'Simran',
+    city: 'Hyderabad',
+    tellings: ['te'],
+    seasons: [
+      ['s1e01', 's1e02', 's1e03', 's1e04', 's1e05', 's1e06'],
+    ],
+  );
+
+  static const all = [
+    devInTheCity,
+    riyaInChennai,
+    meeraInKochi,
+    souravInBhubaneswar,
+    simranInHyderabad,
+  ];
 
   /// The series told in [lang].
   static StorySeries forTelling(String lang) =>

@@ -66,9 +66,8 @@ class StoryInfoSheet extends StatelessWidget {
             ),
             const SizedBox(height: 10),
             Text(
-              'Katha teaches Kannada through a serial story instead of a stack '
-              'of drills. Each episode lets you see the moment, hear the line, '
-              'and read along before asking you to remember anything.',
+              'Follow the same characters from episode to episode. Watch each '
+              'scene, listen to the conversation and read along at your own pace.',
               style: theme.textTheme.bodyLarge?.copyWith(
                 color: context.appTextSecondary,
                 height: 1.5,
@@ -95,7 +94,7 @@ class StoryInfoSheet extends StatelessWidget {
               icon: Icons.text_fields_rounded,
               title: 'Read without getting stuck',
               body:
-                  'Follow the Kannada with a roman reading. Press a word when '
+                  'Read along in Latin letters. Press a word when '
                   'you want its meaning, its parts, or where it came from, then '
                   'return to the story.',
             ),

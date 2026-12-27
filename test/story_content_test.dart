@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:words625/core/enums.dart';
 import 'package:words625/courses/story.dart';
 import 'package:words625/domain/story.dart';
 import 'package:words625/views/story/reader/widgets/story_word_gloss.dart';
@@ -262,6 +263,26 @@ void main() {
   });
 
   group('recorded voices', () {
+    test('Odia and Telugu shelves lead to recorded episodes', () async {
+      for (final (language, code, seriesId, count) in [
+        (TargetLanguage.odia, 'or', 'sourav-in-bhubaneswar', 10),
+        (TargetLanguage.telugu, 'te', 'simran-in-hyderabad', 6),
+      ]) {
+        expect(StoryLanguages.tellingFor(language), code);
+        final series = StoryCatalogue.forTelling(code);
+        expect(series.id, seriesId);
+        expect(series.episodes.length, greaterThanOrEqualTo(count));
+        final shelf = await StoryRepository().shelf(series: seriesId, lang: code);
+        for (final id in series.episodes) {
+          expect(shelf.containsKey(id), isTrue, reason: '$code/$id');
+          final story = await load(code, id);
+          for (final line in story.telling.lines.values) {
+            expect(story.audioFor(line), isNotNull, reason: '$code/$id');
+          }
+        }
+      }
+    });
+
     final pairs = tellings;
 
     test(

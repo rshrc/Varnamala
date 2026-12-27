@@ -214,8 +214,9 @@ class KettleSteam extends IdleBit {
         Offset(math.sin(phase * 5 + i) * 2.4 + i * 1.2, -20 * phase),
         2 + 3.4 * phase,
         Paint()
-          ..color = const Color(0xFFFFFFFF)
-              .withValues(alpha: 0.75 * (1 - phase)),
+          ..color = const Color(
+            0xFFFFFFFF,
+          ).withValues(alpha: 0.75 * (1 - phase)),
       );
     }
   }

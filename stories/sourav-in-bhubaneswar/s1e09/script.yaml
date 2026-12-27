@@ -1,0 +1,90 @@
+# s1e09: Puja. Baba comes to Bhubaneswar, with a box of rasagola.
+# Format: stories/README.md
+
+p1:
+  set: bbsr_station
+  cast:
+    sourav: standing @ 0.25
+    bapi:   standing @ 0.5
+    baba:   standing @ 0.78
+  beats:
+    b01: { who: narrator, tags: [warmly, warmly, "warmly, knowing"] }
+    b02: { who: bapi, mood: excited, icons: [person, question], tags: [excited, "teasing, giggling"], start: [bapi.point] }
+    b03: { who: sourav, mood: nervous, icons: [person, box], tags: [nervous, "nervous, quietly"], start: [sourav.point] }
+    b04: { who: narrator, tags: [amused, "amused, knowing"] }
+    b05: { who: sourav, mood: stiff, icons: [person], tags: [stiffly, "stiffly, awkward"], start: [sourav.nod] }
+    b06: { who: baba, mood: gruff, icons: [person], tags: [gruffly, "gruff, worried underneath"], start: [baba.think] }
+    b07: { who: bapi, mood: cheerful, icons: ["no", diya], tags: [cheerfully, proudly], start: [bapi.wave] }
+    b08: { who: baba, mood: puzzled, icons: [question], tags: [puzzled], start: [baba.shock] }
+    b09: { who: sourav, mood: smiling, icons: [heart], tags: ["a small smile"], start: [sourav.smile] }
+    b10: { who: baba, mood: gruff, icons: [box, sweets], tags: [gruffly, "gruff, proud"], start: [baba.point] }
+
+p2:
+  set: aunty_house_home
+  cast:
+    sourav:   standing @ 0.2
+    sarojini: standing @ 0.45
+    baba:     standing @ 0.7
+    bapi:     standing @ 0.9
+  beats:
+    b11: { who: narrator, tags: [amused] }
+    b12: { who: sarojini, mood: formal, icons: [house, ok], tags: ["formal, warm", "firm, polite"], start: [sarojini.wave] }
+    b13: { who: baba, mood: formal, icons: [sweets, box], tags: [formally, "formally, proud", proudly], start: [baba.nod] }
+    b14: { who: sarojini, mood: competitive, icons: [sweets, diya], tags: [politely, "competitive, smiling", proudly], start: [sarojini.point] }
+    b15: { who: bapi, mood: excited, icons: [bolt], tags: ["excited whisper"], start: [bapi.shock] }
+    b16: { who: narrator, tags: [solemn, "slowly, tense"] }
+    b17: { who: baba, mood: grudging, icons: [sweets, ok], tags: [considering, grudgingly, grudgingly, "grudging, final"], start: [baba.think] }
+    b18: { who: sarojini, mood: grudging, icons: [sweets, ok], tags: ["grudging, a small smile"], start: [sarojini.think] }
+    b19: { who: baba, mood: softer, icons: [person, heart], tags: ["softer, looking at his son", softly], start: [baba.sigh] }
+    b20: { who: sarojini, mood: warm, icons: [house, heart], tags: [warmly, "warmly, generous"], start: [sarojini.smile] }
+
+p3:
+  set: cuttack_pandal
+  cast:
+    sourav: standing @ 0.2
+    lipsa:  standing @ 0.45
+    baba:   standing @ 0.7
+    bapi:   standing @ 0.9
+  beats:
+    b21: { who: narrator, tags: [festive, festive, festive, awed] }
+    b22: { who: lipsa, mood: proud, icons: [diya, heart], tags: [proudly, "proudly, explaining"], start: [lipsa.point] }
+    b23: { who: baba, mood: astonished, icons: [diya, question], tags: [astonished, "astonished, admiring"], start: [baba.shock] }
+    b24: { who: lipsa, mood: teasing, icons: [ok, question], tags: [teasing], start: [lipsa.smile] }
+    b25: { who: baba, mood: gruff, icons: [ok, flame], tags: ["gruff, smiling", "challenging, proud"], start: [baba.nod] }
+    b26: { who: bapi, mood: excited, icons: [question, go], tags: [curious, excited], start: [bapi.cheer] }
+    b27: { who: narrator, tags: [amused, "amused, delighted"] }
+    b28: { who: baba, mood: sly, icons: [person, heart], tags: ["breathless, low voice", "low voice, sly"], start: [baba.smile] }
+    b29: { who: sourav, mood: embarrassed, icons: [person, "no"], tags: [embarrassed, "embarrassed, hissing"], start: [sourav.shock] }
+    b30: { who: baba, mood: dry, icons: [ok], tags: [dryly, "dryly, amused"], start: [baba.nod] }
+
+p4:
+  set: mahanadi_ghat
+  cast:
+    sourav: standing @ 0.35
+    baba:   standing @ 0.65
+  beats:
+    b31: { who: narrator, tags: [softly, softly, softly] }
+    b32: { who: baba, mood: difficult, icons: [phone, heart], tags: ["slowly, with difficulty", "quietly, ashamed", heavily], start: [baba.sigh] }
+    b33: { who: sourav, mood: sincere, icons: [house, heart], tags: [sincerely, "softly, sincere"], start: [sourav.nod] }
+    b34: { who: baba, mood: confessing, icons: [mic, heart], tags: [quietly, "softly, wistful", "quietly, confessing"], start: [baba.think] }
+    b35: { who: sourav, mood: stunned, icons: [mic, question], tags: [stunned, stunned], start: [sourav.shock] }
+    b36: { who: baba, mood: wry, icons: [flame, heart], tags: ["wry, a small smile", softly], start: [baba.smile] }
+    b37: { who: baba, mood: loving, icons: [go, heart], tags: ["firm, loving", firmly, "softly, loving"], start: [baba.nod] }
+    b38: { who: sourav, mood: moved, icons: [house, heart], tags: [moved, "moved, promising"], start: [sourav.smile] }
+
+p5:
+  set: aunty_house_home
+  cast:
+    sourav:   standing @ 0.2
+    sarojini: standing @ 0.42
+    bapi:     standing @ 0.64
+    baba:     standing @ 0.86
+  beats:
+    b39: { who: narrator, tags: [quietly, quietly] }
+    b40: { who: bapi, mood: torn, icons: [person, "no"], tags: ["torn, small voice", "firmly, sad"], start: [bapi.head_shake] }
+    b41: { who: baba, mood: gentle, icons: [person, heart], tags: [gently, "gently, warm", "softly, wise"], start: [baba.nod] }
+    b42: { who: sarojini, mood: resolved, icons: [heart, go], tags: [gently, "firmly, emotional", "smiling through tears"], start: [sarojini.smile] }
+    b43: { who: bapi, mood: overjoyed, icons: [ok, question], tags: ["tearful, hopeful", "tearful, overjoyed"], start: [bapi.cheer] }
+    b44: { who: sourav, mood: warm, icons: [go, heart], tags: [warmly], start: [sourav.smile] }
+    b45: { who: narrator, tags: [suddenly tense, tense] }
+    b46: { who: sourav, mood: shaken, icons: [plane, question], tags: ["reading, shaken", "reading, slowly", "shaken, quietly"], start: [sourav.shock], cliffhanger: true }

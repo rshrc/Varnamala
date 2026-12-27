@@ -1,0 +1,88 @@
+# s1e07: Batya. The cyclone night, and what Odisha learned from 1999.
+# Format: stories/README.md
+
+p1:
+  set: puri_beach
+  cast:
+    sourav: standing @ 0.35
+    lipsa:  standing @ 0.65
+  beats:
+    b01: { who: narrator, tags: [tense] }
+    b02: { who: sourav, mood: stiff, icons: [phone, ok], tags: ["stiffly, on the phone", stiffly] }
+    b03: { who: narrator, tags: [slowly, quietly] }
+    b04: { who: sourav, mood: surprised, icons: [rain, question], tags: ["surprised, on the phone", confused, "defensive, on the phone"], start: [sourav.shock] }
+    b05: { who: sourav, mood: defensive, icons: [house, "no"], tags: ["firmly, on the phone", "uncertain, on the phone", "pleading, on the phone"], start: [sourav.head_shake] }
+    b06: { who: narrator, tags: [flatly] }
+    b07: { who: lipsa, mood: gentle, icons: [rain, heart], tags: [gently, "softly, understanding"], start: [lipsa.nod] }
+    b08: { who: sourav, mood: bitter, icons: [phone, "no"], tags: [bitter, bitter, "hurt, quietly"], start: [sourav.fume] }
+    b09: { who: lipsa, mood: wise, icons: [person, heart], tags: [wisely, "softly, smiling"], start: [lipsa.smile] }
+    b10: { who: narrator, tags: [ominous, ominous] }
+
+p2:
+  set: aunty_house_home
+  cast:
+    sourav:   standing @ 0.2
+    sarojini: standing @ 0.42
+    bapi:     standing @ 0.64
+    hari:     standing @ 0.86
+  beats:
+    b11: { who: narrator, tags: [urgent, "urgent, like a news reader"] }
+    b12: { who: sarojini, mood: commanding, icons: [water, candle], tags: ["calm, commanding", "calm, commanding", brisk], start: [sarojini.point] }
+    b13: { who: sourav, mood: nervous, icons: [bolt, question], tags: [nervous, nervous], start: [sourav.shock] }
+    b14: { who: sarojini, mood: grave, icons: [rain, calendar], tags: [gravely, gravely, "quietly, firm"], start: [sarojini.sigh] }
+    b15: { who: hari, mood: practical, icons: [box, house], tags: [practical, asking, "matter-of-fact"], start: [hari.wave] }
+    b16: { who: sarojini, mood: warm, icons: [house, heart], tags: ["firm, warm", warmly], start: [sarojini.nod] }
+    b17: { who: bapi, mood: scared, icons: [house, window], tags: [scared, scared], start: [bapi.shock] }
+    b18: { who: sarojini, mood: reassuring, icons: [house, ok], tags: [reassuring, "softly, sure"], start: [sarojini.smile] }
+    b19: { who: hari, mood: proud, icons: [person, house], tags: [proudly, proudly], start: [hari.nod] }
+    b20: { who: sourav, mood: admiring, icons: [heart], tags: ["admiring, sincere"], start: [sourav.nod] }
+
+p3:
+  set: home_dining_night
+  cast:
+    sourav:   standing @ 0.2
+    sarojini: standing @ 0.42
+    bapi:     standing @ 0.64
+    hari:     standing @ 0.86
+  beats:
+    b21: { who: narrator, tags: [hushed, hushed, ominous, hushed] }
+    b22: { who: bapi, mood: scared, icons: [zzz, bolt], tags: ["scared, whispering", "small voice"], start: [bapi.shock] }
+    b23: { who: sarojini, mood: gentle, icons: [heart, book], tags: [gently, "gently, warm"], start: [sarojini.wave] }
+    b24: { who: sarojini, mood: storytelling, icons: [rain, person], tags: [storytelling, storytelling, gravely, "proudly, moved"] }
+    b25: { who: bapi, mood: awed, icons: [person, question], tags: [awed, whispering] , start: [bapi.think] }
+    b26: { who: sarojini, mood: moved, icons: [house, heart], tags: [moved, "softly, firm"], start: [sarojini.nod] }
+    b27: { who: sourav, mood: remembering, icons: [sweets, heart], tags: [remembering, slowly, "quietly, ashamed"], start: [sourav.think] }
+    b28: { who: hari, mood: kind, icons: [heart, person], tags: [kindly, warmly], start: [hari.smile] }
+    b29: { who: narrator, tags: [sudden, tense] }
+    b30: { who: hari, mood: calm, icons: [tree, ok], tags: [calmly, reassuring], start: [hari.point] }
+
+p4:
+  set: storm_morning
+  cast:
+    sourav: standing @ 0.25
+    lipsa:  standing @ 0.5
+    hari:   standing @ 0.75
+  beats:
+    b31: { who: narrator, tags: [relieved, relieved, brisk, warmly] }
+    b32: { who: hari, mood: rallying, icons: [tree, tea], tags: [rallying, cheerful], start: [hari.wave] }
+    b33: { who: narrator, tags: [warmly] }
+    b34: { who: lipsa, mood: worried, icons: [person, question], tags: [calling out, calling out, "worried, breathless"], start: [lipsa.shock] }
+    b35: { who: sourav, mood: tired, icons: [wifi, tree], tags: [tired, "tired smile, joking"], start: [sourav.smile] }
+    b36: { who: lipsa, mood: warm, icons: [plate, heart], tags: [warmly, warmly, "proudly, softly"], start: [lipsa.point] }
+    b37: { who: hari, mood: proud, icons: [person, ok], tags: ["proud, teasing"], start: [hari.point] }
+    b38: { who: lipsa, mood: teasing, icons: [person], tags: [teasing, "softly, smiling"], start: [lipsa.smile] }
+
+p5:
+  set: terrace_night
+  cast:
+    sourav:   standing @ 0.4
+    sarojini: standing @ 0.8
+  beats:
+    b39: { who: narrator, tags: [softly, softly, softly] }
+    b40: { who: narrator, tags: [quietly] }
+    b41: { who: sourav, mood: tentative, icons: [phone, ok], tags: ["tentative, on the phone", "on the phone", "reassuring, on the phone"], start: [sourav.nod] }
+    b42: { who: sourav, mood: open, icons: [house, heart], tags: ["softly, on the phone", "softly, on the phone", "smiling, on the phone", "moved, on the phone"] }
+    b43: { who: narrator, tags: [slowly] }
+    b44: { who: sourav, mood: stunned, icons: [person, question], tags: [stunned, stunned, "stunned, whispering"], start: [sourav.shock] }
+    b45: { who: sarojini, mood: curious, icons: [tea, question], tags: [curious], start: [sarojini.think] }
+    b46: { who: sourav, mood: dazed, icons: [person, house], tags: [dazed, dazed, "dazed, a nervous smile"], cliffhanger: true }

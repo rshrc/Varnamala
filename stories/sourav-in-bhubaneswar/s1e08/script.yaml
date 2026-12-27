@@ -1,0 +1,90 @@
+# s1e08: Kalinga. Bapi's hockey trials, with grandfather's stick.
+# Format: stories/README.md
+
+p1:
+  set: aunty_house_home
+  cast:
+    sourav:   standing @ 0.2
+    sarojini: standing @ 0.42
+    bapi:     standing @ 0.64
+    hari:     standing @ 0.86
+  beats:
+    b01: { who: narrator, tags: [brightly, "excited, building"] }
+    b02: { who: hari, mood: proud, icons: [box, heart], tags: [proudly, "warmly, proud"], start: [hari.wave] }
+    b03: { who: narrator, tags: [softly, tenderly] }
+    b04: { who: bapi, mood: overjoyed, icons: [ok, heart], tags: [overjoyed, overjoyed, "awed, joyful"], start: [bapi.cheer] }
+    b05: { who: sarojini, mood: blessing, icons: [plate, heart], tags: ["tenderly, blessing", softly], start: [sarojini.wave] }
+    b06: { who: sourav, mood: smiling, icons: [plate, heart], tags: ["smiling, homesick"], start: [sourav.smile] }
+    b07: { who: bapi, mood: hopeful, icons: [person, question], tags: [hopeful, "hopeful, small voice"], start: [bapi.think] }
+    b08: { who: sarojini, mood: evasive, icons: ["no"], tags: ["evasive, too casual", "busy, brisk"], start: [sarojini.head_shake] }
+    b09: { who: narrator, tags: [sly] }
+    b10: { who: sarojini, mood: conspiring, icons: [auto, lock], tags: [whispering, "whispering, urgent"], start: [sarojini.point] }
+
+p2:
+  set: kalinga_stadium
+  cast:
+    sourav: standing @ 0.3
+    bapi:   standing @ 0.55
+    lipsa:  standing @ 0.82
+  beats:
+    b11: { who: narrator, tags: [awed, awed, proudly, building] }
+    b12: { who: sourav, mood: awed, icons: [cricket, heart], tags: [awed, "awed, grinning"], start: [sourav.shock] }
+    b13: { who: bapi, mood: nervous, icons: [person, bolt], tags: [nervous, "nervous, quiet", "nervous, quiet"], start: [bapi.point] }
+    b14: { who: bapi, mood: small, icons: [person, "no"], tags: ["small voice", "small voice"], start: [bapi.sigh] }
+    b15: { who: sourav, mood: fierce, icons: [heart, ok], tags: ["firmly, close", "firm, warm", "smiling, sure"], start: [sourav.point] }
+    b16: { who: bapi, mood: smiling, icons: [ok], tags: ["a small smile"], start: [bapi.smile] }
+    b17: { who: narrator, tags: [amused] }
+    b18: { who: lipsa, mood: excited, icons: [poster, heart], tags: [shouting, shouting, "excited, proud"], start: [lipsa.wave] }
+    b19: { who: sourav, mood: amused, icons: [poster], tags: ["reading aloud, grandly"], start: [sourav.smile] }
+    b20: { who: bapi, mood: embarrassed, icons: [person], tags: ["embarrassed, happy", "embarrassed, hissing"], start: [bapi.shock] }
+
+p3:
+  set: kalinga_stadium
+  cast:
+    sourav: standing @ 0.25
+    lipsa:  standing @ 0.5
+    bapi:   standing @ 0.82
+  beats:
+    b21: { who: narrator, tags: [like a commentator, like a commentator] }
+    b22: { who: narrator, tags: [like a commentator, "disappointed, commentator"] }
+    b23: { who: lipsa, mood: wincing, icons: ["no"], tags: [wincing], start: [lipsa.shock] }
+    b24: { who: sourav, mood: encouraging, icons: [ok, go], tags: [shouting, shouting], start: [sourav.wave] }
+    b25: { who: narrator, tags: [commentator, "commentator, building", "commentator, excited"] }
+    b26: { who: lipsa, mood: screaming, icons: [go, bolt], tags: [screaming], start: [lipsa.cheer] }
+    b27: { who: narrator, tags: ["commentator, excited", "commentator, triumphant"] }
+    b28: { who: sourav, mood: ecstatic, icons: [ok, heart], tags: [ecstatic, ecstatic, ecstatic], start: [sourav.cheer] }
+    b29: { who: lipsa, mood: amused, icons: [speech, question], tags: [amused, "amused, teasing"], start: [lipsa.point] }
+    b30: { who: sourav, mood: grinning, icons: [ok], tags: [grinning, "grinning, a joke"], start: [sourav.smile] }
+
+p4:
+  set: kalinga_stadium
+  cast:
+    sourav:   standing @ 0.25
+    sarojini: standing @ 0.55
+    hari:     standing @ 0.82
+  beats:
+    b31: { who: narrator, tags: [warmly, surprised] }
+    b32: { who: sourav, mood: surprised, icons: [person, question], tags: [surprised, "teasing, gently"], start: [sourav.shock] }
+    b33: { who: sarojini, mood: caught, icons: [lock], tags: ["caught, flustered", "whispering, urgent"], start: [sarojini.head_shake] }
+    b34: { who: hari, mood: amused, icons: [auto, heart], tags: [amused, "amused, fond"], start: [hari.point] }
+    b35: { who: sarojini, mood: tearful, icons: [heart, person], tags: [tearful, "tearful, proud", "softly, tearful"], start: [sarojini.sigh] }
+    b36: { who: sourav, mood: gentle, icons: [heart], tags: [gently, softly], start: [sourav.nod] }
+    b37: { who: sarojini, mood: smiling, icons: [heart], tags: ["smiling through tears", softly], start: [sarojini.smile] }
+
+p5:
+  set: kalinga_stadium
+  cast:
+    sourav:   standing @ 0.2
+    bapi:     standing @ 0.45
+    sarojini: standing @ 0.7
+    lipsa:    standing @ 0.9
+  beats:
+    b38: { who: narrator, tags: [tense, tense, tense] }
+    b39: { who: narrator, tags: [slowly, "dramatic pause"] }
+    b40: { who: bapi, mood: disbelief, icons: [ok, question], tags: [disbelief, disbelief, "overjoyed, shouting"], start: [bapi.cheer] }
+    b41: { who: sarojini, mood: beaming, icons: [heart], tags: [beaming], start: [sarojini.smile] }
+    b42: { who: lipsa, mood: cheering, icons: [poster, heart], tags: [cheering], start: [lipsa.cheer] }
+    b43: { who: narrator, tags: [quietly, "slowly, ominous"] }
+    b44: { who: sourav, mood: sobered, icons: [house, calendar], tags: ["reading slowly", slowly, "quietly, heavy"], start: [sourav.think] }
+    b45: { who: narrator, tags: [quietly, sadly] }
+    b46: { who: bapi, mood: small, icons: [person, question], tags: ["small voice, frightened"], start: [bapi.sigh], cliffhanger: true }

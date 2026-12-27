@@ -1,0 +1,91 @@
+# s1e03: Bonalu. A pot for the goddess, and a grandmother's ankle bells.
+# Format: stories/README.md
+
+p1:
+  set: padma_house_home
+  cast:
+    simran: standing @ 0.22
+    padma:  standing @ 0.45
+    rao:    standing @ 0.68
+    sravya: standing @ 0.9
+  beats:
+    b01: { who: narrator, tags: [quietly, "quietly, tense"] }
+    b02: { who: padma, mood: cold, icons: [book, "no"], tags: [coldly, "coldly, curt"], start: [padma.head_shake] }
+    b03: { who: sravya, mood: sulky, icons: [book], tags: ["small voice, sulking"], start: [sravya.sigh] }
+    b04: { who: padma, mood: sharp, icons: [person, question], tags: [sharply, "sharp, hurt", "sharp, hurt"], start: [padma.point] }
+    b05: { who: simran, mood: caught, icons: [lock, heart], tags: ["caught, honest", "gently, brave", "gently, brave"], start: [simran.sigh] }
+    b06: { who: narrator, tags: [tense] }
+    b07: { who: padma, mood: brisk, icons: [calendar, diya], tags: ["brisk, changing the subject", "firm, final", "firm, final"], start: [padma.point] }
+    b08: { who: simran, mood: puzzled, icons: [question], tags: [puzzled], start: [simran.think] }
+    b09: { who: rao, mood: explaining, icons: [diya, house], tags: [warmly, "warmly, explaining", "proudly, warm"], start: [rao.nod] }
+    b10: { who: rao, mood: amused, icons: [person, bolt], tags: ["amused, lowering his voice", "amused, a warning", "amused, a warning"], start: [rao.smile] }
+
+p2:
+  set: kitchen
+  cast:
+    simran: standing @ 0.35
+    padma:  standing @ 0.65
+  beats:
+    b11: { who: narrator, tags: [softly, softly] }
+    b12: { who: padma, mood: teaching, icons: [diya, plate], tags: [instructing, "instructing, careful"], start: [padma.point] }
+    b13: { who: simran, mood: curious, icons: [diya, question], tags: [curious], start: [simran.think] }
+    b14: { who: padma, mood: softening, icons: [person, heart], tags: [softly, "softly, remembering", "softly, remembering"], start: [padma.sigh] }
+    b15: { who: simran, mood: warm, icons: [diya, heart], tags: ["warmly, sharing", "warmly, smiling"], start: [simran.smile] }
+    b16: { who: narrator, tags: [quietly, quietly] }
+    b17: { who: padma, mood: confessing, icons: [plane, heart], tags: [quietly, "quietly, hurt", "voice breaking a little"], start: [padma.sigh] }
+    b18: { who: padma, mood: afraid, icons: [plane, person], tags: ["quietly, afraid"] }
+    b19: { who: simran, mood: gentle, icons: [heart], tags: [gently, "gently, sure"], start: [simran.nod] }
+    b20: { who: padma, mood: brisk, icons: [diya, ok], tags: ["brisk again, hiding it", firmly, firmly], start: [padma.head_shake] }
+
+p3:
+  set: bonalu_street
+  cast:
+    simran: standing @ 0.22
+    chaitu: standing @ 0.45
+    padma:  standing @ 0.68
+    sravya: standing @ 0.9
+  beats:
+    b21: { who: narrator, tags: [festive, festive, "festive, building", "awed, loud"] }
+    b22: { who: simran, mood: awed, icons: [bolt, heart], tags: ["shouting over drums, awed", "shouting over drums"], start: [simran.shock] }
+    b23: { who: chaitu, mood: excited, icons: [person, bolt], tags: ["shouting over drums", "excited, shouting", "proud, shouting"], start: [chaitu.point] }
+    b24: { who: chaitu, mood: filming, icons: [phone, poster], tags: ["excited, filming", "proud, grinning"], start: [chaitu.cheer] }
+    b25: { who: narrator, tags: [reverently, reverently] }
+    b26: { who: padma, mood: devout, icons: [diya, heart], tags: ["chanting, devout"], start: [padma.nod] }
+    b27: { who: narrator, tags: [building, "building, excited"] }
+    b28: { who: sravya, mood: torn, icons: [person, lock], tags: ["torn, whispering", "aching, whispering"], start: [sravya.sigh] }
+    b29: { who: simran, mood: encouraging, icons: [go, heart], tags: ["encouraging, shouting over drums", "encouraging, shouting over drums"], start: [simran.wave] }
+    b30: { who: narrator, tags: [joyful, joyful, "joyful, rising"] }
+
+p4:
+  set: bonalu_street
+  cast:
+    simran: standing @ 0.22
+    rao:    standing @ 0.45
+    padma:  standing @ 0.68
+    sravya: standing @ 0.9
+  beats:
+    b31: { who: narrator, tags: [tense, slowly, slowly] }
+    b32: { who: sravya, mood: frightened, icons: [person, "no"], tags: ["frightened, breathless", "small voice"], start: [sravya.shock] }
+    b33: { who: rao, mood: gentle, icons: [heart, person], tags: [gently, "gently, meaningful"], start: [rao.nod] }
+    b34: { who: padma, mood: moved, icons: [heart], tags: ["quietly, moved", "quietly, far away"], start: [padma.sigh] }
+    b35: { who: narrator, tags: [slowly, "slowly, tender"] }
+    b36: { who: padma, mood: tender, icons: [house, heart], tags: ["softly, steady", "softly, warm"], start: [padma.wave] }
+
+p5:
+  set: padma_house_home
+  cast:
+    simran: standing @ 0.22
+    padma:  standing @ 0.45
+    rao:    standing @ 0.68
+    sravya: standing @ 0.9
+  beats:
+    b37: { who: narrator, tags: [quietly, quietly, "quietly, tender"] }
+    b38: { who: padma, mood: wistful, icons: [heart, person], tags: [quietly, "quietly, wistful", "quietly, pained"], start: [padma.sigh] }
+    b39: { who: sravya, mood: stunned, icons: [question, heart], tags: [stunned, "stunned, whispering"], start: [sravya.shock] }
+    b40: { who: rao, mood: proud, icons: [heart, ok], tags: ["proudly, fond", "softly, fond"], start: [rao.smile] }
+    b41: { who: narrator, tags: [tenderly] }
+    b42: { who: padma, mood: tender, icons: [heart, book], tags: [tenderly, "firmly, loving", "smiling, firm"], start: [padma.point] }
+    b43: { who: sravya, mood: overjoyed, icons: [heart, ok], tags: ["tearful, overjoyed", "tearful, laughing"], start: [sravya.cheer] }
+    b44: { who: simran, mood: moved, icons: [heart], tags: ["moved, softly"], start: [simran.smile] }
+    b45: { who: narrator, tags: [suddenly tense, tense] }
+    b46: { who: padma, mood: shaken, icons: [phone, plane], tags: ["reading slowly, shaken", "shaken, quietly"], start: [padma.shock], cliffhanger: true }

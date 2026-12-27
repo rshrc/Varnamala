@@ -1,0 +1,82 @@
+# s1e01: Rasagola.
+# Format: stories/README.md
+
+p1:
+  set: bbsr_station
+  cast:
+    sourav: standing @ 0.4
+  beats:
+    b01: narrator
+    b02: { who: sourav, mood: happy, icons: [plane, house], tags: ["breathless, relieved", "excited", ""], start: [sourav.smile] }
+    b03: { who: narrator, tags: [warmly] }
+    b04: { who: sourav, mood: happy, icons: [box, heart], tags: [proudly, patting the box], start: [sourav.point] }
+    b05: narrator
+    b06: { who: sourav, mood: curious, icons: [pin, auto], tags: ["reading slowly, unsure", "a little lost", ""], start: [sourav.think] }
+
+p2:
+  set: dahibara_cart
+  cast:
+    sourav: standing @ 0.3
+    hari:   standing @ 0.72
+  beats:
+    b07: narrator
+    b08: { who: hari, mood: calling, icons: [plate, flame], tags: [calling out loudly, calling out loudly, cheerfully], start: [hari.wave] }
+    b09: { who: sourav, mood: polite, icons: [house, question], tags: [politely, a little lost] }
+    b10: { who: hari, mood: amused, icons: [person, go], tags: [knowingly, amused, pointing the way], start: [hari.smile] }
+    b11: { who: hari, mood: curious, icons: [box, question], tags: [curious, leaning in], start: [hari.point] }
+    b12: { who: sourav, mood: happy, icons: [sweets, heart], tags: [proudly, beaming], start: [sourav.smile] }
+    b13: { who: hari, mood: indignant, icons: [sweets, "no"], tags: [mock outrage, mock outrage, laughing], start: [hari.shock] }
+    b14: { who: sourav, mood: annoyed, icons: [sweets, bolt], tags: [defensive, offended, insisting], start: [sourav.fume] }
+    b15: { who: hari, mood: firm, icons: [sweets, heart], tags: [firmly, "lowering his voice, teasing"], start: [hari.head_shake] }
+    b16: { who: sourav, mood: stubborn, icons: [sweets, question], tags: [stubborn, folding his arms], start: [sourav.think] }
+
+p3:
+  set: aunty_house_home
+  cast:
+    sourav:   standing @ 0.3
+    sarojini: standing @ 0.7
+  beats:
+    b17: narrator
+    b18: { who: sarojini, mood: firm, icons: [house, "no"], tags: [sizing him up, firmly, firmly], start: [sarojini.nod] }
+    b19: { who: sourav, mood: nervous, icons: [box, heart], tags: [nervously, hurrying, eager to please], start: [sourav.nod] }
+    b20: { who: sarojini, mood: curious, icons: [question], tags: [curious] }
+    b21: { who: sourav, mood: happy, icons: [sweets, ok], tags: [proudly, a little too eagerly] }
+    b22: { who: sarojini, mood: amused, icons: [question], tags: [dryly, hiding a smile, dryly], start: [sarojini.smile] }
+    b23: { who: sarojini, mood: firm, icons: [diya, lock], tags: [listing the rules, firmly, firmly], start: [sarojini.point] }
+    b24: { who: sourav, mood: worried, icons: [fish, question], tags: ["worried", "half joking", "dramatic", ""], start: [sourav.think] }
+    b25: { who: sarojini, mood: amused, icons: [fish, heart], tags: [laughing out loud, warmly, warmly], start: [sarojini.smile] }
+    b26: { who: sourav, mood: happy, icons: [fish, heart], tags: [delighted, relieved], start: [sourav.cheer] }
+
+p4:
+  set: aunty_house_home
+  cast:
+    sourav:   standing @ 0.25
+    bapi:     standing @ 0.52
+    sarojini: standing @ 0.8
+  beats:
+    b27: { who: narrator, tags: [suddenly brisk] }
+    b28: { who: bapi, mood: wary, icons: [person, question], tags: [suspicious, loudly, loudly], start: [bapi.point] }
+    b29: { who: sarojini, mood: amused, icons: [person, house], tags: [scolding, amused, amused] }
+    b30: { who: sourav, mood: polite, icons: [person], tags: [friendly, a bit too formal], start: [sourav.wave] }
+    b31: { who: bapi, mood: cheeky, icons: [speech, heart], tags: [correcting him, cheeky], start: [bapi.head_shake] }
+    b32: { who: sourav, mood: curious, icons: [question], tags: [trying it out, carefully] }
+    b33: { who: bapi, mood: happy, icons: [sweets, question], tags: [satisfied, grinning, greedy], start: [bapi.smile] }
+    b34: { who: narrator, tags: ["amused", "deadpan", ""] }
+    b35: { who: bapi, mood: disappointed, icons: [sweets, "no"], tags: [chewing, unimpressed], start: [bapi.head_shake] }
+    b36: { who: narrator, tags: [warmly, warmly] }
+    b37: { who: sourav, mood: surprised, icons: [sweets, ok], tags: ["reluctantly", "surprised", "grudging", "", ""], start: [sourav.shock] }
+    b38: { who: sarojini, mood: smug, icons: [ok], tags: [triumphant], start: [sarojini.smile] }
+    b39: { who: sourav, mood: sheepish, icons: ["no"], tags: [sheepishly], start: [sourav.sigh] }
+
+p5:
+  set: terrace_night
+  cast:
+    sourav:   standing_phone @ 0.35
+    sarojini: standing @ 0.75
+  beats:
+    b40: { who: narrator, tags: [quietly] }
+    b41: { who: sourav, mood: homesick, icons: [phone, heart], tags: [softly, homesick, "voice cracking, quick"], start: [sourav.sigh] }
+    b42: { who: sarojini, mood: gentle, icons: [tea, heart], tags: [gently, from the doorway, gently], start: [sarojini.nod] }
+    b43: { who: sourav, mood: moved, icons: [heart], tags: [touched] }
+    b44: { who: sarojini, mood: mischievous, icons: [calendar, plate], tags: [brisk again, mischievous, mischievous], start: [sarojini.point] }
+    b45: { who: sourav, mood: curious, icons: [plate, question], tags: [baffled, baffled], start: [sourav.think], cliffhanger: true }

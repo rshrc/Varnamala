@@ -43,23 +43,41 @@ class StoryVoice {
   ///
   /// With [clip] (`[from, to]` in ms) only that stretch plays: a line inside
   /// a scene recorded in one take. The take's position is reported from
-  /// `from`, and the take is "done" at `to`. A clip that begins where the
-  /// previous one stopped carries straight on, so lines of one scene play
-  /// as the continuous recording they are.
+  /// `from`, and the take is "done" at `to`.
+  ///
+  /// A clip that begins where the previous one stopped carries straight on.
+  /// With [flowsOn] this clip does not pause at its end at all: the next line
+  /// is the next stretch of the same take, and its [start] takes the playing
+  /// element over. Pausing and restarting at every line, with a rebuild of
+  /// the reader in between, leaves a hole of tens of milliseconds on a laptop
+  /// and far more on a phone, so a scene stutters instead of flowing.
   Future<StoryTake> start(
     String url, {
     double rate = 1,
     List<int>? clip,
+    bool flowsOn = false,
   }) async {
     final from = clip?.first ?? 0;
     final to = clip?.last;
-    final carryOn =
-        clip != null &&
-        _url == url &&
-        (_audio.currentTime * 1000 - from).abs() < 150;
-    stop();
+    final at = _audio.currentTime * 1000 - from;
+    final sameTake = clip != null && _url == url;
+    // Still playing past the previous clip's end: hand over without a gap.
+    // It may have moved on a little while the reader caught up.
+    final handOver =
+        sameTake && _flowing && !_audio.paused && at > -250 && at < 3000;
+    // Paused at the previous clip's end, which is where this one begins:
+    // a little past it if the end check ran late, but never so far before
+    // it that the previous line's last word would play again.
+    final carryOn = handOver || (sameTake && at > -150 && at < 400);
+
+    if (handOver) {
+      _retire();
+    } else {
+      stop();
+    }
+    _flowing = false;
     final generation = _generation;
-    final source = await _fetched(url) ?? url;
+    final source = handOver ? _source! : (await _fetched(url) ?? url);
     if (generation != _generation) throw const StorySuperseded();
 
     final started = _started = Completer<void>();
@@ -69,19 +87,24 @@ class StoryVoice {
     late final JSFunction onPlaying, onEnded, onError;
     void detach() {
       _clipEnd?.cancel();
+      _clipEnd = null;
       _audio.removeEventListener('playing', onPlaying);
       _audio.removeEventListener('ended', onEnded);
       _audio.removeEventListener('error', onError);
+      if (identical(_detach, detach)) _detach = null;
     }
 
+    _detach = detach;
     onPlaying = ((JSAny? _) {
       if (!started.isCompleted) started.complete();
     }).toJS;
     onEnded = ((JSAny? _) {
+      _flowing = false;
       detach();
       if (!ended.isCompleted) ended.complete();
     }).toJS;
     onError = ((JSAny? _) {
+      _flowing = false;
       detach();
       if (!started.isCompleted) {
         started.completeError(StateError('could not play $url'));
@@ -92,35 +115,51 @@ class StoryVoice {
       ..addEventListener('playing', onPlaying)
       ..addEventListener('ended', onEnded)
       ..addEventListener('error', onError);
-    try {
-      if (!carryOn) {
-        if (_source != source || clip == null) {
-          _url = url;
-          _source = source;
-          _audio.src = source;
+
+    if (handOver) {
+      started.complete();
+      _setRate(rate);
+    } else {
+      try {
+        if (!carryOn) {
+          if (_source != source || clip == null) {
+            _url = url;
+            _source = source;
+            _rate = null; // a new source resets the rate to the default
+            _audio.src = source;
+          }
+          if (clip != null) await _seek(from, generation);
         }
-        if (clip != null) await _seek(from, generation);
+        _setRate(rate);
+        await _audio.play().toDart;
+        await started.future.timeout(const Duration(seconds: 8));
+      } catch (_) {
+        detach();
+        if (!ended.isCompleted) ended.complete();
+        if (generation != _generation) throw const StorySuperseded();
+        rethrow;
       }
-      // A new source resets the rate to the default, so both are set after it.
-      _audio
-        ..defaultPlaybackRate = rate
-        ..playbackRate = rate;
-      await _audio.play().toDart;
-      await started.future.timeout(const Duration(seconds: 8));
-    } catch (_) {
-      detach();
-      if (!ended.isCompleted) ended.complete();
       if (generation != _generation) throw const StorySuperseded();
-      rethrow;
     }
-    if (generation != _generation) throw const StorySuperseded();
+
     if (to != null) {
       // Checked every few ms rather than on 'timeupdate', which browsers fire
       // only four times a second. The line ends in the silence before the
       // next, so stopping a frame late cuts nothing off.
       _clipEnd = Timer.periodic(const Duration(milliseconds: 8), (_) {
         if (_audio.currentTime * 1000 < to) return;
-        _audio.pause();
+        if (flowsOn) {
+          // The next line is already on its way: keep playing into it.
+          _flowing = true;
+          _overrun?.cancel();
+          _overrun = Timer(const Duration(seconds: 2), () {
+            // Nobody took the take over after all: do not let it run on
+            // through lines nobody is showing.
+            if (_flowing && generation == _generation) settle();
+          });
+        } else {
+          _audio.pause();
+        }
         detach();
         if (!ended.isCompleted) ended.complete();
       });
@@ -129,6 +168,53 @@ class StoryVoice {
       position: () => (_audio.currentTime * 1000).round() - from,
       done: ended.future,
     );
+  }
+
+  /// The element is playing on past the end of a clip started with
+  /// `flowsOn`, waiting for the next line's [start] to take it over.
+  bool _flowing = false;
+  Timer? _overrun;
+
+  /// The rate last set, so a line that carries on in a playing take leaves
+  /// the element's rate alone rather than writing the same value again.
+  double? _rate;
+
+  void _setRate(double rate) {
+    if (_rate == rate) return;
+    _rate = rate;
+    _audio
+      ..defaultPlaybackRate = rate
+      ..playbackRate = rate;
+  }
+
+  /// Takes down the listeners of the recording playing now.
+  void Function()? _detach;
+
+  /// Releases whoever waits on the current recording, without touching the
+  /// element: the next clip of the same take is about to carry on in it.
+  void _retire() {
+    _generation++;
+    _held = false;
+    _overrun?.cancel();
+    _detach?.call();
+    _clipEnd?.cancel();
+    final started = _started;
+    if (started != null && !started.isCompleted) {
+      started.completeError(const StorySuperseded());
+    }
+    final ended = _ended;
+    if (ended != null && !ended.isCompleted) ended.complete();
+    _started = _ended = null;
+  }
+
+  /// Pauses a take left playing past its clip by `flowsOn`, when the next
+  /// line is not going to carry on after all (autoplay was turned off while
+  /// the line played). Otherwise does nothing.
+  void settle() {
+    if (!_flowing) return;
+    _flowing = false;
+    _overrun?.cancel();
+    _audio.pause();
   }
 
   /// Moves to [ms] once the element knows the recording's length, which a
@@ -176,11 +262,7 @@ class StoryVoice {
 
   /// Changes the speed of what is playing now, without restarting it.
   /// Positions stay in the recording's own time, so highlights keep up.
-  set rate(double value) {
-    _audio
-      ..defaultPlaybackRate = value
-      ..playbackRate = value;
-  }
+  set rate(double value) => _setRate(value);
 
   /// Starts downloading [urls] now, so they play the moment they are asked
   /// for. Already-fetched ones are left alone.
@@ -197,6 +279,7 @@ class StoryVoice {
     _unlocked = true;
     final generation = _generation;
     _url = _source = null;
+    _rate = null;
     _audio.src = _silence;
     _audio.play().toDart.then((_) {
       // Only pause the silence: a line may already have taken over.
@@ -207,17 +290,9 @@ class StoryVoice {
   /// Stops the current recording; whoever awaits its start or end is
   /// released.
   void stop() {
-    _generation++;
-    _held = false;
-    _clipEnd?.cancel();
+    _retire();
+    _flowing = false;
     _audio.pause();
-    final started = _started;
-    if (started != null && !started.isCompleted) {
-      started.completeError(const StorySuperseded());
-    }
-    final ended = _ended;
-    if (ended != null && !ended.isCompleted) ended.complete();
-    _started = _ended = null;
   }
 
   void dispose() {

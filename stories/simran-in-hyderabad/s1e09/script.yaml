@@ -1,0 +1,92 @@
+# s1e09: Dasara. Ravi comes home after fifteen years, a jammi leaf, a palapitta, and a dance on a brass plate.
+# Format: stories/README.md
+
+p1:
+  set: airport_arrivals
+  cast:
+    simran: standing @ 0.16
+    sravya: standing @ 0.36
+    padma:  standing @ 0.56
+    ravi:   standing_suitcase @ 0.84
+  beats:
+    b01: { who: narrator, tags: [hushed, hushed, "warm, expectant"] }
+    b02: { who: sravya, mood: nervous, icons: [person, question], tags: [nervous, "nervous, small"], start: [sravya.think] }
+    b03: { who: simran, mood: gentle, icons: [heart, person], tags: ["gently, teasing", "warm, sure"], start: [simran.smile] }
+    b04: { who: padma, mood: nervous, icons: [clock, heart], tags: ["nervous, quiet", "nervous, wistful"], start: [padma.sigh] }
+    b05: { who: narrator, tags: [tense, "softly, moved"] }
+    b06: { who: ravi, mood: tearful, icons: [heart, suitcase], tags: [choked, "choked, tender", "tearful, ashamed"], start: [ravi.wave] }
+    b07: { who: narrator, tags: ["softly, moved"] }
+    b08: { who: padma, mood: tearful, icons: [plate, heart], tags: ["tearful, scolding", "tearful, fond"], start: [padma.sigh] }
+    b09: { who: ravi, mood: amazed, icons: [person, heart], tags: ["softly, tender", surprised, amazed, "amazed, tearful"], start: [ravi.shock] }
+
+p2:
+  set: padma_house_home
+  cast:
+    simran: standing @ 0.18
+    ravi:   standing @ 0.4
+    padma:  standing @ 0.62
+    sravya: standing @ 0.85
+  beats:
+    b10: { who: narrator, tags: [warmly, "warmly, savouring"] }
+    b11: { who: ravi, mood: delighted, icons: [plate, heart], tags: [delighted, amused, "warm, nostalgic"], start: [ravi.smile] }
+    b12: { who: padma, mood: pleased, icons: [plate, ok], tags: ["warm, pleased", "teasing, warm"], start: [padma.smile] }
+    b13: { who: narrator, tags: [softly, "softly, ominous"] }
+    b14: { who: ravi, mood: cold, icons: [bolt, question], tags: ["stiff, cold", "cold, disappointed"], start: [ravi.fume] }
+    b15: { who: sravya, mood: brave, icons: [mic, calendar], tags: ["hurt, steady", "brave, proud"], start: [sravya.point] }
+    b16: { who: ravi, mood: firm, icons: [plane, book], tags: [firm, firm, "firm, cold", final], start: [ravi.head_shake] }
+    b17: { who: padma, mood: firm, icons: [person, heart], tags: ["quiet, firm", "firm, pointed"], start: [padma.point] }
+    b18: { who: ravi, mood: honest, icons: [house, heart], tags: ["quietly, cracking", "quietly, honest"], start: [ravi.sigh] }
+    b19: { who: simran, mood: gentle, icons: [tree, heart], tags: ["gently, making peace"], start: [simran.nod] }
+
+p3:
+  set: jammi_tree
+  cast:
+    simran: standing @ 0.18
+    chaitu: standing @ 0.4
+    ravi:   standing @ 0.62
+    sravya: standing @ 0.85
+  beats:
+    b20: { who: narrator, tags: [warmly, "warmly, festive", lively] }
+    b21: { who: chaitu, mood: proud, icons: [tree, rupee], tags: ["proud, teaching", "grand, teasing", "earnest, teaching"], start: [chaitu.point] }
+    b22: { who: simran, mood: delighted, icons: [rupee, bolt], tags: [amazed, "delighted, joking"], start: [simran.cheer] }
+    b23: { who: narrator, tags: ["sudden, bright", "bright, wonder"] }
+    b24: { who: chaitu, mood: excited, icons: [bolt, heart], tags: ["excited, pointing", proud], start: [chaitu.point] }
+    b25: { who: ravi, mood: wistful, icons: [plane, question], tags: [wistful, "dry, amused"], start: [ravi.think] }
+    b26: { who: sravya, mood: hopeful, icons: [tree, heart], tags: ["shy, hopeful", "warm, brave", "pleading, soft"], start: [sravya.wave] }
+    b27: { who: narrator, tags: ["softly, holding breath"] }
+    b28: { who: ravi, mood: guarded, icons: [question], tags: ["quietly, giving nothing away"], start: [ravi.nod] }
+
+p4:
+  set: dasara_stage
+  cast:
+    simran: standing @ 0.14
+    padma:  standing @ 0.32
+    sravya: standing @ 0.56
+    ravi:   standing @ 0.88
+  beats:
+    b29: { who: narrator, tags: [festive, lively, "softly, worried"] }
+    b30: { who: padma, mood: worried, icons: [clock, heart], tags: ["whispering, worried", "whispering, firm"], start: [padma.sigh] }
+    b31: { who: narrator, tags: [hushed, "hushed, building", "proud, reverent"] }
+    b32: { who: simran, mood: amazed, icons: [plate, question], tags: ["amazed, whispering", "anxious, whispering"], start: [simran.shock] }
+    b33: { who: padma, mood: proud, icons: [plate, heart], tags: ["proud, quiet", "proud, remembering"], start: [padma.smile] }
+    b34: { who: narrator, tags: [rhythmic, "rhythmic, building", "sudden, hushed"] }
+    b35: { who: simran, mood: excited, icons: [person, bolt], tags: ["excited, whispering", "overjoyed, whispering"], start: [simran.point] }
+    b36: { who: narrator, tags: [softly, "softly, moved", "slowly, moved"] }
+    b37: { who: sravya, mood: overjoyed, icons: [heart, question], tags: [breathless, "breathless, overjoyed", "hopeful, breathless"], start: [sravya.cheer] }
+    b38: { who: ravi, mood: proud, icons: [heart, ok], tags: ["tearful, proud", "warm, tearful", "firm, protective"], start: [ravi.nod] }
+
+p5:
+  set: terrace_night
+  cast:
+    simran: standing @ 0.25
+    ravi:   standing @ 0.5
+    padma:  standing @ 0.76
+  beats:
+    b39: { who: narrator, tags: [softly, "softly, warm"] }
+    b40: { who: ravi, mood: grateful, icons: [rain, heart], tags: ["awkward, sincere", warm, grateful], start: [ravi.nod] }
+    b41: { who: simran, mood: touched, icons: [house, heart], tags: ["touched, modest", "warm, amused"], start: [simran.smile] }
+    b42: { who: padma, mood: firm, icons: [book, house], tags: ["firm, decided", "firm, warm", "warm, commanding"], start: [padma.point] }
+    b43: { who: ravi, mood: warm, icons: [calendar, heart], tags: ["amused, warm", "bright, promising"], start: [ravi.smile] }
+    b44: { who: narrator, tags: [light, "sudden, uneasy"] }
+    b45: { who: simran, mood: stunned, icons: [letter, plane], tags: [confused, stunned, "stunned, slow", "small, scared"], start: [simran.shock] }
+    b46: { who: padma, mood: hurt, icons: [house, question], tags: [stunned, "slowly, understanding", "quietly, hurt"], start: [padma.sigh], cliffhanger: true }
