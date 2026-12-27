@@ -1,0 +1,527 @@
+{
+  "course": "basics",
+  "title": "Basics",
+  "description": "Meet someone, talk about home and ask for what you need.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "Names and people",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ngubani igama lakho?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Igama lami nguSipho.",
+            "Ngiphuza amanzi.",
+            "Ngihlala ekhaya."
+          ],
+          "correctAnswer": "Igama lami nguSipho.",
+          "translatedSentence": "My name is Sipho."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mina nginguThandi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "This is my mother.",
+            "I am Thandi.",
+            "My father is a teacher."
+          ],
+          "correctAnswer": "I am Thandi."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Igama lami nguLindiwe.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My father is a teacher.",
+            "Thandi is a doctor.",
+            "My name is Lindiwe."
+          ],
+          "correctAnswer": "My name is Lindiwe."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Lona ngumama wami.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "This is my mother.",
+            "Thandi is a doctor.",
+            "This is my friend."
+          ],
+          "correctAnswer": "This is my mother."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ubaba wami unguthisha.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "This is my friend.",
+            "My father is a teacher.",
+            "I am Thandi."
+          ],
+          "correctAnswer": "My father is a teacher."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Uphi uSipho?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ngifuna itiye.",
+            "Igama lami nguThandi.",
+            "Usekhaya manje."
+          ],
+          "correctAnswer": "Usekhaya manje.",
+          "translatedSentence": "He is at home now."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "UThandi ungudokotela.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Thandi is a doctor.",
+            "My name is Lindiwe.",
+            "This is my mother."
+          ],
+          "correctAnswer": "Thandi is a doctor."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Lona ngumngane wami.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "This is my mother.",
+            "This is my friend.",
+            "My father is a teacher."
+          ],
+          "correctAnswer": "This is my friend."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "At home",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Uhlala kuphi?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ngidla isinkwa.",
+            "Ngiphuza ubisi.",
+            "Ngihlala eThekwini."
+          ],
+          "correctAnswer": "Ngihlala eThekwini.",
+          "translatedSentence": "I live in Durban."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngihlala nomama.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I live with my mother.",
+            "My house is small.",
+            "The door is open."
+          ],
+          "correctAnswer": "I live with my mother."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Sihlala lapha.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The door is open.",
+            "We live here.",
+            "Father is at home."
+          ],
+          "correctAnswer": "We live here."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Indlu yami incane.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Father is at home.",
+            "The child is asleep.",
+            "My house is small."
+          ],
+          "correctAnswer": "My house is small."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Umnyango uvulekile.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The door is open.",
+            "The child is asleep.",
+            "I live with my mother."
+          ],
+          "correctAnswer": "The door is open."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Uphi umama?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ngiyabonga kakhulu.",
+            "Usekhishini manje.",
+            "Ngifuna amanzi."
+          ],
+          "correctAnswer": "Usekhishini manje.",
+          "translatedSentence": "She is in the kitchen now."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ubaba usekhaya.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We live here.",
+            "My house is small.",
+            "Father is at home."
+          ],
+          "correctAnswer": "Father is at home."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ingane ilele.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The child is asleep.",
+            "My house is small.",
+            "The door is open."
+          ],
+          "correctAnswer": "The child is asleep."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "What we need",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ufunani manje?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "UThandi usekhaya.",
+            "Ngifuna amanzi.",
+            "Ngihlala lapha."
+          ],
+          "correctAnswer": "Ngifuna amanzi.",
+          "translatedSentence": "I want water."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngidinga usizo.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I want a book.",
+            "I need money.",
+            "I need help."
+          ],
+          "correctAnswer": "I need help."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Sifuna ukudla.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We want food.",
+            "I need money.",
+            "I do not want tea."
+          ],
+          "correctAnswer": "We want food."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngifuna incwadi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I do not want tea.",
+            "I want a book.",
+            "Please help me."
+          ],
+          "correctAnswer": "I want a book."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngidinga imali.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Please help me.",
+            "I need help.",
+            "I need money."
+          ],
+          "correctAnswer": "I need money."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Unayo imali?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yebo, nginayo.",
+            "Sawubona, mama.",
+            "Ngisebenza ekhaya."
+          ],
+          "correctAnswer": "Yebo, nginayo.",
+          "translatedSentence": "Yes, I have it."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Angifuni itiye.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We want food.",
+            "I do not want tea.",
+            "I want a book."
+          ],
+          "correctAnswer": "I do not want tea."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngicela usizo.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I want a book.",
+            "I need money.",
+            "Please help me."
+          ],
+          "correctAnswer": "Please help me."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "Out and about",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Uyaphi manje?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ngiya esikoleni.",
+            "Igama lami nguSipho.",
+            "Ngidla iqanda."
+          ],
+          "correctAnswer": "Ngiya esikoleni.",
+          "translatedSentence": "I am going to school."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngiya ekhaya.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We go on foot.",
+            "I am going home.",
+            "I work in Durban."
+          ],
+          "correctAnswer": "I am going home."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Umama uya emakethe.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I work in Durban.",
+            "The school is nearby.",
+            "Mother is going to the market."
+          ],
+          "correctAnswer": "Mother is going to the market."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Sihamba ngezinyawo.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We go on foot.",
+            "The school is nearby.",
+            "My home is far away."
+          ],
+          "correctAnswer": "We go on foot."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngisebenza eThekwini.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My home is far away.",
+            "I work in Durban.",
+            "I am going home."
+          ],
+          "correctAnswer": "I work in Durban."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Uvelaphi wena?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Kumnandi kakhulu.",
+            "Ngicela amanzi.",
+            "Ngivela eGoli."
+          ],
+          "correctAnswer": "Ngivela eGoli.",
+          "translatedSentence": "I come from Johannesburg."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Isikole siseduze.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The school is nearby.",
+            "Mother is going to the market.",
+            "We go on foot."
+          ],
+          "correctAnswer": "The school is nearby."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ikhaya lami likude.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We go on foot.",
+            "My home is far away.",
+            "I work in Durban."
+          ],
+          "correctAnswer": "My home is far away."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "Learning together",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ukhuluma isiZulu?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ngifuna ukudla.",
+            "Uphi ubaba?",
+            "Yebo, kancane."
+          ],
+          "correctAnswer": "Yebo, kancane.",
+          "translatedSentence": "Yes, a little."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngifunda isiZulu.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am learning Zulu.",
+            "I do not understand well.",
+            "Please repeat."
+          ],
+          "correctAnswer": "I am learning Zulu."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngikhuluma isiNgisi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Please repeat.",
+            "I speak English.",
+            "We study together."
+          ],
+          "correctAnswer": "I speak English."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Angiqondi kahle.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We study together.",
+            "I am reading a book.",
+            "I do not understand well."
+          ],
+          "correctAnswer": "I do not understand well."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngicela uphinde.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Please repeat.",
+            "I am reading a book.",
+            "I am learning Zulu."
+          ],
+          "correctAnswer": "Please repeat."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Uyaqonda manje?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ngiya ekhaya.",
+            "Yebo, ngiyaqonda.",
+            "Uphi uSipho?"
+          ],
+          "correctAnswer": "Yebo, ngiyaqonda.",
+          "translatedSentence": "Yes, I understand."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Sifunda ndawonye.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I speak English.",
+            "I do not understand well.",
+            "We study together."
+          ],
+          "correctAnswer": "We study together."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngifunda incwadi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am reading a book.",
+            "I do not understand well.",
+            "Please repeat."
+          ],
+          "correctAnswer": "I am reading a book."
+        }
+      ]
+    }
+  ]
+}

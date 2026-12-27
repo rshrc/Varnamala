@@ -1,0 +1,527 @@
+{
+  "course": "greetings",
+  "title": "Greetings",
+  "description": "Say hello, ask how someone is and take leave politely.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "Hello to one person",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Sawubona, Thandi!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yebo, sawubona!",
+            "Ngiphuza ubisi.",
+            "Isikole siseduze."
+          ],
+          "correctAnswer": "Yebo, sawubona!",
+          "translatedSentence": "Hello to you too!"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Sawubona, mama.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Hello, my friend.",
+            "Hello, mother.",
+            "I am well, and you?"
+          ],
+          "correctAnswer": "Hello, mother."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Sawubona, baba.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am well, and you?",
+            "I am well too.",
+            "Hello, father."
+          ],
+          "correctAnswer": "Hello, father."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Sawubona, mngane wami.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Hello, my friend.",
+            "I am well too.",
+            "It is good to see you."
+          ],
+          "correctAnswer": "Hello, my friend."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Unjani namuhla?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ngivela eGoli.",
+            "Ngikhona, ngiyabonga.",
+            "Uphi umama?"
+          ],
+          "correctAnswer": "Ngikhona, ngiyabonga.",
+          "translatedSentence": "I am fine, thank you."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngiyaphila, wena?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Hello, mother.",
+            "Hello, father.",
+            "I am well, and you?"
+          ],
+          "correctAnswer": "I am well, and you?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngiyaphila nami.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am well too.",
+            "Hello, father.",
+            "Hello, my friend."
+          ],
+          "correctAnswer": "I am well too."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Kuhle ukukubona.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Hello, my friend.",
+            "It is good to see you.",
+            "I am well, and you?"
+          ],
+          "correctAnswer": "It is good to see you."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Greeting a group",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Sanibonani, bangane!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Usekhaya manje.",
+            "Ngicela itiye.",
+            "Yebo, sanibonani!"
+          ],
+          "correctAnswer": "Yebo, sanibonani!",
+          "translatedSentence": "Hello to you all!"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Sanibonani nonke.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Hello, everyone.",
+            "We are well too.",
+            "How is everyone at home?"
+          ],
+          "correctAnswer": "Hello, everyone."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ninjani namuhla?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ngifuna incwadi.",
+            "Siyaphila, siyabonga.",
+            "Ngivela lapha."
+          ],
+          "correctAnswer": "Siyaphila, siyabonga.",
+          "translatedSentence": "We are well, thank you."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Sikhona, nina?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Everyone is well.",
+            "We are happy to see you all.",
+            "We are fine, and you all?"
+          ],
+          "correctAnswer": "We are fine, and you all?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Siyaphila nathi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We are well too.",
+            "We are happy to see you all.",
+            "Hello, everyone."
+          ],
+          "correctAnswer": "We are well too."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ninjani ekhaya?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Hello, everyone.",
+            "How is everyone at home?",
+            "We are fine, and you all?"
+          ],
+          "correctAnswer": "How is everyone at home?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Bonke bayaphila.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We are fine, and you all?",
+            "We are well too.",
+            "Everyone is well."
+          ],
+          "correctAnswer": "Everyone is well."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Siyajabula ukunibona.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We are happy to see you all.",
+            "We are well too.",
+            "How is everyone at home?"
+          ],
+          "correctAnswer": "We are happy to see you all."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "Morning and evening",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ulale kanjani?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Uhlala kuphi?",
+            "Ngilale kahle.",
+            "Ngicela ushukela."
+          ],
+          "correctAnswer": "Ngilale kahle.",
+          "translatedSentence": "I slept well."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ubusuku buhambe kahle.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The day went well.",
+            "Have a good trip today.",
+            "The night went well."
+          ],
+          "correctAnswer": "The night went well."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngivuke ekuseni.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I woke up in the morning.",
+            "Have a good trip today.",
+            "Sleep well."
+          ],
+          "correctAnswer": "I woke up in the morning."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Usuku lwakho belunjani?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Lona ngumama wami.",
+            "Beluluhle kakhulu.",
+            "Ngifunda isiZulu."
+          ],
+          "correctAnswer": "Beluluhle kakhulu.",
+          "translatedSentence": "It was very good."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Usuku luhambe kahle.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sleep well, everyone.",
+            "The night went well.",
+            "The day went well."
+          ],
+          "correctAnswer": "The day went well."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Uhambe kahle namuhla.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Have a good trip today.",
+            "The night went well.",
+            "I woke up in the morning."
+          ],
+          "correctAnswer": "Have a good trip today."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ulale kahle.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I woke up in the morning.",
+            "Sleep well.",
+            "The day went well."
+          ],
+          "correctAnswer": "Sleep well."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Nilale kahle.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The day went well.",
+            "Have a good trip today.",
+            "Sleep well, everyone."
+          ],
+          "correctAnswer": "Sleep well, everyone."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "Please and thank you",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ngiyabonga kakhulu!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Wamukelekile, mngane.",
+            "Ngiphuza itiye.",
+            "Ikhaya lami likude."
+          ],
+          "correctAnswer": "Wamukelekile, mngane.",
+          "translatedSentence": "You are welcome, friend."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngiyabonga ngosizo lwakho.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "May I ask a question?",
+            "Thank you for your help.",
+            "Sorry, I am late."
+          ],
+          "correctAnswer": "Thank you for your help."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Siyabonga kakhulu.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sorry, I am late.",
+            "There is no problem.",
+            "Thank you very much from all of us."
+          ],
+          "correctAnswer": "Thank you very much from all of us."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngicela ukubuza?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "May I ask a question?",
+            "There is no problem.",
+            "Do not worry, mother."
+          ],
+          "correctAnswer": "May I ask a question?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Uxolo, ngiphuzile.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Do not worry, mother.",
+            "Sorry, I am late.",
+            "Thank you for your help."
+          ],
+          "correctAnswer": "Sorry, I am late."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ngingakusiza yini?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sanibonani nonke.",
+            "Ngivela eGoli.",
+            "Yebo, ngicela usizo."
+          ],
+          "correctAnswer": "Yebo, ngicela usizo.",
+          "translatedSentence": "Yes, please help me."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Akukho nkinga.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "There is no problem.",
+            "Thank you very much from all of us.",
+            "May I ask a question?"
+          ],
+          "correctAnswer": "There is no problem."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ungakhathazeki, mama.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "May I ask a question?",
+            "Do not worry, mother.",
+            "Sorry, I am late."
+          ],
+          "correctAnswer": "Do not worry, mother."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "Saying goodbye",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ngiyahamba manje.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ngidla iqanda.",
+            "Uphi umama?",
+            "Hamba kahle!"
+          ],
+          "correctAnswer": "Hamba kahle!",
+          "translatedSentence": "Go well!"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Sala kahle, baba.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Stay well, father.",
+            "Stay well, everyone.",
+            "We will see each other again."
+          ],
+          "correctAnswer": "Stay well, father."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Hambani kahle, bangane.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We will see each other again.",
+            "Go well, friends.",
+            "I will come back tomorrow."
+          ],
+          "correctAnswer": "Go well, friends."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Salani kahle nonke.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I will come back tomorrow.",
+            "I wish you a good day.",
+            "Stay well, everyone."
+          ],
+          "correctAnswer": "Stay well, everyone."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Sizobonana nini?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sizobonana kusasa.",
+            "Ngihlala eGoli.",
+            "Ikhaya lami likude."
+          ],
+          "correctAnswer": "Sizobonana kusasa.",
+          "translatedSentence": "We will see each other tomorrow."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Sizobonana futhi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Stay well, father.",
+            "We will see each other again.",
+            "Go well, friends."
+          ],
+          "correctAnswer": "We will see each other again."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngizobuya kusasa.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Go well, friends.",
+            "Stay well, everyone.",
+            "I will come back tomorrow."
+          ],
+          "correctAnswer": "I will come back tomorrow."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngikufisela usuku oluhle.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I wish you a good day.",
+            "Stay well, everyone.",
+            "We will see each other again."
+          ],
+          "correctAnswer": "I wish you a good day."
+        }
+      ]
+    }
+  ]
+}

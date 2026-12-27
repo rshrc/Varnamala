@@ -1,0 +1,721 @@
+{
+  "course": "food",
+  "title": "Food & Drink",
+  "description": "Order, cook, share and refuse food.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "Hungry and thirsty",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Hai fame?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sì, ho freddo.",
+            "No, ho vent'anni.",
+            "Sì, tantissima, non ho fatto colazione."
+          ],
+          "correctAnswer": "Sì, tantissima, non ho fatto colazione.",
+          "translatedSentence": "Yes, loads, I haven't had breakfast."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ho molta sete.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am very hungry.",
+            "I am very sleepy.",
+            "I am very thirsty."
+          ],
+          "correctAnswer": "I am very thirsty."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vuoi qualcosa da mangiare?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Voglio dormire.",
+            "Mi chiamo Rosa.",
+            "Un panino, se c'è."
+          ],
+          "correctAnswer": "Un panino, se c'è.",
+          "translatedSentence": "A sandwich, if there is one."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Andiamo a mangiare qualcosa.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We ate something.",
+            "Let's go and eat something.",
+            "Let's cook something."
+          ],
+          "correctAnswer": "Let's go and eat something."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Cosa prendi da bere?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Prendo l'autobus.",
+            "Un bicchiere d'acqua frizzante, grazie.",
+            "Faccio foto."
+          ],
+          "correctAnswer": "Un bicchiere d'acqua frizzante, grazie.",
+          "translatedSentence": "A glass of sparkling water, thanks."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ho già mangiato, grazie.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I have already eaten, thanks.",
+            "I am still hungry, thanks.",
+            "I will eat later, thanks."
+          ],
+          "correctAnswer": "I have already eaten, thanks."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "A che ora si pranza?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Verso l'una e mezza.",
+            "Pranziamo pasta.",
+            "A casa di Anna."
+          ],
+          "correctAnswer": "Verso l'una e mezza.",
+          "translatedSentence": "At about half past one."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Sto morendo di fame.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am starving.",
+            "I am dying of thirst.",
+            "I am not hungry."
+          ],
+          "correctAnswer": "I am starving."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "C'è qualcosa in frigo?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Solo latte e qualche uovo.",
+            "Il frigo è bianco.",
+            "Sì, è nuovo."
+          ],
+          "correctAnswer": "Solo latte e qualche uovo.",
+          "translatedSentence": "Only milk and a few eggs."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "At the bar",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Cosa le porto?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Le porto io.",
+            "Un cappuccino e un cornetto, per favore.",
+            "È un bel bar."
+          ],
+          "correctAnswer": "Un cappuccino e un cornetto, per favore.",
+          "translatedSentence": "A cappuccino and a croissant, please."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Un tè senza zucchero, per favore.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "A tea without sugar, please.",
+            "A tea with lots of sugar, please.",
+            "A coffee without milk, please."
+          ],
+          "correctAnswer": "A tea without sugar, please."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Lo prende al banco o al tavolo?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sì, al banco lavoro.",
+            "Al banco, costa meno.",
+            "Prendo tutto."
+          ],
+          "correctAnswer": "Al banco, costa meno.",
+          "translatedSentence": "At the counter, it costs less."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Avete latte di soia?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Is there soya cake?",
+            "Do you have soya milk?",
+            "Do you sell soya?"
+          ],
+          "correctAnswer": "Do you have soya milk?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Desidera altro?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sì, altro giorno.",
+            "No, arrivo dopo.",
+            "No, basta così, grazie."
+          ],
+          "correctAnswer": "No, basta così, grazie.",
+          "translatedSentence": "No, that's all, thanks."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Questo caffè è troppo forte.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "This coffee is too cold.",
+            "This coffee is too strong.",
+            "This coffee is too sweet."
+          ],
+          "correctAnswer": "This coffee is too strong."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Mi porta il conto, per favore?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sì, conto fino a dieci.",
+            "Non c'è caffè.",
+            "Subito, signore."
+          ],
+          "correctAnswer": "Subito, signore.",
+          "translatedSentence": "Right away, sir."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ho ordinato una cioccolata calda.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I want a cold chocolate.",
+            "I ordered a hot chocolate.",
+            "I paid for a hot chocolate."
+          ],
+          "correctAnswer": "I ordered a hot chocolate."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Un caffè, per favore.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Normale o macchiato?",
+            "Il caffè è nero.",
+            "Prego, ciao."
+          ],
+          "correctAnswer": "Normale o macchiato?",
+          "translatedSentence": "Plain or with a dash of milk?"
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "Spicy, sweet, salty",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "È piccante il sugo?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Il sugo è di pomodoro.",
+            "Un po', c'è il peperoncino calabrese.",
+            "Sì, mi piace ballare."
+          ],
+          "correctAnswer": "Un po', c'è il peperoncino calabrese.",
+          "translatedSentence": "A bit, there's Calabrian chilli in it."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Questa minestra è troppo salata.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "This soup is too spicy.",
+            "This soup is too salty.",
+            "This soup is too cold."
+          ],
+          "correctAnswer": "This soup is too salty."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ti piacciono i dolci?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sì, sono dolce.",
+            "Tantissimo, soprattutto il tiramisù.",
+            "No, ho il sale."
+          ],
+          "correctAnswer": "Tantissimo, soprattutto il tiramisù.",
+          "translatedSentence": "Very much, especially tiramisu."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mi piace il cibo piccante.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I don't like spicy food.",
+            "I like spicy food.",
+            "I like sweet food."
+          ],
+          "correctAnswer": "I like spicy food."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ci metto il parmigiano?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sì, sono di Parma.",
+            "Sì, ma non troppo.",
+            "No, grazie, ho già pagato."
+          ],
+          "correctAnswer": "Sì, ma non troppo.",
+          "translatedSentence": "Yes, but not too much."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Il limoncello è dolce e forte.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Limoncello is bitter and weak.",
+            "Limoncello is made from oranges.",
+            "Limoncello is sweet and strong."
+          ],
+          "correctAnswer": "Limoncello is sweet and strong."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "È buono?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sì, è un buon libro.",
+            "No, è sul tavolo.",
+            "Buonissimo, chi l'ha fatto?"
+          ],
+          "correctAnswer": "Buonissimo, chi l'ha fatto?",
+          "translatedSentence": "Delicious, who made it?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Questo è un po' amaro.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "This is a bit bitter.",
+            "This is a bit sour.",
+            "This is a bit salty."
+          ],
+          "correctAnswer": "This is a bit bitter."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Perché non mangi?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Perché sono le tre.",
+            "È troppo piccante per me.",
+            "Mangio a casa."
+          ],
+          "correctAnswer": "È troppo piccante per me.",
+          "translatedSentence": "It's too spicy for me."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "At the restaurant",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Buonasera, avete un tavolo per due?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sì, il tavolo è di legno.",
+            "Sì, prego, da questa parte.",
+            "No, mangiamo da soli."
+          ],
+          "correctAnswer": "Sì, prego, da questa parte.",
+          "translatedSentence": "Yes, please, this way."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mi porta il menù, per favore?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Can you bring me the menu, please?",
+            "Can I see the bill, please?",
+            "Can you take the menu, please?"
+          ],
+          "correctAnswer": "Can you bring me the menu, please?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Avete deciso?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sì, abbiamo deciso di nuotare.",
+            "Sì, due pizze margherita e una birra.",
+            "No, non chiediamo soldi."
+          ],
+          "correctAnswer": "Sì, due pizze margherita e una birra.",
+          "translatedSentence": "Yes, two margherita pizzas and a beer."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Cosa mi consiglia?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "What do you want?",
+            "What did you order?",
+            "What do you recommend?"
+          ],
+          "correctAnswer": "What do you recommend?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Come vuole la bistecca?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "La bistecca è di manzo.",
+            "Con mia moglie.",
+            "Ben cotta, per favore."
+          ],
+          "correctAnswer": "Ben cotta, per favore.",
+          "translatedSentence": "Well done, please."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Per il secondo ci vogliono venti minuti.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The main course takes twenty minutes.",
+            "The main course costs twenty euros.",
+            "The restaurant closes in twenty minutes."
+          ],
+          "correctAnswer": "The main course takes twenty minutes."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tutto bene?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sì, tutto buonissimo, grazie.",
+            "Sì, mangiamo tutti.",
+            "No, non ho cibo."
+          ],
+          "correctAnswer": "Sì, tutto buonissimo, grazie.",
+          "translatedSentence": "Yes, everything's delicious, thanks."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "In Italia il coperto si paga a parte.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "In Italy the tip is always included.",
+            "In Italy you never pay for bread.",
+            "In Italy the cover charge is paid separately."
+          ],
+          "correctAnswer": "In Italy the cover charge is paid separately."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Pagate insieme o separati?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Insieme abitiamo.",
+            "Paghiamo domani.",
+            "Separati, per favore."
+          ],
+          "correctAnswer": "Separati, per favore.",
+          "translatedSentence": "Separately, please."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "Cooking at home",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Cosa cucini oggi?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Cucino molto bene.",
+            "La cucina è pulita.",
+            "Il risotto ai funghi, come lo fa mia nonna."
+          ],
+          "correctAnswer": "Il risotto ai funghi, come lo fa mia nonna.",
+          "translatedSentence": "Mushroom risotto, the way my grandmother makes it."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Prima bisogna lavare la verdura.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "First you have to cut the vegetables.",
+            "The vegetables are already washed.",
+            "First you have to wash the vegetables."
+          ],
+          "correctAnswer": "First you have to wash the vegetables."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Mi aiuti a tagliare la cipolla?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sì, la cipolla è bianca.",
+            "No, non è piccante.",
+            "Sì, ma mi fa piangere."
+          ],
+          "correctAnswer": "Sì, ma mi fa piangere.",
+          "translatedSentence": "Yes, but it makes me cry."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mia nonna fa la pasta a mano.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My grandmother makes pasta by hand.",
+            "My grandmother buys pasta at the shop.",
+            "My grandmother makes pasta for lunch."
+          ],
+          "correctAnswer": "My grandmother makes pasta by hand."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Quanto tempo deve bollire la pasta?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "L'acqua è fredda.",
+            "Bevo due litri.",
+            "Otto minuti, al dente."
+          ],
+          "correctAnswer": "Otto minuti, al dente.",
+          "translatedSentence": "Eight minutes, al dente."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Non mettere troppo sale.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Put a lot of salt in.",
+            "It has no salt.",
+            "Don't put too much salt in."
+          ],
+          "correctAnswer": "Don't put too much salt in."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "È pronto da mangiare?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Quasi, mancano cinque minuti.",
+            "Sì, sono pronto a partire.",
+            "No, non ho fame."
+          ],
+          "correctAnswer": "Quasi, mancano cinque minuti.",
+          "translatedSentence": "Almost, five more minutes."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Oggi cuciniamo dal e riso per tutti.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Today we are cooking dal and rice for everyone.",
+            "Yesterday we ate dal and rice at a restaurant.",
+            "Today nobody wants dal and rice."
+          ],
+          "correctAnswer": "Today we are cooking dal and rice for everyone."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Chi lava i piatti?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I piatti sono bianchi.",
+            "Oggi tocca a me.",
+            "Lavo i vestiti."
+          ],
+          "correctAnswer": "Oggi tocca a me.",
+          "translatedSentence": "It's my turn today."
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "title": "Likes and dietary needs",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Mangi la carne?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sì, mangio a casa.",
+            "No, sono vegetariana da bambina.",
+            "No, non ho la macchina."
+          ],
+          "correctAnswer": "No, sono vegetariana da bambina.",
+          "translatedSentence": "No, I've been vegetarian since I was a girl."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Sono allergico alle arachidi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I love peanuts.",
+            "I am allergic to cats.",
+            "I am allergic to peanuts."
+          ],
+          "correctAnswer": "I am allergic to peanuts."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "In questo piatto c'è l'uovo?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sì, le uova sono bianche.",
+            "Sì, ma posso farglielo senza uovo.",
+            "No, non porto niente."
+          ],
+          "correctAnswer": "Sì, ma posso farglielo senza uovo.",
+          "translatedSentence": "Yes, but I can make it for you without egg."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Non mangio né maiale né manzo.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I only eat pork and beef.",
+            "I don't cook pork.",
+            "I eat neither pork nor beef."
+          ],
+          "correctAnswer": "I eat neither pork nor beef."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Cosa preferisci, pasta o pizza?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "La pizza, sempre.",
+            "Preferisco lunedì.",
+            "La pasta è cibo."
+          ],
+          "correctAnswer": "La pizza, sempre.",
+          "translatedSentence": "Pizza, always."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Il cibo indiano è molto popolare qui.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Indian food is hard to find here.",
+            "Indian food is very popular here.",
+            "There is no Indian food here."
+          ],
+          "correctAnswer": "Indian food is very popular here."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ti è piaciuta la carbonara?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sì, la carbonara è pasta.",
+            "No, non ci sono andato.",
+            "Buonissima, mi dai la ricetta?"
+          ],
+          "correctAnswer": "Buonissima, mi dai la ricetta?",
+          "translatedSentence": "Delicious, will you give me the recipe?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Evito lo zucchero perché ho il diabete.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I eat sugar because I like it.",
+            "I avoid salt because of my heart.",
+            "I avoid sugar because I have diabetes."
+          ],
+          "correctAnswer": "I avoid sugar because I have diabetes."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Posso mangiarlo se sono vegano?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "No, c'è il formaggio e la panna.",
+            "Sì, sei molto vegano.",
+            "No, non ho fame."
+          ],
+          "correctAnswer": "No, c'è il formaggio e la panna.",
+          "translatedSentence": "No, it has cheese and cream in it."
+        }
+      ]
+    }
+  ]
+}

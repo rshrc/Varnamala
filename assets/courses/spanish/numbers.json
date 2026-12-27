@@ -1,0 +1,721 @@
+{
+  "course": "numbers",
+  "title": "Numbers",
+  "description": "Counting, prices and quantities in real sentences.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "One to ten",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cuántos hijos tienes?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Tengo dos, un niño y una niña.",
+            "Tengo dos años.",
+            "Son las dos."
+          ],
+          "correctAnswer": "Tengo dos, un niño y una niña.",
+          "translatedSentence": "I have two, a boy and a girl."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Tengo tres gatos.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I have three cats.",
+            "I have two cats.",
+            "I have three dogs."
+          ],
+          "correctAnswer": "I have three cats."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cuántas manzanas quieres?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Rojas, por favor.",
+            "Cinco, por favor.",
+            "Mañana, por favor."
+          ],
+          "correctAnswer": "Cinco, por favor.",
+          "translatedSentence": "Five, please."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Somos cuatro en casa.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "There are four of us at home.",
+            "We have four houses.",
+            "Four of us are leaving home."
+          ],
+          "correctAnswer": "There are four of us at home."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Qué número es tu casa?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Es grande.",
+            "El siete.",
+            "Es de mi papá."
+          ],
+          "correctAnswer": "El siete.",
+          "translatedSentence": "Number seven."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mi hija tiene ocho años.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My daughter is eight years old.",
+            "My daughter has eight friends.",
+            "My daughter is eighteen."
+          ],
+          "correctAnswer": "My daughter is eight years old."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cuántas personas vienen?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Vienen mañana.",
+            "Vienen en carro.",
+            "Seis, contando a los niños."
+          ],
+          "correctAnswer": "Seis, contando a los niños.",
+          "translatedSentence": "Six, counting the children."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Necesito diez huevos.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I have ten eggs.",
+            "I need two eggs.",
+            "I need ten eggs."
+          ],
+          "correctAnswer": "I need ten eggs."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cuántos días te quedas?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Me quedo en un hotel.",
+            "Me quedo con mi tía.",
+            "Nueve días, hasta el domingo."
+          ],
+          "correctAnswer": "Nueve días, hasta el domingo.",
+          "translatedSentence": "Nine days, until Sunday."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Eleven to a hundred",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cuántos años tiene tu abuela?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Tiene dos nietos.",
+            "Ochenta y dos, y todavía camina mucho.",
+            "Tiene una casa."
+          ],
+          "correctAnswer": "Ochenta y dos, y todavía camina mucho.",
+          "translatedSentence": "Eighty-two, and she still walks a lot."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Hay treinta alumnos en mi clase.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "There are thirty students in my class.",
+            "There are thirteen students in my class.",
+            "There are thirty teachers in my school."
+          ],
+          "correctAnswer": "There are thirty students in my class."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cuántos kilómetros son?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Son las cinco.",
+            "Está lejos de aquí.",
+            "Unos cuarenta y cinco."
+          ],
+          "correctAnswer": "Unos cuarenta y cinco.",
+          "translatedSentence": "About forty-five."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mi papá cumple sesenta años en mayo.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My dad turned sixteen in May.",
+            "My dad turns sixty in May.",
+            "My dad will retire in May."
+          ],
+          "correctAnswer": "My dad turns sixty in May."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿En qué piso vives?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Vivo con mi hermano.",
+            "Vivo en Lima.",
+            "En el doce."
+          ],
+          "correctAnswer": "En el doce.",
+          "translatedSentence": "On the twelfth."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "El autobús número quince va al centro.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Bus number fifty goes to the centre.",
+            "Fifteen buses go to the centre.",
+            "Bus number fifteen goes to the centre."
+          ],
+          "correctAnswer": "Bus number fifteen goes to the centre."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cuántos invitados hay en la boda?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Es una boda bonita.",
+            "Hay comida.",
+            "Como doscientos, es una boda india."
+          ],
+          "correctAnswer": "Como doscientos, es una boda india.",
+          "translatedSentence": "About two hundred, it's an Indian wedding."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Faltan veinte minutos para la clase.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "There are twenty minutes until class.",
+            "The class lasts twenty minutes.",
+            "The class started twenty minutes ago."
+          ],
+          "correctAnswer": "There are twenty minutes until class."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cuántas páginas tiene el libro?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Es un libro rojo.",
+            "Trescientas y pico.",
+            "Lo leo mañana."
+          ],
+          "correctAnswer": "Trescientas y pico.",
+          "translatedSentence": "Three hundred and something."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "How much does it cost",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cuánto cuesta este sombrero?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Es de paja.",
+            "Me queda grande.",
+            "Doscientos pesos."
+          ],
+          "correctAnswer": "Doscientos pesos.",
+          "translatedSentence": "Two hundred pesos."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Las naranjas cuestan veinte pesos el kilo.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oranges cost twenty pesos a kilo.",
+            "Oranges cost twelve pesos a kilo.",
+            "Twenty kilos of oranges cost a lot."
+          ],
+          "correctAnswer": "Oranges cost twenty pesos a kilo."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cuánto es todo?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Es todo mío.",
+            "Todo bien.",
+            "Son ciento cincuenta pesos."
+          ],
+          "correctAnswer": "Son ciento cincuenta pesos.",
+          "translatedSentence": "That's a hundred and fifty pesos."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Es muy caro para mí.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "It is very cheap for me.",
+            "It is very expensive for me.",
+            "It is very big for me."
+          ],
+          "correctAnswer": "It is very expensive for me."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Me lo deja en cien?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, tengo cien años.",
+            "Bueno, porque es usted.",
+            "No, no lo dejo aquí."
+          ],
+          "correctAnswer": "Bueno, porque es usted.",
+          "translatedSentence": "All right, because it's you."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "El boleto cuesta trescientos pesos.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The ticket costs thirty pesos.",
+            "Three tickets cost a hundred pesos.",
+            "The ticket costs three hundred pesos."
+          ],
+          "correctAnswer": "The ticket costs three hundred pesos."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cuánto pagaste por tu celular?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Casi cinco mil pesos.",
+            "Pagué con tarjeta.",
+            "Lo compré ayer."
+          ],
+          "correctAnswer": "Casi cinco mil pesos.",
+          "translatedSentence": "Almost five thousand pesos."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "No tengo cambio de quinientos.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I don't have five hundred.",
+            "I don't have change for five hundred.",
+            "I have change for five hundred."
+          ],
+          "correctAnswer": "I don't have change for five hundred."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cuánto cuesta el pasaje en metro?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "El metro es rápido.",
+            "Voy en metro.",
+            "Cinco pesos, es baratísimo."
+          ],
+          "correctAnswer": "Cinco pesos, es baratísimo.",
+          "translatedSentence": "Five pesos, it's really cheap."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "Age and quantity",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Qué edad tiene tu hermano?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Es alto.",
+            "Está en casa.",
+            "Tiene diecisiete, va en la prepa."
+          ],
+          "correctAnswer": "Tiene diecisiete, va en la prepa.",
+          "translatedSentence": "He is seventeen, he's in high school."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Necesito medio kilo de tomate.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I need a kilo and a half of tomatoes.",
+            "I have half a kilo of tomatoes.",
+            "I need half a kilo of tomatoes."
+          ],
+          "correctAnswer": "I need half a kilo of tomatoes."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cuánta agua bebes al día?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Bebo en la mañana.",
+            "Unos dos litros.",
+            "Bebo agua fría."
+          ],
+          "correctAnswer": "Unos dos litros.",
+          "translatedSentence": "About two litres."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Compramos una docena de huevos.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We bought a dozen eggs.",
+            "We bought twelve chickens.",
+            "We bought a few eggs."
+          ],
+          "correctAnswer": "We bought a dozen eggs."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cuántos años tienes?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Cumplo treinta el mes que viene.",
+            "Tengo un año de casada.",
+            "Tengo tiempo."
+          ],
+          "correctAnswer": "Cumplo treinta el mes que viene.",
+          "translatedSentence": "I turn thirty next month."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Echa dos cucharadas de azúcar.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Add two spoonfuls of sugar.",
+            "Add two cups of sugar.",
+            "Add sugar twice."
+          ],
+          "correctAnswer": "Add two spoonfuls of sugar."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cuántos panes compro?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Compra en la tienda.",
+            "Compra ocho, somos muchos.",
+            "El pan está rico."
+          ],
+          "correctAnswer": "Compra ocho, somos muchos.",
+          "translatedSentence": "Buy eight, there are lots of us."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Hay poca gente en la playa hoy.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "There are many people on the beach today.",
+            "There are few people on the beach today.",
+            "Nobody is on the beach today."
+          ],
+          "correctAnswer": "There are few people on the beach today."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cuántos hermanos son en total?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Somos amigos.",
+            "En total, nada.",
+            "Somos siete, yo soy el menor."
+          ],
+          "correctAnswer": "Somos siete, yo soy el menor.",
+          "translatedSentence": "There are seven of us, I'm the youngest."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "Telling the time",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Qué hora es?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Es lunes.",
+            "Hace calor.",
+            "Son las cuatro y cuarto."
+          ],
+          "correctAnswer": "Son las cuatro y cuarto.",
+          "translatedSentence": "It's quarter past four."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Es la una en punto.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "It is one thirty.",
+            "It is one o'clock exactly.",
+            "It is nearly one."
+          ],
+          "correctAnswer": "It is one o'clock exactly."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿A qué hora sale el tren?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sale de la estación.",
+            "A las siete y media de la mañana.",
+            "Sale muy lleno."
+          ],
+          "correctAnswer": "A las siete y media de la mañana.",
+          "translatedSentence": "At half past seven in the morning."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Son las diez menos cinco.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "It's five past ten.",
+            "It's ten past five.",
+            "It's five to ten."
+          ],
+          "correctAnswer": "It's five to ten."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿A qué hora abren?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Abren la puerta.",
+            "Abren con llave.",
+            "A las nueve, de lunes a sábado."
+          ],
+          "correctAnswer": "A las nueve, de lunes a sábado.",
+          "translatedSentence": "At nine, Monday to Saturday."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "La película empieza a las ocho de la noche.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The film starts at eight in the evening.",
+            "The film ends at eight in the evening.",
+            "The film starts at eight in the morning."
+          ],
+          "correctAnswer": "The film starts at eight in the evening."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿A qué hora llegas a casa?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Llego en metro.",
+            "Llego cansado.",
+            "Como a las seis y veinte."
+          ],
+          "correctAnswer": "Como a las seis y veinte.",
+          "translatedSentence": "At around twenty past six."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ya son las doce, vamos a comer.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "It's only eleven, let's wait.",
+            "It's twelve, let's go to sleep.",
+            "It's already twelve, let's go and eat."
+          ],
+          "correctAnswer": "It's already twelve, let's go and eat."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Tienes hora?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, tengo tiempo.",
+            "No, no tengo hambre.",
+            "Sí, son las tres y diez."
+          ],
+          "correctAnswer": "Sí, son las tres y diez.",
+          "translatedSentence": "Yes, it's ten past three."
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "title": "More, less and total",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Quieres más arroz?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, quiero menos.",
+            "El arroz es blanco.",
+            "Solo un poquito más."
+          ],
+          "correctAnswer": "Solo un poquito más.",
+          "translatedSentence": "Just a little more."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Tengo menos dinero que tú.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I have more money than you.",
+            "I have less money than you.",
+            "I have as much money as you."
+          ],
+          "correctAnswer": "I have less money than you."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cuántos somos en total?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Doce, con los abuelos.",
+            "Somos muy altos.",
+            "Somos de México."
+          ],
+          "correctAnswer": "Doce, con los abuelos.",
+          "translatedSentence": "Twelve, with the grandparents."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mi hermano gana el doble que yo.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My brother earns half as much as me.",
+            "My brother earns twice as much as me.",
+            "My brother and I earn the same."
+          ],
+          "correctAnswer": "My brother earns twice as much as me."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Alcanza para todos?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, alcanzo la mesa.",
+            "Sí, sobra comida.",
+            "No, no tengo tiempo."
+          ],
+          "correctAnswer": "Sí, sobra comida.",
+          "translatedSentence": "Yes, there's food left over."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "La mitad de la clase está enferma.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Half the class is ill.",
+            "The whole class is ill.",
+            "A few students are ill."
+          ],
+          "correctAnswer": "Half the class is ill."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Es suficiente con tres kilos?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sí, tengo tres.",
+            "No, tres es un número.",
+            "Mejor compra cuatro, por si acaso."
+          ],
+          "correctAnswer": "Mejor compra cuatro, por si acaso.",
+          "translatedSentence": "Better buy four, just in case."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Este mes gastamos más de lo normal.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "This month we saved more than usual.",
+            "This month we spent more than usual.",
+            "Last month we spent less than usual."
+          ],
+          "correctAnswer": "This month we spent more than usual."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "¿Cuántos faltan por llegar?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Llegan tarde siempre.",
+            "Faltó a clase.",
+            "Faltan dos, ya vienen en camino."
+          ],
+          "correctAnswer": "Faltan dos, ya vienen en camino.",
+          "translatedSentence": "Two more, they're on their way."
+        }
+      ]
+    }
+  ]
+}

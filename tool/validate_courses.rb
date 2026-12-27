@@ -25,8 +25,7 @@ module ValidateCourses
   # sentences. It comes first on the path, because learners were being asked to
   # build sentences out of words nobody had taught them.
   WORD_SCHEMA = 2
-  WORD_LEVELS = 5
-  WORDS_PER_LEVEL = 12
+  WORDS_PER_LEVEL = [12, 12, 12, 12, 12, 10, 8, 7].freeze
   WORD_KEYS = %w[concept word gloss].freeze
   REQUIRED_WORD_KEYS = %w[concept word].freeze
 
@@ -157,12 +156,12 @@ module ValidateCourses
                          .to_h { |concept| [concept['id'], concept] }
   end
 
-  # Schema 2: five levels of twelve words, together covering every concept
+  # Schema 2: eight themed levels, together covering every concept
   # exactly once, each with a picture on disk.
   def check_word_course(data, where, report)
     levels = data['levels'] || []
-    unless levels.size == WORD_LEVELS
-      report.error(where, "#{levels.size} levels, expected #{WORD_LEVELS}")
+    unless levels.size == WORDS_PER_LEVEL.size
+      report.error(where, "#{levels.size} levels, expected #{WORDS_PER_LEVEL.size}")
     end
 
     seen = Hash.new(0)
@@ -180,8 +179,8 @@ module ValidateCourses
       end
 
       words = level['words'] || []
-      unless words.size == WORDS_PER_LEVEL
-        report.error(level_where, "#{words.size} words, expected #{WORDS_PER_LEVEL}")
+      unless words.size == WORDS_PER_LEVEL[index]
+        report.error(level_where, "#{words.size} words, expected #{WORDS_PER_LEVEL[index]}")
       end
 
       words.each_with_index do |word, position|
@@ -226,12 +225,30 @@ module ValidateCourses
     if target != target.strip
       report.error(where, "word #{target.inspect} has surrounding whitespace")
     end
-    # A word course teaches one word, so a space means two of them.
-    report.error(where, "word #{target.inspect} contains a space") if target.include?(' ')
+    # Navajo has descriptive compounds, e.g. béésh bee haneʼé (phone).
+    if target.include?(' ') && !where.start_with?('navajo/')
+      report.error(where, "word #{target.inspect} contains a space")
+    end
+    report.error(where, 'unfinished vocabulary') if target.start_with?('review_')
     if word.key?('gloss') && word['gloss'].to_s.strip.empty?
       report.error(where, 'gloss is present but empty; omit it to use the concept label')
     end
   end
+
+# A standard spelling may use the Latin alphabet's accented letters (Latin-1
+# and Extended-A/B), combining accents, the modifier-letter apostrophe
+# Navajo writes its glottal stop with, and Spanish's opening marks. Anything
+# else - curly quotes, another script - is a mistake.
+LATIN = /\A[\u0000-\u024F\u0300-\u036F\u02BC\u2019]*\z/
+
+def check_spelling_characters(path, report, where)
+  path.read.each_line.with_index(1) do |line, line_no|
+    next if line.match?(LATIN)
+
+    bad = line.each_char.reject { |c| c.match?(LATIN) }.uniq.join(' ')
+    report.error("#{where}:#{line_no}", "character outside the Latin alphabet: #{bad}")
+  end
+end
 
   def check_non_ascii(path, report, where = nil)
     path.read.each_line.with_index(1) do |line, line_no|
@@ -298,7 +315,11 @@ module ValidateCourses
     directory.glob('*.json').sort.each do |path|
       next if exempt.include?(path.basename.to_s)
 
-      check_non_ascii(path, report, "#{language}/#{path.basename}")
+      if Courses::STANDARD_SPELLING.include?(language)
+        check_spelling_characters(path, report, "#{language}/#{path.basename}")
+      else
+        check_non_ascii(path, report, "#{language}/#{path.basename}")
+      end
     end
 
     dictionary_path = directory / 'dictionary.json'

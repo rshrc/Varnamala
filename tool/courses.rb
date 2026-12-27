@@ -17,7 +17,12 @@ module Courses
   IMAGES_DIR = ROOT / 'assets' / 'images'
 
   # Files in a language directory that are not courses.
-  NON_COURSE_FILES = ['manifest.json', 'dictionary.json', 'notes.json'].freeze
+NON_COURSE_FILES = ['manifest.json', 'dictionary.json', 'notes.json', 'word_scripts.json'].freeze
+
+# Languages with one standard spelling, written in it - accents, umlauts,
+# Navajo's glottal stop - instead of an ASCII romanization. Mirrors
+# TargetLanguage.hasStandardSpelling in lib/core/enums.dart.
+STANDARD_SPELLING = %w[spanish italian german navajo quechua zulu].freeze
 
   module_function
 
@@ -25,7 +30,7 @@ module Courses
   # punctuation a word carries inside a sentence ("enna?" -> "enna") and
   # lowercases it, so a lookup matches however the word was written.
   def normalize_word(word)
-    word.downcase.sub(/\A[^a-z0-9]+/, '').sub(/[^a-z0-9]+\z/, '')
+    word.downcase.sub(/\A[^\p{L}\p{M}\p{N}]+/, '').sub(/[^\p{L}\p{M}\p{N}]+\z/, '')
   end
 
   def words_in(sentence)

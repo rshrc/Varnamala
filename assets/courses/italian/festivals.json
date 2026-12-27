@@ -1,0 +1,721 @@
+{
+  "course": "festivals",
+  "title": "Festivals",
+  "description": "Greetings, invitations and celebration talk.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "Greetings and wishes",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Buon Natale!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Buon Natale anche a te!",
+            "Buon compleanno!",
+            "Grazie, ciao."
+          ],
+          "correctAnswer": "Buon Natale anche a te!",
+          "translatedSentence": "Merry Christmas to you too!"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Buon anno a tutti!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Happy New Year, everyone!",
+            "Happy birthday, everyone!",
+            "Merry Christmas, everyone!"
+          ],
+          "correctAnswer": "Happy New Year, everyone!"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tanti auguri, Giulia!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Altrettanto!",
+            "Prego, Giulia.",
+            "Grazie! Vieni alla mia festa sabato?"
+          ],
+          "correctAnswer": "Grazie! Vieni alla mia festa sabato?",
+          "translatedSentence": "Thanks! Are you coming to my party on Saturday?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ti auguro il meglio per quest'anno.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I wish you were here this year.",
+            "This year was the best.",
+            "I wish you the best this year."
+          ],
+          "correctAnswer": "I wish you the best this year."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Congratulazioni per il matrimonio!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Prego.",
+            "Grazie mille, siamo felicissimi.",
+            "Mi dispiace molto."
+          ],
+          "correctAnswer": "Grazie mille, siamo felicissimi.",
+          "translatedSentence": "Thank you so much, we're over the moon."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Buon Diwali! Che la luce entri nella tua casa.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Happy Diwali! Turn off the lights at home.",
+            "Happy Diwali! There is no light at home.",
+            "Happy Diwali! May light come into your home."
+          ],
+          "correctAnswer": "Happy Diwali! May light come into your home."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Buone feste!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sì, è una festa.",
+            "Altrettanto, a te e famiglia.",
+            "Grazie, ho già mangiato."
+          ],
+          "correctAnswer": "Altrettanto, a te e famiglia.",
+          "translatedSentence": "Same to you and your family."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Viva gli sposi!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The bride and groom are tired!",
+            "The bride and groom are leaving!",
+            "Long live the bride and groom!"
+          ],
+          "correctAnswer": "Long live the bride and groom!"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Buona Pasqua!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Buonanotte.",
+            "Buona Pasqua! Hai già aperto l'uovo?",
+            "È aprile."
+          ],
+          "correctAnswer": "Buona Pasqua! Hai già aperto l'uovo?",
+          "translatedSentence": "Happy Easter! Have you opened your egg yet?"
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "The big festivals",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Cosa si festeggia il due giugno?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Il due è un numero.",
+            "La Festa della Repubblica.",
+            "È il mio compleanno."
+          ],
+          "correctAnswer": "La Festa della Repubblica.",
+          "translatedSentence": "Republic Day."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "A Ferragosto tutti vanno al mare.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "At Christmas everyone goes to the seaside.",
+            "On Ferragosto everyone goes to the seaside.",
+            "On Ferragosto nobody goes to the seaside."
+          ],
+          "correctAnswer": "On Ferragosto everyone goes to the seaside."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Che cos'è il Carnevale di Venezia?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "È un cibo.",
+            "Una festa con maschere e costumi, a febbraio.",
+            "È mia cugina."
+          ],
+          "correctAnswer": "Una festa con maschere e costumi, a febbraio.",
+          "translatedSentence": "A festival with masks and costumes, in February."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Il sei gennaio arriva la Befana.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "On the sixteenth of January the Befana arrives.",
+            "The Befana arrives in December.",
+            "On the sixth of January the Befana arrives."
+          ],
+          "correctAnswer": "On the sixth of January the Befana arrives."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Cosa fate a Natale a casa tua?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Natale è a dicembre.",
+            "Casa mia è grande.",
+            "Pranziamo tutti insieme e apriamo i regali."
+          ],
+          "correctAnswer": "Pranziamo tutti insieme e apriamo i regali.",
+          "translatedSentence": "We all have lunch together and open presents."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "A Siena il Palio si corre in piazza.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "In Siena the Palio is run in the countryside.",
+            "In Florence the Palio is run in the square.",
+            "In Siena the Palio is run in the square."
+          ],
+          "correctAnswer": "In Siena the Palio is run in the square."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Che cos'è la Befana?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Una torta.",
+            "Un ballo.",
+            "Una vecchina che porta dolci ai bambini buoni e carbone a quelli cattivi."
+          ],
+          "correctAnswer": "Una vecchina che porta dolci ai bambini buoni e carbone a quelli cattivi.",
+          "translatedSentence": "An old woman who brings sweets to good children and coal to naughty ones."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "A Capodanno si mangiano le lenticchie.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "At New Year people eat lentils.",
+            "At Easter people eat lentils.",
+            "At New Year nobody eats lentils."
+          ],
+          "correctAnswer": "At New Year people eat lentils."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Festeggiate Holi in Italia?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sì, Holi è un colore.",
+            "Sì, ci sono feste dei colori in tante città.",
+            "No, non ho colori."
+          ],
+          "correctAnswer": "Sì, ci sono feste dei colori in tante città.",
+          "translatedSentence": "Yes, there are festivals of colours in lots of cities."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "Inviting and accepting",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vieni a cena la vigilia di Natale?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sì, è la vigilia.",
+            "No, ceno presto.",
+            "Certo! Porto qualcosa?"
+          ],
+          "correctAnswer": "Certo! Porto qualcosa?",
+          "translatedSentence": "Of course! Shall I bring something?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Siete invitati al matrimonio di mia figlia.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "You are invited to my daughter's wedding.",
+            "My daughter invited me to the wedding.",
+            "My daughter's wedding was lovely."
+          ],
+          "correctAnswer": "You are invited to my daughter's wedding."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Puoi venire alla festa di mio figlio?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Mio figlio è alto.",
+            "Con piacere, a che ora è?",
+            "Sì, la festa è domani."
+          ],
+          "correctAnswer": "Con piacere, a che ora è?",
+          "translatedSentence": "With pleasure, what time is it?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mi dispiace, quel giorno non posso.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sorry, I can't that day.",
+            "Sure, I can that day.",
+            "Sorry, I couldn't that day."
+          ],
+          "correctAnswer": "Sorry, I can't that day."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vieni alla sagra del paese domenica?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sì, il paese è piccolo.",
+            "Sì! Dicono che le frittelle sono buonissime.",
+            "No, non ho la domenica."
+          ],
+          "correctAnswer": "Sì! Dicono che le frittelle sono buonissime.",
+          "translatedSentence": "Yes! They say the fritters are delicious."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Bisogna arrivare prima delle otto.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "You have to leave before eight.",
+            "You can arrive after eight.",
+            "You have to arrive before eight."
+          ],
+          "correctAnswer": "You have to arrive before eight."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Cosa porto alla festa?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Porto una camicia.",
+            "La festa è grande.",
+            "Qualche bibita o un dolce, quello che vuoi."
+          ],
+          "correctAnswer": "Qualche bibita o un dolce, quello che vuoi.",
+          "translatedSentence": "Some drinks or a dessert, whatever you like."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Grazie dell'invito, ci sarò.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Thanks for the invitation, but I can't come.",
+            "Thanks for the invitation, I'll be there.",
+            "I invited you, will you be there?"
+          ],
+          "correctAnswer": "Thanks for the invitation, I'll be there."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Possiamo portare i bambini?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Certo, ci saranno giochi e la torta.",
+            "Sì, i bambini sono piccoli.",
+            "No, non ho figli."
+          ],
+          "correctAnswer": "Certo, ci saranno giochi e la torta.",
+          "translatedSentence": "Of course, there'll be games and cake."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "Festival food and sweets",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Che cos'è il panettone?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Un dolce di Milano che si mangia a Natale.",
+            "Un pane molto duro.",
+            "È pane vecchio."
+          ],
+          "correctAnswer": "Un dolce di Milano che si mangia a Natale.",
+          "translatedSentence": "A sweet bread from Milan eaten at Christmas."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mia nonna fa i tortellini migliori di Bologna.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My grandmother buys tortellini at Christmas.",
+            "My grandmother makes the best tortellini in Bologna.",
+            "My grandmother doesn't like tortellini."
+          ],
+          "correctAnswer": "My grandmother makes the best tortellini in Bologna."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Cosa si mangia a Pasqua?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Si mangia tanto.",
+            "La colomba e le uova di cioccolato.",
+            "Si mangia a tavola."
+          ],
+          "correctAnswer": "La colomba e le uova di cioccolato.",
+          "translatedSentence": "Colomba cake and chocolate eggs."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Il vin brulé si fa con vino rosso e cannella.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Mulled wine is made with milk and sugar.",
+            "Mulled wine has no wine in it.",
+            "Mulled wine is made with red wine and cinnamon."
+          ],
+          "correctAnswer": "Mulled wine is made with red wine and cinnamon."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Hai assaggiato le chiacchiere di Carnevale?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sì, le chiacchiere sono parole.",
+            "Sì, con lo zucchero a velo, buonissime.",
+            "No, non ho fame."
+          ],
+          "correctAnswer": "Sì, con lo zucchero a velo, buonissime.",
+          "translatedSentence": "Yes, with icing sugar, delicious."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Per Diwali abbiamo fatto i ladoo e li abbiamo distribuiti.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "For Diwali we made ladoos and handed them out.",
+            "For Diwali we bought ladoos and ate them all.",
+            "We don't make ladoos for Diwali."
+          ],
+          "correctAnswer": "For Diwali we made ladoos and handed them out."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Pandoro o panettone?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Il pandoro è d'oro.",
+            "Pandoro, non mi piacciono i canditi.",
+            "Mangio domani."
+          ],
+          "correctAnswer": "Pandoro, non mi piacciono i canditi.",
+          "translatedSentence": "Pandoro, I don't like candied fruit."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "A Napoli a Natale si mangia il capitone.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "In Naples people eat eel at Christmas.",
+            "In Naples people eat eel at Easter.",
+            "In Naples nobody eats eel."
+          ],
+          "correctAnswer": "In Naples people eat eel at Christmas."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "C'è da mangiare vegetariano alla festa?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sì, c'è la festa.",
+            "Sì, ci sono le lasagne alle verdure.",
+            "No, non c'è la festa."
+          ],
+          "correctAnswer": "Sì, ci sono le lasagne alle verdure.",
+          "translatedSentence": "Yes, there's vegetable lasagne."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "New clothes and gifts",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Cosa ti hanno regalato a Natale?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Mi hanno regalato a dicembre.",
+            "Una sciarpa e un libro di cucina.",
+            "Ho regalato tanto."
+          ],
+          "correctAnswer": "Una sciarpa e un libro di cucina.",
+          "translatedSentence": "A scarf and a cookbook."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ho comprato un vestito nuovo per la festa.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I bought an old dress for the party.",
+            "I bought a new dress for the party.",
+            "I wore a new dress to work."
+          ],
+          "correctAnswer": "I bought a new dress for the party."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ti piace il regalo?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Tantissimo, è proprio quello che volevo!",
+            "Sì, il regalo è una scatola.",
+            "No, non ho regali."
+          ],
+          "correctAnswer": "Tantissimo, è proprio quello che volevo!",
+          "translatedSentence": "I love it, it's just what I wanted!"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "I bambini appendono la calza per la Befana.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Children lose their socks at Epiphany.",
+            "Children hang up a stocking for the Befana.",
+            "The Befana brings socks."
+          ],
+          "correctAnswer": "Children hang up a stocking for the Befana."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Cosa ti metti a Capodanno?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Mi metto felice.",
+            "Qualcosa di rosso, dicono che porta fortuna.",
+            "Metto la tavola."
+          ],
+          "correctAnswer": "Qualcosa di rosso, dicono che porta fortuna.",
+          "translatedSentence": "Something red, they say it brings luck."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ho regalato a mia mamma un sari di seta.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I gave my mum a silk sari.",
+            "My mum gave me a silk sari.",
+            "I bought a silk sari for myself."
+          ],
+          "correctAnswer": "I gave my mum a silk sari."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Hai incartato i regali?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sì, i regali sono miei.",
+            "Sì, ieri sera, ci ho messo tre ore.",
+            "No, non ho carta."
+          ],
+          "correctAnswer": "Sì, ieri sera, ci ho messo tre ore.",
+          "translatedSentence": "Yes, last night, it took me three hours."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Quest'anno in ufficio facciamo il Babbo Natale segreto.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "This year at the office we're doing Secret Santa.",
+            "This year there are no presents at the office.",
+            "Last year we did Secret Santa at the office."
+          ],
+          "correctAnswer": "This year at the office we're doing Secret Santa."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Quanto spendiamo per il regalo?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Massimo venti euro.",
+            "Spendiamo tanti soldi.",
+            "Il regalo è a dicembre."
+          ],
+          "correctAnswer": "Massimo venti euro.",
+          "translatedSentence": "Twenty euros at most."
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "title": "Weddings and celebrations",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Quando si sposa tua cugina?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Mia cugina è alta.",
+            "Il matrimonio è bello.",
+            "Il venti aprile, in una villa in Toscana."
+          ],
+          "correctAnswer": "Il venti aprile, in una villa in Toscana.",
+          "translatedSentence": "On the twentieth of April, at a villa in Tuscany."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Gli sposi hanno ballato tutta la notte.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The bride and groom danced all night.",
+            "The guests slept all night.",
+            "The bride and groom left early."
+          ],
+          "correctAnswer": "The bride and groom danced all night."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vieni alla laurea di Sofia?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sì, le ho comprato la corona d'alloro.",
+            "Sofia studia molto.",
+            "No, non mi sono laureato."
+          ],
+          "correctAnswer": "Sì, le ho comprato la corona d'alloro.",
+          "translatedSentence": "Yes, I've bought her the laurel wreath."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "La festa è finita alle quattro di mattina.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The party started at four in the afternoon.",
+            "The party ended at four in the morning.",
+            "The party ended at four in the afternoon."
+          ],
+          "correctAnswer": "The party ended at four in the morning."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Cosa sono i confetti?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sono coriandoli di carta.",
+            "Mandorle con lo zucchero che si regalano ai matrimoni.",
+            "Sono una bevanda."
+          ],
+          "correctAnswer": "Mandorle con lo zucchero che si regalano ai matrimoni.",
+          "translatedSentence": "Sugared almonds given out at weddings."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mio fratello si è sposato a Goa con una ragazza italiana.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My brother is going to marry in Italy.",
+            "My brother married an Italian girl in Goa.",
+            "My brother met an Italian girl in Goa."
+          ],
+          "correctAnswer": "My brother married an Italian girl in Goa."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Com'era il matrimonio indiano della tua amica?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "La mia amica è indiana.",
+            "Incredibile, è durato tre giorni e abbiamo ballato senza sosta.",
+            "Era in macchina."
+          ],
+          "correctAnswer": "Incredibile, è durato tre giorni e abbiamo ballato senza sosta.",
+          "translatedSentence": "Incredible, it lasted three days and we danced non-stop."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Abbiamo brindato ai cinquant'anni di matrimonio dei nonni.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We toasted my grandparents' fiftieth wedding anniversary.",
+            "My grandparents got married fifty years ago today.",
+            "We celebrated my grandparents' fiftieth birthdays."
+          ],
+          "correctAnswer": "We toasted my grandparents' fiftieth wedding anniversary."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ti è piaciuta la festa a sorpresa?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Moltissimo! Non sospettavo niente.",
+            "Sì, la festa è domani.",
+            "La festa è a casa mia."
+          ],
+          "correctAnswer": "Moltissimo! Non sospettavo niente.",
+          "translatedSentence": "Very much! I didn't suspect a thing."
+        }
+      ]
+    }
+  ]
+}

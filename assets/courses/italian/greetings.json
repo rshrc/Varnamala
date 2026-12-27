@@ -1,0 +1,721 @@
+{
+  "course": "greetings",
+  "title": "Greetings",
+  "description": "Open and close a conversation without sounding like a textbook.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "Hello and how are you",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ciao! Come va?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Mi chiamo Pietro.",
+            "È di Bari.",
+            "Benissimo, e tu?"
+          ],
+          "correctAnswer": "Benissimo, e tu?",
+          "translatedSentence": "Great, and you?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Buongiorno, signora.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Good night, madam.",
+            "Good morning, madam.",
+            "Good afternoon, sir."
+          ],
+          "correctAnswer": "Good morning, madam."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Come andiamo?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Andiamo in autobus.",
+            "Vado domani.",
+            "Così così, tanto lavoro."
+          ],
+          "correctAnswer": "Così così, tanto lavoro.",
+          "translatedSentence": "So-so, lots of work."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Tutto a posto?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Is everything in its place?",
+            "Everything all right?",
+            "Where are you going?"
+          ],
+          "correctAnswer": "Everything all right?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Come sta, signor Rossi?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Molto bene, grazie, e lei?",
+            "Sto in ufficio.",
+            "Ho sessant'anni."
+          ],
+          "correctAnswer": "Molto bene, grazie, e lei?",
+          "translatedSentence": "Very well, thank you, and you?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Qui tutto bene.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Everything is far from here.",
+            "All good here.",
+            "Nothing is good here."
+          ],
+          "correctAnswer": "All good here."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Che si dice?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Si dice pane.",
+            "Niente di nuovo, il solito.",
+            "È una macchina nuova."
+          ],
+          "correctAnswer": "Niente di nuovo, il solito.",
+          "translatedSentence": "Nothing new, the usual."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ciao a tutti!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Goodbye, my friend!",
+            "Hello, my friend!",
+            "Hello, everyone!"
+          ],
+          "correctAnswer": "Hello, everyone!"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Hai dormito bene?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sì, come un sasso.",
+            "Sì, ho già mangiato.",
+            "Molto tardi, alle dieci."
+          ],
+          "correctAnswer": "Sì, come un sasso.",
+          "translatedSentence": "Yes, like a log."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Morning, night, welcome",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Buonasera, desidera?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Buonasera, cerco la farmacia.",
+            "Buonanotte, a domani.",
+            "Buongiorno, vado via."
+          ],
+          "correctAnswer": "Buonasera, cerco la farmacia.",
+          "translatedSentence": "Good evening, I'm looking for the pharmacy."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Buonanotte, sogni d'oro.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Good evening, welcome.",
+            "Good night, see you tomorrow.",
+            "Good night, sweet dreams."
+          ],
+          "correctAnswer": "Good night, sweet dreams."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Benvenuti a casa mia!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Prego, ciao.",
+            "Grazie, che bella casa!",
+            "Sì, è la mia macchina."
+          ],
+          "correctAnswer": "Grazie, che bella casa!",
+          "translatedSentence": "Thank you, what a lovely house!"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Entra pure, fai come a casa tua.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Go out, this is not your house.",
+            "Come in, your house is near.",
+            "Do come in, make yourself at home."
+          ],
+          "correctAnswer": "Do come in, make yourself at home."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Buona giornata!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Grazie, altrettanto!",
+            "Prego, si sieda.",
+            "Mi dispiace molto."
+          ],
+          "correctAnswer": "Grazie, altrettanto!",
+          "translatedSentence": "Thanks, same to you!"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Buon pomeriggio a tutti.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Good afternoon, everyone.",
+            "Good morning, everyone.",
+            "Goodbye, everyone."
+          ],
+          "correctAnswer": "Good afternoon, everyone."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ben arrivato! Com'è andato il viaggio?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Il viaggio è domani.",
+            "Lungo, ma tutto bene.",
+            "Sì, sono arrivato a piedi."
+          ],
+          "correctAnswer": "Lungo, ma tutto bene.",
+          "translatedSentence": "Long, but all fine."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "È già sera.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "It's already evening.",
+            "It's still morning.",
+            "It's nearly midday."
+          ],
+          "correctAnswer": "It's already evening."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Buongiorno, amore!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Buongiorno, vuoi un caffè?",
+            "Buonanotte, a domani.",
+            "Ciao, vado via."
+          ],
+          "correctAnswer": "Buongiorno, vuoi un caffè?",
+          "translatedSentence": "Good morning, do you want a coffee?"
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "Thank you and sorry",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Grazie mille per la cena.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Mi dispiace, non c'è.",
+            "Buon appetito, ciao.",
+            "Di niente, è stato un piacere."
+          ],
+          "correctAnswer": "Di niente, è stato un piacere.",
+          "translatedSentence": "Not at all, it was a pleasure."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Permesso, posso passare?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Excuse me, can I get past?",
+            "Sorry, can I go home?",
+            "Excuse me, can you pass me that?"
+          ],
+          "correctAnswer": "Excuse me, can I get past?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Scusa, sono in ritardo.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Grazie mille.",
+            "Non ti preoccupare.",
+            "Molto piacere."
+          ],
+          "correctAnswer": "Non ti preoccupare.",
+          "translatedSentence": "Don't worry."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Grazie di tutto.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Thanks for everything.",
+            "Thanks for nothing.",
+            "Thanks for coming."
+          ],
+          "correctAnswer": "Thanks for everything."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Mi passi il sale, per favore?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "No, grazie.",
+            "Mi dispiace molto.",
+            "Certo, ecco."
+          ],
+          "correctAnswer": "Certo, ecco.",
+          "translatedSentence": "Of course, here you are."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Scusi il disturbo.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sorry for being late.",
+            "Sorry for the trouble.",
+            "Sorry for the noise."
+          ],
+          "correctAnswer": "Sorry for the trouble."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Scusa, ti ho pestato il piede.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Non fa niente.",
+            "Piacere.",
+            "Buona fortuna."
+          ],
+          "correctAnswer": "Non fa niente.",
+          "translatedSentence": "It's nothing."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Te ne sono molto grato.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I really need it.",
+            "I like it a lot.",
+            "I'm very grateful to you."
+          ],
+          "correctAnswer": "I'm very grateful to you."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Grazie per essere venuto alla mia festa.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Prego, ciao.",
+            "Grazie a te per l'invito.",
+            "Scusa, non posso."
+          ],
+          "correctAnswer": "Grazie a te per l'invito.",
+          "translatedSentence": "Thank you for the invitation."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "Goodbye and take care",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Beh, io vado.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ciao, buona serata!",
+            "Buongiorno.",
+            "Molto piacere."
+          ],
+          "correctAnswer": "Ciao, buona serata!",
+          "translatedSentence": "Bye, have a nice evening!"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "A domani.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "See you later.",
+            "See you tomorrow.",
+            "Until next week."
+          ],
+          "correctAnswer": "See you tomorrow."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ci vediamo lunedì.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sì, è lunedì.",
+            "Sì, a lunedì.",
+            "No, è martedì."
+          ],
+          "correctAnswer": "Sì, a lunedì.",
+          "translatedSentence": "Yes, see you Monday."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Stammi bene.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Be very careful.",
+            "Stay here.",
+            "Take care of yourself."
+          ],
+          "correctAnswer": "Take care of yourself."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Saluta la tua famiglia.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Grazie, lo farò.",
+            "La mia famiglia è grande.",
+            "Sì, ho una famiglia."
+          ],
+          "correctAnswer": "Grazie, lo farò.",
+          "translatedSentence": "Thanks, I will."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ci sentiamo presto.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We feel well.",
+            "We'll meet tomorrow.",
+            "Speak to you soon."
+          ],
+          "correctAnswer": "Speak to you soon."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Buon viaggio!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Grazie, ti chiamo quando arrivo.",
+            "Grazie, sono già arrivato.",
+            "Sì, viaggio poco."
+          ],
+          "correctAnswer": "Grazie, ti chiamo quando arrivo.",
+          "translatedSentence": "Thanks, I'll call you when I arrive."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Devo andare, è già tardi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I have to stay, it's early.",
+            "I have to go, it's already late.",
+            "I want to go, but it's late."
+          ],
+          "correctAnswer": "I have to go, it's already late."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Arrivederci, è stato un piacere conoscerla.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Piacere, mi chiamo Anna.",
+            "Sì, conosco suo fratello.",
+            "Il piacere è mio, a presto."
+          ],
+          "correctAnswer": "Il piacere è mio, a presto.",
+          "translatedSentence": "The pleasure is mine, see you soon."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "Respect for elders",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Buongiorno, signora Bianchi. Come sta di salute?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sto in negozio.",
+            "Ho due nipoti.",
+            "Meglio, caro, grazie che me lo chiedi."
+          ],
+          "correctAnswer": "Meglio, caro, grazie che me lo chiedi.",
+          "translatedSentence": "Better, dear, thank you for asking."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Lei è il nonno di Sofia?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Is Sofia your granddaughter?",
+            "Is that Sofia's grandfather?",
+            "Are you Sofia's grandfather?"
+          ],
+          "correctAnswer": "Are you Sofia's grandfather?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Signore, vuole sedersi qui?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "No, grazie, ho già mangiato.",
+            "Molto gentile, giovanotto.",
+            "Sì, mi chiamo Pietro."
+          ],
+          "correctAnswer": "Molto gentile, giovanotto.",
+          "translatedSentence": "Very kind, young man."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Con permesso, signora.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Excuse me, madam.",
+            "With pleasure, madam.",
+            "Thank you, madam."
+          ],
+          "correctAnswer": "Excuse me, madam."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "L'aiuto con le borse, signora?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "No, non ho borse.",
+            "Oh sì, grazie mille.",
+            "Sì, sono di plastica."
+          ],
+          "correctAnswer": "Oh sì, grazie mille.",
+          "translatedSentence": "Oh yes, thank you so much."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Piacere di conoscerla, dottor Ferri.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Doctor Ferri knows me well.",
+            "It was nice to see you, Doctor Ferri.",
+            "Pleased to meet you, Doctor Ferri."
+          ],
+          "correctAnswer": "Pleased to meet you, Doctor Ferri."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Professore, posso farle una domanda?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "No, non c'è lezione.",
+            "Sì, sono professore.",
+            "Certo, mi dica."
+          ],
+          "correctAnswer": "Certo, mi dica.",
+          "translatedSentence": "Of course, go ahead."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Dia pure del tu, signora.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Please call me tu, madam.",
+            "Give it to me, madam.",
+            "You are too kind, madam."
+          ],
+          "correctAnswer": "Please call me tu, madam."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Nonna, ti ho portato dei fiori.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oh, tesoro, che belli.",
+            "Grazie, vado via.",
+            "Non ci sono fiori qui."
+          ],
+          "correctAnswer": "Oh, tesoro, che belli.",
+          "translatedSentence": "Oh, darling, how lovely."
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "title": "Meeting after a long time",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Quanto tempo!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sì, ho tempo.",
+            "No, sono le cinque.",
+            "Sì, saranno cinque anni!"
+          ],
+          "correctAnswer": "Sì, saranno cinque anni!",
+          "translatedSentence": "Yes, it must be five years!"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Che sorpresa vederti qui!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "What a pity you are here!",
+            "I knew you would be here!",
+            "What a surprise to see you here!"
+          ],
+          "correctAnswer": "What a surprise to see you here!"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Abiti ancora a Genova?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sì, vado a Genova domani.",
+            "No, adesso abito a Verona con mia moglie.",
+            "No, non sono mai stato a Genova."
+          ],
+          "correctAnswer": "No, adesso abito a Verona con mia moglie.",
+          "translatedSentence": "No, now I live in Verona with my wife."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Non sei cambiato per niente.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "You have changed a lot.",
+            "You look tired, have you been ill?",
+            "You haven't changed at all."
+          ],
+          "correctAnswer": "You haven't changed at all."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Cosa mi racconti?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Mi sono sposato e ho due figli.",
+            "Racconto storie.",
+            "Sono andato al mercato ieri."
+          ],
+          "correctAnswer": "Mi sono sposato e ho due figli.",
+          "translatedSentence": "I got married and I have two children."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mi sei mancata tanto, amica mia.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I called you a lot, my friend.",
+            "I waited for you a lot, my friend.",
+            "I missed you so much, my friend."
+          ],
+          "correctAnswer": "I missed you so much, my friend."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Lavori ancora in ospedale?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sì, ma adesso sono caposala.",
+            "No, non sono mai stato malato.",
+            "Sì, l'ospedale è vicino."
+          ],
+          "correctAnswer": "Sì, ma adesso sono caposala.",
+          "translatedSentence": "Yes, but now I'm head nurse."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Dobbiamo vederci più spesso.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We must see each other more often.",
+            "We have to talk less.",
+            "We should meet later today."
+          ],
+          "correctAnswer": "We must see each other more often."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ti ricordi di me? Andavamo a scuola insieme.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "No, non vado a scuola.",
+            "Ma certo! Sei Marco, quello che giocava a calcio.",
+            "Sì, la scuola è nuova."
+          ],
+          "correctAnswer": "Ma certo! Sei Marco, quello che giocava a calcio.",
+          "translatedSentence": "Of course! You're Marco, the one who played football."
+        }
+      ]
+    }
+  ]
+}

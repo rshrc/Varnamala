@@ -1,0 +1,721 @@
+{
+  "course": "health",
+  "title": "Health",
+  "description": "Say what is wrong and understand the advice.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "I am not well",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Du siehst blass aus. Alles okay?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, ich bin blass gekauft.",
+            "Nein, ich sehe gut.",
+            "Nein, mir ist ein bisschen schlecht."
+          ],
+          "correctAnswer": "Nein, mir ist ein bisschen schlecht.",
+          "translatedSentence": "No, I feel a bit sick."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ich fühle mich heute nicht gut.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I feel great today.",
+            "I felt bad yesterday.",
+            "I don't feel well today."
+          ],
+          "correctAnswer": "I don't feel well today."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Was ist los mit dir?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ich habe Kopfschmerzen.",
+            "Ich bin los.",
+            "Mit mir ist Montag."
+          ],
+          "correctAnswer": "Ich habe Kopfschmerzen.",
+          "translatedSentence": "I've got a headache."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ich glaube, ich werde krank.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I think I'm getting ill.",
+            "I think I'm getting better.",
+            "I think he's ill."
+          ],
+          "correctAnswer": "I think I'm getting ill."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Kommst du heute zur Arbeit?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Nein, ich habe mich krankgemeldet.",
+            "Ja, die Arbeit ist krank.",
+            "Nein, ich arbeite gern."
+          ],
+          "correctAnswer": "Nein, ich habe mich krankgemeldet.",
+          "translatedSentence": "No, I've called in sick."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mir ist schwindelig.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I feel hungry.",
+            "I feel cold.",
+            "I feel dizzy."
+          ],
+          "correctAnswer": "I feel dizzy."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Soll ich dir einen Tee machen?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, gern, mit Honig bitte.",
+            "Ja, ich bin Tee.",
+            "Nein, ich mache Tee gestern."
+          ],
+          "correctAnswer": "Ja, gern, mit Honig bitte.",
+          "translatedSentence": "Yes please, with honey."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ich habe die ganze Nacht nicht geschlafen.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I didn't sleep all night.",
+            "I slept all night.",
+            "I slept during the day."
+          ],
+          "correctAnswer": "I didn't sleep all night."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Hast du Fieber?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, achtunddreißig fünf.",
+            "Ja, ich habe Fieber gekauft.",
+            "Nein, ich bin Fieber."
+          ],
+          "correctAnswer": "Ja, achtunddreißig fünf.",
+          "translatedSentence": "Yes, thirty-eight point five."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Parts of the body",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wo tut es weh?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Es tut gut.",
+            "Hier, am Knie.",
+            "Ich bin weh."
+          ],
+          "correctAnswer": "Hier, am Knie.",
+          "translatedSentence": "Here, at the knee."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mein Rücken tut vom Sitzen weh.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My back hurts from running.",
+            "My legs hurt from standing.",
+            "My back hurts from sitting."
+          ],
+          "correctAnswer": "My back hurts from sitting."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Was hast du an der Hand gemacht?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Die Hand ist meine.",
+            "Ich habe mich beim Kochen geschnitten.",
+            "Ich habe zwei Hände."
+          ],
+          "correctAnswer": "Ich habe mich beim Kochen geschnitten.",
+          "translatedSentence": "I cut myself cooking."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ich habe Halsschmerzen und Schnupfen.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I have a headache and a fever.",
+            "I have a sore throat and a runny nose.",
+            "I have a stomach ache."
+          ],
+          "correctAnswer": "I have a sore throat and a runny nose."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Warum hinkst du?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ich habe mir den Fuß verstaucht.",
+            "Ich hinke gern.",
+            "Der Fuß ist groß."
+          ],
+          "correctAnswer": "Ich habe mir den Fuß verstaucht.",
+          "translatedSentence": "I've sprained my ankle."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Meine Augen sind ganz rot.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My eyes are really red.",
+            "My eyes are blue.",
+            "My ears are red."
+          ],
+          "correctAnswer": "My eyes are really red."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tut dir der Bauch weh?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, der Bauch ist rund.",
+            "Ja, seit dem Essen gestern.",
+            "Nein, ich esse Bauch."
+          ],
+          "correctAnswer": "Ja, seit dem Essen gestern.",
+          "translatedSentence": "Yes, since the meal yesterday."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mein Zahn tut weh, ich muss zum Zahnarzt.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My tooth is fine.",
+            "My tooth hurts, I need to go to the dentist.",
+            "The dentist hurt my tooth."
+          ],
+          "correctAnswer": "My tooth hurts, I need to go to the dentist."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Hast du dir den Kopf gestoßen?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, am Küchenschrank.",
+            "Ja, mein Kopf ist rund.",
+            "Nein, ich denke."
+          ],
+          "correctAnswer": "Ja, am Küchenschrank.",
+          "translatedSentence": "Yes, on the kitchen cupboard."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "At the doctor",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Was fehlt Ihnen denn?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Mir fehlt Geld.",
+            "Ich bin der Doktor.",
+            "Ich huste seit einer Woche."
+          ],
+          "correctAnswer": "Ich huste seit einer Woche.",
+          "translatedSentence": "I've been coughing for a week."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Haben Sie Ihre Versichertenkarte dabei?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Do you have your health insurance card with you?",
+            "Do you have your bank card with you?",
+            "Do you have your ID card?"
+          ],
+          "correctAnswer": "Do you have your health insurance card with you?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Seit wann haben Sie die Beschwerden?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Seit drei Tagen.",
+            "Bis drei Uhr.",
+            "Ich habe keine Beschwerde."
+          ],
+          "correctAnswer": "Seit drei Tagen.",
+          "translatedSentence": "For three days."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Machen Sie bitte den Oberkörper frei.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Please sit down.",
+            "Please lie on your back.",
+            "Please take off your top."
+          ],
+          "correctAnswer": "Please take off your top."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Nehmen Sie regelmäßig Medikamente?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, ich nehme den Bus.",
+            "Ja, Tabletten gegen hohen Blutdruck.",
+            "Nein, ich bin regelmäßig."
+          ],
+          "correctAnswer": "Ja, Tabletten gegen hohen Blutdruck.",
+          "translatedSentence": "Yes, tablets for high blood pressure."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ich schreibe Sie für drei Tage krank.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "You can go back to work tomorrow.",
+            "I'm signing you off sick for three days.",
+            "Come back in three days."
+          ],
+          "correctAnswer": "I'm signing you off sick for three days."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ist es etwas Schlimmes?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Nein, nur eine Erkältung.",
+            "Ja, es ist etwas.",
+            "Nein, ich bin schlimm."
+          ],
+          "correctAnswer": "Nein, nur eine Erkältung.",
+          "translatedSentence": "No, just a cold."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Sie brauchen eine Überweisung zum Facharzt.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "You need to transfer money to the doctor.",
+            "You need a referral to a specialist.",
+            "You don't need a specialist."
+          ],
+          "correctAnswer": "You need a referral to a specialist."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Muss ich nüchtern kommen?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, bitte nichts essen vor der Blutabnahme.",
+            "Ja, ich komme nüchtern gestern.",
+            "Nein, ich esse."
+          ],
+          "correctAnswer": "Ja, bitte nichts essen vor der Blutabnahme.",
+          "translatedSentence": "Yes, please don't eat before the blood test."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "At the pharmacy",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Haben Sie etwas gegen Kopfschmerzen?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, ich habe Kopf.",
+            "Nein, ich bin Apotheke.",
+            "Ja, Ibuprofen, nicht mehr als drei am Tag."
+          ],
+          "correctAnswer": "Ja, Ibuprofen, nicht mehr als drei am Tag.",
+          "translatedSentence": "Yes, ibuprofen, not more than three a day."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Das Medikament ist rezeptpflichtig.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "This medicine needs a prescription.",
+            "This medicine is free.",
+            "This medicine is sold out."
+          ],
+          "correctAnswer": "This medicine needs a prescription."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wie oft soll ich das nehmen?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ich nehme das gern.",
+            "Oft ist gut.",
+            "Dreimal täglich nach dem Essen."
+          ],
+          "correctAnswer": "Dreimal täglich nach dem Essen.",
+          "translatedSentence": "Three times a day after meals."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Welche Apotheke hat heute Notdienst?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Which pharmacy is cheapest?",
+            "Which pharmacy is on emergency duty today?",
+            "Is the pharmacy open?"
+          ],
+          "correctAnswer": "Which pharmacy is on emergency duty today?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ist das für Kinder geeignet?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, Kinder sind klein.",
+            "Nein, ich bin Kind.",
+            "Ab sechs Jahren, ja."
+          ],
+          "correctAnswer": "Ab sechs Jahren, ja.",
+          "translatedSentence": "From six years, yes."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Gute Besserung!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Get well soon!",
+            "Good luck!",
+            "Have a nice day!"
+          ],
+          "correctAnswer": "Get well soon!"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Haben Sie Nasenspray?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, meine Nase ist rot.",
+            "Nein, ich sprühe.",
+            "Ja, aber nehmen Sie es nicht länger als eine Woche."
+          ],
+          "correctAnswer": "Ja, aber nehmen Sie es nicht länger als eine Woche.",
+          "translatedSentence": "Yes, but don't use it for more than a week."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Bitte lesen Sie die Packungsbeilage.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Please read the package leaflet.",
+            "Please throw away the packaging.",
+            "Please open the pack."
+          ],
+          "correctAnswer": "Please read the package leaflet."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Hilft das auch gegen Husten?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, ich huste.",
+            "Nein, dafür nehmen Sie lieber diesen Saft.",
+            "Nein, das ist auch."
+          ],
+          "correctAnswer": "Nein, dafür nehmen Sie lieber diesen Saft.",
+          "translatedSentence": "No, better take this syrup for that."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "Fever, cold and injury",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ich glaube, ich habe mir das Bein gebrochen.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Super, dann kannst du laufen.",
+            "Ich rufe sofort einen Krankenwagen!",
+            "Ja, das Bein ist lang."
+          ],
+          "correctAnswer": "Ich rufe sofort einen Krankenwagen!",
+          "translatedSentence": "I'll call an ambulance straight away!"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Die Notrufnummer in Deutschland ist eins eins zwei.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The emergency number in Germany is nine one one.",
+            "There's no emergency number in Germany.",
+            "The emergency number in Germany is one one two."
+          ],
+          "correctAnswer": "The emergency number in Germany is one one two."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Hast du dich erkältet?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, es ist kalt geworden.",
+            "Ja, ich war ohne Jacke draußen.",
+            "Nein, ich bin Erkältung."
+          ],
+          "correctAnswer": "Ja, ich war ohne Jacke draußen.",
+          "translatedSentence": "Yes, I was outside without a jacket."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Bei Fieber solltest du im Bett bleiben.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "With a fever you should go jogging.",
+            "With a fever you should stay in bed.",
+            "Fever is nothing serious."
+          ],
+          "correctAnswer": "With a fever you should stay in bed."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Brauchst du ein Pflaster?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, das Pflaster ist auf der Straße.",
+            "Nein, ich bin Pflaster.",
+            "Ja, ich habe mich am Papier geschnitten."
+          ],
+          "correctAnswer": "Ja, ich habe mich am Papier geschnitten.",
+          "translatedSentence": "Yes, I cut myself on paper."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Die Grippe geht gerade um.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The flu is over now.",
+            "Nobody has the flu.",
+            "The flu is going around at the moment."
+          ],
+          "correctAnswer": "The flu is going around at the moment."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Bist du gegen Grippe geimpft?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, ich bin Grippe.",
+            "Nein, ich habe Zeit.",
+            "Ja, im Oktober."
+          ],
+          "correctAnswer": "Ja, im Oktober.",
+          "translatedSentence": "Yes, in October."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Er hat sich beim Fußball verletzt.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "He got injured playing football.",
+            "He won at football.",
+            "He watched football."
+          ],
+          "correctAnswer": "He got injured playing football."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Hast du noch Fieber?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Nein, heute ist es zum Glück weg.",
+            "Ja, ich habe Glück.",
+            "Nein, ich bin heute."
+          ],
+          "correctAnswer": "Nein, heute ist es zum Glück weg.",
+          "translatedSentence": "No, luckily it's gone today."
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "title": "Rest and getting better",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Geht's dir besser?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, ich gehe.",
+            "Ja, viel besser, danke.",
+            "Nein, ich bin besser."
+          ],
+          "correctAnswer": "Ja, viel besser, danke.",
+          "translatedSentence": "Yes, much better, thanks."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Du musst dich richtig auskurieren.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "You need to recover properly.",
+            "You need to work harder.",
+            "You need to go out more."
+          ],
+          "correctAnswer": "You need to recover properly."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wann darfst du wieder arbeiten?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ich arbeite gern.",
+            "Ab Montag, sagt der Arzt.",
+            "Die Arbeit ist weit."
+          ],
+          "correctAnswer": "Ab Montag, sagt der Arzt.",
+          "translatedSentence": "From Monday, the doctor says."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Viel trinken und viel schlafen.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Eat a lot and sleep little.",
+            "Don't drink and don't sleep.",
+            "Drink plenty and sleep plenty."
+          ],
+          "correctAnswer": "Drink plenty and sleep plenty."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Soll ich für dich einkaufen gehen?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Das wäre lieb, ich brauche Zwieback und Tee.",
+            "Ja, ich kaufe gern.",
+            "Nein, ich bin krank gekauft."
+          ],
+          "correctAnswer": "Das wäre lieb, ich brauche Zwieback und Tee.",
+          "translatedSentence": "That would be kind, I need rusks and tea."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ich mache jetzt eine Kur an der Ostsee.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I'm going on a business trip.",
+            "I'm going on a health retreat on the Baltic coast.",
+            "I'm moving to the Baltic coast."
+          ],
+          "correctAnswer": "I'm going on a health retreat on the Baltic coast."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Hat die Physiotherapie geholfen?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, die Therapie ist teuer.",
+            "Nein, ich helfe.",
+            "Ja, mein Rücken ist fast wieder okay."
+          ],
+          "correctAnswer": "Ja, mein Rücken ist fast wieder okay.",
+          "translatedSentence": "Yes, my back is almost okay again."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Bewegung an der frischen Luft tut gut.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Fresh air is bad for you.",
+            "Stay inside when you are ill.",
+            "Exercise in the fresh air does you good."
+          ],
+          "correctAnswer": "Exercise in the fresh air does you good."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ich bin wieder gesund!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Gute Besserung!",
+            "Wie schön, das freut mich!",
+            "Oh nein, das tut mir leid."
+          ],
+          "correctAnswer": "Wie schön, das freut mich!",
+          "translatedSentence": "How lovely, I'm glad!"
+        }
+      ]
+    }
+  ]
+}

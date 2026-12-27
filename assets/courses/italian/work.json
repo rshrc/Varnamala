@@ -1,0 +1,721 @@
+{
+  "course": "work",
+  "title": "Work & School",
+  "description": "Talk about what you do all day.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "What work you do",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Che lavoro fai?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Lavoro tanto.",
+            "Lavoro la mattina.",
+            "Faccio l'infermiera in una clinica."
+          ],
+          "correctAnswer": "Faccio l'infermiera in una clinica.",
+          "translatedSentence": "I'm a nurse at a clinic."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Lavoro da casa tre giorni a settimana.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I work from home three days a week.",
+            "I work at the office three days a week.",
+            "I work from home every day."
+          ],
+          "correctAnswer": "I work from home three days a week."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Da quanto tempo lavori in azienda?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Da quasi quattro anni.",
+            "L'azienda è grande.",
+            "Porto lo zaino."
+          ],
+          "correctAnswer": "Da quasi quattro anni.",
+          "translatedSentence": "For almost four years."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Il mio capo è molto esigente.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My boss is very demanding.",
+            "My boss is very relaxed.",
+            "My boss is very young."
+          ],
+          "correctAnswer": "My boss is very demanding."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ti pagano bene?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Così così, ma mi piace quello che faccio.",
+            "Sì, pago io.",
+            "No, non ho un capo."
+          ],
+          "correctAnswer": "Così così, ma mi piace quello che faccio.",
+          "translatedSentence": "So-so, but I like what I do."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Cerco lavoro come grafico.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am looking for work as a graphic designer.",
+            "I work as a graphic designer.",
+            "I am looking for a graphic designer."
+          ],
+          "correctAnswer": "I am looking for work as a graphic designer."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Lavori a tempo pieno?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "No, part-time, solo la mattina.",
+            "Sì, ho tempo.",
+            "Sì, il bicchiere è pieno."
+          ],
+          "correctAnswer": "No, part-time, solo la mattina.",
+          "translatedSentence": "No, part-time, just in the mornings."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ho cominciato questo lavoro a marzo.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I will start this job in March.",
+            "I started this job in March.",
+            "I left this job in March."
+          ],
+          "correctAnswer": "I started this job in March."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Cosa fa la tua azienda?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Facciamo app per le banche.",
+            "La mia azienda è bella.",
+            "Fa caldo."
+          ],
+          "correctAnswer": "Facciamo app per le banche.",
+          "translatedSentence": "We make apps for banks."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "In the classroom",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Posso andare in bagno, maestra?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sì, sono maestra.",
+            "Sì, ma torna subito.",
+            "No, il bagno è blu."
+          ],
+          "correctAnswer": "Sì, ma torna subito.",
+          "translatedSentence": "Yes, but come straight back."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Aprite il libro a pagina venti.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Close your books at page twenty.",
+            "Open your books at page twenty.",
+            "Read page twenty at home."
+          ],
+          "correctAnswer": "Open your books at page twenty."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Come si dice \"pencil\" in italiano?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Si dice in inglese.",
+            "Si dice matita.",
+            "Non so disegnare."
+          ],
+          "correctAnswer": "Si dice matita.",
+          "translatedSentence": "You say matita."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Non ho capito la domanda, può ripetere?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I understood the question, thank you.",
+            "Can you answer the question?",
+            "I didn't understand the question, can you repeat it?"
+          ],
+          "correctAnswer": "I didn't understand the question, can you repeat it?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Mi presti la gomma?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sì, ma poi me la ridai.",
+            "Sì, la gomma è rosa.",
+            "No, non ho fratelli."
+          ],
+          "correctAnswer": "Sì, ma poi me la ridai.",
+          "translatedSentence": "Yes, but give it back to me afterwards."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Oggi abbiamo il compito di matematica.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Today we have a maths test.",
+            "Tomorrow we have a maths test.",
+            "Today we have a maths class."
+          ],
+          "correctAnswer": "Today we have a maths test."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "È già arrivato il professore?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sì, è professore.",
+            "No, dicono che arriva in ritardo.",
+            "No, non arrivo."
+          ],
+          "correctAnswer": "No, dicono che arriva in ritardo.",
+          "translatedSentence": "No, they say he's coming late."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Sedetevi e tirate fuori il quaderno.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Stand up and put away your exercise books.",
+            "Sit down and open the door.",
+            "Sit down and take out your exercise books."
+          ],
+          "correctAnswer": "Sit down and take out your exercise books."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Che compiti ci sono per domani?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Gli esercizi di pagina trenta.",
+            "Domani è venerdì.",
+            "I compiti sono difficili."
+          ],
+          "correctAnswer": "Gli esercizi di pagina trenta.",
+          "translatedSentence": "The exercises on page thirty."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "Desk, email and meetings",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "A che ora è la riunione?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "La riunione è lunga.",
+            "Riunisco le mie cose.",
+            "Alle dieci, in sala due."
+          ],
+          "correctAnswer": "Alle dieci, in sala due.",
+          "translatedSentence": "At ten, in room two."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ti mando il file per email.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Send me the file by email.",
+            "I got your file by email.",
+            "I'll send you the file by email."
+          ],
+          "correctAnswer": "I'll send you the file by email."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Hai letto la mia email?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sì, leggo libri.",
+            "No, non ho la posta.",
+            "Non ancora, la leggo dopo pranzo."
+          ],
+          "correctAnswer": "Non ancora, la leggo dopo pranzo.",
+          "translatedSentence": "Not yet, I'll read it after lunch."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Oggi pomeriggio ho tre riunioni di fila.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "This morning I had three meetings.",
+            "I have no meetings this afternoon.",
+            "This afternoon I have three meetings in a row."
+          ],
+          "correctAnswer": "This afternoon I have three meetings in a row."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Puoi condividere lo schermo?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sì, lo schermo è grande.",
+            "No, non condivido il cibo.",
+            "Certo, lo vedete adesso?"
+          ],
+          "correctAnswer": "Certo, lo vedete adesso?",
+          "translatedSentence": "Of course, can you see it now?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "La stampante non ha carta.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The printer is broken.",
+            "The printer has no paper.",
+            "The paper is in the printer."
+          ],
+          "correctAnswer": "The printer has no paper."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Chi prende appunti alla riunione?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Prendo un caffè.",
+            "Li prendo io e li mando dopo.",
+            "La riunione è alle tre."
+          ],
+          "correctAnswer": "Li prendo io e li mando dopo.",
+          "translatedSentence": "I'll take them and send them afterwards."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "In ufficio è saltata la connessione.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The office has fast internet.",
+            "The connection has gone down at the office.",
+            "The internet came back at the office."
+          ],
+          "correctAnswer": "The connection has gone down at the office."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Mi puoi chiamare tra cinque minuti?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sì, finisco questo e ti chiamo.",
+            "Sì, mi chiamo Gianni.",
+            "No, non ho minuti."
+          ],
+          "correctAnswer": "Sì, finisco questo e ti chiamo.",
+          "translatedSentence": "Yes, I'll finish this and call you."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "Homework and exams",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Hai studiato per l'esame?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sì, l'esame è domani.",
+            "No, non c'è scuola.",
+            "Sì, tutta la notte."
+          ],
+          "correctAnswer": "Sì, tutta la notte.",
+          "translatedSentence": "Yes, all night."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ho preso trenta all'esame di storia.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I failed the history exam.",
+            "I got top marks in the history exam.",
+            "I got top marks in the maths exam."
+          ],
+          "correctAnswer": "I got top marks in the history exam."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Quando bisogna consegnare la tesina?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Venerdì entro mezzogiorno.",
+            "La tesina è lunga.",
+            "Lavoro a casa."
+          ],
+          "correctAnswer": "Venerdì entro mezzogiorno.",
+          "translatedSentence": "On Friday by midday."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Sono stato bocciato in chimica e devo ripeterla.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I failed chemistry and have to retake it.",
+            "I passed chemistry and don't have to retake it.",
+            "I love chemistry and want to repeat it."
+          ],
+          "correctAnswer": "I failed chemistry and have to retake it."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Facciamo i compiti insieme?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I compiti sono di scienze.",
+            "Sì, insieme mangiamo.",
+            "Sì, vieni a casa mia alle cinque."
+          ],
+          "correctAnswer": "Sì, vieni a casa mia alle cinque.",
+          "translatedSentence": "Yes, come to my place at five."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Devo ancora finire il tema.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I've finished the essay.",
+            "I lost the essay.",
+            "I still have to finish the essay."
+          ],
+          "correctAnswer": "I still have to finish the essay."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Com'è andato l'esame?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sono andato in autobus.",
+            "Credo bene, ma l'ultima domanda era difficile.",
+            "Sono andato via presto."
+          ],
+          "correctAnswer": "Credo bene, ma l'ultima domanda era difficile.",
+          "translatedSentence": "I think it went well, but the last question was hard."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "La biblioteca è aperta fino alle nove.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The library opens at nine.",
+            "The library is open until nine.",
+            "The library is closed today."
+          ],
+          "correctAnswer": "The library is open until nine."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Studi durante le vacanze?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Un po', ho un esame a gennaio.",
+            "Sì, vado in vacanza.",
+            "No, non ho libri."
+          ],
+          "correctAnswer": "Un po', ho un esame a gennaio.",
+          "translatedSentence": "A bit, I have an exam in January."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "Timings and leave",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "A che ora entri al lavoro?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Entro dalla porta.",
+            "Entro con il mio capo.",
+            "Alle otto, ma arrivo prima."
+          ],
+          "correctAnswer": "Alle otto, ma arrivo prima.",
+          "translatedSentence": "At eight, but I get there earlier."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Domani chiedo un giorno di ferie.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Tomorrow I'll ask for a day off.",
+            "Tomorrow is my day off.",
+            "I took a day off tomorrow."
+          ],
+          "correctAnswer": "Tomorrow I'll ask for a day off."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Lavori il sabato?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Solo un sabato al mese.",
+            "Sì, il sabato è un giorno.",
+            "No, non ho il sabato."
+          ],
+          "correctAnswer": "Solo un sabato al mese.",
+          "translatedSentence": "Only one Saturday a month."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "A dicembre ho due settimane di ferie.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "In December I had two weeks' holiday.",
+            "In December I have two days' holiday.",
+            "In December I have two weeks' holiday."
+          ],
+          "correctAnswer": "In December I have two weeks' holiday."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Perché ieri non sei venuto?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ero malato, ho mandato un'email.",
+            "Sono venuto a casa mia.",
+            "Ieri era martedì."
+          ],
+          "correctAnswer": "Ero malato, ho mandato un'email.",
+          "translatedSentence": "I was ill, I sent an email."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Esco presto perché ho una visita medica.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I'm arriving late because of a medical appointment.",
+            "I'm leaving early because I have a medical appointment.",
+            "I have to stay late at work."
+          ],
+          "correctAnswer": "I'm leaving early because I have a medical appointment."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Posso uscire alle quattro oggi?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sì, esco con gli amici.",
+            "Sì, ma prima finisci la relazione.",
+            "No, sono le quattro."
+          ],
+          "correctAnswer": "Sì, ma prima finisci la relazione.",
+          "translatedSentence": "Yes, but finish the report first."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ho fatto gli straordinari tutta la settimana.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I worked overtime all week.",
+            "I didn't work at all this week.",
+            "I will work overtime next week."
+          ],
+          "correctAnswer": "I worked overtime all week."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Quando vai in ferie?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Le mie ferie sono belle.",
+            "Ad aprile, vado in Kerala.",
+            "Vado in vacanza."
+          ],
+          "correctAnswer": "Ad aprile, vado in Kerala.",
+          "translatedSentence": "In April, I'm going to Kerala."
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "title": "Goals and promotions",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Cosa vuoi fare tra cinque anni?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ho cinque anni.",
+            "Voglio dormire.",
+            "Avere una mia attività."
+          ],
+          "correctAnswer": "Avere una mia attività.",
+          "translatedSentence": "Have my own business."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mi hanno promosso a responsabile.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I've been fired as manager.",
+            "I applied to be manager.",
+            "I've been promoted to manager."
+          ],
+          "correctAnswer": "I've been promoted to manager."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Perché vuole questo posto?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Perché qui posso imparare e crescere.",
+            "Perché è vicino.",
+            "Perché è martedì."
+          ],
+          "correctAnswer": "Perché qui posso imparare e crescere.",
+          "translatedSentence": "Because I can learn and grow here."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Nel tempo libero sto imparando a programmare.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I teach coding in my free time.",
+            "I don't have free time to code.",
+            "In my free time I'm learning to code."
+          ],
+          "correctAnswer": "In my free time I'm learning to code."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Hai chiesto un aumento?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sì, sono aumentato di peso.",
+            "No, non chiedo niente.",
+            "Sì, e me l'hanno dato."
+          ],
+          "correctAnswer": "Sì, e me l'hanno dato.",
+          "translatedSentence": "Yes, and they gave it to me."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Voglio fare un master all'estero.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I want to do a master's degree abroad.",
+            "I did a master's degree abroad.",
+            "I don't want to study abroad."
+          ],
+          "correctAnswer": "I want to do a master's degree abroad."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Com'è andato il colloquio?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sì, sono andato.",
+            "Credo bene, mi chiamano lunedì.",
+            "Il colloquio è lungo."
+          ],
+          "correctAnswer": "Credo bene, mi chiamano lunedì.",
+          "translatedSentence": "I think it went well, they're calling me on Monday."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mi sono licenziato perché non mi valorizzavano.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I was fired because I was late.",
+            "I stayed because they valued me.",
+            "I quit because they didn't value me."
+          ],
+          "correctAnswer": "I quit because they didn't value me."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Qual è la cosa più difficile del tuo lavoro?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Parlare in pubblico, mi agito ancora.",
+            "Il mio lavoro è difficile.",
+            "La cosa più difficile è domani."
+          ],
+          "correctAnswer": "Parlare in pubblico, mi agito ancora.",
+          "translatedSentence": "Public speaking, I still get nervous."
+        }
+      ]
+    }
+  ]
+}

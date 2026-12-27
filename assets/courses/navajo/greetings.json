@@ -1,0 +1,531 @@
+{
+  "course": "greetings",
+  "title": "Greetings",
+  "description": "Open and close a conversation, and greet your relatives the way they expect.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "Hello",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Yáʼátʼééh, shicheii!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yáʼátʼééh, shitsóí.",
+            "Hágoóneeʼ, shimá.",
+            "Tó nisin."
+          ],
+          "correctAnswer": "Yáʼátʼééh, shitsóí.",
+          "translatedSentence": "Hello, my grandchild."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Yáʼátʼééh abíní, shimá.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Good night, mother.",
+            "Good morning, mother.",
+            "Goodbye, mother."
+          ],
+          "correctAnswer": "Good morning, mother."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Yáʼátʼééh abíní!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Hágoóneeʼ.",
+            "Dooda, dibááʼ nishłį́.",
+            "Yáʼátʼééh abíní, shikʼis."
+          ],
+          "correctAnswer": "Yáʼátʼééh abíní, shikʼis.",
+          "translatedSentence": "Good morning, my friend."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Yáʼátʼééh, shikʼéí.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Hello, my relatives.",
+            "Goodbye, my relatives.",
+            "Thank you, my relatives."
+          ],
+          "correctAnswer": "Hello, my relatives."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Yáʼátʼééh ałníʼníʼą́.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Good morning.",
+            "Good night.",
+            "Good afternoon."
+          ],
+          "correctAnswer": "Good afternoon."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Haʼátʼíísh baa naniná?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ahéheeʼ, shimá.",
+            "Kintahgóó déyá.",
+            "Naaki shee hólǫ́."
+          ],
+          "correctAnswer": "Kintahgóó déyá.",
+          "translatedSentence": "I'm going to town."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Nizhóní, shikʼis.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "It's ugly, my friend.",
+            "It's beautiful, my friend.",
+            "It's cold, my friend."
+          ],
+          "correctAnswer": "It's beautiful, my friend."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Yáʼátʼééh, shicheii dóó shimásání.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Goodbye, grandfather and grandmother.",
+            "Hello, grandfather and grandmother.",
+            "Thank you, grandmother."
+          ],
+          "correctAnswer": "Hello, grandfather and grandmother."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Names and clans",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Yáʼátʼééh. Haash yinilyé?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Shí éí Ana yinishyé.",
+            "Dooda, shił bééhózin.",
+            "Tó ádin."
+          ],
+          "correctAnswer": "Shí éí Ana yinishyé.",
+          "translatedSentence": "My name is Ana."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shí éí Ben yinishyé.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Your name is Ben.",
+            "My name is Ben.",
+            "His name is Ben."
+          ],
+          "correctAnswer": "My name is Ben."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Kinyaaʼáanii nishłį́.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I live in a tall house.",
+            "My house is tall.",
+            "I am of the Towering House clan."
+          ],
+          "correctAnswer": "I am of the Towering House clan."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Bilagáana nishłį́.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am a white person, not Navajo.",
+            "I am Navajo.",
+            "I am Mexican."
+          ],
+          "correctAnswer": "I am a white person, not Navajo."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Háádę́ęʼ naniná?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Kintahgóó deeshááł.",
+            "Indiadę́ęʼ naashá.",
+            "Aooʼ, nizhóní."
+          ],
+          "correctAnswer": "Indiadę́ęʼ naashá.",
+          "translatedSentence": "I'm from India."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Tó Naneesdizídę́ęʼ naashá.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I'm going to Tuba City.",
+            "I'm from Tuba City.",
+            "I live far from Tuba City."
+          ],
+          "correctAnswer": "I'm from Tuba City."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Diné kʼehjí yáníłtiʼísh?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Dooda, gohwééh nisin.",
+            "Aooʼ, Diné kʼehjí yáshtiʼ.",
+            "Hágoóneeʼ."
+          ],
+          "correctAnswer": "Aooʼ, Diné kʼehjí yáshtiʼ.",
+          "translatedSentence": "Yes, I speak Navajo."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Bilagáana kʼehjí yáshtiʼ.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I speak English.",
+            "I speak Navajo.",
+            "You speak English."
+          ],
+          "correctAnswer": "I speak English."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "Thank you",
+      "questions": [
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Tʼáá íiyisíí ahéheeʼ.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Thank you very much.",
+            "Not very much.",
+            "Very good."
+          ],
+          "correctAnswer": "Thank you very much."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ahéheeʼ, shimásání.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Hello, grandmother.",
+            "Thank you, grandmother.",
+            "Goodbye, grandmother."
+          ],
+          "correctAnswer": "Thank you, grandmother."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Chʼiyáán łikan, ahéheeʼ.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The food is cold, thank you.",
+            "The food is tasty, thank you.",
+            "The food is ready, goodbye."
+          ],
+          "correctAnswer": "The food is tasty, thank you."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tó nínízinísh?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Diné nishłį́.",
+            "Aooʼ, ahéheeʼ.",
+            "Yáʼátʼééh abíní."
+          ],
+          "correctAnswer": "Aooʼ, ahéheeʼ.",
+          "translatedSentence": "Yes, thank you."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Doo shił bééhózin da.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I know it well.",
+            "I don't want it.",
+            "I don't know."
+          ],
+          "correctAnswer": "I don't know."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Aooʼ, shił bééhózin.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "No, I don't know.",
+            "Yes, I want it.",
+            "Yes, I know."
+          ],
+          "correctAnswer": "Yes, I know."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Gohwééh nínízinísh?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Kintahgóó déyá.",
+            "Yáʼátʼééh, shikʼis.",
+            "Dooda, ahéheeʼ."
+          ],
+          "correctAnswer": "Dooda, ahéheeʼ.",
+          "translatedSentence": "No, thank you."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ayóó ánóshní.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I miss you.",
+            "I love you.",
+            "I know you."
+          ],
+          "correctAnswer": "I love you."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "Goodbye",
+      "questions": [
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Hágoóneeʼ, shikʼis.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Goodbye, my friend.",
+            "Hello, my friend.",
+            "Thank you, my friend."
+          ],
+          "correctAnswer": "Goodbye, my friend."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Hágoóneeʼ, shimá!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Hágoóneeʼ, shiyáázh.",
+            "Yáʼátʼééh abíní.",
+            "Tó nisin."
+          ],
+          "correctAnswer": "Hágoóneeʼ, shiyáázh.",
+          "translatedSentence": "Goodbye, my son."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Kʼad shighangóó deeshááł.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I'm already home.",
+            "Now I will go home.",
+            "I came home yesterday."
+          ],
+          "correctAnswer": "Now I will go home."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Yiską́ągo deeshááł.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I went yesterday.",
+            "I'm going today.",
+            "I will go tomorrow."
+          ],
+          "correctAnswer": "I will go tomorrow."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Kʼad háágóósh díníyá?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Shighangóó déyá.",
+            "Bááh nisin.",
+            "Diné nishłį́."
+          ],
+          "correctAnswer": "Shighangóó déyá.",
+          "translatedSentence": "I'm going home."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ayóó deeskʼaaz, shighangóó déyá.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "It's very cold, I'm going home.",
+            "It's very hot, I'm staying here.",
+            "It's cold, I'm going to school."
+          ],
+          "correctAnswer": "It's very cold, I'm going home."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Hágoóneeʼ, shicheii. Ahéheeʼ.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Hello, grandfather. Welcome.",
+            "Goodbye, grandfather. Thank you.",
+            "Goodbye, grandmother. Sorry."
+          ],
+          "correctAnswer": "Goodbye, grandfather. Thank you."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Hágoóneeʼ, shizhéʼé!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Tó nisin.",
+            "Hágoóneeʼ, shiyázhí.",
+            "Yáʼátʼééh abíní."
+          ],
+          "correctAnswer": "Hágoóneeʼ, shiyázhí.",
+          "translatedSentence": "Goodbye, my little one."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "Respect for elders",
+      "questions": [
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shimásání éí dibé yaa áháyą́.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My grandmother sells sheep.",
+            "My grandmother looks after sheep.",
+            "My grandfather looks after horses."
+          ],
+          "correctAnswer": "My grandmother looks after sheep."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Yáʼátʼééh, shimásání!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yáʼátʼééh, shitsóí.",
+            "Hágoóneeʼ, shikʼis.",
+            "Dooda, tó ádin."
+          ],
+          "correctAnswer": "Yáʼátʼééh, shitsóí.",
+          "translatedSentence": "Hello, my grandchild."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shicheii éí hooghan góneʼ sidá.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My grandfather is standing outside.",
+            "My grandmother is sitting in the car.",
+            "My grandfather is sitting inside the hogan."
+          ],
+          "correctAnswer": "My grandfather is sitting inside the hogan."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shimásání bighangóó déyá.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I'm going to my grandmother's home.",
+            "I'm coming from my grandmother's home.",
+            "My grandmother is going home."
+          ],
+          "correctAnswer": "I'm going to my grandmother's home."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Shicheii, tó nínízinísh?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Kintahgóó deeshááł.",
+            "Aooʼ, shitsóí, ahéheeʼ.",
+            "Óltaʼí nishłį́."
+          ],
+          "correctAnswer": "Aooʼ, shitsóí, ahéheeʼ.",
+          "translatedSentence": "Yes, my grandchild, thank you."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shimásání Diné kʼehjí yáłtiʼ.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My grandmother speaks Navajo.",
+            "My grandmother speaks English.",
+            "I speak Navajo with my grandmother."
+          ],
+          "correctAnswer": "My grandmother speaks Navajo."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shicheii ayóó óoshní.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My grandfather loves me.",
+            "I love my grandfather.",
+            "I miss my grandfather."
+          ],
+          "correctAnswer": "I love my grandfather."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Yáʼátʼééh, shicheii. Haʼátʼíísh baa naniná?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Bilagáana nishłį́.",
+            "Naaki shee hólǫ́.",
+            "Dibé baa áháshyą́, shitsóí."
+          ],
+          "correctAnswer": "Dibé baa áháshyą́, shitsóí.",
+          "translatedSentence": "I'm looking after the sheep, my grandchild."
+        }
+      ]
+    }
+  ]
+}

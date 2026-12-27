@@ -1,0 +1,721 @@
+{
+  "course": "greetings",
+  "title": "Greetings",
+  "description": "Open and close a conversation without sounding like a textbook.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "Hello and how are you",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Hallo! Wie geht's?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Super, und dir?",
+            "Ich heiße Tim.",
+            "Er kommt aus Bonn."
+          ],
+          "correctAnswer": "Super, und dir?",
+          "translatedSentence": "Great, and you?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Guten Morgen, Frau Weber.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Good night, Mrs Weber.",
+            "Good afternoon, Mr Weber.",
+            "Good morning, Mrs Weber."
+          ],
+          "correctAnswer": "Good morning, Mrs Weber."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Na, alles klar?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Wir fahren mit dem Bus.",
+            "Ich gehe morgen.",
+            "Geht so, viel Arbeit."
+          ],
+          "correctAnswer": "Geht so, viel Arbeit.",
+          "translatedSentence": "So-so, lots of work."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Moin, alles klar bei dir?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Good night, sleep well.",
+            "Hi, everything all right with you?",
+            "Where are you going today?"
+          ],
+          "correctAnswer": "Hi, everything all right with you?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wie geht es Ihnen, Herr Schmidt?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sehr gut, danke, und Ihnen?",
+            "Ich bin im Büro.",
+            "Ich bin sechzig."
+          ],
+          "correctAnswer": "Sehr gut, danke, und Ihnen?",
+          "translatedSentence": "Very well, thank you, and you?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Hier ist alles gut.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Everything is far from here.",
+            "Everything is fine here.",
+            "Nothing is good here."
+          ],
+          "correctAnswer": "Everything is fine here."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Was gibt's Neues?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Nichts Besonderes, wie immer.",
+            "Es gibt Brot.",
+            "Es ist ein neues Auto."
+          ],
+          "correctAnswer": "Nichts Besonderes, wie immer.",
+          "translatedSentence": "Nothing special, same as always."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Hallo zusammen!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Hello, everyone!",
+            "Goodbye, everyone!",
+            "Hello, my friend!"
+          ],
+          "correctAnswer": "Hello, everyone!"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Hast du gut geschlafen?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, wie ein Murmeltier.",
+            "Ja, ich habe schon gegessen.",
+            "Sehr spät, um zehn."
+          ],
+          "correctAnswer": "Ja, wie ein Murmeltier.",
+          "translatedSentence": "Yes, like a log."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Morning, night, welcome",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Guten Tag, kann ich Ihnen helfen?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Gute Nacht, bis morgen.",
+            "Guten Tag, ich suche die Apotheke.",
+            "Guten Morgen, ich gehe."
+          ],
+          "correctAnswer": "Guten Tag, ich suche die Apotheke.",
+          "translatedSentence": "Hello, I'm looking for the pharmacy."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Gute Nacht, schlaf gut.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Good evening, welcome.",
+            "Good night, sleep well.",
+            "Good night, see you tomorrow."
+          ],
+          "correctAnswer": "Good night, sleep well."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Willkommen bei uns!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Danke, was für eine schöne Wohnung!",
+            "Bitte, tschüss.",
+            "Ja, das ist mein Auto."
+          ],
+          "correctAnswer": "Danke, was für eine schöne Wohnung!",
+          "translatedSentence": "Thank you, what a lovely flat!"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Komm rein, fühl dich wie zu Hause.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Go out, this is not your house.",
+            "Come in, your house is near.",
+            "Come in, make yourself at home."
+          ],
+          "correctAnswer": "Come in, make yourself at home."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Einen schönen Tag noch!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Bitte, setzen Sie sich.",
+            "Danke, gleichfalls!",
+            "Das tut mir sehr leid."
+          ],
+          "correctAnswer": "Danke, gleichfalls!",
+          "translatedSentence": "Thanks, you too!"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Guten Abend, meine Damen und Herren.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Good morning, ladies and gentlemen.",
+            "Good evening, ladies and gentlemen.",
+            "Goodbye, ladies and gentlemen."
+          ],
+          "correctAnswer": "Good evening, ladies and gentlemen."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Schön, dass du da bist! Wie war die Reise?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Die Reise ist morgen.",
+            "Lang, aber alles gut.",
+            "Ja, ich bin zu Fuß gekommen."
+          ],
+          "correctAnswer": "Lang, aber alles gut.",
+          "translatedSentence": "Long, but all fine."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Es ist schon Abend.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "It's still morning.",
+            "It's already evening.",
+            "It's nearly midday."
+          ],
+          "correctAnswer": "It's already evening."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Guten Morgen, Schatz!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Guten Morgen, willst du einen Kaffee?",
+            "Gute Nacht, bis morgen.",
+            "Tschüss, ich gehe."
+          ],
+          "correctAnswer": "Guten Morgen, willst du einen Kaffee?",
+          "translatedSentence": "Good morning, do you want a coffee?"
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "Thank you and sorry",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vielen Dank für das Essen.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Gern geschehen, es war mir ein Vergnügen.",
+            "Tut mir leid, es gibt keins.",
+            "Guten Appetit, tschüss."
+          ],
+          "correctAnswer": "Gern geschehen, es war mir ein Vergnügen.",
+          "translatedSentence": "You're welcome, it was a pleasure."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Entschuldigung, darf ich mal vorbei?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sorry, can I go home?",
+            "Excuse me, may I get past?",
+            "Excuse me, can you pass me that?"
+          ],
+          "correctAnswer": "Excuse me, may I get past?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Sorry, ich bin zu spät.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Kein Problem.",
+            "Vielen Dank.",
+            "Sehr erfreut."
+          ],
+          "correctAnswer": "Kein Problem.",
+          "translatedSentence": "No problem."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Danke für alles.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Thanks for nothing.",
+            "Thanks for coming.",
+            "Thanks for everything."
+          ],
+          "correctAnswer": "Thanks for everything."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Kannst du mir bitte das Salz geben?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Nein, danke.",
+            "Das tut mir sehr leid.",
+            "Klar, hier."
+          ],
+          "correctAnswer": "Klar, hier.",
+          "translatedSentence": "Sure, here."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Entschuldigen Sie die Störung.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sorry to disturb you.",
+            "Sorry for being late.",
+            "Sorry for the noise."
+          ],
+          "correctAnswer": "Sorry to disturb you."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Oh, Entschuldigung, ich bin dir auf den Fuß getreten.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Freut mich.",
+            "Macht nichts.",
+            "Viel Glück."
+          ],
+          "correctAnswer": "Macht nichts.",
+          "translatedSentence": "Never mind."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ich bin dir sehr dankbar.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I really need it.",
+            "I'm very grateful to you.",
+            "I like it a lot."
+          ],
+          "correctAnswer": "I'm very grateful to you."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Danke, dass du zu meiner Party gekommen bist.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Bitte, tschüss.",
+            "Sorry, ich kann nicht.",
+            "Danke für die Einladung."
+          ],
+          "correctAnswer": "Danke für die Einladung.",
+          "translatedSentence": "Thanks for the invitation."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "Goodbye and take care",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "So, ich muss los.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Guten Morgen.",
+            "Tschüss, schönen Abend noch!",
+            "Sehr erfreut."
+          ],
+          "correctAnswer": "Tschüss, schönen Abend noch!",
+          "translatedSentence": "Bye, have a nice evening!"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Bis morgen.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "See you later.",
+            "See you tomorrow.",
+            "Until next week."
+          ],
+          "correctAnswer": "See you tomorrow."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wir sehen uns am Montag.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, es ist Montag.",
+            "Ja, bis Montag.",
+            "Nein, es ist Dienstag."
+          ],
+          "correctAnswer": "Ja, bis Montag.",
+          "translatedSentence": "Yes, see you Monday."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Pass auf dich auf.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Be very careful with that.",
+            "Look after him.",
+            "Take care of yourself."
+          ],
+          "correctAnswer": "Take care of yourself."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Grüß deine Familie von mir.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Danke, mache ich.",
+            "Meine Familie ist groß.",
+            "Ja, ich habe Familie."
+          ],
+          "correctAnswer": "Danke, mache ich.",
+          "translatedSentence": "Thanks, I will."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Bis später, Leute!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "See you later, guys!",
+            "Goodbye forever, guys!",
+            "Hello, guys!"
+          ],
+          "correctAnswer": "See you later, guys!"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Gute Reise!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Danke, ich rufe dich an, wenn ich ankomme.",
+            "Danke, ich bin schon angekommen.",
+            "Ja, ich reise wenig."
+          ],
+          "correctAnswer": "Danke, ich rufe dich an, wenn ich ankomme.",
+          "translatedSentence": "Thanks, I'll call you when I arrive."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ich muss gehen, es ist schon spät.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I have to go, it's already late.",
+            "I have to stay, it's early.",
+            "I want to go, but it's late."
+          ],
+          "correctAnswer": "I have to go, it's already late."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Auf Wiedersehen, es war schön, Sie kennenzulernen.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Freut mich, ich heiße Anna.",
+            "Ganz meinerseits, bis bald.",
+            "Ja, ich kenne Ihren Bruder."
+          ],
+          "correctAnswer": "Ganz meinerseits, bis bald.",
+          "translatedSentence": "The pleasure was all mine, see you soon."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "Respect for elders",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Guten Tag, Frau Becker. Wie geht es Ihnen gesundheitlich?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Besser, danke, dass Sie fragen.",
+            "Ich bin im Laden.",
+            "Ich habe zwei Enkel."
+          ],
+          "correctAnswer": "Besser, danke, dass Sie fragen.",
+          "translatedSentence": "Better, thank you for asking."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Sind Sie der Opa von Mia?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Is Mia your granddaughter?",
+            "Is that Mia's grandpa?",
+            "Are you Mia's grandpa?"
+          ],
+          "correctAnswer": "Are you Mia's grandpa?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Möchten Sie sich hier hinsetzen?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sehr nett, junger Mann.",
+            "Nein, danke, ich habe schon gegessen.",
+            "Ja, ich heiße Peter."
+          ],
+          "correctAnswer": "Sehr nett, junger Mann.",
+          "translatedSentence": "Very kind, young man."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Darf ich Ihnen helfen?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Can you help me?",
+            "May I help you?",
+            "Do you need money?"
+          ],
+          "correctAnswer": "May I help you?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Soll ich Ihnen die Taschen tragen?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Nein, ich habe keine Taschen.",
+            "Oh ja, vielen Dank.",
+            "Ja, sie sind aus Plastik."
+          ],
+          "correctAnswer": "Oh ja, vielen Dank.",
+          "translatedSentence": "Oh yes, thank you very much."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Freut mich, Sie kennenzulernen, Herr Doktor Wagner.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Pleased to meet you, Doctor Wagner.",
+            "Doctor Wagner knows me well.",
+            "It was nice to see you, Doctor Wagner."
+          ],
+          "correctAnswer": "Pleased to meet you, Doctor Wagner."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Frau Professorin, darf ich etwas fragen?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Nein, heute ist kein Unterricht.",
+            "Natürlich, bitte.",
+            "Ja, ich bin Professorin."
+          ],
+          "correctAnswer": "Natürlich, bitte.",
+          "translatedSentence": "Of course, go ahead."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Wir können uns duzen.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We can't talk now.",
+            "We can call each other du.",
+            "We have met before."
+          ],
+          "correctAnswer": "We can call each other du."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Oma, ich habe dir Blumen mitgebracht.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ach, mein Schatz, wie schön.",
+            "Danke, ich gehe.",
+            "Hier gibt es keine Blumen."
+          ],
+          "correctAnswer": "Ach, mein Schatz, wie schön.",
+          "translatedSentence": "Oh, my darling, how lovely."
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "title": "Meeting after a long time",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Lange nicht gesehen!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, ich habe Zeit.",
+            "Nein, es ist fünf Uhr.",
+            "Ja, bestimmt fünf Jahre!"
+          ],
+          "correctAnswer": "Ja, bestimmt fünf Jahre!",
+          "translatedSentence": "Yes, it must be five years!"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Was für eine Überraschung, dich hier zu sehen!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "What a pity you are here!",
+            "What a surprise to see you here!",
+            "I knew you would be here!"
+          ],
+          "correctAnswer": "What a surprise to see you here!"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wohnst du noch in Dresden?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ja, ich fahre morgen nach Dresden.",
+            "Nein, jetzt wohne ich mit meiner Frau in Frankfurt.",
+            "Nein, ich war nie in Dresden."
+          ],
+          "correctAnswer": "Nein, jetzt wohne ich mit meiner Frau in Frankfurt.",
+          "translatedSentence": "No, now I live in Frankfurt with my wife."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Du hast dich gar nicht verändert.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "You haven't changed at all.",
+            "You have changed a lot.",
+            "You look tired, have you been ill?"
+          ],
+          "correctAnswer": "You haven't changed at all."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Was hast du so gemacht?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ich mache so.",
+            "Ich war gestern auf dem Markt.",
+            "Ich habe geheiratet und habe zwei Kinder."
+          ],
+          "correctAnswer": "Ich habe geheiratet und habe zwei Kinder.",
+          "translatedSentence": "I got married and I have two children."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ich habe dich so vermisst.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I called you a lot.",
+            "I waited for you a lot.",
+            "I've missed you so much."
+          ],
+          "correctAnswer": "I've missed you so much."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Arbeitest du noch im Krankenhaus?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Nein, ich war nie krank.",
+            "Ja, aber jetzt bin ich Stationsleiterin.",
+            "Ja, das Krankenhaus ist in der Nähe."
+          ],
+          "correctAnswer": "Ja, aber jetzt bin ich Stationsleiterin.",
+          "translatedSentence": "Yes, but now I'm head of the ward."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Wir müssen uns öfter sehen.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We have to talk less.",
+            "We must see each other more often.",
+            "We should meet later today."
+          ],
+          "correctAnswer": "We must see each other more often."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Erinnerst du dich an mich? Wir waren zusammen in der Schule.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Nein, ich gehe nicht zur Schule.",
+            "Ja, die Schule ist neu.",
+            "Na klar! Du bist Felix, der immer Fußball gespielt hat."
+          ],
+          "correctAnswer": "Na klar! Du bist Felix, der immer Fußball gespielt hat.",
+          "translatedSentence": "Of course! You're Felix, the one who always played football."
+        }
+      ]
+    }
+  ]
+}
