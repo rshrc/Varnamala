@@ -21,13 +21,14 @@ extension _Staging on StoryRiveCast {
       final stage = StoryRiveStage.auto(
         _file,
         x: x + 19,
+        driver: p.id,
         passenger: passenger,
         driverTurned: turned,
       )!;
       stage.set('_previewBackdrop', false);
       stage.settle();
-      actors['raju'] = StoryRiveDriver(
-        actorId: 'raju',
+      actors[p.id] = StoryRiveDriver(
+        actorId: p.id,
         stage: stage,
         headHeight: 100,
         turned: turned,
@@ -44,11 +45,25 @@ extension _Staging on StoryRiveCast {
       }
       return;
     }
-    final seat = pose.startsWith('on_bed') || pose == 'sitting';
-    final floor = pose == 'floor_meal';
+    if (p.id == 'cow') {
+      _cow = StoryRiveStage.open(
+        _file,
+        'Cow',
+        at: Offset(x, 236),
+        origin: const Offset(300, 430),
+        zoom: .2,
+        mirrored: x > 200,
+      );
+      return;
+    }
+    final seat =
+        pose.startsWith('on_bed') || pose == 'sitting' || pose == 'in_cinema';
+    final floor = pose == 'floor_meal' || pose == 'selling' || pose == 'kolam';
     final action = switch (pose) {
       'arms_crossed' => 'arms_folded',
       'asleep' => 'sleep',
+      'in_bed' => 'wake',
+      'standing_comics' => 'read_book',
       'on_bed_phone' || 'standing_phone' => 'check_phone',
       'standing' when p.id == 'boss' => 'arms_folded',
       _ => 'idle',
@@ -191,7 +206,9 @@ extension _Staging on StoryRiveCast {
     }
     final interior =
         room || kitchen || _set == 'home_dining' || (gate && !festival);
-    if (office) {
+    if (_seriesSet(c)) {
+      // The series draws its own scenery.
+    } else if (office) {
       _put(c, 'Office', 0, 0);
       _put(c, 'Cupboard', -32, 122);
       _put(c, 'Plant', 360, 137, .75);
@@ -358,7 +375,8 @@ extension _Staging on StoryRiveCast {
   }
 
   void _front(Canvas c) {
-    if (scene.id.startsWith('s2')) _lakeForeground(c);
+    if (_dev && scene.id.startsWith('s2')) _lakeForeground(c);
+    _seriesFront(c);
     if (stall) {
       _put(c, 'Counter', 141, 178, .91, 0, 1);
       for (var i = 0; i < 3; i++) {
@@ -448,7 +466,7 @@ extension _Staging on StoryRiveCast {
           _put(c, 'Meal', x - 36, 218);
         case 'standing_plate':
           _put(c, 'Meal', x - 9, 165, .76);
-        case 'standing_tea':
+        case 'standing_tea' || 'standing_coffee':
           _put(c, 'Tea', x + 21, 168, .74);
         case 'standing_corn':
           _put(c, 'Corn', x - 34, 149, .83, -.22);

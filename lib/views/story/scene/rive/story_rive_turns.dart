@@ -50,7 +50,7 @@ extension _Turns on StoryRiveCast {
   /// Who [beat] is said to: the last other person to speak, or the next one
   /// when nobody has yet.
   String? _listener(StoryBeat beat) {
-    final meant = _meantFor['${scene.id}.${beat.id}'];
+    final meant = _dev ? _meantFor['${scene.id}.${beat.id}'] : null;
     if (meant != null) return meant;
     final beats = scene.beatsIn(panel.id).toList();
     final at = beats.indexWhere((b) => b.id == beat.id);

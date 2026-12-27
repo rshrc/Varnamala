@@ -1,0 +1,103 @@
+# Rive migration
+
+Every story series is moving from the Flame scene engine to the Rive cast that
+Dev in the City already uses. This file tracks each character from design to
+the app.
+
+## How a series moves
+
+1. **Design.** A design sheet per series in `~/Work/characters/design/`, drawn
+   from the scripts, the language files and `series.yaml`.
+2. **Rig.** Each person is a look on the shared Hero rig in `scene.rml`: a
+   `HeroCharacter` value, an `Ensemble` animation and its own parts in the cast
+   Solos. Hand-written RML; existing IDs are kept. ID ranges: Tamil
+   0:5000-5299, Malayalam 0:5300-5599, Odia 0:5600-5899, Telugu 0:5900-6299.
+3. **Places.** One RML file per series (`scene_chennai.rml` and so on).
+4. **Rig QA.** `rive . --verify`, `rive inspect . --summary`, and a
+   `rive . --commands` sheet per person: six emotions, five mouths, fourteen
+   gestures, two walk frames, chair and floor (`build/review/qa/sheet_<id>.png`).
+5. **Flutter.** A part file under `lib/views/story/scene/rive/` draws the
+   series' places. The shared staging only runs Dev's own composites when
+   `_dev` is true.
+6. **Export.** `assets/rive/story_cast.riv` is re-exported. This needs
+   `rive login`, and it is metered (50 exports a month), so each export is
+   approved first.
+7. **Switch on.** The series joins `StoryRiveCast.riveSeries` only after its
+   panels have been checked in that export. Until then it keeps the Flame
+   scene.
+8. **Flame out.** The Flame engine is deleted once all four series are on Rive.
+
+## Status
+
+Columns: Design status, Rig status, Expression coverage, Movement coverage, Lip-sync status, Flutter integration, Screenshot verification. "Rig QA" means the `--commands` sheet has been checked by eye; "awaiting export" means the code is written but the series is still gated off.
+
+| Character | Design | Rig | Expressions | Movement | Lip sync | Flutter | Screenshots | Remaining issues |
+|---|---|---|---|---|---|---|---|---|
+| **Riya in Chennai (Tamil)** | | | | | | | | |
+| Riya | done | done | 6 of 6 | walk, chair, floor, 14 gestures | shared mouths, checked | awaiting export | rig QA done | none known |
+| Selvam | done | done | 6 of 6 | walk, chair, floor, drives the auto | checked | awaiting export | rig QA done | turned-driver render not yet checked in the app |
+| Manager | done | done | 6 of 6 | walk, chair, floor | checked | awaiting export | rig QA done | glasses don't move with `look_over_glasses` |
+| Broker | done | done | 6 of 6 | walk, chair, floor | checked | awaiting export | rig QA done | none known |
+| Kavin | done | done | 6 of 6 | walk, chair, floor, kite | checked | awaiting export | rig QA done | none known |
+| Lakshmi | done | done | 6 of 6 | walk with saree sway, chair, floor (kolam) | checked | awaiting export | rig QA done | none known |
+| Karthik | done | done | 6 of 6 | walk, chair, floor | checked | awaiting export | rig QA done | none known |
+| Muniamma | done | done | 6 of 6 | walk with saree sway, floor (selling) | checked | awaiting export | rig QA done | bangles not drawn (the arms are shared) |
+| Arun | done | done | 6 of 6 | walk, chair, floor | checked | awaiting export | rig QA done | none known |
+| **Meera in Kochi (Malayalam)** | | | | | | | | |
+| Meera | not started | | | | | | | |
+| Basheer | not started | | | | | | | |
+| Naseema | not started | | | | | | | |
+| Anu | not started | | | | | | | |
+| Kalyani | not started | | | | | | | |
+| **Sourav in Bhubaneswar (Odia)** | | | | | | | | |
+| Sourav | not started | | | | | | | |
+| Sarojini | not started | | | | | | | |
+| Bapi | not started | | | | | | | |
+| Lipsa | not started | | | | | | | |
+| Hari | not started | | | | | | | |
+| Baba | not started | | | | | | | |
+| **Simran in Hyderabad (Telugu)** | | | | | | | | |
+| Simran | not started | | | | | | | |
+| Padma | not started | | | | | | | |
+| Rao | not started | | | | | | | |
+| Chaitu | not started | | | | | | | |
+| Salim | not started | | | | | | | |
+| Sravya | not started | | | | | | | |
+| Shyamala | not started | | | | | | | |
+| Harpreet | not started | | | | | | | |
+| Biji | not started | | | | | | | |
+| Ravi | not started | | | | | | | |
+
+## Movement cues, audited
+
+Each series' cues compared with what the Rive cast can play.
+
+**Tamil.** Every character move maps to a Hero action. `yawn` was missing from
+`storyRiveMoves` and has been added. Poses: `standing*`, `in_auto*`, `on_bed*`,
+`in_bed` (wake), `floor_meal`, `selling` and `kolam` (floor), `in_cinema`
+(chair), `standing_comics` (read_book), `flying_kite`, `standing_rasam`,
+`standing_coffee`. Scene cues: kolam draw/smudge/fix, signal go_green, cow
+look/walk_off, power cut, candle, diya, fireworks, rain, fan, clock and crowd
+all have something to draw.
+
+Not covered yet:
+
+- The meter's `tap_glow` and `show_broken` only show on Dev's arrival composite.
+- The Pongal fireworks use the shared burst, not a Chennai-specific one.
+
+## Rig limits found along the way
+
+- The jawline shapes carry Dev's skin colour hard-coded, so new looks leave
+  them off.
+- The chappals carry a fixed skin colour (B9713F).
+- The landlady's saree (Dev series) still passes through a chair when seated.
+  Tamil sarees use the new Lower garments pivot, which squashes them for chair
+  and floor.
+
+## Verification log
+
+- 2026-12-27: Tamil rig QA. `rive . --verify` 0 errors, inspect problems [],
+  nine `--commands` sheets checked.
+- 2026-12-27: `flutter test test/story_panels_render_test.dart`, all 376 panels
+  byte-for-byte identical to the snapshots taken before any change (Tamil is
+  still gated, so this proves the shared staging changes left Dev alone).

@@ -22,6 +22,7 @@ part 'story_rive_staging.dart';
 part 'story_rive_lake.dart';
 part 'story_rive_street.dart';
 part 'story_rive_turns.dart';
+part 'story_rive_chennai.dart';
 
 /// The reader owns the timeline. Artboards are private to each panel so the
 /// outgoing frame stays intact during a crossfade.
@@ -33,8 +34,13 @@ class StoryRiveCast extends ChangeNotifier implements StoryStage {
   }) {
     ready = _load();
   }
-  // The two tellings share panel IDs, actors, poses and cue targets.
-  static bool supports(StoryScene scene) => scene.series == 'dev-in-the-city';
+
+  /// The series drawn in Rive. The Kannada and Hindi tellings of Dev in the
+  /// City share panel IDs, actors, poses and cue targets. A series joins only
+  /// once its panels have been checked in an exported cast file; until then it
+  /// keeps the Flame scene.
+  static const riveSeries = {'dev-in-the-city'};
+  static bool supports(StoryScene scene) => riveSeries.contains(scene.series);
   final StoryScene scene;
   final StoryPanel panel;
   @override
@@ -46,6 +52,9 @@ class StoryRiveCast extends ChangeNotifier implements StoryStage {
   bool _dirty = true;
   final _boards = <String, rive.Artboard>{};
   StoryArrival? arrival;
+
+  /// A cow standing in a junction outside the Kannada arrival composite.
+  StoryRiveStage? _cow;
 
   /// The street going by, while somebody rides in the auto.
   StoryRide? ride;
@@ -67,7 +76,7 @@ class StoryRiveCast extends ChangeNotifier implements StoryStage {
   Future<void> _load() async {
     _file = await VarnamalaArt.load();
     if (_closed) return;
-    if (scene.id == 's1e01') {
+    if (_dev && scene.id == 's1e01') {
       final first = arrival = StoryArrival.open(_file, panel)!;
       for (final a in first.actors) {
         actors[a.actorId] = a;
@@ -203,6 +212,10 @@ class StoryRiveCast extends ChangeNotifier implements StoryStage {
       actor.perform(anim, seconds);
       return;
     }
+    if (target == 'cow' && _cow != null) {
+      _cow!.set(anim == 'walk_off' ? 'walk' : 'look', true);
+      return;
+    }
     final board = arrival?.stage;
     if (board == null) return;
     switch (anim) {
@@ -246,7 +259,7 @@ class StoryRiveCast extends ChangeNotifier implements StoryStage {
     for (final a in actors.values) {
       a.update(dt);
     }
-    for (final s in stages) {
+    for (final s in [...stages, ?_cow]) {
       if (reducedMotion) {
         for (var i = 0; i < 12; i++) {
           s.settle();
@@ -326,7 +339,7 @@ class StoryRiveCast extends ChangeNotifier implements StoryStage {
 
   @override
   void dispose() {
-    for (final stage in [...stages, ..._portraits]) {
+    for (final stage in [...stages, ..._portraits, ?_cow]) {
       stage.dispose();
     }
     for (final board in _boards.values) {

@@ -24,6 +24,7 @@ const Map<String, StoryRiveMove> storyRiveMoves = {
   'hold_up_ten': StoryRiveMove(2.15, action: 'hold_up_ten'),
   'look_around': StoryRiveMove(2.5, action: 'look_around'),
   'wave': StoryRiveMove(2.5, action: 'wave'),
+  'yawn': StoryRiveMove(2.1, action: 'yawn'),
   'nod': StoryRiveMove(1, action: 'nod'),
   'hold_up_fingers': StoryRiveMove(2.15, action: 'hold_up_fingers'),
   'shrug': StoryRiveMove(1.65, action: 'shrug'),

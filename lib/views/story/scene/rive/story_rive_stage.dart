@@ -119,6 +119,11 @@ class StoryRiveStage {
       'son' => 0.215,
       'priya' => 0.199,
       'neta' => 0.193,
+      // Riya in Chennai.
+      'kavin' => 0.135,
+      'lakshmi' || 'muniamma' => 0.184,
+      'karthik' => 0.195,
+      'arun' => 0.2,
       _ => 0.19,
     },
     width: switch (character) {
@@ -126,6 +131,9 @@ class StoryRiveStage {
       'kid' => 1.12,
       'chaiwala' || 'neta' => 1.10,
       'son' => 0.93,
+      'kavin' => 1.1,
+      'lakshmi' => 0.96,
+      'muniamma' || 'manager' => 1.06,
       _ => 1,
     },
     look: {
@@ -141,6 +149,7 @@ class StoryRiveStage {
   static StoryRiveStage? auto(
     File file, {
     required double x,
+    String driver = 'raju',
     required String? passenger,
     required bool driverTurned,
   }) => open(
@@ -151,6 +160,8 @@ class StoryRiveStage {
     zoom: 0.205,
     mirrored: true,
     look: {
+      // Raju is the artboard's own driver.
+      if (driver != 'raju') 'driver': driver,
       'hasPassenger': passenger != null,
       if (passenger != null) 'passenger': passenger,
       'driverFacing': driverTurned ? 'left' : 'right',

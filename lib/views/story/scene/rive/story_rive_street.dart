@@ -22,7 +22,7 @@ extension _Street on StoryRiveCast {
     return StoryRide(
       pace: wet ? .45 : 1,
       // Amma sees her son next to a politician.
-      stopsAt: scene.id == 's2e01' ? 'b18' : null,
+      stopsAt: _dev && scene.id == 's2e01' ? 'b18' : null,
     );
   }
 
@@ -40,7 +40,8 @@ extension _Street on StoryRiveCast {
     return board;
   }
 
-  StoryRiveDriver get _driver => actors['raju']! as StoryRiveDriver;
+  StoryRiveDriver get _driver =>
+      actors.values.whereType<StoryRiveDriver>().first;
 
   void _rideTo(StoryBeat beat) {
     final ride = this.ride!;
