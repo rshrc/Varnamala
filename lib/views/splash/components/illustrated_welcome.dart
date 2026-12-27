@@ -118,22 +118,12 @@ class IllustratedWelcome extends StatelessWidget {
               const Spacer(),
               Padding(
                 padding: const EdgeInsets.fromLTRB(18, 20, 18, 18),
-                child: Column(
-                  children: [
-                    Text(
-                      coast ? 'Find your words.' : 'A world of words.',
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.headlineMedium,
-                    ),
-                    const SizedBox(height: 12),
-                    Text(
-                      'Learn languages for free',
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.bodyLarge?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
-                    ),
-                  ],
+                child: Text(
+                  coast
+                      ? 'A little every day.\nA language for life.'
+                      : 'A world of words.',
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.headlineMedium,
                 ),
               ).arrive(context),
               const Spacer(flex: 2),
