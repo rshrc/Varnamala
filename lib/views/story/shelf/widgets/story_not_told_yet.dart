@@ -33,7 +33,7 @@ class StoryNotToldYet extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(
-              'Season one is told in Kannada and Hindi so far. Read one of those meanwhile:',
+              'Choose another language to explore its stories.',
               style: theme.textTheme.bodyMedium,
             ),
             const SizedBox(height: 12),

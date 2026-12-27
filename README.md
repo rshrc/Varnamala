@@ -57,7 +57,7 @@ colours** and **numbers from counting to shopping and fractions**.
 | **Assamese** অসমীয়া | **Bengali** বাংলা | **Gujarati** ગુજરાતી | **Hindi** हिन्दी |
 | **Kannada** ಕನ್ನಡ | **Malayalam** മലയാളം | **Marathi** मराठी | **Nepali** नेपाली |
 | **Odia** ଓଡ଼ିଆ | **Sanskrit** संस्कृतम् | **Tamil** தமிழ் | **Telugu** తెలుగు |
-| **Urdu** اردو | | | |
+| **Urdu** اردو | **German** Deutsch | **Italian** Italiano | **Spanish** Español |
 
 **India is where we started, not where we stop.** The same engine and the same
 JSON course format work for any language. We especially want to host the ones
@@ -78,6 +78,11 @@ you build it.
 ## A look around
 
 ### Stories you can hear
+
+Choose your language and open Stories. Follow *Sourav in Bhubaneswar* for
+10 episodes in Odia or *Simran in Hyderabad* for 6 episodes in Telugu.
+Tamil learners can watch *Riya in Chennai* and Malayalam learners can
+watch *Meera in Kochi*.
 
 *Dev in the City* is an illustrated story series. Dev has just moved to
 Bengaluru and is meeting the city one conversation at a time, told in Kannada
