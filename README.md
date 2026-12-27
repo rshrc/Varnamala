@@ -28,13 +28,13 @@ We started with languages spoken across South Asia. We want the people who use a
 <p align="center">
   <img width="31%" src="screenshots/readme/word.png" alt="A glass of water and four Hindi words to choose from">
   <img width="31%" src="screenshots/readme/sentence.png" alt="A Tamil conversation exercise asks how to answer Unga peru enna?">
-  <img width="31%" src="screenshots/readme/match.png" alt="Match Madness offers a 60-second word or letter matching game">
+  <img width="31%" src="screenshots/readme/flashcards.png" alt="Malayalam flashcards ready for review">
 </p>
 
 - **First Words** introduces 85 everyday words in pictures. Start with food and family, then learn words for body parts, kitchen ingredients and things around you.
 - **Discover, Build and Recall** take a question through different kinds of practice. Pick a reply, put words in order, then type a missing word from memory.
 - **Colours and Numbers** have their own progress. Practise 11 colours, count, work with prices or try fractions whenever you like. You can skip these lessons and keep moving along the main path.
-- **Flashcards** bring words back when they're due for review. **Match Madness** gives you a minute to pair words with meanings or letters with sounds. Each language has its own league.
+- **Flashcards** adapt to what you remember. Rate a new card **Again** to see it in ten minutes or **Easy** to see it in four days. Your review schedule stays on your device.
 
 ### Languages
 
@@ -77,13 +77,25 @@ Follow the highlighted words as the characters speak. Slow down a line, replay i
 
 Pick a letter, tap **Hear it**, then **Write it**. A moving guide shows where to start and which way to draw. Lift your finger to advance to the next stroke, or clear the pad and try again. Letters without a path have a faint outline to trace.
 
-The sheets below come straight from the app's handwriting data. Each dot shows where to put the pen down. The colours show stroke order. Select a sheet to see it at full size.
+<p align="center">
+  <img width="31%" src="screenshots/readme/writing-kannada.png" alt="Writing the Kannada vowel ಆ with the in-app stroke guide">
+  <img width="31%" src="screenshots/readme/writing-tamil.png" alt="Practising the Tamil vowel அ with the in-app stroke guide">
+  <img width="31%" src="screenshots/readme/writing-malayalam.png" alt="Tracing the Malayalam consonant ക in the app">
+</p>
 
-| Kannada · 49 letters | Tamil · 35 letters | Malayalam · 49 letters |
-| :---: | :---: | :---: |
-| [![Kannada stroke order](screenshots/readme/strokes/kannada.png)](screenshots/readme/strokes/kannada.png) | [![Tamil stroke order](screenshots/readme/strokes/tamil.png)](screenshots/readme/strokes/tamil.png) | [![Malayalam stroke order](screenshots/readme/strokes/malayalam.png)](screenshots/readme/strokes/malayalam.png) |
+**Kannada, Tamil and Malayalam** have guided strokes. The dot marks where your pen starts. Follow the arrow or tap the stroke number to watch the movement again. The Kannada paths were drawn by hand. Tamil and Malayalam started from typefaces, and teachers can help refine the stroke order.
 
-The [Kannada paths](assets/alphabets/strokes/kannada.yaml) were drawn by hand. The [Tamil](assets/alphabets/strokes/tamil.yaml) and [Malayalam](assets/alphabets/strokes/malayalam.yaml) paths started as drafts from typefaces. Teachers can help check the starting points, direction and order against everyday handwriting.
+## Match Madness and leagues
+
+<p align="center">
+  <img width="31%" src="screenshots/readme/round.png" alt="Round one of Telugu Word Match with six pairs and a countdown">
+  <img width="31%" src="screenshots/readme/letter-match.png" alt="A Telugu Letter Match round pairs each letter with its sound">
+  <img width="31%" src="screenshots/readme/league.png" alt="Example Kannada Bronze league showing a learner in second place">
+</p>
+
+In [**Match Madness**](screenshots/readme/match.png), you start with 60 seconds. In Word Match, pair a word with its meaning. In Letter Match, pair a letter with its sound. Eight correct pairs clear a round and earn extra time. A miss costs three seconds. A run of correct answers builds a multiplier up to 5×.
+
+**Leagues** track XP separately for each language. If you play in Telugu, your points count towards your Telugu ranking. There are eight tiers from Bronze to Diamond. The Kannada board above uses fictional learners from the [league demo](lib/views/debug/league_demo_page.dart).
 
 ## Contribute
 
@@ -120,15 +132,23 @@ ruby tool/story_build.rb --check
 flutter test
 ```
 
-The [screenshot tool](tool/screenshots/capture.mjs) uses Playwright and headless Chrome against a running app. Run it from another terminal. The tracing tests also render a standalone test pad, so copy only the three letter sheets into the gallery.
+<details>
+<summary>Capture the README screenshots</summary>
+
+Keep the app running on port 7357. In a second terminal, start the [writing screen preview](tool/screenshots/tracing.dart). It opens the app's tracing page with local preferences and a chosen letter.
+
+```sh
+flutter run -d web-server --web-hostname localhost --web-port 7358 -t tool/screenshots/tracing.dart
+```
+
+With Chrome installed, run the [capture tool](tool/screenshots/capture.mjs) in a third terminal. The browser runs headlessly with sound muted.
 
 ```sh
 npm install --no-save --package-lock=false playwright
 BASE=http://localhost:7357 OUT=screenshots/readme node tool/screenshots/capture.mjs readme
-preview=$(mktemp -d)
-STROKE_PREVIEW="$preview" flutter test test/tracing_pad_test.dart
-cp "$preview/kannada.png" "$preview/malayalam.png" "$preview/tamil.png" screenshots/readme/strokes/
 ```
+
+</details>
 
 ## Community and licence
 

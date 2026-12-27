@@ -69,7 +69,15 @@ async function silentPage(context) {
 
 // BASE=http://localhost:7357 OUT=screenshots/readme node tool/screenshots/capture.mjs readme
 if (MODE === 'readme') {
+  const tracing = process.env.TRACING_BASE ?? 'http://localhost:7358';
   const screens = [
+    ['league', 'league-lab?film=true'],
+    ['round', 'showcase', [245, 110], [210, 700, 2600], [210, 505, 2100]],
+    ['flashcards', 'showcase', [330, 110], [210, 780, 4000]],
+    ['letter-match', 'showcase', [245, 110], [210, 700, 2600], [210, 608, 2000]],
+    ...['kannada', 'tamil', 'malayalam'].map(script => [
+      'writing-' + script, tracing + '/?script=' + script,
+    ]),
     ['sourav', 'story?lang=or&episode=s1e01&line=7', [210, 214, 2400]],
     ['dev', 'story?lang=kn&episode=s1e01&line=3', [210, 214, 2300]],
     ['simran', 'story?lang=te&episode=s1e01&line=4', [210, 214, 2000]],
@@ -88,8 +96,10 @@ if (MODE === 'readme') {
     });
     try {
       const page = await silentPage(context);
-      await page.goto(BASE + '/' + route);
-      await page.waitForTimeout(8500);
+      await page.goto(new URL(route, BASE + '/').href);
+      await page.mouse.move(414, 80);
+      await page.locator('.loading').waitFor({ state: 'detached', timeout: 60000 });
+      await page.waitForTimeout(name.startsWith('writing-') ? 3200 : 6000);
       for (const [x, y, ms] of taps) {
         await page.mouse.click(x, y);
         await page.mouse.move(414, 80);
