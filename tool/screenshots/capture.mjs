@@ -6,9 +6,9 @@
  * `/league-lab` are routed without one precisely so this can work - and so
  * anyone can be shown the app without an account.
  *
- *   flutter build web --wasm
- *   (cd build/web && python3 -m http.server 5050)
- *   node tool/screenshots/capture.mjs              # everything
+ *   flutter run -d web-server --web-port 5050 --no-pub
+ *   OUT=screenshots/readme node tool/screenshots/capture.mjs readme
+ *   node tool/screenshots/capture.mjs              # feature gallery
  *   node tool/screenshots/capture.mjs languages    # per-language shots only
  *
  * The per-language shots (feature-lesson-<lang>, feature-firstwords-<lang>,
@@ -52,7 +52,63 @@ mkdirSync(OUT, { recursive: true });
 const MODE = process.argv[2] ?? 'all';
 // The installed Chrome avoids a second browser download; set CHANNEL= to use
 // Playwright's own build instead.
-const browser = await chromium.launch({ channel: process.env.CHANNEL ?? 'chrome' });
+const browser = await chromium.launch({
+  headless: true,
+  args: ['--mute-audio'],
+  channel: process.env.CHANNEL ?? 'chrome',
+});
+
+async function silentPage(context) {
+  const page = await context.newPage();
+  await page.addInitScript(() => {
+    speechSynthesis.speak = (u) =>
+      setTimeout(() => u.dispatchEvent(new Event('end')), 400);
+  });
+  return page;
+}
+
+// BASE=http://localhost:7357 OUT=screenshots/readme node tool/screenshots/capture.mjs readme
+if (MODE === 'readme') {
+  const screens = [
+    ['sourav', 'story?lang=or&episode=s1e01&line=7', [210, 214, 2400]],
+    ['dev', 'story?lang=kn&episode=s1e01&line=3', [210, 214, 2300]],
+    ['simran', 'story?lang=te&episode=s1e01&line=4', [210, 214, 2000]],
+    ['letters', 'showcase', [210, 610, 2600]],
+    ['letter', 'showcase', [210, 610, 2500], [153, 350]],
+    ['welcome', ''],
+    ['word', 'showcase', [50, 150], [210, 440, 5000]],
+    ['sentence', 'showcase', [163, 109], [210, 525, 5000]],
+    ['path', 'showcase', [210, 350, 5000]],
+    ['match', 'showcase', [245, 110], [210, 700, 2600]],
+  ];
+  async function capture([name, route, ...taps]) {
+    const context = await browser.newContext({
+      viewport: { width: 420, height: 900 }, deviceScaleFactor: 2,
+      colorScheme: 'light',
+    });
+    try {
+      const page = await silentPage(context);
+      await page.goto(BASE + '/' + route);
+      await page.waitForTimeout(8500);
+      for (const [x, y, ms] of taps) {
+        await page.mouse.click(x, y);
+        await page.mouse.move(414, 80);
+        await page.waitForTimeout(ms ?? 900);
+      }
+      await page.screenshot({ path: OUT + '/' + name + '.png' });
+      console.log(name);
+    } finally {
+      await context.close();
+    }
+  }
+  const requested = process.argv.slice(3);
+  const selected = screens.filter(([name]) => !requested.length || requested.includes(name));
+  for (let i = 0; i < selected.length; i += 2) {
+    await Promise.all(selected.slice(i, i + 2).map(capture));
+  }
+  await browser.close();
+  process.exit(0);
+}
 
 async function shoot(name, language, entry, { wait = 7000, dark = false, then } = {}) {
   const context = await browser.newContext({
@@ -61,11 +117,11 @@ async function shoot(name, language, entry, { wait = 7000, dark = false, then } 
     colorScheme: dark ? 'dark' : 'light',
     reducedMotion: 'no-preference',
   });
-  const page = await context.newPage();
+  const page = await silentPage(context);
   const errors = [];
   page.on('pageerror', (error) => errors.push(String(error).slice(0, 160)));
 
-  await page.goto(`${BASE}/#/showcase`, { waitUntil: 'load' });
+  await page.goto(`${BASE}/showcase`, { waitUntil: 'load' });
   await page.waitForTimeout(BOOT_MS);
   await page.mouse.click(...LANGUAGE[language]);
   await page.waitForTimeout(700);
@@ -118,7 +174,7 @@ async function shootCourseFile(name = 'feature-course-json', path = 'assets/cour
     return `<span style="padding-left:calc(52px + ${indent + 4}ch);text-indent:-4ch">${paint(line.trimStart())}</span>`;
   }).join('')}</pre>`;
   const context = await browser.newContext({ viewport: { width: 420, height: 860 }, deviceScaleFactor: 2 });
-  const page = await context.newPage();
+  const page = await silentPage(context);
   await page.setContent(html);
   await page.screenshot({ path: `${OUT}/${name}.png` });
   console.log(`${name.padEnd(34)} ok`);
@@ -204,8 +260,8 @@ await shoot('feature-match-telugu', 'telugu', 'match', {
     deviceScaleFactor: 2,
     reducedMotion: 'no-preference',
   });
-  const page = await context.newPage();
-  await page.goto(`${BASE}/#/league-lab`, { waitUntil: 'load' });
+  const page = await silentPage(context);
+  await page.goto(`${BASE}/league-lab`, { waitUntil: 'load' });
   await page.waitForTimeout(BOOT_MS);
 
   const tap = () => page.mouse.click(164, 892);   // "Finish a lesson +85 XP"

@@ -1,296 +1,137 @@
-<h1 align="center">Varnamala 🦚</h1>
-
+<h1 align="center">Varnamala</h1>
+<p align="center"><strong>A little every day. A language for life.</strong></p>
 <p align="center">
-  <b>The language courses nobody else will build.</b><br>
-  Thirteen Indian languages. Open source, ad-free, and free forever.
+  <a href="https://varnamala.org/">Open the app</a> ·
+  <a href="https://varnamala.org/showcase">Try a lesson without signing in</a> ·
+  <a href="https://varnamala-media.pages.dev/katha-auto-kannada.mp4">Watch a Kannada scene</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
-<p align="center">
-  <a href="https://varnamala.org/showcase"><img alt="Try it now" src="https://img.shields.io/badge/Try%20it-no%20sign%20up%20needed-12857C?style=for-the-badge"></a>
-</p>
+Varnamala is a free, open-source language app for English speakers. Learn the word for water, practise introducing yourself, or find out what to say when an auto driver quotes a fare of 150 rupees.
 
 <p align="center">
-  <img alt="Flutter" src="https://img.shields.io/badge/Flutter-3.50.0-blue?logo=flutter">
-  <img alt="Dart" src="https://img.shields.io/badge/Dart-3.14.0-blue?logo=dart">
-  <img alt="Licence" src="https://img.shields.io/badge/licence-GPL--3.0-green">
-  <img alt="Languages" src="https://img.shields.io/badge/languages-13-E8A317">
-  <img alt="Questions" src="https://img.shields.io/badge/questions-10%2C530-9B59B6">
-  <a href="https://discord.gg/eVpmZp4Ktt"><img alt="Discord" src="https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white"></a>
-  <a href="https://www.patreon.com/16665184/join"><img alt="Patreon" src="https://img.shields.io/badge/Patreon-support-F96854?logo=patreon&logoColor=white"></a>
+  <img width="31%" src="screenshots/readme/welcome.png" alt="Maya welcomes learners on a beach with a Try a lesson button">
+  <img width="31%" src="screenshots/readme/path.png" alt="Kannada course islands with First Words, Basics and optional Colours and Numbers">
+  <img width="31%" src="screenshots/readme/dev.png" alt="Dev asks Raju for a ride to Gandhi Nagar in Kannada">
 </p>
+
+## Why we build it
+
+A person moving to Bengaluru might need to ask for a ride on their first morning. They might also want to read the destination on a bus a few weeks later. Both are good reasons to learn Kannada. You can start with the conversation and learn the script at your own pace.
+
+We started with languages spoken across South Asia. We want the people who use a language every day to have a say in how it's taught. You can inspect a translation, suggest a more natural reply, or correct the way a letter is drawn. The [lessons](assets/courses), [handwriting paths](assets/alphabets/strokes) and [story scripts](stories) are all in this repository.
+
+**No ads, no paid lessons, no running out of hearts.** A mistake gives you another chance to practise. When a course uses Latin letters to represent speech, the [answer checker](lib/core/answer_similarity.dart) accepts common spelling variations. For example, you can write *dhanyavaad* or *dhanyavad*.
+
+## From a picture to a conversation
 
 <p align="center">
-  <img src="screenshots/feature/feature-path.png" width="240" alt="The course path, First words first">
-  <img src="screenshots/feature/feature-answer-wrong.png" width="240" alt="A wrong answer marked, with the right one lit up">
-  <img src="screenshots/feature/feature-league-climb.png" width="240" alt="Overtaking two people on the league board">
+  <img width="31%" src="screenshots/readme/word.png" alt="A glass of water and four Hindi words to choose from">
+  <img width="31%" src="screenshots/readme/sentence.png" alt="A Tamil conversation exercise asks how to answer Unga peru enna?">
+  <img width="31%" src="screenshots/readme/match.png" alt="Match Madness offers a 60-second word or letter matching game">
 </p>
 
----
+- **First Words** introduces 85 everyday words in pictures. Start with food and family, then learn words for body parts, kitchen ingredients and things around you.
+- **Discover, Build and Recall** take a question through different kinds of practice. Pick a reply, put words in order, then type a missing word from memory.
+- **Colours and Numbers** have their own progress. Practise 11 colours, count, work with prices or try fractions whenever you like. You can skip these lessons and keep moving along the main path.
+- **Flashcards** bring words back when they're due for review. **Match Madness** gives you a minute to pair words with meanings or letters with sounds. Each language has its own league.
 
-## Why this exists
+### Languages
 
-Duolingo teaches High Valyrian. It does not teach Kannada, Malayalam, Odia or
-Assamese — languages with tens of millions of speakers each. The economics of a
-venture-backed app never reach them, and they never will.
+Choose a region in the language picker. Each of the 16 available languages has 16 bundled courses.
 
-So we build those instead.
+| Region | Languages |
+| --- | --- |
+| South Asia | Assamese, Bengali, Gujarati, Hindi, Kannada, Malayalam, Marathi, Nepali, Odia, Sanskrit, Tamil, Telugu, Urdu |
+| Europe | German, Italian, Spanish |
 
-- **No hearts, no energy.** Learning shouldn't stop because you made a mistake.
-  Ours genuinely don't deplete — that's a line in the source, not a slogan.
-- **No pay-to-win, no ads, no dark patterns.** A lesson is never behind a wall.
-- **Judged on the word, not the spelling.** Romanized Indian languages have no
-  single correct spelling. *dhanyavaad*, *danyavad* and *dhanyavad* are one word
-  written by three people, and all three are accepted.
-- **Your name is yours.** The leaderboard shows a handle and a generated avatar.
-  Your real name and email are never visible to another learner.
+**Help review a starter course.** [Navajo](docs/review/navajo.yaml), [Southern Quechua](docs/review/quechua.yaml) and [isiZulu](docs/review/zulu.yaml) each have four text-only courses in debug builds. Fluent speakers can review the vocabulary and conversations before the courses open to everyone.
 
----
+## Stories you can follow one line at a time
 
-## Languages
+Open **Stories** after choosing your language. In Bhubaneswar, Sourav is trying to find an address when he meets a street vendor. In Hyderabad, Simran is trying to convince a new acquaintance to just call her Simran.
 
-The bundled *First words* course teaches **85 illustrated words** before
-the sentence courses. Optional picture lessons on the Learn tab cover **11
-colours** and **numbers from counting to shopping and fractions**.
+<p align="center">
+  <img width="39%" src="screenshots/readme/sourav.png" alt="Hari calls out to customers at his dahibara cart in an Odia episode">
+  <img width="39%" src="screenshots/readme/simran.png" alt="Simran introduces herself at the station in the Telugu episode Irani Chai">
+</p>
 
-| | | | |
-|---|---|---|---|
-| **Assamese** অসমীয়া | **Bengali** বাংলা | **Gujarati** ગુજરાતી | **Hindi** हिन्दी |
-| **Kannada** ಕನ್ನಡ | **Malayalam** മലയാളം | **Marathi** मराठी | **Nepali** नेपाली |
-| **Odia** ଓଡ଼ିଆ | **Sanskrit** संस्कृतम् | **Tamil** தமிழ் | **Telugu** తెలుగు |
-| **Urdu** اردو | **German** Deutsch | **Italian** Italiano | **Spanish** Español |
+Follow the highlighted words as the characters speak. Slow down a line, replay it or tap a word for its meaning. Resume the scene when you're ready. The shelf remembers where you left off.
 
-**India is where we started, not where we stop.** The same engine and the same
-JSON course format work for any language. We especially want to host the ones
-big platforms have skipped — Native American and First Nations languages,
-Indigenous languages of Latin America and the Pacific, and minority and
-endangered languages anywhere.
+| Series | Listen in | Episodes on the shelf |
+| --- | --- | ---: |
+| [Dev in the City](stories/dev-in-the-city) | Kannada or Hindi | 20 |
+| [Riya in Chennai](stories/riya-in-chennai) | Tamil | 20 |
+| [Meera in Kochi](stories/meera-in-kochi) | Malayalam | 20 |
+| [Sourav in Bhubaneswar](stories/sourav-in-bhubaneswar) | Odia | 10 |
+| [Simran in Hyderabad](stories/simran-in-hyderabad) | Telugu | 6 |
 
-We are not writing those courses ourselves. A language belongs to the people who
-speak it, and many communities hold their own protocols about who may teach and
-record theirs. What we provide is the platform, the tooling and the hosting —
-free, forever, with the content under your control. If you speak one of these
-languages and want it on Varnamala,
-**[open an issue](https://github.com/rshrc/Varnamala/issues)** and we will help
-you build it.
+**How the characters move.** [Maya](lib/views/widgets/maya.dart), the peacock you meet on the welcome screen, and [Dev's cast](lib/views/story/scene/rive/story_rive_cast.dart) use Rive. Other series use characters and sets drawn in [Flutter and Flame](lib/views/story/scene). The reader follows the recording's playback position to keep speech, expressions and word highlights together when you pause or change speed.
 
----
+## Learn where the pen goes next
 
-## A look around
+<p align="center">
+  <img width="36%" src="screenshots/readme/letters.png" alt="Kannada vowel and consonant tiles with pronunciation buttons">
+  <img width="36%" src="screenshots/readme/letter.png" alt="The Kannada vowel ಆ with its aa reading and Hear it and Write it buttons">
+</p>
 
-### Stories you can hear
+Pick a letter, tap **Hear it**, then **Write it**. A moving guide shows where to start and which way to draw. Lift your finger to advance to the next stroke, or clear the pad and try again. Letters without a path have a faint outline to trace.
 
-Choose your language and open Stories. Follow *Sourav in Bhubaneswar* for
-10 episodes in Odia or *Simran in Hyderabad* for 6 episodes in Telugu.
-Tamil learners can watch *Riya in Chennai* and Malayalam learners can
-watch *Meera in Kochi*.
+The sheets below come straight from the app's handwriting data. Each dot shows where to put the pen down. The colours show stroke order. Select a sheet to see it at full size.
 
-*Dev in the City* is an illustrated story series. Dev has just moved to
-Bengaluru and is meeting the city one conversation at a time, told in Kannada
-and Hindi by a cast of recorded voices. Each word lights up as it is spoken,
-and any word can be tapped for its meaning.
+| Kannada · 49 letters | Tamil · 35 letters | Malayalam · 49 letters |
+| :---: | :---: | :---: |
+| [![Kannada stroke order](screenshots/readme/strokes/kannada.png)](screenshots/readme/strokes/kannada.png) | [![Tamil stroke order](screenshots/readme/strokes/tamil.png)](screenshots/readme/strokes/tamil.png) | [![Malayalam stroke order](screenshots/readme/strokes/malayalam.png)](screenshots/readme/strokes/malayalam.png) |
 
-Here, on his first day, Dev haggles with Raju the auto driver:
+The [Kannada paths](assets/alphabets/strokes/kannada.yaml) were drawn by hand. The [Tamil](assets/alphabets/strokes/tamil.yaml) and [Malayalam](assets/alphabets/strokes/malayalam.yaml) paths started as drafts from typefaces. Teachers can help check the starting points, direction and order against everyday handwriting.
 
-<!-- To play this inline on GitHub, drag media/katha-auto-kannada.mp4 into
-     GitHub's README editor and put the github.com/user-attachments/... URL it
-     gives on its own line in place of the link below. -->
-**[▶ Watch: Dev and the auto driver, in Kannada (54 s, with sound)](https://varnamala-media.pages.dev/katha-auto-kannada.mp4)**
+## Contribute
 
-### Words before sentences
+A useful first contribution can be as small as a single word. [Open an issue](https://github.com/rshrc/Varnamala/issues) with the language, the lesson or episode, what you saw, and what you would say instead. Mention the region or dialect if it matters.
 
-Eighty-five everyday words, taught with pictures and audio, before you are asked to
-build a single sentence. Learners told us they were assembling sentences out of
-vocabulary nobody had taught them, so *First words* now opens every path.
+| To work on | Start here |
+| --- | --- |
+| A lesson, picture label or dictionary hint | [Course authoring guide](docs/course-authoring.md) and [picture practice data](assets/courses/pictures.yaml) |
+| A letter or stroke | [Stroke files](assets/alphabets/strokes), [tracing pad](lib/views/characters/tracing_pad.dart) and [path tests](test/tracing_pad_test.dart) |
+| A story, translation or scene | [Story format](stories/README.md) and [series catalogue](lib/courses/story/story_catalogue.dart) |
+| App code or a bug report | [Contributing](CONTRIBUTING.md) and [development setup](DEVELOPMENT.md) |
 
-<table>
-<tr>
-<td width="33%"><img src="screenshots/feature/feature-firstwords-hindi.png" alt="A picture of water, the meaning, and four Hindi words"></td>
-<td width="33%"><img src="screenshots/feature/feature-answer-correct.png" alt="The chosen tile turns green"></td>
-<td width="33%"><img src="screenshots/feature/feature-answer-wrong.png" alt="The wrong pick is marked and the answer lights up"></td>
-</tr>
-<tr>
-<td>A picture, its meaning, and the word read aloud — normally, or slowly.</td>
-<td>The verdict lands on the tile you touched, with a sound and a haptic.</td>
-<td><b>A miss marks <i>your</i> pick and lights up the right answer</b>, then says what it meant. No hearts lost, no lockout.</td>
-</tr>
-</table>
+### Run locally
 
-### Then sentences, thirteen ways
+Use Flutter 3.50 or newer with Dart 3.14 or newer, plus Ruby for the content tools. The Flutter app needs a development Firebase configuration, including the untracked `lib/firebase_options.dart`. Follow the [Firebase setup guide](FIREBASE_CONFIGURATION.md) before launching it.
 
-One authored question becomes six kinds of exercise — choice, word bank,
-sentence order, fill-the-blank by choice or by typing, picture matching — so
-the same content is met from several angles rather than drilled once.
-
-<table>
-<tr>
-<td width="33%"><img src="screenshots/feature/feature-word-bank.png" alt="Build the sentence from a word bank"></td>
-<td width="33%"><img src="screenshots/feature/feature-lesson-tamil.png" alt="A Tamil lesson"></td>
-<td width="33%"><img src="screenshots/feature/feature-lesson-bengali.png" alt="A Bengali lesson"></td>
-</tr>
-<tr>
-<td>Drag or tap words into place — never one without the other.</td>
-<td>Tamil.</td>
-<td>Bengali. Same engine, thirteen languages.</td>
-</tr>
-</table>
-
-### Learning the script
-
-Romanization gets you speaking. It does not get you reading a signboard. Every
-vowel and consonant of all thirteen writing systems is here, with sound and a
-tracing canvas.
-
-<table>
-<tr>
-<td width="33%"><img src="screenshots/feature/feature-script.png" alt="The Kannada alphabet with audio on every letter"></td>
-<td width="33%"><img src="screenshots/feature/feature-script-letter.png" alt="A single letter, with hear it and write it"></td>
-<td width="33%"><img src="screenshots/feature/feature-script-drawing.png" alt="Tracing a letter over its guide"></td>
-</tr>
-<tr>
-<td>Every letter, each with its sound.</td>
-<td>Tap one to hear it or to practise writing it.</td>
-<td>Trace over the guide, clear it, try again.</td>
-</tr>
-</table>
-
-### Practice that comes back to you
-
-<table>
-<tr>
-<td width="33%"><img src="screenshots/feature/feature-flashcard-front.png" alt="A Malayalam flashcard, front"></td>
-<td width="33%"><img src="screenshots/feature/feature-flashcard-answer.png" alt="The card turned over"></td>
-<td width="33%"><img src="screenshots/feature/feature-match-telugu.png" alt="Match Madness in Telugu"></td>
-</tr>
-<tr>
-<td>Cards sorted into new, due, learning and mastered — in either direction.</td>
-<td>Turn it over and say how it went. Difficult words come back sooner.</td>
-<td>Match Madness: pair words against a clock that never gets kinder.</td>
-</tr>
-</table>
-
-### Leagues you race in your own language
-
-A Tamil learner competes with Tamil learners. XP earned in one language counts
-for nothing in another, so nobody outranks you on a board they do not study.
-
-<table>
-<tr>
-<td width="50%"><img src="screenshots/feature/feature-league-climb.png" alt="Rows sliding as the learner overtakes two people"></td>
-<td width="50%"><img src="screenshots/feature/feature-league-podium.png" alt="Third place, with a bronze medal"></td>
-</tr>
-<tr>
-<td>Finish a lesson and you <i>watch</i> yourself overtake people — the rows genuinely move, caught here mid-slide.</td>
-<td>Land in the top three and the place is marked: a crown for first, medals for second and third, each with its own arrival.</td>
-</tr>
-</table>
-
-<sub>Captured from the app at <code>localhost:5050</code>. The
-<code>/showcase</code> and <code>/league-lab</code> routes are deliberately
-unguarded, so a headless browser — and anyone being shown the app — can reach
-these screens without an account.</sub>
-
----
-
-## Contributing
-
-**Adding a language means writing JSON, not Dart.** Lesson content lives as
-hand-editable files under `assets/courses/<language>/`, and a Ruby validator
-checks your work before it ever reaches the app.
-
-```bash
-ruby tool/validate_courses.rb            # every language
-ruby tool/validate_courses.rb tamil      # just one
-```
-
-Start with **[docs/course-authoring.md](docs/course-authoring.md)** — it has the
-full schema, the content rules, and worked examples.
-
-### Running it locally
-
-```bash
-git clone https://github.com/rshrc/Varnamala
+```sh
+git clone https://github.com/rshrc/Varnamala.git
 cd Varnamala
+git switch dev
 flutter pub get
-flutter pub run build_runner build
-flutter run
+flutter pub run build_runner build --delete-conflicting-outputs
+ruby tool/story_build.rb
+flutter run -d web-server --web-hostname localhost --web-port 7357
 ```
 
-For a production web bundle, build both WebAssembly and its automatic
-JavaScript fallback:
+Open `http://localhost:7357/showcase` for the sample lessons or `http://localhost:7357/story?lang=or&episode=s1e01` for the first Odia episode. The story build generates local scene and dialogue files. Recorded voices stream separately.
 
-```bash
-flutter build web --wasm --release
+### Check your changes
+
+```sh
+ruby tool/validate_courses.rb
+ruby tool/story_build.rb --check
+flutter test
 ```
 
-Modern compatible browsers select `main.dart.wasm`; Flutter's generated loader
-serves `main.dart.js` to browsers without the required WebAssembly features.
+The [screenshot tool](tool/screenshots/capture.mjs) uses Playwright and headless Chrome against a running app. Run it from another terminal. The tracing tests also render a standalone test pad, so copy only the three letter sheets into the gallery.
 
-You will need your own `google-services.json` (Android) and
-`GoogleService-Info.plist` (iOS) for the Firebase features — see
-[FIREBASE_CONFIGURATION.md](FIREBASE_CONFIGURATION.md). The
-[development guide](DEVELOPMENT.md) lists the access to ask for.
+```sh
+npm install --no-save --package-lock=false playwright
+BASE=http://localhost:7357 OUT=screenshots/readme node tool/screenshots/capture.mjs readme
+preview=$(mktemp -d)
+STROKE_PREVIEW="$preview" flutter test test/tracing_pad_test.dart
+cp "$preview/kannada.png" "$preview/malayalam.png" "$preview/tamil.png" screenshots/readme/strokes/
+```
 
-**Everything is welcome:** a bug fix, a new language course, a better
-illustration, a correction to a sentence that no native speaker would say.
+## Community and licence
 
----
+[Join the discussion on Discord](https://discord.gg/eVpmZp4Ktt) or [support development on Patreon](https://www.patreon.com/16665184/join). Contributions help cover hosting and recorded voices.
 
-## How it is built
-
-- **Flutter + Firebase.** Provider for state, GetIt and Injectable for wiring,
-  Freezed for models, Auto Route for navigation.
-- **Content is data, not code.** Sixteen courses per language as JSON, loaded
-  and cached per language, with a Ruby validator and a Dart test suite over it.
-- **Courses can update without an app release.** A published release in
-  Firestore overrides the bundled JSON, and the bundle is the offline fallback.
-- **Exercises are generated, not authored one by one.** One reviewed question
-  becomes six kinds of interaction, seeded so a rebuild never reshuffles the
-  tiles under your thumb.
-- **Theming is systematic.** Six palettes × light and dark, every colour derived
-  from hue relationships, with a test that fails any palette below WCAG
-  contrast.
-
----
-
-## Roadmap
-
-**Shipped**
-- Optional Colours and Numbers practice with independent progress
-- *First words* — 85 everyday words with pictures, before any sentence
-- Six exercise types with adaptive retry
-- Per-language leagues, with the climb animated
-- Script practice and letter tracing for all thirteen writing systems
-- Flashcard review with spaced repetition
-- Text-to-speech per language, at normal and slow speed
-- Six colour themes, light and dark, contrast-tested
-
-**Next**
-- Daily practice reminders
-- Listening and speaking exercises
-- Native script alongside the romanization
-- Courses taught *from* an Indian language, not only from English
-
-**Wanted**
-- Native American and First Nations languages
-- Indigenous languages of Latin America and the Pacific
-- Any minority or endangered language with speakers willing to author it
-
----
-
-## Support
-
-This is a passion project. If you believe in open, ad-free education:
-
-<a href="https://www.patreon.com/16665184/join">
-  <img src="https://c5.patreon.com/external/logo/become_a_patron_button.png" alt="Become a Patron" width="180" />
-</a>
-
-It pays for servers and keeps the app free forever. Contributing a course is
-worth more than money.
-
----
-
-<p align="center">
-  <b>Join us in building a more learned world.</b><br>
-  <sub>GPL-3.0 — anything built on this stays open.</sub>
-</p>
+Varnamala is distributed under the [GNU GPL v3](LICENSE). See the separate credits for [vocabulary illustrations](assets/images/vocab/LICENSE) and [story assets and voices](assets/stories/ASSETS_LICENSES.md).
