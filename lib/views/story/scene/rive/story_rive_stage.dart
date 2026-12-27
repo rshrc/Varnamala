@@ -128,6 +128,10 @@ class StoryRiveStage {
       'kalyani' => 0.184,
       'naseema' => 0.188,
       'meera' || 'anu' => 0.195,
+      // Sourav in Bhubaneswar.
+      'bapi' => 0.135,
+      'sarojini' => 0.184,
+      'lipsa' => 0.195,
       _ => 0.19,
     },
     width: switch (character) {
@@ -135,7 +139,7 @@ class StoryRiveStage {
       'kid' => 1.12,
       'chaiwala' || 'neta' => 1.10,
       'son' => 0.93,
-      'kavin' => 1.1,
+      'kavin' || 'bapi' || 'hari' => 1.1,
       'lakshmi' => 0.96,
       'muniamma' || 'manager' || 'basheer' => 1.06,
       'kalyani' => 0.98,

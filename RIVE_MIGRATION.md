@@ -50,12 +50,12 @@ Columns: Design status, Rig status, Expression coverage, Movement coverage, Lip-
 | Anu | done | done | 6 of 6 | walk, chair, floor, 14 gestures | shared mouths, checked | awaiting export | rig QA done | none known |
 | Kalyani | done | done | 6 of 6 | walk with saree sway, chair, floor, walking stick | shared mouths, checked | awaiting export | rig QA done | stick stays upright while walking |
 | **Sourav in Bhubaneswar (Odia)** | | | | | | | | |
-| Sourav | not started | | | | | | | |
-| Sarojini | not started | | | | | | | |
-| Bapi | not started | | | | | | | |
-| Lipsa | not started | | | | | | | |
-| Hari | not started | | | | | | | |
-| Baba | not started | | | | | | | |
+| Sourav | done | done | 6 of 6 | walk, chair, floor, 14 gestures, phone | shared mouths, checked | awaiting export | rig QA done | none known |
+| Sarojini | done | done | 6 of 6 | walk with saree sway, chair, floor | shared mouths, checked | awaiting export | rig QA done | none known |
+| Bapi | done | done | 6 of 6 | walk, chair, floor (child-sized by zoom) | shared mouths, checked | awaiting export | rig QA done | adult knees scaled down; shorts sit a little low up close |
+| Lipsa | done | done | 6 of 6 | walk, chair, floor, 14 gestures | shared mouths, checked | awaiting export | rig QA done | none known |
+| Hari | done | done | 6 of 6 | walk, chair, floor (lungi), bare arms | shared mouths, checked | awaiting export | rig QA done | none known |
+| Baba | done | done | 6 of 6 | walk, chair, floor | shared mouths, checked | awaiting export | rig QA done | none known |
 | **Simran in Hyderabad (Telugu)** | | | | | | | | |
 | Simran | not started | | | | | | | |
 | Padma | not started | | | | | | | |
@@ -87,6 +87,8 @@ Not covered yet:
 
 **Malayalam.** Every pose is `standing` (Kalyani has one `standing_phone`). Moves: smile, think, eyes_wide, fume, sigh_nod, point, nod, head_shake, wave; all map. The one scene cue, `door.open`, swings the blue door open. Props: the blue and red bags (at the owner's feet), the door photo, letter, route map and wet route map (held), the notice (on the wall), and the rain coming (clouds).
 
+**Odia.** Every pose is `standing` (Sourav has one `standing_phone`). Moves: eyes_wide, smile, nod, think, sigh_nod, fume, cheer, point, head_shake, wave; all map. No props and no scene cues. All 26 backgrounds have a drawing: 14 of the series' own, the Cuttack house and dining room at night as the shared interior under Twilight, and the terrace, office, kitchen and dining room from the shared staging.
+
 ## Rig limits found along the way
 
 - The jawline shapes carry Dev's skin colour hard-coded, so new looks leave
@@ -101,6 +103,7 @@ Not covered yet:
 - 2026-12-27: Tamil rig QA. `rive . --verify` 0 errors, inspect problems [],
   nine `--commands` sheets checked.
 - 2026-12-27: Malayalam rig QA. Five `--commands` sheets checked; Kalyani's stick moved off the hand after it crossed her face in gestures; Basheer's shirt shortened so the mundu shows.
+- 2026-12-27: Odia rig QA. Six `--commands` sheets checked; Hari's lungi checks narrowed where they stuck out past the cloth. Fourteen places screenshotted; black gaps on the cart street and Cuttack street, the stadium's solid centre circle and the bus floor fixed.
 - 2026-12-27: `flutter test test/story_panels_render_test.dart`, all 376 panels
   byte-for-byte identical to the snapshots taken before any change (Tamil is
   still gated, so this proves the shared staging changes left Dev alone).

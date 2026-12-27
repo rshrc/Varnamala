@@ -12,6 +12,7 @@ extension _Series on StoryRiveCast {
     final drawn = switch (scene.series) {
       'riya-in-chennai' => _chennaiSet(c),
       'meera-in-kochi' => _kochiSet(c),
+      'sourav-in-bhubaneswar' => _odishaSet(c),
       _ => false,
     };
     if (drawn && _effects['power'] == 'cut') _put(c, 'Twilight', 0, 0);
