@@ -5,9 +5,20 @@ import 'package:words625/views/story/scene/engine/story_actor.dart';
 import 'package:words625/views/story/scene/engine/story_palette.dart';
 import 'package:words625/views/story/scene/sets/aunty_house.dart';
 import 'package:words625/views/story/scene/sets/chennai_library.dart';
+import 'package:words625/views/story/scene/sets/cuttack_street.dart';
+import 'package:words625/views/story/scene/sets/kalinga_stadium.dart';
+import 'package:words625/views/story/scene/sets/hyd_street.dart';
+import 'package:words625/views/story/scene/sets/irani_cafe.dart';
 import 'package:words625/views/story/scene/sets/kochi_jetty.dart';
 import 'package:words625/views/story/scene/sets/kochi_lane.dart';
 import 'package:words625/views/story/scene/sets/kochi_printshop.dart';
+import 'package:words625/views/story/scene/sets/hyd_festival.dart';
+import 'package:words625/views/story/scene/sets/ludhiana.dart';
+import 'package:words625/views/story/scene/sets/mo_bus.dart';
+import 'package:words625/views/story/scene/sets/puri.dart';
+import 'package:words625/views/story/scene/sets/raja_swing.dart';
+import 'package:words625/views/story/scene/sets/river_ghat.dart';
+import 'package:words625/views/story/scene/sets/station_platform.dart';
 import 'package:words625/views/story/scene/staging/poses/amma_poses.dart';
 import 'package:words625/views/story/scene/staging/poses/chaiwala_poses.dart';
 import 'package:words625/views/story/scene/staging/poses/cow_poses.dart';
@@ -60,6 +71,24 @@ class StoryStaging {
     'char.naseema' => placeLakshmi(placement),
     'char.anu' => placeDaughter(placement),
     'char.kalyani' => placeAmma(placement),
+    // Sourav in Bhubaneswar.
+    'char.sourav' => placeKarthik(placement),
+    'char.sarojini' => placeLakshmi(placement),
+    'char.bapi' => placeKavin(placement),
+    'char.lipsa' => placePriya(placement),
+    'char.hari' => placeSelvam(placement),
+    'char.baba' => placeManager(placement),
+    // Simran in Hyderabad.
+    'char.simran' => placeRiya(placement),
+    'char.padma' => placeLakshmi(placement),
+    'char.rao' => placeManager(placement),
+    'char.chaitu' => placeKarthik(placement),
+    'char.salim' => placeBroker(placement),
+    'char.sravya' => placeDaughter(placement),
+    'char.shyamala' => placePriya(placement),
+    'char.harpreet' => placeAmma(placement),
+    'char.biji' => placeBiji(placement),
+    'char.ravi' => placeSon(placement),
     _ => unplaced(placement),
   };
 
@@ -76,7 +105,11 @@ class StoryStaging {
     'bg.home_dining' => 228,
     'bg.office' => 226,
     'bg.kitchen' || 'bg.meeting_room' => 226,
-    'bg.terrace' || 'bg.terrace_night' || 'bg.terrace_festival' => 230,
+    'bg.terrace' ||
+    'bg.terrace_night' ||
+    'bg.terrace_festival' ||
+    'bg.terrace_kites' ||
+    'bg.terrace_lohri' => 230,
     'bg.chennai_library' ||
     'bg.chennai_library_closed' ||
     'bg.chennai_library_wet' => ChennaiLibraryBackdrop.ground,
@@ -91,6 +124,35 @@ class StoryStaging {
     'bg.kochi_blue_door_open' => KochiLaneBackdrop.ground,
     'bg.kochi_printshop' => KochiPrintshopBackdrop.ground,
     final bg when bg.startsWith('bg.aunty_house') => AuntyHouseBackdrop.ground,
+    'bg.dahibara_cart' ||
+    'bg.cuttack_street' ||
+    'bg.fish_market' ||
+    'bg.cuttack_pandal' => OdiaStreetBackdrop.ground,
+    'bg.mo_bus' => MoBusBackdrop.ground,
+    'bg.raja_swing' => RajaSwingBackdrop.ground,
+    'bg.puri_crowd' ||
+    'bg.rath_khala' ||
+    'bg.puri_beach' => PuriBackdrop.ground,
+    'bg.kalinga_stadium' => KalingaStadiumBackdrop.ground,
+    'bg.mahanadi_ghat' ||
+    'bg.river_ghat_dawn' ||
+    'bg.bali_jatra' => RiverGhatBackdrop.ground,
+    'bg.cuttack_home_night' || 'bg.storm_morning' => AuntyHouseBackdrop.ground,
+    'bg.home_dining_night' => 228,
+    'bg.irani_cafe' || 'bg.irani_cafe_night' => IraniCafeBackdrop.ground,
+    'bg.hyd_rain_traffic' ||
+    'bg.hyd_flood_street' ||
+    'bg.bonalu_street' => HydStreetBackdrop.ground,
+    'bg.secunderabad_station' || 'bg.bbsr_station' => PlatformBackdrop.ground,
+    'bg.ludhiana_hospital' => LudhianaHospitalBackdrop.ground,
+    'bg.punjab_home' || 'bg.punjab_home_festival' => PunjabHomeBackdrop.ground,
+    'bg.flower_market' => FlowerMarketBackdrop.ground,
+    'bg.canal_night' => CanalNightBackdrop.ground,
+    'bg.airport_arrivals' => AirportArrivalsBackdrop.ground,
+    'bg.jammi_tree' => JammiTreeBackdrop.ground,
+    'bg.dasara_stage' => DasaraStageBackdrop.ground,
+    'bg.muggu_lane' => MugguLaneBackdrop.ground,
+    final bg when bg.startsWith('bg.padma_house') => AuntyHouseBackdrop.ground,
     _ => 216,
   };
 

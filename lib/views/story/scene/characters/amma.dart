@@ -17,14 +17,18 @@ enum AmmaCarrying { suitcase, tiffin, jar, phone, nothing }
 /// that is twenty-four degrees, a grey streak in her bun, and an old
 /// hard-shell suitcase with a cloth bag of pickle jars tied to its handle.
 ///
-/// [seated] drops the legs, for the back of an auto.
+/// [seated] drops the legs, for the back of an auto. [elder] makes her a
+/// grandmother instead: white hair, no sindoor or bindi, a pale kurta, a
+/// white salwar and a slate cardigan.
 CutoutRig buildAmma({
   required String id,
   required Vector2 feet,
   double facing = 1,
   bool seated = false,
   AmmaCarrying carrying = AmmaCarrying.nothing,
+  bool elder = false,
 }) {
+  final look = elder ? _AmmaLook.elder : _AmmaLook.amma;
   const headRadius = 13.5;
   final skin = Color.lerp(StoryInk.skinWarm, StoryInk.paper, 0.06)!;
   final face = Face(
@@ -40,11 +44,11 @@ CutoutRig buildAmma({
       canvas,
       radius: headRadius,
       skin: skin,
-      hair: _ammaHair,
-      bindi: true,
+      hair: elder ? _elderHair : _ammaHair,
+      bindi: !elder,
     ),
   );
-  const cardigan = Color(0xFF7A2E2E);
+  final cardigan = look.cardigan;
   final cuff = Color.lerp(cardigan, StoryInk.ink, 0.25)!;
   final phone = carrying == AmmaCarrying.phone;
   // The tiffin is held out in front, the better to be smelled.
@@ -88,10 +92,12 @@ CutoutRig buildAmma({
     linkColor: StoryInk.brickShade,
     position: feet,
     headRadius: headRadius,
-    legs: seated ? null : RigPart(draw: (canvas, _) => _drawAmmaLegs(canvas)),
+    legs: seated
+        ? null
+        : RigPart(draw: (canvas, _) => _drawAmmaLegs(canvas, look)),
     torso: RigPart(
       priority: 1,
-      draw: (canvas, _) => _drawAmmaTorso(canvas, skin),
+      draw: (canvas, _) => _drawAmmaTorso(canvas, skin, look),
     ),
     head: head,
     face: face,
@@ -140,10 +146,68 @@ void _ammaHair(Canvas canvas, double r) {
 /// Sindoor-red in the parting.
 const _parting = StoryInk.brick;
 
-void _drawAmmaTorso(Canvas canvas, Color skin) {
+/// White, thinning at the temples, pulled into a small bun, with no
+/// colour in the parting.
+void _elderHair(Canvas canvas, double r) {
+  final hair = Paint()..color = Color.lerp(StoryInk.paper, StoryInk.ink, 0.18)!;
+  canvas.drawCircle(Offset(0, -r * 0.98), r * 0.42, hair);
+  canvas.drawPath(
+    Path()
+      ..moveTo(-r * 1.0, r * 0.05)
+      ..cubicTo(-r * 1.1, -r * 0.9, -r * 0.4, -r * 1.2, 0, -r * 1.14)
+      ..cubicTo(r * 0.4, -r * 1.2, r * 1.1, -r * 0.9, r * 1.0, r * 0.05)
+      ..lineTo(r * 0.84, -r * 0.34)
+      ..quadraticBezierTo(r * 0.5, -r * 0.86, 0, -r * 0.82)
+      ..quadraticBezierTo(-r * 0.5, -r * 0.86, -r * 0.84, -r * 0.34)
+      ..close(),
+    hair,
+  );
+  canvas.drawLine(
+    Offset(0, -r * 1.12),
+    Offset(0, -r * 0.84),
+    Paint()
+      ..color = StoryInk.ink.withValues(alpha: 0.25)
+      ..strokeWidth = r * 0.06,
+  );
+}
+
+/// The colours that tell Amma from a grandmother on the same rig.
+class _AmmaLook {
+  const _AmmaLook({
+    required this.cardigan,
+    required this.kurta,
+    required this.kurtaPrint,
+    required this.salwar,
+    required this.shoes,
+  });
+
+  final Color cardigan;
+  final Color kurta;
+  final Color kurtaPrint;
+  final Color salwar;
+  final Color shoes;
+
+  static final amma = _AmmaLook(
+    cardigan: const Color(0xFF7A2E2E),
+    kurta: Color.lerp(StoryInk.marigold, StoryInk.paper, 0.15)!,
+    kurtaPrint: StoryInk.brick,
+    salwar: Color.lerp(StoryInk.teal, StoryInk.paper, 0.35)!,
+    shoes: StoryInk.marigoldShade,
+  );
+
+  static final elder = _AmmaLook(
+    cardigan: Color.lerp(StoryInk.teal, StoryInk.ink, 0.55)!,
+    kurta: Color.lerp(StoryInk.paper, StoryInk.teal, 0.12)!,
+    kurtaPrint: StoryInk.teal,
+    salwar: Color.lerp(StoryInk.paper, StoryInk.ink, 0.06)!,
+    shoes: Color.lerp(StoryInk.brick, StoryInk.ink, 0.4)!,
+  );
+}
+
+void _drawAmmaTorso(Canvas canvas, Color skin, _AmmaLook look) {
   canvas.drawRect(const Rect.fromLTRB(-4, -89, 4, -80), Paint()..color = skin);
   // The kurta: printed, to the knee.
-  final kurtaColour = Color.lerp(StoryInk.marigold, StoryInk.paper, 0.15)!;
+  final kurtaColour = look.kurta;
   final kurta = Path()
     ..moveTo(-11, -84)
     ..quadraticBezierTo(-18, -83, -18, -74)
@@ -155,7 +219,7 @@ void _drawAmmaTorso(Canvas canvas, Color skin) {
   canvas.drawPath(kurta, Paint()..color = kurtaColour);
   canvas.save();
   canvas.clipPath(kurta);
-  final print = Paint()..color = StoryInk.brick.withValues(alpha: 0.55);
+  final print = Paint()..color = look.kurtaPrint.withValues(alpha: 0.55);
   for (var y = -80.0; y < -24; y += 7) {
     for (var x = -18.0; x < 19; x += 7) {
       canvas.drawCircle(Offset(x + ((y ~/ 7).isEven ? 0 : 3.5), y), 1.1, print);
@@ -163,11 +227,11 @@ void _drawAmmaTorso(Canvas canvas, Color skin) {
   }
   canvas.drawRect(
     const Rect.fromLTRB(-20, -29, 20, -24),
-    Paint()..color = StoryInk.brick,
+    Paint()..color = look.kurtaPrint,
   );
   canvas.restore();
   // The cardigan, open down the front.
-  const cardigan = Color(0xFF7A2E2E);
+  final cardigan = look.cardigan;
   for (final side in [-1.0, 1.0]) {
     canvas.drawPath(
       Path()
@@ -198,11 +262,10 @@ void _drawAmmaTorso(Canvas canvas, Color skin) {
   canvas.drawRect(const Rect.fromLTRB(4, -84, 9, -50), dupatta);
 }
 
-void _drawAmmaLegs(Canvas canvas) {
+void _drawAmmaLegs(Canvas canvas, _AmmaLook look) {
   // A teal salwar, loose and gathered at the ankle, so the legs read as
   // legs against a pale street.
-  final salwar = Paint()
-    ..color = Color.lerp(StoryInk.teal, StoryInk.paper, 0.35)!;
+  final salwar = Paint()..color = look.salwar;
   for (final side in [-1.0, 1.0]) {
     canvas.drawPath(
       Path()
@@ -217,7 +280,7 @@ void _drawAmmaLegs(Canvas canvas) {
   final cuff = Paint()..color = Color.lerp(StoryInk.paper, StoryInk.ink, 0.15)!;
   canvas.drawRect(const Rect.fromLTRB(-11, -7, -2, -4), cuff);
   canvas.drawRect(const Rect.fromLTRB(2, -7, 11, -4), cuff);
-  final jutti = Paint()..color = StoryInk.marigoldShade;
+  final jutti = Paint()..color = look.shoes;
   canvas.drawRRect(
     RRect.fromLTRBR(-13, -4, 0, 0.6, const Radius.circular(3)),
     jutti,
