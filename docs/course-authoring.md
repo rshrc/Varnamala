@@ -49,7 +49,7 @@ field. They are authored differently and are read by different code
 
 | | `words.json` | the other fifteen |
 |---|---|---|
-| shape | 5 levels x 12 `words` | 5-6 levels x 8-10 `questions` |
+| shape | 8 levels, 85 `words` | 5-6 levels x 8-10 `questions` |
 | teaches | one word against a picture | sentences |
 | learner does | picks a word or a picture, or types the word | picks, orders, builds, types |
 
@@ -76,7 +76,7 @@ empty space.
 
 ## `words.json` — the First words course
 
-Sixty everyday words against pictures, and no sentences at all. It exists
+First words teaches 85 everyday words through pictures. It exists
 because learners were being asked to assemble sentences out of vocabulary
 nobody had taught them.
 
@@ -84,7 +84,7 @@ nobody had taught them.
 {
   "course": "words",
   "title": "First words",
-  "description": "The sixty everyday words the rest of the course is built from.",
+  "description": "Everyday words in pictures, from family and food to the world outside.",
   "schema": 2,
   "levels": [
     {
@@ -101,31 +101,45 @@ nobody had taught them.
 
 - **`concept`** names an entry in `assets/courses/concepts.json` — a shared,
   language-independent idea carrying the English label and the picture. An
-  apple is an apple in all thirteen languages, so those are authored once.
-- **`word`** is the romanized target-language word. One word: a space is an
-  error.
+  apple is an apple in every language, so those are authored once.
+- **`word`** uses the course spelling. Use one word, except for Navajo
+  compounds that require spaces, such as `béésh bee haneʼé`.
 - **`gloss`** is optional, and narrows the concept's English label where the
   language demands it (`brother` → `elder brother`, `bread` → `flatbread`).
 
-Exactly **5 levels of 12 words**, together covering all sixty concepts exactly
-once. The validator enforces this, and enforces that every concept has a
-picture in `assets/images/vocab/`.
+The first five levels still have 12 words each. My body adds 10, In the
+kitchen adds 8 and Daily life adds 7. The validator checks that every
+concept occurs once and has a bundled SVG. Append levels to preserve
+existing progress. Languages with active Firestore releases pick up changes
+to First words when the course release is published.
 
 ### Pictures
 
-`tool/fetch_vocab_art.rb` downloads one flat SVG per concept from a pinned
-Twemoji release (CC-BY 4.0). Its table maps concept id to codepoint, and
-records in a comment why any concept uses a substitute glyph — a stethoscope
-for `doctor`, a carrot for `vegetable`. Adding a concept means adding a
-codepoint there and re-running it.
+Run `ruby tool/fetch_vocab_art.rb` to fetch missing pictures from the pinned
+Twemoji release (CC BY 4.0). The tool lists original SVGs in `DRAWN` and
+preserves them even when refreshing the downloaded images.
+
+### Optional picture practice
+
+The Learn tab also offers Colours and Numbers from the first visit. Their
+course IDs are `picture_colours` and `picture_numbers`. Keep both out of the
+path manifest. The sentence courses still use `colours` and `numbers`.
+
+In `assets/courses/pictures.yaml`, align each language row with the group's
+keys. Quote values like 'null' that YAML would otherwise interpret as data
+types. Numbers covers counting, teens, tens, shopping and quantities.
+Prices intentionally revisit 50 and 100. Use `ruby tool/picture_practice_art.rb`
+to regenerate the diagrams. Keep native spellings for device speech in
+`course_audio/<language>/pictures.yaml` and run `ruby tool/word_scripts.rb`
+to build the script hints alongside First words.
 
 ### Choosing the words
 
 - Pick the word a person would actually say, not the most formal one.
 - Avoid English loanwords. If the everyday word for *bread* is "bread", pick
   the nearest real word (`rotti`) and gloss it, or the exercise tests nothing.
-- Keep the sixty distinct: two words in one level that fold to the same
-  romanization (see `romanizationKey`) will confuse the typed exercises.
+- Use distinct answers within a level. If two words share a romanization key,
+  the typing exercise checks their spelling to distinguish them.
 - Every word should reappear later in a sentence course. This is the
   foundation, not a separate vocabulary list.
 

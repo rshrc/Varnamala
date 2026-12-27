@@ -48,9 +48,9 @@ So we build those instead.
 
 ## Languages
 
-Thirteen live today, each with **16 courses** — a picture-led *First words*
-course of sixty everyday words, then fifteen sentence courses. **10,530
-authored questions** and **780 illustrated words** in total.
+The bundled *First words* course teaches **85 illustrated words** before
+the sentence courses. Optional picture lessons on the Learn tab cover **11
+colours** and **numbers from counting to shopping and fractions**.
 
 | | | | |
 |---|---|---|---|
@@ -93,7 +93,7 @@ Here, on his first day, Dev haggles with Raju the auto driver:
 
 ### Words before sentences
 
-Sixty everyday words, taught with pictures and audio, before you are asked to
+Eighty-five everyday words, taught with pictures and audio, before you are asked to
 build a single sentence. Learners told us they were assembling sentences out of
 vocabulary nobody had taught them, so *First words* now opens every path.
 
@@ -250,8 +250,8 @@ illustration, a correction to a sentence that no native speaker would say.
 ## Roadmap
 
 **Shipped**
-- 13 languages × 16 courses — 10,530 questions and 780 illustrated words
-- *First words* — sixty everyday words with pictures, before any sentence
+- Optional Colours and Numbers practice with independent progress
+- *First words* — 85 everyday words with pictures, before any sentence
 - Six exercise types with adaptive retry
 - Per-language leagues, with the climb animated
 - Script practice and letter tracing for all thirteen writing systems
