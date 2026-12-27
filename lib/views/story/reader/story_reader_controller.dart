@@ -193,14 +193,18 @@ class StoryReaderController extends ChangeNotifier {
   }
 
   /// Plays line [index], moving the picture to its panel.
-  void play(int index) {
+  ///
+  /// With [carryOn] the line follows the one before it in the same take,
+  /// which is still playing: the recording is left running and this line
+  /// takes it over.
+  void play(int index, {bool carryOn = false}) {
     final beat = beats[index];
     _enterPanel(beat.panel);
     // Every line starts from a tap or from autoplay after one, so this runs
     // inside the first tap, which is when iPhone Safari allows audio.
     _voice.unlock();
     _wordVoice.unlock();
-    _stop();
+    _stop(keepVoice: carryOn);
     _index = index;
     _chunk.value = 0;
     _finished = false;
@@ -239,12 +243,31 @@ class StoryReaderController extends ChangeNotifier {
       language: story.language,
       casting: _castingFor(beat.speaker),
       rate: _speed,
+      flowsOn: _flowsOn(beat),
       onChunk: (chunk) => _chunk.value = chunk,
     );
     await performance.run();
     if (performance.cancelled || _disposed) return;
     _lineDone = true;
+    if (_flowsOn(beat)) {
+      // Straight on, in this same event: the take is still playing.
+      play(_index + 1, carryOn: true);
+      return;
+    }
+    // Left playing for a next line that is no longer coming: autoplay was
+    // turned off while this one played.
+    _voice.settle();
     _playOnAfterBreath(beat);
+  }
+
+  /// Whether the line after [beat] carries straight on in the same take,
+  /// with no breath and no wait for the learner, so the recording should
+  /// not pause between them.
+  bool _flowsOn(StoryBeat beat) {
+    if (!_autoplay || _finished || atLastLine) return false;
+    if (!_sameTake(beat, beats[_index + 1])) return false;
+    // The cow holds the next line back while she crosses.
+    return !(beat.onEnd.contains('cow.leave') && !_reducedMotion);
   }
 
   /// With autoplay on, the next line follows after a breath: short for a
@@ -285,15 +308,16 @@ class StoryReaderController extends ChangeNotifier {
         lineA.clip!.last == lineB.clip!.first;
   }
 
-  /// Stops the line playing, its timers, and every voice.
-  void _stop() {
+  /// Stops the line playing, its timers, and every voice; with [keepVoice],
+  /// every voice but the take the next line carries on in.
+  void _stop({bool keepVoice = false}) {
     _performance?.cancel();
     _performance = null;
     _breath?.cancel();
     _nextAfterWord = false;
     _wordTicket++; // a word being said no longer resumes anything
     _speech.stop();
-    _voice.stop();
+    if (!keepVoice) _voice.stop();
     _game.hush();
   }
 

@@ -34,10 +34,15 @@ class StoryLinePerformance {
     this.language,
     this.casting,
     this.rate = 1,
+    this.flowsOn = false,
   });
 
   /// How fast the recording plays: below 1 is slower, at the same pitch.
   final double rate;
+
+  /// The next line carries on in the same take straight after this one, so
+  /// the recording keeps playing past this line's end rather than pausing.
+  final bool flowsOn;
 
   final StoryBeat beat;
   final StoryLine line;
@@ -88,7 +93,12 @@ class StoryLinePerformance {
   }
 
   Future<void> _playRecording(String recording) async {
-    final take = await voice.start(recording, clip: line.clip, rate: rate);
+    final take = await voice.start(
+      recording,
+      clip: line.clip,
+      rate: rate,
+      flowsOn: flowsOn,
+    );
     if (_cancelled) return;
 
     final moments = _Timeline();
