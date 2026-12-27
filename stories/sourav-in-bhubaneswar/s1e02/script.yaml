@@ -1,0 +1,83 @@
+# s1e02: Pakhala.
+# Format: stories/README.md
+
+p1:
+  set: aunty_house_dawn
+  cast:
+    bapi:     standing @ 0.3
+    sarojini: standing @ 0.68
+  beats:
+    b01: { who: narrator, tags: [warmly] }
+    b02: { who: sarojini, mood: firm, icons: [plate, chili], tags: [briskly, giving orders], start: [sarojini.point] }
+    b03: { who: bapi, mood: happy, icons: [plate, question], tags: [excited], start: [bapi.smile] }
+    b04: { who: sarojini, mood: happy, icons: [fish, heart], tags: ["fondly", "proudly", ""], start: [sarojini.smile] }
+    b05: { who: narrator, tags: [amused] }
+    b06: { who: sourav, mood: happy, icons: [sun, plate], tags: ["yawning, sleepy but cheerful", sniffing happily] }
+    b07: { who: bapi, mood: cheeky, icons: [ok], tags: [cheeky], start: [bapi.point] }
+
+p2:
+  set: home_dining
+  cast:
+    sourav:   standing @ 0.25
+    sarojini: standing @ 0.55
+    bapi:     standing @ 0.8
+  beats:
+    b08: { who: narrator, tags: [describing it lovingly] }
+    b09: { who: sourav, mood: shocked, icons: [plate, question], tags: ["staring", "horrified", ""], start: [sourav.shock] }
+    b10: { who: sarojini, mood: offended, icons: [plate, heart], tags: [offended, sharply, proudly], start: [sarojini.fume] }
+    b11: { who: sourav, mood: flustered, icons: [plate, "no"], tags: ["flustered, talking fast", "trailing off", ""], start: [sourav.head_shake] }
+    b12: { who: bapi, mood: cheeky, icons: [bolt], tags: [mocking], start: [bapi.point] }
+    b13: { who: sarojini, mood: hurt, icons: [plate, "no"], tags: [stern, curtly, "hurt, turning away"], start: [sarojini.sigh] }
+    b14: { who: narrator, tags: [softly] }
+    b15: { who: sourav, mood: wistful, icons: [person, heart], tags: ["slowly, remembering", "wistful", ""], start: [sourav.think] }
+    b16: { who: sarojini, mood: surprised, icons: [plate, question], tags: [surprised, softening], start: [sarojini.shock] }
+    b17: { who: sourav, mood: sheepish, icons: [plate, ok], tags: [sheepish, warmly, eagerly], start: [sourav.smile] }
+    b18: { who: sarojini, mood: pleased, icons: [chili, plate], tags: [pleased, teaching, teaching, teaching], start: [sarojini.nod] }
+
+p3:
+  set: home_dining
+  cast:
+    sourav:   standing @ 0.25
+    sarojini: standing @ 0.55
+    bapi:     standing @ 0.8
+  beats:
+    b19: { who: narrator, tags: ["slowly", "building", "building", ""] }
+    b20: { who: sourav, mood: amazed, icons: [plate, heart], tags: ["amazed, mouth full", "delighted", ""], start: [sourav.shock] }
+    b21: { who: sarojini, mood: proud, icons: [sun, fan], tags: [proudly, laughing], start: [sarojini.smile] }
+    b22: { who: sourav, mood: happy, icons: [fish, ok], tags: [asking shyly] }
+    b23: { who: bapi, mood: cheeky, icons: [plate, zzz], tags: [grinning, warning], start: [bapi.smile] }
+    b24: { who: sourav, mood: confident, icons: [laptop, ok], tags: [dismissive, confident, confident], start: [sourav.head_shake] }
+    b25: { who: narrator, tags: [deadpan] }
+
+p4:
+  set: dahibara_cart
+  cast:
+    sourav: standing @ 0.3
+    hari:   standing @ 0.72
+  beats:
+    b26: { who: narrator, tags: [lazily] }
+    b27: { who: sourav, mood: annoyed, icons: [bucket, question], tags: ["yawning, annoyed", impatient], start: [sourav.fume] }
+    b28: { who: hari, mood: amused, icons: [plate, zzz], tags: [laughing, lazily, lazily], start: [hari.smile] }
+    b29: { who: sourav, mood: disbelieving, icons: [question], tags: [disbelieving, pointing out] }
+    b30: { who: hari, mood: amused, icons: [bucket, zzz], tags: [chuckling, pointing], start: [hari.point] }
+    b31: { who: sourav, mood: sleepy, icons: [zzz], tags: ["eyes closing, mumbling"], start: [sourav.sigh] }
+    b32: { who: narrator, tags: [amused] }
+    b33: { who: hari, mood: fond, icons: [person, heart], tags: [fondly, to himself], start: [hari.nod] }
+
+p5:
+  set: office
+  cast:
+    sourav: standing @ 0.3
+    lipsa:  standing @ 0.7
+  beats:
+    b34: { who: narrator, tags: [brisk] }
+    b35: { who: sourav, mood: nervous, icons: [laptop, question], tags: [nervous, polite, polite], start: [sourav.wave] }
+    b36: { who: lipsa, mood: suspicious, icons: [person, question], tags: ["narrowing her eyes, amused", suspicious, suspicious], start: [lipsa.think] }
+    b37: { who: sourav, mood: surprised, icons: [question], tags: [surprised, surprised], start: [sourav.shock] }
+    b38: { who: lipsa, mood: sly, icons: [sweets, bolt], tags: [sweetly, cheerfully, "sharp, accusing"], start: [lipsa.point] }
+    b39: { who: sourav, mood: panicked, icons: [sweets, ok], tags: ["panicking", "laughing nervously", ""], start: [sourav.shock] }
+    b40: { who: lipsa, mood: mischievous, icons: [briefcase], tags: [unconvinced, mischievous, mischievous], start: [lipsa.head_shake] }
+    b41: { who: sourav, mood: relieved, icons: [ok, question], tags: [relieved, eager] }
+    b42: { who: lipsa, mood: mischievous, icons: [sweets, person], tags: [grinning, sweetly threatening], start: [lipsa.smile] }
+    b43: { who: lipsa, mood: mischievous, icons: [sweets, "no"], tags: [leaning in, dangerously sweet, dangerously sweet], start: [lipsa.point] }
+    b44: { who: sourav, mood: scared, icons: [bolt], tags: ["gulping, weakly"], start: [sourav.shock], cliffhanger: true }

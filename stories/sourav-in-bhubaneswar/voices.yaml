@@ -1,0 +1,22 @@
+# Native Odia cast from the ElevenLabs Voice Library. Odia is spoken only by
+# the v4 models, so tapped words use v4 turbo rather than v3.
+model: eleven_v4          # chosen by ear over v3 for Malayalam, 2026-12-18
+output_format: mp3_44100_64
+settings: { stability: 0.3, similarity_boost: 0.75 }   # lower: more emotional range
+gain_db: 6                # v4 is about 6 dB quieter than v3
+words: { model: eleven_v4_turbo, settings: { stability: 0.5, similarity_boost: 0.75 } }   # tapped words
+word_voice: narrator
+delivery_tags:
+  curious: curious
+  happy: warmly
+  shocked: surprised
+  firm: firmly
+voices:
+  or:
+    narrator: FWGi6hLNzmq5DK8hxg9K  # Pratyasha, soft narrator
+    sourav:   foG6Z7LGrkqvUz7pYqJy  # Manohar, young and casual
+    sarojini: zdaUl7eBzlyX9HKmxoO4  # Malti, natural and raw
+    bapi:     Zcdoxp4Mfxbmk4fIwInk  # Barsha, young and engaging
+    lipsa:    GqSaPtPT010OZAYFqSVm  # Monalisa, energetic
+    hari:     CcHmMQ6bJ7E63DL9HqWd  # Biju, fun and supportive
+    baba:     KMcnogqSmeGCTsKzEbjK  # Sabyasachi, firm and commanding

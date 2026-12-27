@@ -49,7 +49,8 @@ module Stories
     # tag directs the whole line; a list directs sentence by sentence.
     def spoken(native, tags)
       sentences = native.split(SENTENCE_END).reject { |s| s.strip.empty? }
-      sentences.each_with_index.map { |s, i| tags[i] ? "[#{tags[i]}] #{s}" : s }.join(' ')
+      # An empty slot keeps the original delivery without injecting an audio tag.
+      sentences.each_with_index.map { |s, i| tags[i].to_s.empty? ? s : "[#{tags[i]}] #{s}" }.join(' ')
     end
 
     # Identifies a recording by everything that shapes how it sounds: change

@@ -1,0 +1,84 @@
+# s1e03: Aagyan.
+# Format: stories/README.md
+
+p1:
+  set: dahibara_cart
+  cast:
+    sourav: standing @ 0.25
+    hari:   standing @ 0.55
+    bapi:   standing @ 0.82
+  beats:
+    b01: { who: narrator, tags: [brisk] }
+    b02: { who: sourav, mood: panicked, icons: [sweets, "no"], tags: ["out of breath, panicking", panicking, desperate], start: [sourav.shock] }
+    b03: { who: hari, mood: calm, icons: [ok], tags: [calmly, knowingly], start: [hari.smile] }
+    b04: { who: narrator, tags: [amused] }
+    b05: { who: bapi, mood: proud, icons: [box, heart], tags: ["proudly, out of breath", proudly, proudly], start: [bapi.smile] }
+    b06: { who: sourav, mood: amazed, icons: [person, question], tags: [amazed, baffled], start: [sourav.shock] }
+    b07: { who: hari, mood: amused, icons: [speech, go], tags: ["amused, proud of it", amused], start: [hari.point] }
+    b08: { who: bapi, mood: sly, icons: [briefcase, speech], tags: [lowering his voice, businesslike], start: [bapi.point] }
+    b09: { who: sourav, mood: puzzled, icons: [speech, question], tags: [puzzled, puzzled, puzzled], start: [sourav.think] }
+    b10: { who: bapi, mood: sly, icons: [ok], tags: ["grinning, mysterious", grinning], start: [bapi.smile] }
+
+p2:
+  set: office
+  cast:
+    sourav: standing @ 0.3
+    lipsa:  standing @ 0.7
+  beats:
+    b11: { who: narrator, tags: [brisk] }
+    b12: { who: lipsa, mood: respectful, icons: [phone, ok], tags: ["respectfully, on the phone", respectfully, respectfully], start: [lipsa.nod] }
+    b13: { who: sourav, mood: puzzled, icons: [person, question], tags: ["whispering, confused", whispering], start: [sourav.think] }
+    b14: { who: lipsa, mood: amused, icons: [laptop], tags: ["suppressing laughter, hissing", hissing, hissing], start: [lipsa.head_shake] }
+    b15: { who: sourav, mood: blunt, icons: [laptop, "no"], tags: [confidently, "bluntly, smug"], start: [sourav.point] }
+    b16: { who: lipsa, mood: hurt, icons: [laptop, moon], tags: [stung, "cold, hurt"], start: [lipsa.shock] }
+    b17: { who: sourav, mood: defensive, icons: [laptop], tags: [defensive, "a bit arrogant"], start: [sourav.fume] }
+    b18: { who: lipsa, mood: angry, icons: [speech, "no"], tags: ["angry, raising her voice", "angry, pointed"], start: [lipsa.fume] }
+    b19: { who: sourav, mood: angry, icons: [speech, bolt], tags: ["snapping back, heated"], start: [sourav.fume] }
+    b20: { who: narrator, tags: [hushed, hushed] }
+
+p3:
+  set: office
+  cast:
+    sourav: standing @ 0.3
+    lipsa:  standing @ 0.7
+  beats:
+    b21: { who: narrator, tags: [quietly] }
+    b22: { who: narrator, tags: [warmly, warmly] }
+    b23: { who: sourav, mood: awkward, icons: [sweets, question], tags: ["awkwardly, trying to make peace", hopeful], start: [sourav.smile] }
+    b24: { who: lipsa, mood: cold, icons: [sweets, ok], tags: ["coldly, not looking at him", coldly] }
+    b25: { who: sourav, mood: frustrated, icons: [speech, question], tags: ["frustrated, pleading", frustrated, frustrated], start: [sourav.sigh] }
+    b26: { who: lipsa, mood: firm, icons: [heart, person], tags: [quietly, "firm, listing", firm], start: [lipsa.point] }
+    b27: { who: narrator, tags: [quietly] }
+    b28: { who: lipsa, mood: cold, icons: [go], tags: ["picking up her bag, curtly"], start: [lipsa.wave] }
+
+p4:
+  set: mo_bus
+  cast:
+    sourav: standing @ 0.3
+    lipsa:  standing @ 0.72
+  beats:
+    b29: { who: narrator, tags: [brisk, brisk, deadpan] }
+    b30: { who: narrator, tags: [slowly, dramatic pause] }
+    b31: { who: sourav, mood: awkward, icons: [person, question], tags: ["awkward, too loud", awkward], start: [sourav.shock] }
+    b32: { who: lipsa, mood: amused, icons: [go, house], tags: [dryly, "amused despite herself", dryly], start: [lipsa.head_shake] }
+    b33: { who: sourav, mood: horrified, icons: [go, bolt], tags: [horrified, horrified], start: [sourav.shock] }
+    b34: { who: lipsa, mood: amused, icons: [go, "no"], tags: [teasing, "can't help smiling"], start: [lipsa.smile] }
+    b35: { who: sourav, mood: defeated, icons: [speech], tags: ["deflating, small voice"], start: [sourav.sigh] }
+    b36: { who: narrator, tags: [warmly, warmly] }
+
+p5:
+  set: cuttack_street
+  cast:
+    sourav: standing @ 0.3
+    lipsa:  standing @ 0.7
+  beats:
+    b37: { who: narrator, tags: [warmly, warmly, warmly, warmly] }
+    b38: { who: lipsa, mood: proud, icons: [plate, heart], tags: [proudly, warmer now, warmer now], start: [lipsa.point] }
+    b39: { who: sourav, mood: sincere, icons: [heart, laptop], tags: ["sincerely, slowly", sincerely, sincerely, "a small joke"], start: [sourav.nod] }
+    b40: { who: lipsa, mood: amused, icons: [laptop, ok], tags: [amused, teasing], start: [lipsa.smile] }
+    b41: { who: sourav, mood: curious, icons: [sweets, question], tags: [curious] }
+    b42: { who: lipsa, mood: triumphant, icons: [sweets, heart], tags: ["grinning, triumphant"], start: [lipsa.point] }
+    b43: { who: sourav, mood: amused, icons: [plate, heart], tags: ["refusing, amused", "mouth full, delighted"], start: [sourav.head_shake] }
+    b44: { who: narrator, tags: [suddenly tense, tense] }
+    b45: { who: lipsa, mood: alarmed, icons: [clock, "no"], tags: ["alarmed, urgently", urgently], start: [lipsa.shock] }
+    b46: { who: sourav, mood: panicked, icons: [bed, question], tags: [panicking], start: [sourav.shock], cliffhanger: true }

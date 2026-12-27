@@ -1,0 +1,89 @@
+# s1e01: Irani Chai. Simran comes from Ludhiana to Hyderabad.
+# Format: stories/README.md
+
+p1:
+  set: secunderabad_station
+  cast:
+    simran: standing @ 0.3
+    chaitu: standing @ 0.7
+  beats:
+    b01: { who: narrator, tags: [warmly, warmly, "warmly, the rain"] }
+    b02: { who: simran, mood: excited, icons: [rain, heart], tags: [excited, "excited, breathless", joyful], start: [simran.cheer] }
+    b03: { who: narrator, tags: [amused, amused] }
+    b04: { who: chaitu, mood: polite, icons: [person, ok], tags: ["politely, unsure", "politely, friendly"], start: [chaitu.wave] }
+    b05: { who: simran, mood: amused, icons: [person, "no"], tags: ["amused", "laughing it off", ""], start: [simran.head_shake] }
+    b06: { who: chaitu, mood: grinning, icons: [auto, ok], tags: [grinning, "grinning, a joke"], start: [chaitu.smile] }
+    b07: { who: chaitu, mood: curious, icons: [box, question], tags: [curious, "teasing, mock suspicious"], start: [chaitu.point] }
+    b08: { who: simran, mood: proud, icons: [sweets, heart], tags: [proudly, proudly, "proudly, warm"], start: [simran.point] }
+    b09: { who: chaitu, mood: warning, icons: [sweets, "no"], tags: ["warning, lowering his voice", "warning, serious", "half joking"], start: [chaitu.head_shake] }
+    b10: { who: simran, mood: confident, icons: [sweets, ok], tags: ["confident, cheeky"], start: [simran.smile] }
+
+p2:
+  set: padma_house_home
+  cast:
+    simran: standing @ 0.22
+    padma:  standing @ 0.45
+    rao:    standing @ 0.68
+    sravya: standing @ 0.9
+  beats:
+    b11: { who: narrator, tags: [warmly, warmly, "warmly, a little tense"] }
+    b12: { who: padma, mood: firm, icons: [person, "no"], tags: ["firm, sizing her up", firmly, "firm, brisk"], start: [padma.think] }
+    b13: { who: simran, mood: eager, icons: [sweets, heart], tags: [eager, "eager, offering"], start: [simran.wave] }
+    b14: { who: padma, mood: suspicious, icons: [sweets, question], tags: [suspicious, considering, "dry, final"], start: [padma.think] }
+    b15: { who: padma, mood: firm, icons: [clock, "no"], tags: [firmly, firmly, "firm, devout"], start: [padma.point] }
+    b16: { who: rao, mood: gentle, icons: [tea, heart], tags: ["gently, amused", gently], start: [rao.wave] }
+    b17: { who: rao, mood: kind, icons: [tea, heart], tags: [kindly, "kindly, a little joke"], start: [rao.smile] }
+    b18: { who: sravya, mood: curious, icons: [person, question], tags: [curious, "excited, curious"], start: [sravya.point] }
+    b19: { who: simran, mood: amused, icons: [plate, question], tags: ["deadpan joke", "teasing back"], start: [simran.smile] }
+    b20: { who: sravya, mood: proud, icons: [plate, ok], tags: [proudly, "proudly, emphatic"], start: [sravya.cheer] }
+
+p3:
+  set: home_dining
+  cast:
+    simran: standing @ 0.22
+    padma:  standing @ 0.45
+    rao:    standing @ 0.68
+    sravya: standing @ 0.9
+  beats:
+    b21: { who: narrator, tags: [warmly, warmly] }
+    b22: { who: simran, mood: eager, icons: [plate, question], tags: [delighted, "innocently curious"], start: [simran.think] }
+    b23: { who: padma, mood: dry, icons: [plate, "no"], tags: [dryly, "dryly, firm"], start: [padma.head_shake] }
+    b24: { who: rao, mood: encouraging, icons: [plate, heart], tags: [encouraging, encouraging, "proudly, warm"], start: [rao.point] }
+    b25: { who: narrator, tags: [amused, "slowly, building"] }
+    b26: { who: simran, mood: burning, icons: [chili, flame], tags: [gasping, "gasping, panicked", "desperate, comic"], start: [simran.shock] }
+    b27: { who: sravya, mood: amused, icons: [chili, water], tags: [giggling, "helpful, amused"], start: [sravya.point] }
+    b28: { who: simran, mood: recovering, icons: [plate, heart], tags: ["recovering, proud"], start: [simran.sigh] }
+    b29: { who: padma, mood: smirking, icons: [chili, ok], tags: ["smirking, proud"], start: [padma.smile] }
+    b30: { who: simran, mood: determined, icons: [chili, bolt], tags: [determined, determined, "fierce, comic"], start: [simran.fume] }
+
+p4:
+  set: irani_cafe
+  cast:
+    simran: standing @ 0.3
+    chaitu: standing @ 0.55
+    salim:  standing @ 0.8
+  beats:
+    b31: { who: narrator, tags: [warmly, warmly, warmly, "warmly, awed"] }
+    b32: { who: salim, mood: welcoming, icons: [tea, person], tags: [welcoming, "welcoming, curious"], start: [salim.wave] }
+    b33: { who: chaitu, mood: proud, icons: [person, ok], tags: [proudly, "proudly, introducing"], start: [chaitu.point] }
+    b34: { who: salim, mood: grand, icons: [tea, biscuit], tags: [grandly, generous, "showing, warm"], start: [salim.point] }
+    b35: { who: simran, mood: delighted, icons: [tea, heart], tags: [delighted, "delighted, homesick"], start: [simran.smile] }
+    b36: { who: salim, mood: teaching, icons: [speech, ok], tags: [teaching, "slowly, teaching", "slowly, teaching"], start: [salim.nod] }
+    b37: { who: simran, mood: trying, icons: [speech, ok], tags: ["trying it out", "trying it out", "proudly, trying it out"], start: [simran.nod] }
+    b38: { who: salim, mood: delighted, icons: [person, heart], tags: [delighted, "delighted, proud"], start: [salim.cheer] }
+
+p5:
+  set: terrace_night
+  cast:
+    simran: standing @ 0.3
+    padma:  standing @ 0.6
+    chaitu: standing @ 0.86
+  beats:
+    b39: { who: narrator, tags: [softly, softly] }
+    b40: { who: simran, mood: homesick, icons: [phone, heart], tags: ["on the phone, cheerful", "on the phone", "on the phone, voice catching"] }
+    b41: { who: narrator, tags: [softly] }
+    b42: { who: padma, mood: tender, icons: [sweets, moon], tags: ["gruff, tender", gently, "softly, kind"], start: [padma.wave] }
+    b43: { who: simran, mood: moved, icons: [heart, question], tags: [moved, "hopeful, shy"], start: [simran.smile] }
+    b44: { who: padma, mood: grudging, icons: [sweets, ok], tags: [grudgingly, grudgingly, "dry, smiling"], start: [padma.nod] }
+    b45: { who: chaitu, mood: cheerful, icons: [briefcase, bolt], tags: ["calling up the stairs", "gossiping, nervous", ""], start: [chaitu.wave] }
+    b46: { who: simran, mood: sly, icons: [person, ok], tags: ["slowly, savouring it", "sly, grinning"], start: [simran.smile], cliffhanger: true }

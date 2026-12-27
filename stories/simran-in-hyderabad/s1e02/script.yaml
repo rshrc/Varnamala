@@ -1,0 +1,84 @@
+# s1e02: Tiffin. Simran's first day as the boss, and everyone's lunch box.
+# Format: stories/README.md
+
+p1:
+  set: office
+  cast:
+    simran: standing @ 0.3
+    chaitu: standing @ 0.7
+  beats:
+    b01: { who: narrator, tags: [brisk, brisk, "warmly, brisk"] }
+    b02: { who: chaitu, mood: stiff, icons: [laptop, person], tags: ["stiffly formal", "stiffly formal"], start: [chaitu.nod] }
+    b03: { who: simran, mood: annoyed, icons: [person, "no"], tags: [incredulous, "teasing, annoyed", firmly], start: [simran.fume] }
+    b04: { who: chaitu, mood: nervous, icons: [person, bolt], tags: [nervous, "nervous, half joking"], start: [chaitu.shock] }
+    b05: { who: narrator, tags: [brisk, brisk, "deadpan, amused"] }
+    b06: { who: simran, mood: energetic, icons: [laptop, bolt], tags: ["loud, energetic", "loud, excited", "loud, encouraging"], start: [simran.cheer] }
+    b07: { who: narrator, tags: [deadpan, "deadpan, comic"] }
+    b08: { who: chaitu, mood: advising, icons: [plate, question], tags: ["whispering, helpful", whispering], start: [chaitu.point] }
+    b09: { who: simran, mood: puzzled, icons: [clock, question], tags: [puzzled, "puzzled, whispering"], start: [simran.think] }
+    b10: { who: chaitu, mood: explaining, icons: [plate, heart], tags: ["whispering, explaining", "warmly, whispering"], start: [chaitu.smile] }
+
+p2:
+  set: office
+  cast:
+    simran: standing @ 0.3
+    chaitu: standing @ 0.7
+  beats:
+    b11: { who: narrator, tags: [warmly, warmly] }
+    b12: { who: chaitu, mood: proud, icons: [tiffin, plate], tags: [proudly, proudly, "proudly, hungry"], start: [chaitu.point] }
+    b13: { who: simran, mood: proud, icons: [tiffin, heart], tags: [proudly, "softly, homesick"], start: [simran.smile] }
+    b14: { who: narrator, tags: [warmly, "warmly, delighted"] }
+    b15: { who: chaitu, mood: delighted, icons: [plate, chili], tags: ["mouth full, delighted", "teasing, mouth full"], start: [chaitu.cheer] }
+    b16: { who: simran, mood: amused, icons: [chili], tags: [amused, "amused, exasperated"], start: [simran.head_shake] }
+    b17: { who: chaitu, mood: earnest, icons: [tiffin, heart], tags: [earnestly, earnestly, "warmly, sincere"], start: [chaitu.nod] }
+    b18: { who: simran, mood: moved, icons: [heart], tags: ["moved, softly"], start: [simran.smile] }
+    b19: { who: chaitu, mood: relaxed, icons: [ok, person], tags: [relaxed, "teasing, conspiratorial"], start: [chaitu.smile] }
+    b20: { who: simran, mood: grinning, icons: [ok], tags: [grinning], start: [simran.point] }
+
+p3:
+  set: hyd_rain_traffic
+  cast:
+    simran: standing @ 0.3
+    chaitu: standing @ 0.7
+  beats:
+    b21: { who: narrator, tags: [brisk, ominous, building, "dry, comic"] }
+    b22: { who: simran, mood: shocked, icons: [rain, traffic], tags: ["shocked, shouting over rain", "exasperated, shouting over rain"], start: [simran.shock] }
+    b23: { who: chaitu, mood: resigned, icons: [traffic, tea], tags: [resigned, "resigned, a joke", "cheerfully resigned"], start: [chaitu.sigh] }
+    b24: { who: narrator, tags: [warmly, "warmly, cosy"] }
+    b25: { who: simran, mood: curious, icons: [laptop, question], tags: ["curious, gently"], start: [simran.think] }
+    b26: { who: chaitu, mood: confessing, icons: [poster, heart], tags: [quietly, "quietly, wistful", "quietly, resigned"], start: [chaitu.sigh] }
+    b27: { who: simran, mood: knowing, icons: [plane, person], tags: [knowingly, "wry, a joke"], start: [simran.nod] }
+    b28: { who: chaitu, mood: shy, icons: [phone, question], tags: [shy, "shy, hopeful"], start: [chaitu.point] }
+    b29: { who: narrator, tags: [softly, "softly, enchanted"] }
+    b30: { who: simran, mood: amazed, icons: [phone, heart], tags: [amazed, "amazed, curious"], start: [simran.shock] }
+
+p4:
+  set: padma_house_home
+  cast:
+    simran: standing @ 0.25
+    padma:  standing @ 0.5
+    rao:    standing @ 0.75
+  beats:
+    b31: { who: narrator, tags: [hushed, hushed, "hushed, tense"] }
+    b32: { who: simran, mood: panicked, icons: [lock, clock], tags: ["panicked whisper", "panicked whisper"], start: [simran.shock] }
+    b33: { who: rao, mood: conspiring, icons: [lock, ok], tags: [whispering, whispering, "whispering, urgent"], start: [rao.wave] }
+    b34: { who: simran, mood: grateful, icons: [heart], tags: ["grateful whisper"], start: [simran.cheer] }
+    b35: { who: rao, mood: amused, icons: [person, heart], tags: ["chuckling, whispering", "whispering, proud"], start: [rao.smile] }
+    b36: { who: narrator, tags: [suddenly tense] }
+    b37: { who: padma, mood: stern, icons: [clock, "no"], tags: [sternly, sternly, "stern, wounded"], start: [padma.fume] }
+    b38: { who: simran, mood: bold, icons: [rain, traffic], tags: [apologetic, "bold, cheeky"], start: [simran.point] }
+    b39: { who: padma, mood: softening, icons: [water, heart], tags: [considering, "gruff, caring", "gruff, caring"], start: [padma.sigh] }
+
+p5:
+  set: terrace_night
+  cast:
+    simran: standing @ 0.3
+    sravya: standing @ 0.7
+  beats:
+    b40: { who: narrator, tags: [hushed, hushed, "hushed, curious"] }
+    b41: { who: simran, mood: surprised, icons: [person, question], tags: ["surprised whisper", "whispering, curious"], start: [simran.shock] }
+    b42: { who: sravya, mood: startled, icons: [lock, "no"], tags: ["startled whisper", "pleading whisper", "pleading whisper"], start: [sravya.shock] }
+    b43: { who: simran, mood: realising, icons: [phone, bolt], tags: [whispering, "realising, whispering", "delighted whisper"], start: [simran.point] }
+    b44: { who: sravya, mood: pleading, icons: [plane, book], tags: ["quietly, sad", "quietly, bitter", "small voice"], start: [sravya.sigh] }
+    b45: { who: simran, mood: gentle, icons: [lock, heart], tags: ["gently, promising"], start: [simran.nod] }
+    b46: { who: narrator, tags: ["slowly, ominous"], cliffhanger: true }

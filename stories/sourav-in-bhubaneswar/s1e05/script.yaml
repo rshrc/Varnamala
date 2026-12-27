@@ -1,0 +1,88 @@
+# s1e05: Raja. Three days when the earth rests, and so do the women.
+# Format: stories/README.md
+
+p1:
+  set: aunty_house_home
+  cast:
+    sourav:   standing @ 0.25
+    sarojini: standing @ 0.55
+    bapi:     standing @ 0.82
+  beats:
+    b01: { who: narrator, tags: [quietly, heavy] }
+    b02: { who: sarojini, mood: stern, icons: [book, "no"], tags: [sternly, "sternly, final"], start: [sarojini.head_shake] }
+    b03: { who: bapi, mood: sulky, icons: [rain, calendar], tags: ["sulking, pleading", sulking] , start: [bapi.sigh] }
+    b04: { who: sourav, mood: gentle, icons: [book, ok], tags: [gently, "gently, persuading"], start: [sourav.nod] }
+    b05: { who: sarojini, mood: worried, icons: [plane, heart], tags: ["quietly, bitter", quietly, "voice breaking a little"], start: [sarojini.sigh] }
+    b06: { who: narrator, tags: [softly] }
+    b07: { who: sarojini, mood: softening, icons: [calendar, ok], tags: [softening, "a small smile"], start: [sarojini.nod] }
+    b08: { who: bapi, mood: excited, icons: [book, "no"], tags: [excited, overjoyed], start: [bapi.cheer] }
+    b09: { who: sourav, mood: puzzled, icons: [question], tags: [puzzled], start: [sourav.think] }
+    b10: { who: sarojini, mood: proud, icons: [tree, plate], tags: [proudly, proudly, "smirking, teasing"], start: [sarojini.point] }
+
+p2:
+  set: kitchen
+  cast:
+    sourav:   standing @ 0.25
+    hari:     standing @ 0.48
+    bapi:     standing @ 0.7
+    sarojini: standing @ 0.9
+  beats:
+    b11: { who: narrator, tags: [amused, amused] }
+    b12: { who: sarojini, mood: commanding, icons: [plate, ok], tags: [commanding, commanding], start: [sarojini.point] }
+    b13: { who: sourav, mood: panicked, icons: [question], tags: [baffled, "panicking, comic"], start: [sourav.shock] }
+    b14: { who: hari, mood: patient, icons: [ok], tags: [patiently, slowly, "wise, amused"], start: [hari.nod] }
+    b15: { who: bapi, mood: mischievous, icons: [person, question], tags: [teasing, "giggling, teasing"], start: [bapi.point] }
+    b16: { who: sourav, mood: wincing, icons: [bolt], tags: [wincing, "whining, comic"], start: [sourav.fume] }
+    b17: { who: sarojini, mood: amused, icons: [plate], tags: ["amused, firm", "amused, proud"], start: [sarojini.smile] }
+    b18: { who: narrator, tags: [warmly, warmly] }
+    b19: { who: hari, mood: proud, icons: [plate, heart], tags: [proudly, "warmly, a little joke"], start: [hari.smile] }
+    b20: { who: sarojini, mood: satisfied, icons: [ok, heart], tags: ["satisfied, pleased"], start: [sarojini.nod] }
+
+p3:
+  set: raja_swing
+  cast:
+    sourav: standing @ 0.3
+    lipsa:  standing @ 0.62
+    bapi:   standing @ 0.86
+  beats:
+    b21: { who: narrator, tags: [warmly, warmly, warmly] }
+    b22: { who: lipsa, mood: cheerful, icons: [plate, question], tags: ["cheerful, teasing", curious], start: [lipsa.wave] }
+    b23: { who: sourav, mood: sorry, icons: [plate, bolt], tags: [proudly, "comic, sorry for himself"], start: [sourav.sigh] }
+    b24: { who: lipsa, mood: amused, icons: [heart], tags: [amused, "proudly, happy"], start: [lipsa.point] }
+    b25: { who: narrator, tags: [lightly, joyful] }
+    b26: { who: lipsa, mood: joyful, icons: [tree, heart], tags: ["joyful, explaining", gently, "joyful, free"], start: [lipsa.smile] }
+    b27: { who: bapi, mood: excited, icons: [plate, go], tags: [excited, insisting], start: [bapi.point] }
+    b28: { who: narrator, tags: [amused, amused] }
+    b29: { who: lipsa, mood: amused, icons: [person, ok], tags: ["delighted, teasing"], start: [lipsa.smile] }
+    b30: { who: sourav, mood: sincere, icons: [tree, heart], tags: [thoughtfully, "sincerely, moved"], start: [sourav.nod] }
+
+p4:
+  set: raja_swing
+  cast:
+    sourav:   standing @ 0.35
+    sarojini: standing @ 0.65
+  beats:
+    b31: { who: narrator, tags: [softly, softly] }
+    b32: { who: sourav, mood: gentle, icons: [heart, question], tags: [gently], start: [sourav.wave] }
+    b33: { who: sarojini, mood: shy, icons: [person, "no"], tags: ["shy, amused", "shy, amused"], start: [sarojini.head_shake] }
+    b34: { who: sourav, mood: coaxing, icons: [moon], tags: [coaxing, "softly, smiling"], start: [sourav.smile] }
+    b35: { who: narrator, tags: [tenderly, tenderly] }
+    b36: { who: sarojini, mood: wistful, icons: [heart, tree], tags: [wistful, "softly, proud", "tenderly, smiling"], start: [sarojini.sigh] }
+    b37: { who: sourav, mood: understanding, icons: [heart], tags: ["quietly, understanding"], start: [sourav.nod] }
+    b38: { who: sarojini, mood: resolved, icons: [ok, heart], tags: [gently, softly, "resolved, warm"], start: [sarojini.nod] }
+
+p5:
+  set: terrace_night
+  cast:
+    sourav:   standing @ 0.3
+    bapi:     standing @ 0.6
+    sarojini: standing @ 0.88
+  beats:
+    b39: { who: narrator, tags: [softly, "softly, reverent"] }
+    b40: { who: sarojini, mood: tender, icons: [heart, person], tags: [tenderly, "proudly, tender"], start: [sarojini.point] }
+    b41: { who: bapi, mood: awed, icons: [question, heart], tags: [awed, "awed, whispering"], start: [bapi.shock] }
+    b42: { who: sourav, mood: warm, icons: [heart, ok], tags: [warmly, "warmly, smiling"], start: [sourav.smile] }
+    b43: { who: bapi, mood: thrilled, icons: [go, bolt], tags: [thrilled, thrilled, "thrilled, shouting"], start: [bapi.cheer] }
+    b44: { who: narrator, tags: [tense, "sudden, sharp"] }
+    b45: { who: sarojini, mood: shocked, icons: [bolt], tags: [gasping], start: [sarojini.shock] }
+    b46: { who: bapi, mood: horrified, icons: [heart, "no"], tags: ["small voice, horrified"], start: [bapi.shock], cliffhanger: true }

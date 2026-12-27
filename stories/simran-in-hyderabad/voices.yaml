@@ -1,0 +1,25 @@
+# Native Telugu cast from the ElevenLabs Voice Library.
+model: eleven_v4          # chosen by ear over v3 for Malayalam, 2026-12-18
+output_format: mp3_44100_64
+settings: { stability: 0.3, similarity_boost: 0.75 }   # lower: more emotional range
+gain_db: 6                # v4 is about 6 dB quieter than v3
+words: { model: eleven_v4_turbo, settings: { stability: 0.5, similarity_boost: 0.75 } }   # tapped words
+word_voice: narrator
+delivery_tags:
+  curious: curious
+  happy: warmly
+  shocked: surprised
+  firm: firmly
+voices:
+  te:
+    narrator: QKyvRuehpb8zB3cRkzIn  # Seeta, rich story narrator
+    simran:   eh5YJlyB5bmWfcmcEsLN  # Vandana, young and relatable
+    padma:    MSL6SPFstHlNiXg39FEg  # Vijaya, warm and engaging
+    rao:      EohubqvAiTiSkWCp1vu7  # Srirama, warm professor
+    chaitu:   ge94MQm6fYaUCnxz1us6  # Srinu, energetic and confident
+    salim:    VFbICGvBSvKmHwlI9rzA  # Jayesh, real and natural
+    sravya:   oyjIr5XAhIyRjfNq6spl  # Chaitra, expressive and lively
+    shyamala: VpOkZm7kT3DLAxS61lOD  # Deepti, expressive and crisp
+    harpreet: b78cCS0TyBdJXEMF8EFP  # Mouni, warm and natural
+    biji:     mvTVhSTUXcuGkC3ojN1I  # Netri, warm and commanding
+    ravi:     byBvnAtc0165IHbm4c7a  # Maddy, natural narrative

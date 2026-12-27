@@ -1,0 +1,91 @@
+# s1e06: Pelli Choopulu. The bride-viewing, a one-star review, and the first night of the flood.
+# Format: stories/README.md
+
+p1:
+  set: padma_house_home
+  cast:
+    simran: standing @ 0.2
+    chaitu: standing @ 0.42
+    padma:  standing @ 0.65
+    rao:    standing @ 0.88
+  beats:
+    b01: { who: narrator, tags: [brisk, amused, "brisk, savouring"] }
+    b02: { who: chaitu, mood: panicky, icons: [person, "no"], tags: ["whining, tugging at his collar", "panicky, comic"], start: [chaitu.fume] }
+    b03: { who: padma, mood: firm, icons: [ring, ok], tags: [firm, "firm, proud", dry], start: [padma.point] }
+    b04: { who: rao, mood: amused, icons: [ring, heart], tags: ["amused, remembering", "amused, teasing"], start: [rao.smile] }
+    b05: { who: padma, mood: shy, icons: [tea, heart], tags: ["dry, a little shy", "shy, smiling", brisk], start: [padma.nod] }
+    b06: { who: chaitu, mood: miserable, icons: [phone, "no"], tags: [pleading, "pleading, miserable"], start: [chaitu.sigh] }
+    b07: { who: simran, mood: teasing, icons: [phone, ok], tags: ["teasing, kind", teasing, "warmly, teasing"], start: [simran.smile] }
+    b08: { who: rao, mood: wise, icons: [book, ok], tags: [wise, "dry, amused"], start: [rao.nod] }
+    b09: { who: narrator, tags: [suddenly, "amused, tense"] }
+
+p2:
+  set: home_dining
+  cast:
+    chaitu:   standing @ 0.2
+    shyamala: standing @ 0.42
+    padma:    standing @ 0.66
+    sravya:   standing @ 0.9
+  beats:
+    b10: { who: narrator, tags: [hushed, "hushed, amused", hushed] }
+    b11: { who: padma, mood: warm, icons: [house, heart], tags: [warmly, "warm, hostess", "warm, chatty"], start: [padma.wave] }
+    b12: { who: narrator, tags: ["dry, amused"] }
+    b13: { who: shyamala, mood: embarrassed, icons: [person, "no"], tags: ["embarrassed, sharp", "dry, sharp"], start: [shyamala.head_shake] }
+    b14: { who: sravya, mood: delighted, icons: [heart], tags: ["whispering, delighted"], start: [sravya.smile] }
+    b15: { who: padma, mood: sweet, icons: [mic, question], tags: ["sweetly, traditional"], start: [padma.smile] }
+    b16: { who: shyamala, mood: sly, icons: [plate, ok], tags: ["frank, polite", "sly, confident", "delighted, sincere"], start: [shyamala.point] }
+    b17: { who: padma, mood: pleased, icons: [plate, heart], tags: ["pleased, surprised", "approving"], start: [padma.nod] }
+    b18: { who: chaitu, mood: indignant, icons: [plate, "no"], tags: ["muttering, indignant", "comic, indignant"], start: [chaitu.fume] }
+    b19: { who: padma, mood: knowing, icons: [clock, house], tags: [brisk, "brisk, knowing", "knowing, sly"], start: [padma.point] }
+
+p3:
+  set: terrace
+  cast:
+    chaitu:   standing @ 0.28
+    shyamala: standing @ 0.55
+    simran:   standing @ 0.8
+    sravya:   standing @ 0.94
+  beats:
+    b20: { who: narrator, tags: [hushed, "hushed, amused"] }
+    b21: { who: chaitu, mood: brave, icons: [phone, question], tags: ["nervous, then brave", "firm, a little hurt"], start: [chaitu.think] }
+    b22: { who: shyamala, mood: frank, icons: [poster, question], tags: ["honest, warm", "honest, warm", "frank, sharp", "curious, pressing"], start: [shyamala.point] }
+    b23: { who: chaitu, mood: honest, icons: [person, heart], tags: [hesitant, "quietly, honest", brightening], start: [chaitu.sigh] }
+    b24: { who: shyamala, mood: eager, icons: [poster, ok], tags: ["simply, sure", eager, "warm, decided"], start: [shyamala.smile] }
+    b25: { who: sravya, mood: delighted, icons: [poster, heart], tags: ["whispering, delighted", "whispering, amused"], start: [sravya.cheer] }
+    b26: { who: simran, mood: moved, icons: [heart, person], tags: [whispering, "whispering, moved", "whispering, moved"], start: [simran.smile] }
+    b27: { who: shyamala, mood: frank, icons: [ring, "no"], tags: [frank, "frank, firm", warm, "warm, a small smile"], start: [shyamala.nod] }
+    b28: { who: chaitu, mood: relieved, icons: [heart, ok], tags: ["relieved, smiling"], start: [chaitu.smile] }
+    b29: { who: narrator, tags: [amused, "amused, dry"] }
+
+p4:
+  set: irani_cafe
+  cast:
+    simran: standing @ 0.25
+    chaitu: standing @ 0.5
+    salim:  standing @ 0.78
+  beats:
+    b30: { who: narrator, tags: [warmly, "warmly, content"] }
+    b31: { who: salim, mood: teasing, icons: [ring, heart], tags: ["teasing, warm", teasing], start: [salim.smile] }
+    b32: { who: chaitu, mood: excited, icons: [poster, heart], tags: [shy, eager, "excited, proud", proud], start: [chaitu.cheer] }
+    b33: { who: salim, mood: delighted, icons: [tea, poster], tags: [delighted, "delighted, bargaining", "proud, insisting"], start: [salim.point] }
+    b34: { who: simran, mood: worried, icons: [letter, question], tags: [amused, "amused, worried", "comic, alarmed"], start: [simran.shock] }
+    b35: { who: chaitu, mood: pleading, icons: [person, briefcase], tags: [pleading, "sly, pleading"], start: [chaitu.point] }
+    b36: { who: simran, mood: amused, icons: [briefcase, house], tags: ["firm, amused", amused, "decisive, teasing"], start: [simran.head_shake] }
+    b37: { who: salim, mood: proud, icons: [person, heart], tags: [delighted, "proud, delighted"], start: [salim.cheer] }
+
+p5:
+  set: terrace_night
+  cast:
+    simran: standing @ 0.25
+    sravya: standing @ 0.5
+    padma:  standing @ 0.78
+  beats:
+    b38: { who: narrator, tags: [softly, "softly, ominous", ominous] }
+    b39: { who: simran, mood: nervous, icons: [ring, "no"], tags: ["nervous, careful", "nervous, quick"], start: [simran.think] }
+    b40: { who: padma, mood: amused, icons: [phone, ok], tags: ["calm, amused", "dry, amused"], start: [padma.smile] }
+    b41: { who: padma, mood: wise, icons: [heart, ring], tags: ["gently, wise", "soft, remembering"], start: [padma.nod] }
+    b42: { who: sravya, mood: worried, icons: [rain, question], tags: [delighted, "suddenly worried", worried], start: [sravya.think] }
+    b43: { who: padma, mood: uneasy, icons: [book, clock], tags: [casual, casual, uneasy], start: [padma.sigh] }
+    b44: { who: narrator, tags: [urgent, "urgent, tense"] }
+    b45: { who: sravya, mood: panicked, icons: [phone, rain], tags: [panicked, "panicked, breathless", terrified], start: [sravya.shock] }
+    b46: { who: simran, mood: determined, icons: [rain, person], tags: ["urgent, steady", determined, "determined, urgent"], start: [simran.point], cliffhanger: true }

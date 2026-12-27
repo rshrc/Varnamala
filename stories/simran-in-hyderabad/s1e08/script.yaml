@@ -1,0 +1,92 @@
+# s1e08: Bathukamma. Padma in Ludhiana, a flower festival built from Punjabi marigolds.
+# Format: stories/README.md
+
+p1:
+  set: ludhiana_hospital
+  cast:
+    simran:   standing @ 0.2
+    harpreet: standing @ 0.42
+    biji:     standing @ 0.64
+    padma:    standing @ 0.88
+  beats:
+    b01: { who: narrator, tags: [softly, softly, "softly, hopeful"] }
+    b02: { who: simran, mood: tearful, icons: [heart, person], tags: ["tearful, happy", tearful, "tearful, smiling"], start: [simran.smile] }
+    b03: { who: biji, mood: fond, icons: [plane, "no"], tags: ["weak, delighted", "scolding, fond", "stubborn, proud"], start: [biji.head_shake] }
+    b04: { who: harpreet, mood: relieved, icons: [heart, ok], tags: ["relieved, warm", "dry, amused"], start: [harpreet.nod] }
+    b05: { who: biji, mood: outraged, icons: [plate, "no"], tags: [outraged, "outraged, comic"], start: [biji.fume] }
+    b06: { who: narrator, tags: ["amused, warm"] }
+    b07: { who: padma, mood: formal, icons: [person, heart], tags: ["warm, formal", warm, "warm, proud"], start: [padma.wave] }
+    b08: { who: biji, mood: delighted, icons: [person, heart], tags: ["delighted, loud", "teasing, warm"], start: [biji.cheer] }
+    b09: { who: padma, mood: sly, icons: [bottle, chili], tags: ["dry, a twinkle", sly, "sly, proud", "challenging, warm"], start: [padma.point] }
+
+p2:
+  set: punjab_home
+  cast:
+    simran:   standing @ 0.2
+    padma:    standing @ 0.42
+    harpreet: standing @ 0.64
+    biji:     standing @ 0.86
+  beats:
+    b10: { who: narrator, tags: [warmly, "warmly, savouring"] }
+    b11: { who: harpreet, mood: warm, icons: [plate, heart], tags: ["warm, hostess", teaching, "proud, warm"], start: [harpreet.point] }
+    b12: { who: padma, mood: amazed, icons: [plate, question], tags: ["amazed, teasing", "teasing, amused"], start: [padma.shock] }
+    b13: { who: biji, mood: sheepish, icons: [chili, plate], tags: ["gasping, comic", hesitating, "sheepish, greedy"], start: [biji.fume] }
+    b14: { who: harpreet, mood: exasperated, icons: [heart, "no"], tags: [scolding, "scolding, exasperated", exasperated], start: [harpreet.head_shake] }
+    b15: { who: narrator, tags: [softly, softly, "softly, sad"] }
+    b16: { who: simran, mood: gentle, icons: [house, question], tags: [gently, "gently, teasing"], start: [simran.think] }
+    b17: { who: padma, mood: wistful, icons: [calendar, house], tags: ["quietly, wistful", "quietly, sad"], start: [padma.sigh] }
+    b18: { who: biji, mood: curious, icons: [question], tags: [curious], start: [biji.think] }
+    b19: { who: padma, mood: wistful, icons: [heart, mic], tags: ["softly, remembering", "warmly, remembering", "warm, a little sad"], start: [padma.smile] }
+
+p3:
+  set: flower_market
+  cast:
+    simran:   standing @ 0.22
+    padma:    standing @ 0.45
+    biji:     standing @ 0.68
+    harpreet: standing @ 0.9
+  beats:
+    b20: { who: narrator, tags: [brisk, lively, "amused, warm"] }
+    b21: { who: biji, mood: firm, icons: [heart, ok], tags: [brisk, brisk, shrugging, "warm, firm"], start: [biji.point] }
+    b22: { who: padma, mood: doubtful, icons: [question, house], tags: [doubtful, "doubtful, trailing off"], start: [padma.head_shake] }
+    b23: { who: simran, mood: sure, icons: [heart, mic], tags: ["gently, teasing", "warm, sure"], start: [simran.smile] }
+    b24: { who: narrator, tags: [warmly, "warmly, bright"] }
+    b25: { who: harpreet, mood: excited, icons: [calendar, person], tags: ["excited, decided", "excited, warm"], start: [harpreet.cheer] }
+    b26: { who: padma, mood: worried, icons: [mic, question], tags: [worried], start: [padma.think] }
+    b27: { who: biji, mood: cheeky, icons: [mic, ok], tags: ["firm, cheeky", "proud, cheeky", "sly, final"], start: [biji.nod] }
+    b28: { who: simran, mood: cheering, icons: [heart, bolt], tags: [cheering, "cheering, delighted"], start: [simran.cheer] }
+
+p4:
+  set: punjab_home_festival
+  cast:
+    simran:   standing @ 0.18
+    padma:    standing @ 0.4
+    harpreet: standing @ 0.62
+    biji:     standing @ 0.84
+  beats:
+    b29: { who: narrator, tags: [warmly, "warmly, festive"] }
+    b30: { who: padma, mood: proud, icons: [diya, heart], tags: ["proud, teaching", reverent, "bright, commanding"], start: [padma.point] }
+    b31: { who: padma, mood: joyful, icons: [mic, heart], tags: ["singing, joyful"], start: [padma.cheer] }
+    b32: { who: narrator, tags: [amused, "amused, warm"] }
+    b33: { who: harpreet, mood: excited, icons: [mic, bolt], tags: [excited, "excited, loud", cheering], start: [harpreet.cheer] }
+    b34: { who: biji, mood: delighted, icons: [mic, heart], tags: ["singing a boli, loud", "singing, delighted"], start: [biji.cheer] }
+    b35: { who: narrator, tags: [softly, "softly, building", "joyful, moved"] }
+    b36: { who: simran, mood: amazed, icons: [heart, bolt], tags: [delighted, "delighted, amazed"], start: [simran.shock] }
+    b37: { who: padma, mood: moved, icons: [heart, person], tags: ["breathless, happy", "breathless, moved"], start: [padma.smile] }
+    b38: { who: biji, mood: warm, icons: [heart, ok], tags: ["warmly, firm", "warmly, final"], start: [biji.nod] }
+
+p5:
+  set: canal_night
+  cast:
+    simran: standing @ 0.25
+    padma:  standing @ 0.55
+    biji:   standing @ 0.8
+  beats:
+    b39: { who: narrator, tags: [softly, "softly, reverent", "softly, beautiful"] }
+    b40: { who: padma, mood: tearful, icons: [diya, water], tags: ["softly singing, tearful"], start: [padma.sigh] }
+    b41: { who: narrator, tags: [suddenly, "bright, curious"] }
+    b42: { who: simran, mood: delighted, icons: [phone, question], tags: [delighted, "curious, delighted", curious], start: [simran.think] }
+    b43: { who: narrator, tags: ["softly, building"] }
+    b44: { who: simran, mood: overjoyed, icons: [plane, heart], tags: [surprised, quick, "shouting, overjoyed", overjoyed, "overjoyed, breathless"], start: [simran.cheer] }
+    b45: { who: narrator, tags: ["softly, stunned", "slowly, moved"] }
+    b46: { who: biji, mood: tender, icons: [plane, house], tags: ["softly, delighted", "warm, wise", "firm, tender", "tender, final"], start: [biji.smile], cliffhanger: true }

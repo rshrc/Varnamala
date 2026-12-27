@@ -1,0 +1,87 @@
+# s1e04: Gongura. Two kinds of greens, and a call to Dallas.
+# Format: stories/README.md
+
+p1:
+  set: padma_house_home
+  cast:
+    simran: standing @ 0.22
+    padma:  standing @ 0.45
+    rao:    standing @ 0.68
+    sravya: standing @ 0.9
+  beats:
+    b01: { who: narrator, tags: [quietly, sadly] }
+    b02: { who: sravya, mood: upset, icons: [plane, "no"], tags: ["upset, tearful", "angry, tearful"], start: [sravya.fume] }
+    b03: { who: padma, mood: bitter, icons: [phone, "no"], tags: [bitterly, "bitter, tired"], start: [padma.sigh] }
+    b04: { who: simran, mood: thoughtful, icons: [phone, heart], tags: [thoughtfully, "hopeful, gently"], start: [simran.think] }
+    b05: { who: padma, mood: doubtful, icons: [person, question], tags: [doubtful, "quietly, hurt", "quietly, hurt"], start: [padma.head_shake] }
+    b06: { who: rao, mood: wise, icons: [plate, heart], tags: ["gently, remembering", "warmly, a small smile"], start: [rao.smile] }
+    b07: { who: simran, mood: excited, icons: [plate, ok], tags: [excited, "excited, determined", "excited, determined"], start: [simran.cheer] }
+    b08: { who: sravya, mood: hopeful, icons: [heart, question], tags: ["sniffling, hopeful"], start: [sravya.think] }
+
+p2:
+  set: kitchen
+  cast:
+    simran: standing @ 0.35
+    padma:  standing @ 0.65
+  beats:
+    b09: { who: narrator, tags: [warmly, warmly] }
+    b10: { who: padma, mood: proud, icons: [plate, chili], tags: [proudly, "proud, teaching", "proud, fierce"], start: [padma.point] }
+    b11: { who: simran, mood: surprised, icons: [plate, heart], tags: [surprised, "delighted, surprised", "delighted, surprised"], start: [simran.shock] }
+    b12: { who: padma, mood: curious, icons: [plate, question], tags: [curious, "competitive, curious"], start: [padma.think] }
+    b13: { who: simran, mood: proud, icons: [plate, heart], tags: [proudly, "proudly, homesick", "proudly, homesick"], start: [simran.smile] }
+    b14: { who: simran, mood: dismayed, icons: [corn, "no"], tags: [dismayed, "dismayed, comic", "dismayed, comic"], start: [simran.sigh] }
+    b15: { who: padma, mood: sly, icons: [corn, ok], tags: ["sly, proud", "proud, teasing", "proud, teasing"], start: [padma.smile] }
+    b16: { who: narrator, tags: [amused, warmly, warmly] }
+    b17: { who: simran, mood: delighted, icons: [plate, heart], tags: ["mouth full, delighted", "delighted, laughing", "delighted, laughing"], start: [simran.cheer] }
+    b18: { who: padma, mood: softening, icons: [heart], tags: ["dry, then soft", "soft, honest", "soft, honest"], start: [padma.nod] }
+
+p3:
+  set: irani_cafe
+  cast:
+    simran: standing @ 0.3
+    chaitu: standing @ 0.55
+    salim:  standing @ 0.8
+  beats:
+    b19: { who: narrator, tags: [warmly, "warmly, quiet"] }
+    b20: { who: simran, mood: troubled, icons: [person, question], tags: ["troubled, asking", "troubled, quietly"], start: [simran.think] }
+    b21: { who: salim, mood: wise, icons: [plane, heart], tags: ["slowly, remembering", "quietly, honest", "warm, smiling"], start: [salim.sigh] }
+    b22: { who: salim, mood: wise, icons: [tea, heart], tags: [wisely, "wise, gentle", "wise, gentle"], start: [salim.nod] }
+    b23: { who: chaitu, mood: eager, icons: [phone, poster], tags: ["eager, an idea", "excited, sure"], start: [chaitu.point] }
+    b24: { who: simran, mood: grateful, icons: [heart, ok], tags: [grateful, "grateful, determined"], start: [simran.smile] }
+
+p4:
+  set: padma_house_home
+  cast:
+    simran: standing @ 0.22
+    padma:  standing @ 0.45
+    rao:    standing @ 0.68
+    sravya: standing @ 0.9
+  beats:
+    b25: { who: narrator, tags: [tense, "tense, hushed", "tense, hushed"] }
+    b26: { who: padma, mood: formal, icons: [phone, plate], tags: ["on the phone, carefully cheerful", "on the phone, careful"], start: [padma.wave] }
+    b27: { who: narrator, tags: [quietly, quietly] }
+    b28: { who: sravya, mood: nervous, icons: [phone, heart], tags: ["nervous, on the phone", "brave, on the phone"], start: [sravya.point] }
+    b29: { who: narrator, tags: [softly, "softly, tense"] }
+    b30: { who: rao, mood: quiet, icons: [person, heart], tags: ["quietly, to Padma"], start: [rao.nod] }
+    b31: { who: padma, mood: firm, icons: [plate, heart], tags: ["steady, on the phone", "firm, loving", "firm, quiet"], start: [padma.point] }
+    b32: { who: narrator, tags: [slowly, "slowly, hopeful"] }
+    b33: { who: padma, mood: hopeful, icons: [heart, ok], tags: ["softly, on the phone", "softly, smiling"], start: [padma.smile] }
+    b34: { who: sravya, mood: overjoyed, icons: [heart, bolt], tags: ["whispering, overjoyed", "whispering, overjoyed"], start: [sravya.cheer] }
+
+p5:
+  set: terrace_night
+  cast:
+    simran: standing @ 0.3
+    padma:  standing @ 0.6
+    chaitu: standing @ 0.86
+  beats:
+    b35: { who: narrator, tags: [softly, softly] }
+    b36: { who: simran, mood: worried, icons: [phone, heart], tags: ["on the phone, worried", "on the phone, worried", "on the phone, trying to be brave"] }
+    b37: { who: narrator, tags: [softly] }
+    b38: { who: padma, mood: gentle, icons: [heart, person], tags: [gently, "gently, warm", "gently, warm"], start: [padma.wave] }
+    b39: { who: simran, mood: sad, icons: [person, house], tags: ["quietly, sad", "quietly, homesick", "small voice"], start: [simran.sigh] }
+    b40: { who: padma, mood: tender, icons: [plate, heart], tags: [tenderly, "tender, firm", "softly, loving"], start: [padma.smile] }
+    b41: { who: simran, mood: moved, icons: [heart], tags: ["moved, tearful", "moved, tearful", "moved, tearful"], start: [simran.smile] }
+    b42: { who: narrator, tags: [suddenly brisk] }
+    b43: { who: chaitu, mood: panicked, icons: [bolt, tea], tags: ["breathless, shouting", "panicked, breathless", "panicked, upset"], start: [chaitu.shock] }
+    b44: { who: simran, mood: shocked, icons: [tea, question], tags: [shocked, "shocked, urgent", "shocked, urgent"], start: [simran.shock], cliffhanger: true }

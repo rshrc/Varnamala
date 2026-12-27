@@ -1,0 +1,90 @@
+# s1e06: Rath Yatra. The Lord goes to his Mausi's house, like Sourav did.
+# Format: stories/README.md
+
+p1:
+  set: aunty_house_home
+  cast:
+    sourav:   standing @ 0.2
+    sarojini: standing @ 0.42
+    bapi:     standing @ 0.64
+    hari:     standing @ 0.86
+  beats:
+    b01: { who: narrator, tags: [quietly, sadly] }
+    b02: { who: sarojini, mood: tender, icons: [heart], tags: [tenderly, tenderly, "firmly, loving"], start: [sarojini.nod] }
+    b03: { who: bapi, mood: sad, icons: ["no"], tags: ["small voice"], start: [bapi.sigh] }
+    b04: { who: narrator, tags: [brightening] }
+    b05: { who: hari, mood: excited, icons: [go, person], tags: [excited, excited, "cheerful, calling"], start: [hari.wave] }
+    b06: { who: sourav, mood: curious, icons: [question], tags: [curious, "casually, a little smug"], start: [sourav.think] }
+    b07: { who: hari, mood: proud, icons: ["no"], tags: [amused, "proudly, wide-eyed"], start: [hari.head_shake] }
+    b08: { who: sarojini, mood: devout, icons: [diya, house], tags: [devoutly, devoutly, "warmly, smiling"], start: [sarojini.point] }
+    b09: { who: sourav, mood: delighted, icons: [person, heart], tags: [delighted, "delighted, grinning"], start: [sourav.cheer] }
+    b10: { who: bapi, mood: hopeful, icons: [go, heart], tags: ["brightening, eager", "determined, quietly"], start: [bapi.smile] }
+
+p2:
+  set: puri_crowd
+  cast:
+    sourav: standing @ 0.22
+    lipsa:  standing @ 0.45
+    bapi:   standing @ 0.66
+    hari:   standing @ 0.86
+  beats:
+    b11: { who: narrator, tags: [awed, awed, "building, festive", "awed, grand"] }
+    b12: { who: lipsa, mood: urgent, icons: [person, heart], tags: [shouting over a crowd, shouting over a crowd, shouting over a crowd], start: [lipsa.wave] }
+    b13: { who: sourav, mood: overwhelmed, icons: [person, bolt], tags: [overwhelmed, awed, "awed, shouting"], start: [sourav.shock] }
+    b14: { who: hari, mood: reverent, icons: [diya, ok], tags: [reverently, "softly, moved"], start: [hari.point] }
+    b15: { who: sourav, mood: moved, icons: [heart], tags: [astonished, "quietly, moved"], start: [sourav.nod] }
+    b16: { who: bapi, mood: excited, icons: [go, heart], tags: [excited, excited, "shouting, excited"], start: [bapi.cheer] }
+    b17: { who: narrator, tags: [grand, "slowly, grand"] }
+    b18: { who: lipsa, mood: joyful, icons: [diya, heart], tags: [joyfully shouting, joyfully shouting], start: [lipsa.cheer] }
+    b19: { who: sourav, mood: joyful, icons: [heart], tags: [shouting joyfully, "moved, laughing through it"], start: [sourav.cheer] }
+    b20: { who: narrator, tags: [sudden dread] }
+
+p3:
+  set: puri_crowd
+  cast:
+    sourav: standing @ 0.3
+    lipsa:  standing @ 0.55
+    hari:   standing @ 0.8
+  beats:
+    b21: { who: sourav, mood: panicked, icons: [person, question], tags: [shouting, shouting, panicking], start: [sourav.shock] }
+    b22: { who: lipsa, mood: calming, icons: [ok], tags: ["calmly, trying to steady him", reassuring], start: [lipsa.nod] }
+    b23: { who: sourav, mood: guilty, icons: [house, "no"], tags: [anguished, "guilty, quietly"], start: [sourav.sigh] }
+    b24: { who: hari, mood: practical, icons: [mic, ok], tags: [practical, firmly, reassuring], start: [hari.point] }
+    b25: { who: narrator, tags: [tense, tense, "tense, slow"] }
+    b26: { who: lipsa, mood: thinking, icons: [question], tags: [suddenly thinking, thoughtfully, curious], start: [lipsa.think] }
+    b27: { who: sourav, mood: realising, icons: [bolt, ok], tags: [realising, "realising, urgent"], start: [sourav.point] }
+    b28: { who: hari, mood: eureka, icons: [house, go], tags: [eureka, urgently], start: [hari.shock] }
+
+p4:
+  set: rath_khala
+  cast:
+    sourav: standing @ 0.2
+    lipsa:  standing @ 0.42
+    bapi:   standing @ 0.64
+    hari:   standing @ 0.86
+  beats:
+    b29: { who: narrator, tags: [calmer, warmly, relieved] }
+    b30: { who: sourav, mood: relieved, icons: [heart, bolt], tags: [relieved, "relieved, scolding", "half angry, half crying"], start: [sourav.shock] }
+    b31: { who: bapi, mood: excited, icons: [ok, heart], tags: [excited, "excited, proud", "thrilled, tumbling out"], start: [bapi.point] }
+    b32: { who: hari, mood: awed, icons: [diya], tags: [awed, "reverent, smiling"], start: [hari.nod] }
+    b33: { who: lipsa, mood: scolding, icons: ["no", person], tags: ["gently scolding", "teasing, a little smile"], start: [lipsa.point] }
+    b34: { who: sourav, mood: embarrassed, icons: ["no"], tags: [embarrassed, "embarrassed, insisting"], start: [sourav.head_shake] }
+    b35: { who: bapi, mood: sincere, icons: [heart], tags: [sincerely, "small voice, promising"], start: [bapi.sigh] }
+    b36: { who: narrator, tags: [tenderly, warmly] }
+
+p5:
+  set: puri_beach
+  cast:
+    sourav: standing @ 0.35
+    lipsa:  standing @ 0.65
+  beats:
+    b37: { who: narrator, tags: [softly, softly, softly] }
+    b38: { who: lipsa, mood: gentle, icons: [question], tags: [gently, "gently, curious"], start: [lipsa.think] }
+    b39: { who: sourav, mood: evasive, icons: [laptop], tags: ["evasive, too quick"], start: [sourav.nod] }
+    b40: { who: lipsa, mood: knowing, icons: [heart], tags: [knowingly, "softly, patient"], start: [lipsa.head_shake] }
+    b41: { who: narrator, tags: [slowly] }
+    b42: { who: sourav, mood: confessing, icons: [sweets, house], tags: [quietly, quietly, "quietly, hurt", "quietly, heavy"], start: [sourav.sigh] }
+    b43: { who: lipsa, mood: soft, icons: [sweets, heart], tags: [realising, "softly, amused"], start: [lipsa.smile] }
+    b44: { who: sourav, mood: wry, icons: [sweets, heart], tags: ["wry, a sad smile"], start: [sourav.smile] }
+    b45: { who: narrator, tags: [suddenly tense, tense] }
+    b46: { who: sourav, mood: stunned, icons: [phone, person], tags: [stunned whisper], start: [sourav.shock], cliffhanger: true }
