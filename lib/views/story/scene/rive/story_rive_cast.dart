@@ -22,7 +22,9 @@ part 'story_rive_staging.dart';
 part 'story_rive_lake.dart';
 part 'story_rive_street.dart';
 part 'story_rive_turns.dart';
+part 'story_rive_series.dart';
 part 'story_rive_chennai.dart';
+part 'story_rive_kochi.dart';
 
 /// The reader owns the timeline. Artboards are private to each panel so the
 /// outgoing frame stays intact during a crossfade.

@@ -124,6 +124,10 @@ class StoryRiveStage {
       'lakshmi' || 'muniamma' => 0.184,
       'karthik' => 0.195,
       'arun' => 0.2,
+      // Meera in Kochi.
+      'kalyani' => 0.184,
+      'naseema' => 0.188,
+      'meera' || 'anu' => 0.195,
       _ => 0.19,
     },
     width: switch (character) {
@@ -133,7 +137,8 @@ class StoryRiveStage {
       'son' => 0.93,
       'kavin' => 1.1,
       'lakshmi' => 0.96,
-      'muniamma' || 'manager' => 1.06,
+      'muniamma' || 'manager' || 'basheer' => 1.06,
+      'kalyani' => 0.98,
       _ => 1,
     },
     look: {

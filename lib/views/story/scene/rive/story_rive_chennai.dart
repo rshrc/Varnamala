@@ -1,23 +1,9 @@
 part of 'story_rive_cast.dart';
 
-/// Scenery that belongs to one series. Dev's city is drawn by the shared
-/// staging; Riya's Chennai adds the station, Lakshmi aunty's house, the
-/// vegetable corner, the library and the cinema, and its own props.
-extension _SeriesScenery on StoryRiveCast {
-  bool get _dev => scene.series == 'dev-in-the-city';
-  bool get _chennai => scene.series == 'riya-in-chennai';
-
-  String? get _kolam {
-    for (final p in panel.props) {
-      if (p.id == 'kolam') return p.asset.substring(5);
-    }
-    return null;
-  }
-
-  /// Draws the backdrop when the series has its own; false leaves it to the
-  /// shared staging.
-  bool _seriesSet(Canvas c) {
-    if (!_chennai) return false;
+/// Riya in Chennai: the station, Lakshmi aunty's house and kolam, the
+/// vegetable corner, the library, the cinema, the signal and the kite.
+extension _Chennai on StoryRiveCast {
+  bool _chennaiSet(Canvas c) {
     final s = _set;
     if (s == 'chennai_central') {
       _put(c, 'ChennaiCentral', 0, 0);
@@ -46,15 +32,11 @@ extension _SeriesScenery on StoryRiveCast {
     } else {
       return false;
     }
-    if (_effects['power'] == 'cut') _put(c, 'Twilight', 0, 0);
     return true;
   }
 
-  /// Props drawn over the cast: the kolam on the step, cinema seats, the
-  /// vegetable heaps, the signal and the kite.
-  void _seriesFront(Canvas c) {
-    if (!_chennai) return;
-    final kolam = _kolam;
+  void _chennaiFront(Canvas c) {
+    final kolam = _propAsset('kolam');
     if (kolam != null) {
       final cue = _effects['kolam'];
       final crooked =

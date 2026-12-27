@@ -44,11 +44,11 @@ Columns: Design status, Rig status, Expression coverage, Movement coverage, Lip-
 | Muniamma | done | done | 6 of 6 | walk with saree sway, floor (selling) | checked | awaiting export | rig QA done | bangles not drawn (the arms are shared) |
 | Arun | done | done | 6 of 6 | walk, chair, floor | checked | awaiting export | rig QA done | none known |
 | **Meera in Kochi (Malayalam)** | | | | | | | | |
-| Meera | not started | | | | | | | |
-| Basheer | not started | | | | | | | |
-| Naseema | not started | | | | | | | |
-| Anu | not started | | | | | | | |
-| Kalyani | not started | | | | | | | |
+| Meera | done | done | 6 of 6 | walk, chair, floor, 14 gestures | shared mouths, checked | awaiting export | rig QA done | none known |
+| Basheer | done | done | 6 of 6 | walk, chair, floor (folded mundu) | shared mouths, checked | awaiting export | rig QA done | none known |
+| Naseema | done | done | 6 of 6 | walk, chair, floor, 14 gestures | shared mouths, checked | awaiting export | rig QA done | none known |
+| Anu | done | done | 6 of 6 | walk, chair, floor, 14 gestures | shared mouths, checked | awaiting export | rig QA done | none known |
+| Kalyani | done | done | 6 of 6 | walk with saree sway, chair, floor, walking stick | shared mouths, checked | awaiting export | rig QA done | stick stays upright while walking |
 | **Sourav in Bhubaneswar (Odia)** | | | | | | | | |
 | Sourav | not started | | | | | | | |
 | Sarojini | not started | | | | | | | |
@@ -85,6 +85,8 @@ Not covered yet:
 - The meter's `tap_glow` and `show_broken` only show on Dev's arrival composite.
 - The Pongal fireworks use the shared burst, not a Chennai-specific one.
 
+**Malayalam.** Every pose is `standing` (Kalyani has one `standing_phone`). Moves: smile, think, eyes_wide, fume, sigh_nod, point, nod, head_shake, wave; all map. The one scene cue, `door.open`, swings the blue door open. Props: the blue and red bags (at the owner's feet), the door photo, letter, route map and wet route map (held), the notice (on the wall), and the rain coming (clouds).
+
 ## Rig limits found along the way
 
 - The jawline shapes carry Dev's skin colour hard-coded, so new looks leave
@@ -98,6 +100,7 @@ Not covered yet:
 
 - 2026-12-27: Tamil rig QA. `rive . --verify` 0 errors, inspect problems [],
   nine `--commands` sheets checked.
+- 2026-12-27: Malayalam rig QA. Five `--commands` sheets checked; Kalyani's stick moved off the hand after it crossed her face in gestures; Basheer's shirt shortened so the mundu shows.
 - 2026-12-27: `flutter test test/story_panels_render_test.dart`, all 376 panels
   byte-for-byte identical to the snapshots taken before any change (Tamil is
   still gated, so this proves the shared staging changes left Dev alone).
