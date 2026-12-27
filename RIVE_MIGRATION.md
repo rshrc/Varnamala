@@ -57,16 +57,16 @@ Columns: Design status, Rig status, Expression coverage, Movement coverage, Lip-
 | Hari | done | done | 6 of 6 | walk, chair, floor (lungi), bare arms | shared mouths, checked | awaiting export | rig QA done | none known |
 | Baba | done | done | 6 of 6 | walk, chair, floor | shared mouths, checked | awaiting export | rig QA done | none known |
 | **Simran in Hyderabad (Telugu)** | | | | | | | | |
-| Simran | not started | | | | | | | |
-| Padma | not started | | | | | | | |
-| Rao | not started | | | | | | | |
-| Chaitu | not started | | | | | | | |
-| Salim | not started | | | | | | | |
-| Sravya | not started | | | | | | | |
-| Shyamala | not started | | | | | | | |
-| Harpreet | not started | | | | | | | |
-| Biji | not started | | | | | | | |
-| Ravi | not started | | | | | | | |
+| Simran | done | done | 6 of 6 | walk, chair, floor, 14 gestures | shared mouths, checked | awaiting export | rig QA done | none known |
+| Padma | done | done | 6 of 6 | walk with saree sway, chair, floor | shared mouths, checked | awaiting export | rig QA done | the bonam is not drawn (no prop in the scripts) |
+| Rao | done | done | 6 of 6 | walk, chair, floor | shared mouths, checked | awaiting export | rig QA done | none known |
+| Chaitu | done | done | 6 of 6 | walk, chair, floor, 14 gestures | shared mouths, checked | awaiting export | rig QA done | none known |
+| Salim | done | done | 6 of 6 | walk, chair, floor | shared mouths, checked | awaiting export | rig QA done | none known |
+| Sravya | done | done | 6 of 6 | walk, chair, floor, 14 gestures | shared mouths, checked | awaiting export | rig QA done | ankle bells not drawn; braid shows only past the far shoulder |
+| Shyamala | done | done | 6 of 6 | walk, chair, floor | shared mouths, checked | awaiting export | rig QA done | none known |
+| Harpreet | done | done | 6 of 6 | walk, chair, floor | shared mouths, checked | awaiting export | rig QA done | none known |
+| Biji | done | done | 6 of 6 | walk, chair, floor | shared mouths, checked | awaiting export | rig QA done | none known |
+| Ravi | done | done | 6 of 6 | walk, chair, floor, suitcase | shared mouths, checked | awaiting export | rig QA done | none known |
 
 ## Movement cues, audited
 
@@ -89,6 +89,8 @@ Not covered yet:
 
 **Odia.** Every pose is `standing` (Sourav has one `standing_phone`). Moves: eyes_wide, smile, nod, think, sigh_nod, fume, cheer, point, head_shake, wave; all map. No props and no scene cues. All 26 backgrounds have a drawing: 14 of the series' own, the Cuttack house and dining room at night as the shared interior under Twilight, and the terrace, office, kitchen and dining room from the shared staging.
 
+**Telugu.** Every pose is `standing` except Ravi's one `standing_suitcase`, which the shared staging draws. Moves: smile, eyes_wide, point, sigh_nod, think, nod, cheer, wave, head_shake, fume; all map. No props and no scene cues, so the bonam, the jasmine garland, the steel tin and the jammi leaves live only in bubbles. All 26 backgrounds have a drawing: 14 of the series' own, the Bathukamma tower for `punjab_home_festival`, Lohri's fire under Twilight and Sankranti's kites laid over the shared terrace, and the terrace, office, kitchen and dining room from the shared staging. The shared terrace's crane and sweet box are now Dev's alone; every other series' daytime terrace was going to inherit them.
+
 ## Rig limits found along the way
 
 - The jawline shapes carry Dev's skin colour hard-coded, so new looks leave
@@ -104,6 +106,7 @@ Not covered yet:
   nine `--commands` sheets checked.
 - 2026-12-27: Malayalam rig QA. Five `--commands` sheets checked; Kalyani's stick moved off the hand after it crossed her face in gestures; Basheer's shirt shortened so the mundu shows.
 - 2026-12-27: Odia rig QA. Six `--commands` sheets checked; Hari's lungi checks narrowed where they stuck out past the cloth. Fourteen places screenshotted; black gaps on the cart street and Cuttack street, the stadium's solid centre circle and the bus floor fixed.
+- 2026-12-27: Telugu rig QA. Ten `--commands` sheets checked; Padma's and Ravi's grey streaks redrawn after they read as white bars beside the eyes, Padma's pallu widened out from behind her arm. Fourteen places screenshotted; black bands on the Ludhiana courtyard, the muggu lane and the flower market fixed.
 - 2026-12-27: `flutter test test/story_panels_render_test.dart`, all 376 panels
   byte-for-byte identical to the snapshots taken before any change (Tamil is
   still gated, so this proves the shared staging changes left Dev alone).

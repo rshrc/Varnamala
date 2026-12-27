@@ -132,6 +132,11 @@ class StoryRiveStage {
       'bapi' => 0.135,
       'sarojini' => 0.184,
       'lipsa' => 0.195,
+      // Simran in Hyderabad.
+      'biji' => 0.182,
+      'padma' => 0.186,
+      'simran' || 'shyamala' || 'sravya' => 0.195,
+      'chaitu' || 'ravi' => 0.2,
       _ => 0.19,
     },
     width: switch (character) {
@@ -143,6 +148,7 @@ class StoryRiveStage {
       'lakshmi' => 0.96,
       'muniamma' || 'manager' || 'basheer' => 1.06,
       'kalyani' => 0.98,
+      'rao' => 1.06,
       _ => 1,
     },
     look: {

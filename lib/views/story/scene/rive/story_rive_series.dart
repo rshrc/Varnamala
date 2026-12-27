@@ -13,10 +13,17 @@ extension _Series on StoryRiveCast {
       'riya-in-chennai' => _chennaiSet(c),
       'meera-in-kochi' => _kochiSet(c),
       'sourav-in-bhubaneswar' => _odishaSet(c),
+      'simran-in-hyderabad' => _hyderabadSet(c),
       _ => false,
     };
     if (drawn && _effects['power'] == 'cut') _put(c, 'Twilight', 0, 0);
     return drawn;
+  }
+
+  /// What a series lays over a backdrop, its own or a shared one, before the
+  /// cast steps on.
+  void _seriesOver(Canvas c) {
+    if (scene.series == 'simran-in-hyderabad') _hyderabadOver(c);
   }
 
   /// Props a series draws over its cast.

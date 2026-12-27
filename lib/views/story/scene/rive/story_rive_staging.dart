@@ -265,7 +265,8 @@ extension _Staging on StoryRiveCast {
         _put(c, night ? 'Moonrise' : 'Skyline', 0, 0);
         if (!night) _put(c, 'Cloud', ((t * 9 + 112) % 500) - 92, 21);
       }
-      if (roof && !night) {
+      // The crane lowering the sweet box is Dev's story; other terraces stay clear.
+      if (roof && !night && _dev) {
         _put(c, 'Crane', 8, 16, .87);
         final dx = 9 * math.sin(t * (_age('crane') < 2 ? 4 : 1));
         _put(c, 'Ray', 104 + dx / 2, 32, 1, -dx / 42, 2);
@@ -295,6 +296,7 @@ extension _Staging on StoryRiveCast {
       }
       if (wet || _effects.containsKey('rain')) _put(c, 'Twilight', 0, 0);
     }
+    _seriesOver(c);
     if (festival) {
       for (var i = 0; i < 16; i++) {
         final y = 7 + 14 * math.sin(i * .54).abs();
