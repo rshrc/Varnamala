@@ -36,7 +36,7 @@ Today you can choose from **16 languages**, each with 16 courses.
 | South Asia | Assamese, Bengali, Gujarati, Hindi, Kannada, Malayalam, Marathi, Nepali, Odia, Sanskrit, Tamil, Telugu, Urdu |
 | Europe | German, Italian, Spanish |
 
-**Help review three new languages.** [Navajo](docs/review/navajo.yaml), [Southern Quechua](docs/review/quechua.yaml) and [isiZulu](docs/review/zulu.yaml) each have four text-only starter courses available in debug builds. We’re looking for people who can tell us when a sentence sounds odd, which variety they speak and how they’d say it at home.
+**Help review four new languages.** [Navajo](docs/review/navajo.yaml), [Cherokee](docs/review/cherokee.yaml), [Southern Quechua](docs/review/quechua.yaml) and [isiZulu](docs/review/zulu.yaml) are open as text-only previews, drafted without a fluent speaker. We’re looking for people who can tell us when a sentence sounds odd, which variety they speak and how they’d say it at home.
 
 Missing your language? [Tell us about it](https://github.com/rshrc/Varnamala/issues). If you’d like to help build a course, tell us what a newcomer should be able to say by the end of their first week.
 
@@ -65,11 +65,11 @@ A dictionary can tell you that *garu* is a term of respect. In [Simran’s first
 | [Sourav in Bhubaneswar](stories/sourav-in-bhubaneswar) | Odia | Sourav brings a box of sweets from Kolkata and starts an argument about who invented rasagola. | 10 |
 | [Simran in Hyderabad](stories/simran-in-hyderabad) | Telugu | Simran arrives from Ludhiana with a tin of homemade pinni for a woman famous for her own sweets. | 6 |
 
-### The full Rive port is in progress
+### Drawn in Rive
 
-[Maya](lib/views/widgets/maya.dart), the peacock who greets you, and the [cast of Dev in the City](lib/views/story/scene/rive/story_rive_cast.dart) already use Rive. We’re working towards moving every series to Rive. Riya, Meera, Sourav and Simran currently use the [Flutter and Flame scene engine](lib/views/story/scene/story_panel_game.dart). We haven’t set a completion date for the full port.
+[Maya](lib/views/widgets/maya.dart), the peacock who greets you, and the [casts of all five story series](lib/views/story/scene/rive/story_rive_cast.dart) are drawn in Rive.
 
-Both systems follow the recording’s playback position. Pause mid-sentence to look up a word and the characters pause with you. When you resume, their gestures, lip movements and the highlighted words stay together.
+The characters follow the recording’s playback position. Pause mid-sentence to look up a word and the characters pause with you. When you resume, their gestures, lip movements and the highlighted words stay together.
 
 ## From recognising a word to saying it yourself
 
@@ -111,7 +111,7 @@ The three screens show **Kannada ಆ**, **Tamil அ** and **Malayalam ക**. The
   <img width="31%" src="screenshots/readme/league.png" alt="Example Kannada Bronze league showing a learner in second place">
 </p>
 
-[**Match Madness**](screenshots/readme/match.png) gives you 60 seconds. Match words to meanings or letters to sounds. Eight pairs earn extra time. A miss costs three seconds. Keep a streak going and the multiplier climbs to 5×. When the clock hits zero, you can play again straight away.
+[**Match Madness**](screenshots/readme/match.png) gives you 60 seconds. Match words to meanings or letters to sounds. Word Match only uses words from lessons you've reached, written in their own script. It remembers which ones you miss and brings them back until you know them. Eight pairs earn extra time, and so do five in a row. A miss costs three seconds and shows you what the word really means. Keep a streak going and the multiplier climbs to 5×.
 
 **Leagues** run separately in each language, from Bronze to Diamond. Play in Telugu and the XP goes towards your Telugu ranking. The example above shows a Kannada league with fictional learners from the [demo](lib/views/debug/league_demo_page.dart).
 

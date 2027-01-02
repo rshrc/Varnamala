@@ -22,10 +22,10 @@ unless your task is explicitly about that piece of art or playback:
 
 | Path | What it is | Why it is fragile |
 |---|---|---|
-| `scene/engine/**` | rig, limbs, face, moves, actors, idle bits | every character and move in every episode depends on it |
-| `scene/story_panel_game.dart` | runs a panel: cues, lips, bubbles, sleep/wake | timing of everything on screen |
-| `scene/staging/**` | who stands where, which prop goes where | positions tuned by eye, panel by panel |
-| `scene/characters/**`, `sets/**`, `props/**`, `effects/**`, `bubbles/**` | the drawings | coordinates are hand-tuned art |
+| `scene/rive/**` | runs a panel in Rive: who stands where, sets, props, cues, lips, bubbles | positions and timings tuned by eye, panel by panel |
+| `scene/engine/**` | palette, mouth shapes, lip track | every speaking character depends on it |
+| `scene/bubbles/**` | the picture-bubble icons | coordinates are hand-tuned art |
+| `assets/rive/story_cast.riv` | the exported cast, from `~/Work/characters` | every panel of every series draws from it |
 | `reader/story_line_performance.dart`, `reader/story_reader_controller.dart`, `voice/**` | plays a scene's single audio take, line by line, with speed, word-tap pause and resume | sync depends on the audio element's own `currentTime`, never on timers |
 
 Rules:

@@ -33,14 +33,17 @@ function strokeOf(letter) {
   return entry.replace(/\$(_\w+)/g, (_, name) => consts[name]);
 }
 
-// Word Match's answers, English meaning -> Kannada word, lowercased: the
-// starter list the board falls back to, plus the course dictionary.
+// Word Match's answers, tile meaning -> Kannada words, lowercased: the course
+// dictionary and First words, each gloss cut the way the app cuts it for a
+// tile (lib/courses/match/match_meaning.dart).
 const meaningOf = (() => {
-  const starter = fs.readFileSync(path.join(__dirname, '../../lib/match_levels.dart'), 'utf8')
-    .match(/allLevel1WordsKannada = \{([^}]*)\}/)[1];
-  const pairs = [...starter.matchAll(/"([^"]+)":\s*"([^"]+)"/g)].map((m) => [m[1].toLowerCase(), m[2].toLowerCase()]);
-  const dictionary = JSON.parse(fs.readFileSync(path.join(__dirname, '../../assets/courses/kannada/dictionary.json'), 'utf8'));
-  for (const [word, gloss] of Object.entries(dictionary)) pairs.push([gloss.trim().toLowerCase(), word.toLowerCase()]);
+  const tile = (gloss) => gloss.replace(/\s*\([^)]*\)/g, " ").trim().split(/\s*[\/;,]\s*/)[0].trim().toLowerCase();
+  const read = (file) => JSON.parse(fs.readFileSync(path.join(__dirname, "../../assets/courses", file), "utf8"));
+  const labels = Object.fromEntries(read("concepts.json").concepts.map((c) => [c.id, c.label]));
+  const pairs = Object.entries(read("kannada/dictionary.json")).map(([word, gloss]) => [tile(gloss), word.toLowerCase()]);
+  for (const word of read("kannada/words.json").levels.flatMap((level) => level.words)) {
+    pairs.push([tile(word.gloss || labels[word.concept] || word.concept), word.word.toLowerCase()]);
+  }
   const map = new Map();
   for (const [english, kannada] of pairs) {
     if (!map.has(english)) map.set(english, new Set());
@@ -178,7 +181,7 @@ const clips = {
       }
       const pairs = board.filter((t) => t.left).map((english) => {
         const answers = meaningOf.get(english.text.toLowerCase()) || new Set();
-        return [english, board.find((t) => !t.left && answers.has(t.text.toLowerCase()))];
+        return [english, board.find((t) => !t.left && answers.has(t.text.split(", ").pop().toLowerCase()))];
       }).filter(([, kannada]) => kannada).sort((a, b) => a[0].y - b[0].y);
       // A different row each time, as a person plays, not the top one over and over.
       const pair = pairs.length ? pairs[(made * 2) % pairs.length] : null;

@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-**Varnamala** is a Flutter-based language learning app inspired by Duolingo. It teaches thirteen South Asian languages (Assamese, Bengali, Gujarati, Hindi, Kannada, Malayalam, Marathi, Nepali, Odia, Sanskrit, Tamil, Telugu, Urdu) and three European ones (Spanish, Italian, German); Navajo, Quechua and Zulu are drafted and wait for a native speaker's review. The app uses Firebase for backend services and follows a clean architecture pattern.
+**Varnamala** is a Flutter-based language learning app inspired by Duolingo. It teaches thirteen South Asian languages (Assamese, Bengali, Gujarati, Hindi, Kannada, Malayalam, Marathi, Nepali, Odia, Sanskrit, Tamil, Telugu, Urdu) and three European ones (Spanish, Italian, German). French, Navajo, Quechua and Zulu have all sixteen courses and Cherokee four; all five are open, the last four as text-only previews awaiting a native speaker's review, and French is recorded only for its first four courses. The app uses Firebase for backend services and follows a clean architecture pattern.
 
 ---
 
@@ -30,6 +30,10 @@ lib/
   routes of `/home`, listed in `HomeDestination` and `routing.dart`. A page that
   opens over them uses `AppBackButton`, or `context.router.leave()` on its own
   close button, so it still has a way out after a refresh or from a shared link.
+  Every route names its `path:` (`/choose-language`, `/sign-in`, `/match`): one
+  without gets an address from its class name, like `/lang-choice-route`.
+  Old addresses stay as `RedirectRoute`s; `test/home_routes_test.dart` fails
+  on any path containing "route".
 - **Models**: Freezed for immutable data classes with JSON serialization
 - **Live data**: never build a stream inside `build`. A new stream object
   per rebuild makes `StreamBuilder` cancel, resubscribe and draw a spinner (or
@@ -83,7 +87,7 @@ users/
 - [x] Leaderboard (top 30, per language)
 - [x] Character/alphabet practice
 - [x] Practice tab (flashcards, Match Madness, streak repair, outfits)
-- [x] Multi-language support (16 languages x 16 courses; Navajo, Quechua and Zulu drafted, 4 courses each)
+- [x] Multi-language support (16 languages x 16 courses; French, Navajo, Quechua and Zulu also 16 courses each as drafts, Cherokee 4)
 - [x] Tap-a-word dictionary hints inside lesson sentences
 - [x] First words: 85 illustrated words, plus optional Colours and Numbers practice
 - [x] Typed answers judged on the word, not its spelling
@@ -340,6 +344,26 @@ ruby tool/course_audio_cdn.rb push kannada              # -> course-audio-kn.pag
   updated and the recorder re-run: `check` lists the stale entries.
 - Adding a language: a `languages:` row in `voices.yaml`, then one YAML file
   per course. `check` holds every line to the script's Unicode block.
+- **Drafting script.** `ruby tool/draft_script.rb build <language>` writes the
+  course YAML from a hand-written word list, `course_audio/<language>/lexicon/words.yaml`
+  (romanized word or phrase -> script; longest phrase wins), and never
+  overwrites a line already there. `missing` lists words with no entry, `try`
+  drafts one line. It knows each language's glued endings (Nepali *ko*, *lai*;
+  Assamese *tu*, *ot*) and punctuation (। and ۔). A word that means two things
+  (Urdu *badal* change/cloud, Assamese *so* right) gets a phrase entry.
+- **Own spelling.** Spanish, Italian, German and French carry `spelling: own`:
+  each line is its own script and a letter is said by its name from the
+  alphabet table, so they need no YAML. All four are recorded.
+- **No neighbour's voice.** Nepali and Urdu sounded like Hindi because a device
+  without their voice fell back to a Hindi reader. `speechLocaleFallbacks`
+  never lists another language's locale for a recorded language.
+- **Script comes before recordings.** Kannada, Tamil, Malayalam, Odia,
+  Telugu, Nepali, Urdu and Assamese are scripted and recorded (the last three
+  on 2027-01-01, with no speaker's review yet). Hindi is scripted only (not yet
+  reviewed by a native speaker, nothing recorded). Its script already drives
+  Match Madness tiles and lesson hints, and `./deploy` skips a language with
+  no recordings. Add the language to `loadWordScripts` once its
+  `word_scripts.json` exists.
 - **Letters are lines too.** Every letter in `lib/courses/alphabets/<language>.dart`
   is a spoken line keyed by the letter itself, its script in
   `course_audio/<language>/alphabet.yaml`; Letter Match reads a tapped letter
@@ -493,11 +517,52 @@ sentence still wants the tap-a-word hint.
 
 They must never become questions. Asking a Kannada learner to type "filter", or
 to match "bus" with "bus", tests nothing about Kannada. `glossTeachesNothing`
-in `lib/courses/word_dictionary.dart` is the single gate for this, and both the
-exercise factory and Match Madness consult it. Anything new that generates
-questions from the dictionary must consult it too.
+in `lib/courses/word_dictionary.dart` is the single gate for this, and the
+exercise factory consults it. Anything new that generates questions from the
+dictionary must consult it too.
+
+Where a pair is shown **side by side**, `looksLikeItsGloss` is stricter: it
+also catches loanwords spelled the way they are said (*paas* "pass", *saar*
+"sir", *tikat* "ticket", *bill-a* "the bill", *méxico* "Mexico"). For romanized
+courses (`romanized: true`) it also catches English with a case ending
+(*officela*, *hotelge*, *chennaila*) and with its vowels moved (*aappil*
+"apple", *disembar*). Spanish, Italian and German keep their cognates:
+*familia* is Spanish. Lessons keep the plain rule, so a cognate in a sentence
+can still be taught.
 
 Run `ruby tool/find_untranslated_glosses.rb` to see the share per language.
+
+### Match Madness: the learner's own words
+
+Word Match used to deal random entries from the whole dictionary, so a learner
+on their second lesson was asked about words three courses away, and respelled
+loanwords put English in both columns. Now:
+
+- **Words come from the path.** `LearnedWords.fromPath`
+  (`lib/courses/match/learned_words.dart`) takes every level the learner has
+  reached: finished courses, finished levels, and the level they are on. A new
+  learner is topped up from the levels just ahead to twelve words, so the first
+  board is First words with pictures. German words keep the capital they
+  have mid-sentence (`LearnedWord.spelling`).
+- **A word tile shows the language's own script**, romanization underneath,
+  and a meaning tile shows the First words picture. Scripts come from
+  `word_scripts.json`, which `ruby tool/word_scripts.rb` now also fills from
+  the lesson sentence scripts, lined up word by word (`--report` lists words
+  left out because their sentences disagree, like *bele* ಬೇಳೆ/ಬೆಲೆ).
+- **A tapped word speaks only if it would sound right**: a recording, or its
+  script and a native device voice (`SpeechService.canSay`). Latin letters
+  read by an English voice is the accent problem all over again.
+- **It remembers.** `MatchDeck` keeps a Leitner box per word
+  (`WordMemory`, saved per language by `MatchMemory` as
+  `matchMemory.v1.<language>`). A clean match moves a word up once a run; a
+  miss moves both words in the wrong pair down and brings the word back three
+  draws after it is matched. Box 4 is mastered. Missed and still-learning
+  words come round most, and at most two new words share a board.
+- **A miss teaches**: the coach says what the tapped word means until the
+  next match. Five in a row puts two seconds back. Round clears and streaks
+  share one allowance of `maxBonusSeconds` (60) per game, and the clock never
+  stops, so every game ends within two minutes however well it is played. The results lead with the
+  words to go over, then mastered / learning / new.
 
 ### Question types
 
@@ -522,16 +587,29 @@ Not yet implemented: word matching, speaking.
 
 ### Languages with a standard spelling, and languages not yet open
 
-Spanish, Italian, German, Navajo, Quechua and Zulu are written in their own Latin
+Spanish, Italian, German, French, Navajo, Quechua and Zulu are written in their own Latin
 spelling, not romanized, so `TargetLanguage.hasStandardSpelling` sends typed
 answers to letter-based judging: exact spelling is right, a missing accent is
 a near miss, and `validate_courses.rb` holds them to the Latin block instead
-of ASCII. Navajo, Quechua and Zulu are also `isSpoken == false`: no ElevenLabs
-voice and no device voice, so no speak buttons and no listening exercises.
+of ASCII. Navajo, Cherokee, Quechua and Zulu are also `isSpoken == false`: no
+ElevenLabs voice and no device voice, so no speak buttons and no listening
+exercises.
 
-`TargetLanguage.isOpen` controls public availability. Navajo, Quechua and
-Zulu remain under Coming soon in production until fluent speakers review
-the material in `docs/review/`. In debug builds, `isSelectable` lets testers
+Cherokee is taught in the phonetic spelling learners use (*osiyo*, *dohiju*),
+judged on sound, with the syllabary riding above it from `word_scripts.json`.
+It is a **partial draft**: 42 of the 85 First words and three short courses,
+only what the draft could stand behind. `PARTIAL_DRAFTS` in
+`validate_courses.rb` and `PicturePractice.offeredIn` account for the gaps;
+`docs/review/cherokee.yaml` lists what a fluent speaker should check.
+
+`TargetLanguage.isOpen` controls public availability, and `isStarter` marks a
+language shown as "Preview" in the picker: drafted without a fluent speaker.
+**Every language ships as soon as it has courses, reviewed or not** (decided
+2027-01-02), so `isOpen` is true for all of them; a Preview label and
+`docs/review/<language>.yaml` stand in for review. French, Navajo, Quechua
+and Zulu got their remaining twelve courses on 2027-01-02 (French 6x9
+questions like the full languages, the other three 5x8); French's new lines
+are not recorded (`docs/stories/next-series-proposals.md` has its story). In debug builds, `isSelectable` lets testers
 select these courses through the regular picker. Draft language preferences
 stay on the device. Test starter courses with `test/starter_courses_test.dart`.
 
@@ -569,6 +647,7 @@ ruby tool/generate_emblems.rb             # regenerate the language-picker emble
 ruby tool/find_untranslated_glosses.rb    # entries whose gloss is just the word again
 ruby tool/fetch_vocab_art.rb              # fetch missing First words pictures
 ruby tool/render_course_audio.rb check    # every line lessons speak has native script
+ruby tool/draft_script.rb missing nepali  # lesson words with no script entry yet
 ruby tool/course_audio_cdn.rb status      # recorded lesson audio, per language
 flutter test test/course_repository_test.dart
 ```
@@ -605,7 +684,21 @@ row per word, and a series file for the cast and the cue library. Format:
 Each language gets **its own city and its own newcomer**, not Dev translated.
 Kannada and Hindi tell *Dev in the City* (`stories/dev-in-the-city/`),
 Tamil tells *Riya in Chennai* (`stories/riya-in-chennai/`), and Malayalam
-tells *Meera in Kochi* (`stories/meera-in-kochi/`). The app maps a
+tells *Meera in Kochi* (`stories/meera-in-kochi/`). Assamese tells *Kabir in
+Guwahati*, Nepali *Maya in Kathmandu*, and Urdu *One Word a Day*
+(`stories/ek-lafz-roz/`): Nikhil, a copywriter from Pune, learns Urdu from
+Ameer Jafri, an invented Juhu poet. **Urdu stories and lessons are set in
+India** (Mumbai, Bhopal, Lucknow), never Pakistan, and read by an Indian voice.
+Spanish tells *Arjun en la Ciudad de México* (Coyoacán), German *Anu in
+Hamburg* (Ottensen) and Italian *Rohan a Napoli* (the Quartieri Spagnoli),
+written in each language's own spelling (`StorySpelling.asWritten`). Those six
+have five episodes each (e01 on 2027-01-01, e02-e05 on 2027-01-02), drawn in Rive (`scene_guwahati.rml`,
+`scene_kathmandu.rml`, `scene_mumbai.rml`, `scene_mexico.rml`,
+`scene_hamburg.rml`, `scene_napoli.rml`) and recorded as scene takes. None
+has had a native speaker's review yet. French
+has a written episode (`stories/ishaan-a-lyon/`) but no series in the
+catalogue yet.
+A telling still being recorded goes in `StoryLanguages.heldBack`. The app maps a
 telling to its series in `lib/courses/story/story_catalogue.dart`. A new
 language means a new `StorySeries` there, plus its folder under `stories/`.
 
@@ -646,18 +739,20 @@ lib/views/story/
   shelf/                 the Stories tab
   voice/                 StoryVoice: CDN audio, prefetch, iOS unlock
   scene/
-    story_panel_game.dart  runs a panel: cues, lips, bubbles, sleep/wake
-    staging/               placement -> components; poses/ one file per character
-    engine/                rig, limb, face, moves, palette, paint kit
-    rive/                  characters drawn in Rive, episode by episode (StoryRiveCast)
-    characters/ sets/ props/ effects/ bubbles/   the art, one subject per file
+    rive/                  every panel: StoryRiveCast runs it (cues, lips, bubbles),
+                           one part file per series for its sets and props
+    engine/                palette, mouth shapes, lip track, StorySpeaker
+    bubbles/               the picture-bubble icons, drawn in code
+    story_stage.dart       what the reader asks of a panel
 ```
 
 **Rive characters.** `assets/rive/story_cast.riv` is exported from
 `~/Work/characters` (`rive . --publish=local --output-dir=<dir>`, needs `rive
-login`; each export counts against the plan's 50 a month). `StoryRiveCast`
-lists the episodes that use it; without the file, or for a pose it lacks, the
-panel falls back to the characters drawn in Dart. `story_rive_turns.dart`
+login`; each export counts against the plan's 50 a month). Every series is
+drawn in Rive: the Flame scenes and their Dart characters were deleted on
+2026-12-28, so there is no fallback, and a set or pose the cast lacks has to be
+drawn in `~/Work/characters` and exported. Artboard names are global across the
+RML files; two with one name collide silently. `story_rive_turns.dart`
 decides who faces whom on each line, and `StoryRide` moves the street while
 somebody rides in the auto. The recordings play on the
 web only, so check a Rive change in a web build as well as in tests.
