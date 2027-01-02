@@ -234,7 +234,7 @@ Taste comes from **constraint and consistency**.
 
 **No Godot and no Rive.** Everything runs inside the Varnamala Flutter app.
 
-- **Flame** (free, open source) is the 2D engine for scenes, and later for the walk-around game.
+- **Flame** (free, open source) is the 2D engine for scenes, and later for the walk-around game. *(Superseded: the scenes moved to Rive, and Flame was removed on 2026-12-28.)*
 - **Cutout animation in code.** Character parts are moved by small named moves: `nod`, `shrug`, `wave`, `blink`, `laugh`, `shock`, `walk`… About 15 moves, written once, shared by every character.
 - **Story files call moves by name** (`raju.shrug`), so writers never touch code.
 - **Art needs no tools or artists:** Kenney packs plus SVG drawn in code by Claude Code.

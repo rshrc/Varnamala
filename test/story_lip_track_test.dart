@@ -19,6 +19,11 @@ void main() {
     expect(_mouths('uuru'), [StoryMouth.u, StoryMouth.e, StoryMouth.u]);
   });
 
+  test('an accented vowel shapes the mouth like the plain one', () {
+    expect(_mouths('cuánto'), _mouths('cuanto'));
+    expect(_mouths('Brötchen'), _mouths('brotchen'));
+  });
+
   test('a long vowel is held longer than a short one', () {
     expect(
       StorySound.of('aa').single.share,

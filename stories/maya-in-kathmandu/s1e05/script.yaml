@@ -1,0 +1,88 @@
+# s1e05: Batti gayo. Maya invites Pema and Dolma to dinner without telling
+# Hajuraama; Bibek says they're dead. Chatamari in the kitchen, and five
+# plates. At the gate Dolma won't get out of the taxi, and the power goes.
+# By candlelight Hajuraama is furious at the trick, and afraid: what if Dolma
+# only came to give back the gold? At the gate, in the dark: "Kamala, kasto
+# chha?" The tilhari goes to Maya, for her wedding. Her what?
+# Format: stories/README.md
+
+p1:
+  set: home_dining
+  cast:
+    maya:  standing @ 0.3
+    bibek: standing @ 0.7
+  beats:
+    b01: { who: narrator, tags: ["conspiratorial", "hushed"] }
+    b02: { who: maya, mood: excited, icons: [person, house], tags: ["excited, whispering", "excited", "excited, proud"], start: [maya.point] }
+    b03: { who: bibek, mood: horrified, icons: [person, "no"], tags: [horrified, "horrified, whispering", "horrified, whispering"], start: [bibek.shock] }
+    b04: { who: maya, mood: stubborn, icons: [calendar, question], tags: ["stubborn", "stubborn, a challenge"], start: [maya.fume] }
+    b05: { who: bibek, mood: nervous, icons: [person, question], tags: [nervous], start: [bibek.think] }
+    b06: { who: maya, mood: sheepish, icons: [lock, "no"], tags: [sheepish, "sheepish, a small voice", "sheepish, a small voice"], start: [maya.sigh] }
+    b07: { who: bibek, mood: dramatic, icons: [person, "no"], tags: ["dramatic", "dramatic, a prayer"], start: [bibek.head_shake] }
+    b08: { who: maya, mood: pleading, icons: [person, heart], tags: [pleading, "pleading, a favour", "pleading, a favour"], start: [maya.wave] }
+    b09: { who: bibek, mood: resigned, icons: [ok, heart], tags: ["resigned", "resigned, smiling"], start: [bibek.nod] }
+
+p2:
+  set: kitchen
+  cast:
+    maya:      standing @ 0.3
+    hajuraama: standing @ 0.7
+  beats:
+    b10: { who: narrator, tags: [warmly, "warmly, busy"] }
+    b11: { who: hajuraama, mood: teaching, icons: [plate, ok], tags: ["teaching", "teaching, proud"], start: [hajuraama.point] }
+    b12: { who: maya, mood: curious, icons: [plate, question], tags: [curious, "curious, laughing", "curious, laughing"], start: [maya.think] }
+    b13: { who: hajuraama, mood: amused, icons: [plate, heart], tags: [amused, "amused, a rule", "amused, a rule"], start: [hajuraama.smile] }
+    b14: { who: narrator, tags: ["softly, counting", "softly, counting"] }
+    b15: { who: hajuraama, mood: suspicious, icons: [plate, question], tags: [suspicious, "suspicious, counting", "suspicious, counting"], start: [hajuraama.think] }
+    b16: { who: maya, mood: evasive, icons: [person, ok], tags: ["evasive", "evasive, too quick"], start: [maya.smile] }
+    b17: { who: hajuraama, mood: pleased, icons: [person, ok], tags: [pleased, "pleased, then sharp", "pleased, then sharp"], start: [hajuraama.nod] }
+    b18: { who: maya, mood: guilty, icons: [person, question], tags: ["guilty", "guilty, a little lie"], start: [maya.sigh] }
+
+p3:
+  set: patan_gate
+  cast:
+    maya: standing @ 0.3
+    pema: standing @ 0.72
+  beats:
+    b19: { who: narrator, tags: ["softly, evening", "tense, a taxi"] }
+    b20: { who: pema, mood: worried, icons: [auto, "no"], tags: ["worried", "worried, whispering", "worried"], start: [pema.head_shake] }
+    b21: { who: maya, mood: anxious, icons: [box, question], tags: ["anxious"], start: [maya.think] }
+    b22: { who: pema, mood: tender, icons: [box, heart], tags: ["tender", "tender, a detail"], start: [pema.sigh] }
+    b23: { who: maya, mood: determined, icons: [house, go], tags: ["determined", "determined, a plan"], start: [maya.point] }
+    b24: { who: narrator, tags: ["suddenly, dark", "amused, resigned", "amused, resigned"] }
+    b25: { who: pema, mood: laughing, icons: [bolt, "no"], tags: ["laughing, in the dark", "laughing, a joke", "laughing, a joke"], start: [pema.smile] }
+    b26: { who: maya, mood: dismayed, icons: [bolt, question], tags: ["dismayed", "dismayed, a word"], start: [maya.shock] }
+    b27: { who: pema, mood: wry, icons: [candle, ok], tags: ["wry", "wry, a Nepali truth"], start: [pema.nod] }
+
+p4:
+  set: home_dining
+  cast:
+    maya:      standing @ 0.3
+    hajuraama: standing @ 0.7
+  beats:
+    b28: { who: narrator, tags: ["tense, candles", "tense"] }
+    b29: { who: hajuraama, mood: furious, icons: [person, "no"], tags: ["furious, low", "furious, shaking", "furious, shaking"], start: [hajuraama.fume] }
+    b30: { who: maya, mood: defensive, icons: [calendar, "no"], tags: [defensive], start: [maya.head_shake] }
+    b31: { who: hajuraama, mood: furious, icons: [house, lock], tags: ["furious", "furious, final"], start: [hajuraama.point] }
+    b32: { who: maya, mood: angry, icons: [person, question], tags: [angry, "angry, shouting"], start: [maya.fume] }
+    b33: { who: hajuraama, mood: cold, icons: [ring, "no"], tags: ["cold", "cold, cutting"], start: [hajuraama.head_shake] }
+    b34: { who: maya, mood: gentle, icons: [person, heart], tags: ["gently", "gently, the real question"], start: [maya.think] }
+    b35: { who: hajuraama, mood: afraid, icons: [ring, person], tags: ["afraid, quietly", "afraid, the truth"], start: [hajuraama.sigh] }
+    b36: { who: hajuraama, mood: resolved, icons: [candle, go], tags: ["resolved", "resolved, standing"], start: [hajuraama.nod] }
+    b37: { who: maya, mood: moved, icons: [candle, heart], tags: ["moved, a whisper"], start: [maya.nod] }
+
+p5:
+  set: terrace_night
+  cast:
+    maya: standing @ 0.3
+    pema: standing @ 0.7
+  beats:
+    b38: { who: narrator, tags: [softly, "softly, the gate", "softly, watching"] }
+    b39: { who: pema, mood: whispering, icons: [person, question], tags: ["whispering", "whispering, straining"], start: [pema.think] }
+    b40: { who: maya, mood: moved, icons: [person, heart], tags: ["moved, repeating it"], start: [maya.sigh] }
+    b41: { who: pema, mood: moved, icons: [person, heart], tags: ["moved, the echo"], start: [pema.smile] }
+    b42: { who: narrator, tags: ["softly, embracing", "warmly, a box"] }
+    b43: { who: pema, mood: reporting, icons: [ring, "no"], tags: ["reporting, amazed", reporting], start: [pema.point] }
+    b44: { who: maya, mood: confused, icons: [ring, question], tags: ["confused"], start: [maya.think] }
+    b45: { who: pema, mood: gleeful, icons: [ring, heart], tags: [gleeful, "gleeful, the twist", "gleeful, the twist"], start: [pema.cheer] }
+    b46: { who: maya, mood: horrified, icons: [ring, "no"], tags: ["horrified", "horrified, rising", "horrified, shouting down"], start: [maya.shock], cliffhanger: true }

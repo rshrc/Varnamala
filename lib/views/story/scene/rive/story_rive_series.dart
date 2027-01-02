@@ -14,6 +14,12 @@ extension _Series on StoryRiveCast {
       'meera-in-kochi' => _kochiSet(c),
       'sourav-in-bhubaneswar' => _odishaSet(c),
       'simran-in-hyderabad' => _hyderabadSet(c),
+      'kabir-in-guwahati' => _guwahatiSet(c),
+      'maya-in-kathmandu' => _kathmanduSet(c),
+      'ek-lafz-roz' => _mumbaiSet(c),
+      'arjun-en-cdmx' => _mexicoSet(c),
+      'anu-in-hamburg' => _hamburgSet(c),
+      'rohan-a-napoli' => _napoliSet(c),
       _ => false,
     };
     if (drawn && _effects['power'] == 'cut') _put(c, 'Twilight', 0, 0);

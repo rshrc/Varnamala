@@ -1,0 +1,89 @@
+# s1e02: L'impasto alle cinque. Rohan makes the dough by hand, Nonna Titina
+# judges it with one finger, the heat ruins it overnight, and Gennaro eats the
+# whole pizza without a word.
+# Format: stories/README.md
+
+p1:
+  set: pizzeria
+  cast:
+    rohan:   standing @ 0.3
+    gennaro: standing @ 0.72
+  beats:
+    b01: { who: narrator, tags: [quietly, "quietly", "quietly, the oven"] }
+    b02: { who: narrator, tags: ["warmly", "warmly, determined"] }
+    b03: { who: gennaro, mood: gruff, icons: [clock, ok], tags: ["gruff, surprised", "gruff", "listing", "gruff, stepping back"], start: [gennaro.nod] }
+    b04: { who: rohan, mood: eager, icons: [water, question], tags: ["eager", "eager, reaching for the scales"], start: [rohan.think] }
+    b05: { who: gennaro, mood: stern, icons: [pinch, "no"], tags: ["stern, pushing the scales away", "stern, showing his hands"], start: [gennaro.head_shake] }
+    b06: { who: rohan, mood: doubtful, icons: [pinch, question], tags: ["doubtful", "doubtful, a protest"], start: [rohan.think] }
+    b07: { who: gennaro, mood: patient, icons: [clock, pinch], tags: ["patient, gruff", "slower", "slower still", "patient, final"], start: [gennaro.point] }
+    b08: { who: narrator, tags: ["steady", "steady", "steady, tired"] }
+    b09: { who: gennaro, mood: satisfied, icons: [clock, ok], tags: ["enough", "satisfied", "satisfied, the rule"], start: [gennaro.nod] }
+
+p2:
+  set: pizzeria
+  cast:
+    rohan:   standing @ 0.28
+    gennaro: standing @ 0.55
+    titina:  sitting @ 0.84
+  beats:
+    b10: { who: narrator, tags: [warmly, "warmly, a ritual"] }
+    b11: { who: titina, mood: curious, icons: [person, question], tags: ["warm", "curious"], start: [titina.wave] }
+    b12: { who: rohan, mood: proud, icons: [pinch, ok], tags: ["proud", "proud, showing his hands"], start: [rohan.smile] }
+    b13: { who: titina, mood: businesslike, icons: [pinch, question], tags: ["businesslike"], start: [titina.point] }
+    b14: { who: narrator, tags: ["slowly", "quietly, a silence"] }
+    b15: { who: titina, mood: judging, icons: [pinch, ok], tags: ["judging", "judging, honest", "approving, a little"], start: [titina.nod] }
+    b16: { who: gennaro, mood: grumbling, icons: [person, "no"], tags: ["grumbling", "grumbling, a warning"], start: [gennaro.head_shake] }
+    b17: { who: titina, mood: mischievous, icons: [person, pinch], tags: ["mischievous, remembering", "mischievous, delighted"], start: [titina.smile] }
+    b18: { who: gennaro, mood: embarrassed, icons: [person, "no"], tags: ["embarrassed"], start: [gennaro.fume] }
+
+p3:
+  set: salvatore_bar
+  cast:
+    rohan:     standing @ 0.28
+    chiara:    standing @ 0.52
+    salvatore: standing @ 0.8
+  beats:
+    b19: { who: narrator, tags: [lightly, "lightly", "lightly, pleased"] }
+    b20: { who: rohan, mood: confident, icons: [tea, ok], tags: ["confident", "confident", "confident, a little proud"], start: [rohan.wave] }
+    b21: { who: salvatore, mood: delighted, icons: [tea, ok], tags: ["delighted", "delighted, approving"], start: [salvatore.cheer] }
+    b22: { who: chiara, mood: curious, icons: [person, question], tags: ["curious", "curious, teasing"], start: [chiara.think] }
+    b23: { who: rohan, mood: exasperated, icons: [clock, "no"], tags: ["exasperated", "exasperated, joking"], start: [rohan.fume] }
+    b24: { who: chiara, mood: amused, icons: [clock, ok], tags: ["amused", "amused, slowly", "amused, a shrug"], start: [chiara.smile] }
+    b25: { who: salvatore, mood: wise, icons: [go, person], tags: ["wise, a proverb", "wise, fond"], start: [salvatore.point] }
+    b26: { who: rohan, mood: teasing, icons: [tea, question], tags: ["teasing", "teasing"], start: [rohan.point] }
+    b27: { who: salvatore, mood: scandalised, icons: [tea, flame], tags: ["scandalised", "scandalised, a rule"], start: [salvatore.head_shake] }
+
+p4:
+  set: pizzeria
+  cast:
+    rohan:   standing @ 0.26
+    gennaro: standing @ 0.58
+    chiara:  standing @ 0.86
+  beats:
+    b28: { who: narrator, tags: [tense, "tense", "tense, a lid lifting"] }
+    b29: { who: rohan, mood: alarmed, icons: [box, question], tags: ["alarmed", "alarmed", "alarmed, staring"], start: [rohan.shock] }
+    b30: { who: gennaro, mood: cold, icons: [sun, "no"], tags: ["cold, one look", "cold, a verdict"], start: [gennaro.head_shake] }
+    b31: { who: rohan, mood: defensive, icons: [clock, person], tags: ["defensive", "defensive, louder"], start: [rohan.point] }
+    b32: { who: gennaro, mood: scornful, icons: [sun, clock], tags: ["scornful", "scornful, pointing at the window", "scornful, a lesson"], start: [gennaro.point] }
+    b33: { who: rohan, mood: angry, icons: [clock, question], tags: ["angry", "angry, hurt"], start: [rohan.fume] }
+    b34: { who: gennaro, mood: hard, icons: [box, "no"], tags: ["hard", "hard", "hard, pointing at the bin"], start: [gennaro.fume] }
+    b35: { who: rohan, mood: stubborn, icons: [box, ok], tags: ["stubborn", "stubborn, holding on", "stubborn, certain"], start: [rohan.head_shake] }
+    b36: { who: chiara, mood: pleading, icons: [plate, person], tags: ["pleading, stepping in", "pleading, one finger up"], start: [chiara.wave] }
+    b37: { who: gennaro, mood: grim, icons: [plate, "no"], tags: ["a long pause, grim", "grim", "grim, final"], start: [gennaro.sigh] }
+
+p5:
+  set: pizzeria_night
+  cast:
+    rohan:   standing @ 0.3
+    titina:  sitting @ 0.56
+    gennaro: standing @ 0.84
+  beats:
+    b38: { who: narrator, tags: [softly, "softly, rueful", "softly, a surprise"] }
+    b39: { who: titina, mood: knowing, icons: [plate, ok], tags: ["knowing", "knowing, amused", "knowing, proud"], start: [titina.smile] }
+    b40: { who: rohan, mood: disbelieving, icons: [speech, "no"], tags: ["disbelieving", "disbelieving, softly"], start: [rohan.think] }
+    b41: { who: titina, mood: fond, icons: [person, clock], tags: ["fond, remembering", "fond", "fond, smiling"], start: [titina.nod] }
+    b42: { who: rohan, mood: rueful, icons: [clock, "no"], tags: ["rueful", "rueful, a small laugh"], start: [rohan.sigh] }
+    b43: { who: titina, mood: wise, icons: [clock, pinch], tags: ["wise", "wise, a wink"], start: [titina.point] }
+    b44: { who: gennaro, mood: gruff, icons: [house, moon], tags: ["gruff, gentle with her", "gruff, helping her up"], start: [gennaro.nod] }
+    b45: { who: rohan, mood: grateful, icons: [moon, heart], tags: ["grateful", "grateful, quietly"], start: [rohan.wave] }
+    b46: { who: gennaro, mood: gruff, icons: [person, pinch], tags: ["gruff, at the door", "gruff", "gruff, a warning"], start: [gennaro.point], cliffhanger: true }

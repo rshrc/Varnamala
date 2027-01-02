@@ -44,13 +44,14 @@ class StoryReadingSettings extends StatelessWidget {
               value: controller.translations,
               onChanged: (_) => controller.toggleTranslations(),
             ),
-            SwitchListTile(
-              secondary: const Icon(Icons.text_fields_rounded),
-              title: const Text('Exact spelling'),
-              subtitle: const Text('Capitals mark the curled-tongue sounds'),
-              value: controller.spelling == StorySpelling.precise,
-              onChanged: (_) => controller.toggleSpelling(),
-            ),
+            if (controller.canChangeSpelling)
+              SwitchListTile(
+                secondary: const Icon(Icons.text_fields_rounded),
+                title: const Text('Exact spelling'),
+                subtitle: const Text('Capitals mark the curled-tongue sounds'),
+                value: controller.spelling == StorySpelling.precise,
+                onChanged: (_) => controller.toggleSpelling(),
+              ),
             SwitchListTile(
               secondary: const Icon(Icons.hearing_rounded),
               title: const Text('Just listen'),

@@ -42,7 +42,7 @@ require_relative 'lib/stories'
 
 ROOT = File.expand_path('..', __dir__)
 SENTENCE_END = /(?<=[.!?।॥۔؟])\s+/
-PUNCTUATION = /[.,!?;:।॥۔،؟…"“”‘’]/
+PUNCTUATION = /[.,!?;:।॥۔،؟¿¡…"“”‘’]/
 
 opts = {
   series: 'dev-in-the-city', langs: %w[kn hi], episodes: nil, beats: nil,

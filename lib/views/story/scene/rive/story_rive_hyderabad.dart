@@ -46,7 +46,7 @@ extension _Hyderabad on StoryRiveCast {
     switch (_set) {
       case 'terrace_lohri':
         _put(c, 'Twilight', 0, 0);
-        _put(c, 'LohriFire', 300, 166);
+        _put(c, 'LohriFire', 160, 166);
       case 'terrace_kites':
         _put(c, 'Kites', 0, 4 + 3 * math.sin(t * 1.4));
     }

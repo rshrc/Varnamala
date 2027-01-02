@@ -1,0 +1,87 @@
+# s1e03: La alerta. The city-wide earthquake drill: down six floors with
+# Memo, "no corro, no grito, no empujo" from Chayo, Sofi's emergency backpack,
+# and Doña Lupe, who never goes out when the alarm sounds. Since 1985.
+# Format: stories/README.md
+
+p1:
+  set: office
+  cast:
+    arjun: standing @ 0.3
+    memo:  standing @ 0.7
+  beats:
+    b01: { who: narrator, tags: ["dry, a clock ticking", "dry, expectant"] }
+    b02: { who: memo, mood: serious, icons: [clock, bolt], tags: ["unusually serious", "serious, explaining"], start: [memo.point] }
+    b03: { who: arjun, mood: joking, icons: [clock, question], tags: ["casual", "joking", "joking, pleased with himself"], start: [arjun.smile] }
+    b04: { who: memo, mood: stern, icons: [bolt, "no"], tags: ["not laughing", "stern", "stern, the rule", "stern, final"], start: [memo.head_shake] }
+    b05: { who: arjun, mood: alarmed, icons: [house, question], tags: ["alarmed", "alarmed, looking down"], start: [arjun.shock] }
+    b06: { who: memo, mood: brisk, icons: [go, pin], tags: ["brisk, instructing", "brisk, pointing out"], start: [memo.point] }
+    b07: { who: narrator, tags: ["tense, the siren begins"] }
+    b08: { who: arjun, mood: startled, icons: [bolt, question], tags: ["startled, shouting over it", "startled, hands over ears"], start: [arjun.shock] }
+    b09: { who: memo, mood: calm, icons: [go, ok], tags: ["calm", "calm, steering him", "calm, firm"], start: [memo.wave] }
+
+p2:
+  set: coyoacan_street
+  cast:
+    arjun: standing @ 0.26
+    memo:  standing @ 0.5
+    chayo: standing @ 0.8
+  beats:
+    b10: { who: narrator, tags: [warmly, "warmly, amused"] }
+    b11: { who: chayo, mood: cheerful, icons: [person, go], tags: ["cheerful, calling", "cheerful, curious", "teasing"], start: [chayo.wave] }
+    b12: { who: arjun, mood: sheepish, icons: [go, ok], tags: ["sheepish", "sheepish, admitting"], start: [arjun.sigh] }
+    b13: { who: chayo, mood: teaching, icons: [go, "no"], tags: ["tutting", "teaching, a chant"], start: [chayo.point] }
+    b14: { who: arjun, mood: intrigued, icons: [speech, ok], tags: ["repeating it carefully", "intrigued"], start: [arjun.nod] }
+    b15: { who: memo, mood: proud, icons: [book, person], tags: ["proud", "proud, a shrug"], start: [memo.smile] }
+    b16: { who: chayo, mood: grave, icons: [calendar, bolt], tags: ["quieter, remembering", "grave"], start: [chayo.sigh] }
+    b17: { who: arjun, mood: shocked, icons: [calendar, question], tags: ["shocked", "shocked, quietly"], start: [arjun.shock] }
+    b18: { who: chayo, mood: firm, icons: [bolt, "no"], tags: ["firm", "firm, kind"], start: [chayo.nod] }
+
+p3:
+  set: lupe_house
+  cast:
+    arjun: standing @ 0.3
+    sofi:  standing @ 0.7
+  beats:
+    b19: { who: narrator, tags: ["warmly, amused"] }
+    b20: { who: sofi, mood: proud, icons: [box, ok], tags: ["calling out, proud", "proud, showing it off"], start: [sofi.wave] }
+    b21: { who: arjun, mood: teasing, icons: [box, sweets], tags: ["curious", "teasing"], start: [arjun.think] }
+    b22: { who: sofi, mood: proud, icons: [water, candle], tags: ["listing, very proud", "a little guilty"], start: [sofi.point] }
+    b23: { who: arjun, mood: curious, icons: [mic, question], tags: [curious, "curious, puzzled"], start: [arjun.think] }
+    b24: { who: sofi, mood: serious, icons: [mic, ok], tags: ["serious, explaining", "serious", "serious, very sure"], start: [sofi.point] }
+    b25: { who: arjun, mood: impressed, icons: [person, heart], tags: ["impressed"], start: [arjun.smile] }
+    b26: { who: sofi, mood: cheeky, icons: [box, question], tags: ["cheeky", "cheeky, a challenge"], start: [sofi.smile] }
+    b27: { who: arjun, mood: caught, icons: [box, "no"], tags: ["caught out", "caught out, sheepish"], start: [arjun.sigh] }
+
+p4:
+  set: lupe_kitchen
+  cast:
+    arjun: standing @ 0.26
+    lupe:  standing @ 0.58
+    sofi:  standing @ 0.86
+  beats:
+    b28: { who: narrator, tags: [tense, "tense, too calm"] }
+    b29: { who: arjun, mood: worried, icons: [window, "no"], tags: ["worried", "worried, accusing"], start: [arjun.point] }
+    b30: { who: lupe, mood: curt, icons: [house, ok], tags: ["curt, not looking up", "curt", "curt, chopping"], start: [lupe.nod] }
+    b31: { who: arjun, mood: upset, icons: [bolt, "no"], tags: ["upset", "upset, lecturing"], start: [arjun.fume] }
+    b32: { who: lupe, mood: cold, icons: [calendar, house], tags: ["cold", "cold, cutting"], start: [lupe.point] }
+    b33: { who: arjun, mood: insistent, icons: [person, go], tags: ["insistent", "insistent, pleading", "insistent, too loud"], start: [arjun.fume] }
+    b34: { who: lupe, mood: furious, icons: [house, "no"], tags: ["furious, putting the knife down"], start: [lupe.fume] }
+    b35: { who: sofi, mood: earnest, icons: [calendar, heart], tags: ["earnest, stepping in", "quietly", "quietly, the secret"], start: [sofi.head_shake] }
+    b36: { who: lupe, mood: distant, icons: [house, "no"], tags: ["quietly, far away", "quietly, the memory"], start: [lupe.sigh] }
+    b37: { who: arjun, mood: ashamed, icons: [person, heart], tags: ["ashamed, softly", "ashamed, barely a whisper"], start: [arjun.sigh] }
+
+p5:
+  set: azotea_night
+  cast:
+    arjun: standing @ 0.3
+    lupe:  standing @ 0.78
+  beats:
+    b38: { who: narrator, tags: [softly, "softly, a backpack"] }
+    b39: { who: lupe, mood: surprised, icons: [box, question], tags: ["surprised, softly"], start: [lupe.think] }
+    b40: { who: arjun, mood: shy, icons: [water, candle], tags: ["shy, listing", "shy, a credit", "shy, offering it"], start: [arjun.nod] }
+    b41: { who: lupe, mood: fond, icons: [mic, heart], tags: ["fond, picking up the whistle", "fond, laughing a little"], start: [lupe.smile] }
+    b42: { who: arjun, mood: teasing, icons: [speech, ok], tags: ["teasing", "teasing, a bow"], start: [arjun.smile] }
+    b43: { who: lupe, mood: moved, icons: [heart, ok], tags: ["moved", "moved, meaning it"], start: [lupe.nod] }
+    b44: { who: arjun, mood: gentle, icons: [person, heart], tags: ["gently", "gently, an offer", "gently, a promise"], start: [arjun.wave] }
+    b45: { who: lupe, mood: thoughtful, icons: [heart, question], tags: ["thoughtful", "almost a yes"], start: [lupe.think] }
+    b46: { who: lupe, mood: mischievous, icons: [calendar, speech], tags: ["brisk again", "brisk, listing", "mischievous, the catch"], start: [lupe.point], cliffhanger: true }

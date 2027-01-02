@@ -1,0 +1,28 @@
+# Kabir in Guwahati. Native Assamese voices: the library has three, and two more (Deuta,
+# the narrator) were made with ElevenLabs voice design, 2027-01-01. Kabir is from Delhi,
+# so a Hindi speaker's voice reads him, as a learner would sound. Not yet heard.
+model: eleven_v4          # chosen by ear over v3 for Malayalam, 2026-12-18
+output_format: mp3_44100_64
+settings: { stability: 0.3, similarity_boost: 0.75 }   # lower: more emotional range
+gain_db: 6                # v4 is about 6 dB quieter than v3
+words: { model: eleven_v4_turbo, settings: { stability: 0.5, similarity_boost: 0.75 } }   # tapped words
+word_voice: narrator
+delivery_tags:
+  curious: curious
+  happy: warmly
+  shocked: surprised
+  firm: firmly
+voices:
+  as:
+    narrator: dhed0I3nPb1wr7OCdE3Y  # designed: Assamese woman, late thirties, warm storyteller
+    kabir:    eyVoIoi3vo6sJoHOKgAc  # Raju, warm young Hindi voice (Kabir is from Delhi)
+    bina:     TukQ1ITzWEkA6YPoCkaw  # Anu, warm Assamese conversational
+    deuta:    KSYdGDUQBrDJVRbr4lfK  # designed: Assamese man of 72, retired teacher
+    montu:    GRvdrAD2IhJwIjexkH8g  # Umananda, natural Assamese baritone
+    juri:     cGAF9qpeevFgGwAzyAg6  # Meher, young and warm (a child's voice could not be designed)
+names:
+  kabir: কবীৰ | Kabir
+  bina:  বিনা | Bina
+  deuta: দেউতা | Deuta
+  montu: মণ্টু | Montu
+  juri:  জুৰি | Juri

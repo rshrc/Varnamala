@@ -29,7 +29,7 @@ module ElevenLabs
     req.body = JSON.generate(body) if body
     attempts = 0
     loop do
-      res = Net::HTTP.start(uri.host, uri.port, use_ssl: true, read_timeout: 120) { |h| h.request(req) }
+      res = Net::HTTP.start(uri.host, uri.port, use_ssl: true, read_timeout: 300) { |h| h.request(req) }
       return res if res.is_a?(Net::HTTPSuccess)
 
       attempts += 1

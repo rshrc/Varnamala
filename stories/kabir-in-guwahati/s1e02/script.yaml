@@ -1,0 +1,91 @@
+# s1e02: Apuni, tumi. Kabir says sorry to Bina, calls Deuta tumi at breakfast,
+# gets the three yous from Juri, overcorrects on Montu da, opens Montu's bank
+# account, comes home after ten and calls Bina tumi in anger. At night, below,
+# someone plays the dhol nobody has touched in three years.
+# Format: stories/README.md
+
+p1:
+  set: home_dining
+  cast:
+    kabir: standing @ 0.22
+    bina:  standing @ 0.48
+    deuta: standing @ 0.72
+    juri:  standing @ 0.9
+  beats:
+    b01: { who: narrator, tags: [warmly, "warmly, quiet", "warmly, busy"] }
+    b02: { who: kabir, mood: sheepish, icons: [person, heart], tags: ["sheepish, folding his hands", "sheepish, sincere"], start: [kabir.nod] }
+    b03: { who: bina, mood: softening, icons: [plate, ok], tags: ["softening, brisk", "kindly, a little gruff", "listing, proudly"], start: [bina.smile] }
+    b04: { who: kabir, mood: delighted, icons: [tea, question], tags: [delighted, "delighted, eating", "friendly, casually"], start: [kabir.smile] }
+    b05: { who: narrator, tags: ["a beat, dry", "dry, amused"] }
+    b06: { who: bina, mood: firm, icons: [person, "no"], tags: ["firmly, quietly", "firmly, teaching"], start: [bina.head_shake] }
+    b07: { who: kabir, mood: flustered, icons: [tea, question], tags: [flustered, "flustered, trying again"], start: [kabir.shock] }
+    b08: { who: deuta, mood: amused, icons: [tea, heart], tags: ["chuckling", "amused, kindly"], start: [deuta.smile] }
+    b09: { who: juri, mood: cheeky, icons: [person, "no"], tags: ["cheeky, giggling", "cheeky, scandalised"], start: [juri.point] }
+
+p2:
+  set: guwahati_lane
+  cast:
+    kabir: standing @ 0.3
+    juri:  standing @ 0.6
+    montu: standing @ 0.86
+  beats:
+    b10: { who: narrator, tags: [warmly, "warmly, brisk"] }
+    b11: { who: kabir, mood: earnest, icons: [speech, question], tags: ["earnest", "counting on his fingers", "puzzled"], start: [kabir.think] }
+    b12: { who: juri, mood: proud, icons: [person, book], tags: ["proudly, a teacher", "proudly, counting", "proudly", "lowering her voice"], start: [juri.point] }
+    b13: { who: kabir, mood: curious, icons: [person, question], tags: [curious, "curious, smiling"], start: [kabir.smile] }
+    b14: { who: juri, mood: warm, icons: [house, heart], tags: ["warmly, generous", "warmly, a gift"], start: [juri.smile] }
+    b15: { who: narrator, tags: ["dry, a honk", "amused"] }
+    b16: { who: montu, mood: cheerful, icons: [auto, pin], tags: ["cheerful, calling out", "teasing"], start: [montu.wave] }
+    b17: { who: kabir, mood: formal, icons: [person, ok], tags: ["pleased, waving", "formal, very polite"], start: [kabir.wave] }
+    b18: { who: montu, mood: laughing, icons: [person, "no"], tags: ["laughing", "laughing, waving it off", "friendly, an order"], start: [montu.smile] }
+
+p3:
+  set: office
+  cast:
+    kabir: standing @ 0.3
+    montu: standing @ 0.72
+  beats:
+    b19: { who: narrator, tags: [warmly, "warmly, expectant"] }
+    b20: { who: montu, mood: formal, icons: [rupee, book], tags: ["formal, not looking up", "formal, business"], start: [montu.nod] }
+    b21: { who: kabir, mood: surprised, icons: [person, question], tags: [surprised, "surprised, laughing", "curious"], start: [kabir.shock] }
+    b22: { who: montu, mood: proud, icons: [rain, rupee], tags: ["proud, a wink", "proud, grand"], start: [montu.point] }
+    b23: { who: kabir, mood: teasing, icons: [rupee, auto], tags: ["teasing, a callback"], start: [kabir.point] }
+    b24: { who: montu, mood: laughing, icons: [ok, book], tags: [laughing, "impressed", "brisk, holding out his hand"], start: [montu.smile] }
+    b25: { who: kabir, mood: brisk, icons: [book, pin], tags: ["brisk, writing", "brisk, a question"], start: [kabir.nod] }
+    b26: { who: montu, mood: proud, icons: [auto, house], tags: ["a shrug", "proud, patting the auto"], start: [montu.point] }
+    b27: { who: kabir, mood: dry, icons: [pin, "no"], tags: ["dry, writing it down"], start: [kabir.smile] }
+
+p4:
+  set: home_dining
+  cast:
+    kabir: standing @ 0.22
+    bina:  standing @ 0.5
+    deuta: standing @ 0.74
+    juri:  standing @ 0.9
+  beats:
+    b28: { who: narrator, tags: [tense, "tense, short", "tense, a knock"] }
+    b29: { who: bina, mood: stern, icons: [clock, lock], tags: ["stern, opening the door", "stern, pointed"], start: [bina.fume] }
+    b30: { who: kabir, mood: defensive, icons: [briefcase, "no"], tags: ["tired, defensive", "defensive, louder"], start: [kabir.head_shake] }
+    b31: { who: bina, mood: hurt, icons: [phone, clock], tags: ["hurt, sharp", "hurt, quieter"], start: [bina.point] }
+    b32: { who: kabir, mood: angry, icons: [person, "no"], tags: ["angry", "angry, shouting"], start: [kabir.fume] }
+    b33: { who: narrator, tags: ["slowly", "slowly, heavy", "softly, a silence"] }
+    b34: { who: bina, mood: icy, icons: [plate, "no"], tags: ["icy, quiet", "icy", "icy, final"], start: [bina.head_shake] }
+    b35: { who: juri, mood: pleading, icons: [plate, heart], tags: [protesting, "earnest, telling"], start: [juri.point] }
+    b36: { who: deuta, mood: gentle, icons: [plate, ok], tags: ["gently, calming her", "gently, to Kabir", "gently, a small joke"], start: [deuta.wave] }
+    b37: { who: kabir, mood: ashamed, icons: [person, heart], tags: ["stunned, quietly", "ashamed, low"], start: [kabir.sigh] }
+
+p5:
+  set: terrace_night
+  cast:
+    kabir: standing @ 0.3
+    deuta: standing @ 0.66
+  beats:
+    b38: { who: narrator, tags: [softly, softly, "softly, the kitchen light"] }
+    b39: { who: kabir, mood: low, icons: [speech, "no"], tags: ["low, ashamed", "low, counting"], start: [kabir.sigh] }
+    b40: { who: deuta, mood: wise, icons: [book, heart], tags: ["gently, wise", "gently, the point"], start: [deuta.think] }
+    b41: { who: kabir, mood: rueful, icons: [flame, speech], tags: ["surprised", "rueful", "rueful, quietly"], start: [kabir.think] }
+    b42: { who: deuta, mood: kind, icons: [sun, heart], tags: ["kindly, advising", "kindly, sure"], start: [deuta.nod] }
+    b43: { who: kabir, mood: shy, icons: [person, question], tags: ["shy, a small hope"], start: [kabir.smile] }
+    b44: { who: deuta, mood: warm, icons: [house, heart], tags: ["warmly, a pause", "warmly, knowing"], start: [deuta.smile] }
+    b45: { who: narrator, tags: ["suddenly, softly", "softly, a thrill"] }
+    b46: { who: deuta, mood: stunned, icons: [box, question], tags: ["stunned", "stunned, whispering", "shaken, rising"], start: [deuta.shock], cliffhanger: true }

@@ -34,6 +34,8 @@ class _Reader extends ChangeNotifier implements StoryReaderController {
   @override
   StorySpelling get spelling => StorySpelling.casual;
   @override
+  bool get canChangeSpelling => true;
+  @override
   String? get nextEpisode => 's2e02';
 
   @override

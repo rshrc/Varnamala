@@ -1,8 +1,8 @@
 # Rive migration
 
-Every story series is moving from the Flame scene engine to the Rive cast that
-Dev in the City already uses. This file tracks each character from design to
-the app.
+Every story series has moved from the Flame scene engine to the Rive cast that
+Dev in the City used first. This file tracked each character from design to
+the app, and stays as the checklist for the next series.
 
 ## How a series moves
 
@@ -22,10 +22,12 @@ the app.
 6. **Export.** `assets/rive/story_cast.riv` is re-exported. This needs
    `rive login`, and it is metered (50 exports a month), so each export is
    approved first.
-7. **Switch on.** The series joins `StoryRiveCast.riveSeries` only after its
-   panels have been checked in that export. Until then it keeps the Flame
-   scene.
-8. **Flame out.** The Flame engine is deleted once all four series are on Rive.
+7. **Check in the app.** Render every panel of the series
+   (`STORY_SNAPSHOTS=<dir> flutter test test/story_panels_render_test.dart`)
+   and look at each one: faces clear of props, people in front of or behind
+   counters as the scene means, notices and papers where they read.
+8. **Flame out.** Done on 2026-12-28. There is no fallback any more: a new
+   series is drawn in Rive from its first panel.
 
 ## Status
 
@@ -34,39 +36,74 @@ Columns: Design status, Rig status, Expression coverage, Movement coverage, Lip-
 | Character | Design | Rig | Expressions | Movement | Lip sync | Flutter | Screenshots | Remaining issues |
 |---|---|---|---|---|---|---|---|---|
 | **Riya in Chennai (Tamil)** | | | | | | | | |
-| Riya | done | done | 6 of 6 | walk, chair, floor, 14 gestures | shared mouths, checked | awaiting export | rig QA done | none known |
-| Selvam | done | done | 6 of 6 | walk, chair, floor, drives the auto | checked | awaiting export | rig QA done | turned-driver render not yet checked in the app |
-| Manager | done | done | 6 of 6 | walk, chair, floor | checked | awaiting export | rig QA done | glasses don't move with `look_over_glasses` |
-| Broker | done | done | 6 of 6 | walk, chair, floor | checked | awaiting export | rig QA done | none known |
-| Kavin | done | done | 6 of 6 | walk, chair, floor, kite | checked | awaiting export | rig QA done | none known |
-| Lakshmi | done | done | 6 of 6 | walk with saree sway, chair, floor (kolam) | checked | awaiting export | rig QA done | none known |
-| Karthik | done | done | 6 of 6 | walk, chair, floor | checked | awaiting export | rig QA done | none known |
-| Muniamma | done | done | 6 of 6 | walk with saree sway, floor (selling) | checked | awaiting export | rig QA done | bangles not drawn (the arms are shared) |
-| Arun | done | done | 6 of 6 | walk, chair, floor | checked | awaiting export | rig QA done | none known |
+| Riya | done | done | 6 of 6 | walk, chair, floor, 14 gestures | shared mouths, checked | on | rig QA and app panels checked | none known |
+| Selvam | done | done | 6 of 6 | walk, chair, floor, drives the auto | checked | on | rig QA and app panels checked | none known |
+| Manager | done | done | 6 of 6 | walk, chair, floor | checked | on | rig QA and app panels checked | glasses don't move with `look_over_glasses` |
+| Broker | done | done | 6 of 6 | walk, chair, floor | checked | on | rig QA and app panels checked | none known |
+| Kavin | done | done | 6 of 6 | walk, chair, floor, kite | checked | on | rig QA and app panels checked | none known |
+| Lakshmi | done | done | 6 of 6 | walk with saree sway, chair, floor (kolam) | checked | on | rig QA and app panels checked | none known |
+| Karthik | done | done | 6 of 6 | walk, chair, floor | checked | on | rig QA and app panels checked | none known |
+| Muniamma | done | done | 6 of 6 | walk with saree sway, floor (selling) | checked | on | rig QA and app panels checked | bangles not drawn (the arms are shared) |
+| Arun | done | done | 6 of 6 | walk, chair, floor | checked | on | rig QA and app panels checked | none known |
 | **Meera in Kochi (Malayalam)** | | | | | | | | |
-| Meera | done | done | 6 of 6 | walk, chair, floor, 14 gestures | shared mouths, checked | awaiting export | rig QA done | none known |
-| Basheer | done | done | 6 of 6 | walk, chair, floor (folded mundu) | shared mouths, checked | awaiting export | rig QA done | none known |
-| Naseema | done | done | 6 of 6 | walk, chair, floor, 14 gestures | shared mouths, checked | awaiting export | rig QA done | none known |
-| Anu | done | done | 6 of 6 | walk, chair, floor, 14 gestures | shared mouths, checked | awaiting export | rig QA done | none known |
-| Kalyani | done | done | 6 of 6 | walk with saree sway, chair, floor, walking stick | shared mouths, checked | awaiting export | rig QA done | stick stays upright while walking |
+| Meera | done | done | 6 of 6 | walk, chair, floor, 14 gestures | shared mouths, checked | on | rig QA and app panels checked | none known |
+| Basheer | done | done | 6 of 6 | walk, chair, floor (folded mundu) | shared mouths, checked | on | rig QA and app panels checked | none known |
+| Naseema | done | done | 6 of 6 | walk, chair, floor, 14 gestures | shared mouths, checked | on | rig QA and app panels checked | none known |
+| Anu | done | done | 6 of 6 | walk, chair, floor, 14 gestures | shared mouths, checked | on | rig QA and app panels checked | none known |
+| Kalyani | done | done | 6 of 6 | walk with saree sway, chair, floor, walking stick | shared mouths, checked | on | rig QA and app panels checked | stick stays upright while walking |
 | **Sourav in Bhubaneswar (Odia)** | | | | | | | | |
-| Sourav | done | done | 6 of 6 | walk, chair, floor, 14 gestures, phone | shared mouths, checked | awaiting export | rig QA done | none known |
-| Sarojini | done | done | 6 of 6 | walk with saree sway, chair, floor | shared mouths, checked | awaiting export | rig QA done | none known |
-| Bapi | done | done | 6 of 6 | walk, chair, floor (child-sized by zoom) | shared mouths, checked | awaiting export | rig QA done | adult knees scaled down; shorts sit a little low up close |
-| Lipsa | done | done | 6 of 6 | walk, chair, floor, 14 gestures | shared mouths, checked | awaiting export | rig QA done | none known |
-| Hari | done | done | 6 of 6 | walk, chair, floor (lungi), bare arms | shared mouths, checked | awaiting export | rig QA done | none known |
-| Baba | done | done | 6 of 6 | walk, chair, floor | shared mouths, checked | awaiting export | rig QA done | none known |
+| Sourav | done | done | 6 of 6 | walk, chair, floor, 14 gestures, phone | shared mouths, checked | on | rig QA and app panels checked | none known |
+| Sarojini | done | done | 6 of 6 | walk with saree sway, chair, floor | shared mouths, checked | on | rig QA and app panels checked | none known |
+| Bapi | done | done | 6 of 6 | walk, chair, floor (child-sized by zoom) | shared mouths, checked | on | rig QA and app panels checked | adult knees scaled down; shorts sit a little low up close |
+| Lipsa | done | done | 6 of 6 | walk, chair, floor, 14 gestures | shared mouths, checked | on | rig QA and app panels checked | none known |
+| Hari | done | done | 6 of 6 | walk, chair, floor (lungi), bare arms | shared mouths, checked | on | rig QA and app panels checked | none known |
+| Baba | done | done | 6 of 6 | walk, chair, floor | shared mouths, checked | on | rig QA and app panels checked | none known |
 | **Simran in Hyderabad (Telugu)** | | | | | | | | |
-| Simran | done | done | 6 of 6 | walk, chair, floor, 14 gestures | shared mouths, checked | awaiting export | rig QA done | none known |
-| Padma | done | done | 6 of 6 | walk with saree sway, chair, floor | shared mouths, checked | awaiting export | rig QA done | the bonam is not drawn (no prop in the scripts) |
-| Rao | done | done | 6 of 6 | walk, chair, floor | shared mouths, checked | awaiting export | rig QA done | none known |
-| Chaitu | done | done | 6 of 6 | walk, chair, floor, 14 gestures | shared mouths, checked | awaiting export | rig QA done | none known |
-| Salim | done | done | 6 of 6 | walk, chair, floor | shared mouths, checked | awaiting export | rig QA done | none known |
-| Sravya | done | done | 6 of 6 | walk, chair, floor, 14 gestures | shared mouths, checked | awaiting export | rig QA done | ankle bells not drawn; braid shows only past the far shoulder |
-| Shyamala | done | done | 6 of 6 | walk, chair, floor | shared mouths, checked | awaiting export | rig QA done | none known |
-| Harpreet | done | done | 6 of 6 | walk, chair, floor | shared mouths, checked | awaiting export | rig QA done | none known |
-| Biji | done | done | 6 of 6 | walk, chair, floor | shared mouths, checked | awaiting export | rig QA done | none known |
-| Ravi | done | done | 6 of 6 | walk, chair, floor, suitcase | shared mouths, checked | awaiting export | rig QA done | none known |
+| Simran | done | done | 6 of 6 | walk, chair, floor, 14 gestures | shared mouths, checked | on | rig QA and app panels checked | none known |
+| Padma | done | done | 6 of 6 | walk with saree sway, chair, floor | shared mouths, checked | on | rig QA and app panels checked | the bonam is not drawn (no prop in the scripts) |
+| Rao | done | done | 6 of 6 | walk, chair, floor | shared mouths, checked | on | rig QA and app panels checked | none known |
+| Chaitu | done | done | 6 of 6 | walk, chair, floor, 14 gestures | shared mouths, checked | on | rig QA and app panels checked | none known |
+| Salim | done | done | 6 of 6 | walk, chair, floor | shared mouths, checked | on | rig QA and app panels checked | none known |
+| Sravya | done | done | 6 of 6 | walk, chair, floor, 14 gestures | shared mouths, checked | on | rig QA and app panels checked | ankle bells not drawn; braid shows only past the far shoulder |
+| Shyamala | done | done | 6 of 6 | walk, chair, floor | shared mouths, checked | on | rig QA and app panels checked | none known |
+| Harpreet | done | done | 6 of 6 | walk, chair, floor | shared mouths, checked | on | rig QA and app panels checked | none known |
+| Biji | done | done | 6 of 6 | walk, chair, floor | shared mouths, checked | on | rig QA and app panels checked | none known |
+| Ravi | done | done | 6 of 6 | walk, chair, floor, suitcase | shared mouths, checked | on | rig QA and app panels checked | none known |
+| **Kabir in Guwahati (Assamese)** | | | | | | | | |
+| Kabir | done | done | 6 of 6 | walk, chair, floor, 14 gestures | shared mouths, checked | on | rig QA and app panels checked | none known |
+| Bina | done | done | 6 of 6 | walk with mekhela sway, chair, floor | shared mouths, checked | on | rig QA and app panels checked | none known |
+| Deuta | done | done | 6 of 6 | walk, chair, floor | shared mouths, checked | on | rig QA and app panels checked | gamosa hangs straight in every gesture |
+| Montu | done | done | 6 of 6 | walk, chair, floor (lungi) | shared mouths, checked | on | rig QA and app panels checked | none known |
+| Juri | done | done | 6 of 6 | walk, chair, floor (twelve, sized by zoom) | shared mouths, checked | on | rig QA and app panels checked | none known |
+| **Maya in Kathmandu (Nepali)** | | | | | | | | |
+| Maya (`maya`, node "Maya Thapa") | done | done | 6 of 6 | walk, chair, floor, suitcase | shared mouths, checked | on | rig QA and app panels checked | not the mascot: that artboard is `Maya` in scene_maya.rml |
+| Hajuraama | done | done | 6 of 6 | walk with fariya sway, chair, floor | shared mouths, checked | on | rig QA and app panels checked | none known |
+| Bibek | done | done | 6 of 6 | walk, chair, floor, 14 gestures | shared mouths, checked | on | rig QA and app panels checked | no phone in hand unless `hasPhone` |
+| Micro dai | done | done | 6 of 6 | walk, chair, floor | shared mouths, checked | on | rig QA and app panels checked | none known |
+| Pema | done | done | 6 of 6 | walk, chair, floor (Maya's keys, own portrait, plait and momo apron) | shared mouths, checked | on | app panels checked | none known |
+| **One Word a Day (Urdu)** | | | | | | | | |
+| Nikhil | done | done | 6 of 6 | walk, chair, floor, tea glass | shared mouths, checked | on | rig QA and app panels checked | none known |
+| Ameer | done | done | 6 of 6 | walk, chair, floor | shared mouths, checked | on | rig QA and app panels checked | the moustache hides the closed mouth; open shapes show below it |
+| Nusrat | done | done | 6 of 6 | walk with saree sway, chair, floor | shared mouths, checked | on | rig QA and app panels checked | none known |
+| Rustom | done | done | 6 of 6 | walk, chair, floor | shared mouths, checked | on | rig QA and app panels checked | none known |
+| **Arjun en la Ciudad de México (Spanish)** | | | | | | | | |
+| Arjun | done | done | 6 of 6 | walk, chair, floor, suitcase | shared mouths, checked | on | rig QA and app panels checked | none known |
+| Doña Lupe | done | done | 6 of 6 | walk with skirt, chair, floor | shared mouths, checked | on | rig QA and app panels checked | none known |
+| Memo | done | done | 6 of 6 | walk, chair, floor | shared mouths, checked | on | rig QA and app panels checked | none known |
+| Chayo | done | done | 6 of 6 | walk, chair, floor | shared mouths, checked | on | rig QA and app panels checked | none known |
+| Sofi | done | done | 6 of 6 | walk, chair, floor (nine, sized by zoom) | shared mouths, checked | on | rig QA and app panels checked | none known |
+| **Anu in Hamburg (German)** | | | | | | | | |
+| Anu (`anumathew`, node "Anu Mathew") | done | done | 6 of 6 | walk, chair, floor, suitcase | shared mouths, checked | on | rig QA and app panels checked | not Meera's sister `anu` in Kochi |
+| Herr Petersen | done | done | 6 of 6 | walk, chair, floor | shared mouths, checked | on | rig QA and app panels checked | none known |
+| Jonas | done | done | 6 of 6 | walk, chair, floor | shared mouths, checked | on | rig QA and app panels checked | none known |
+| Frau Albers | done | done | 6 of 6 | walk, chair, floor | shared mouths, checked | on | rig QA and app panels checked | none known |
+| Emre | done | done | 6 of 6 | walk, chair, floor | shared mouths, checked | on | rig QA and app panels checked | none known |
+| **Rohan a Napoli (Italian)** | | | | | | | | |
+| Rohan | done | done | 6 of 6 | walk, chair, floor, suitcase, plate | shared mouths, checked | on | rig QA and app panels checked | none known |
+| Maestro Gennaro | done | done | 6 of 6 | walk, chair, floor | shared mouths, checked | on | rig QA and app panels checked | none known |
+| Nonna Titina | done | done | 6 of 6 | walk with skirt, chair (a `NapoliChair` under her in the pizzeria), floor | shared mouths, checked | on | rig QA and app panels checked | none known |
+| Chiara | done | done | 6 of 6 | walk, chair, floor | shared mouths, checked | on | rig QA and app panels checked | none known |
+| Salvatore | done | done | 6 of 6 | walk, chair, floor | shared mouths, checked | on | rig QA and app panels checked | none known |
 
 ## Movement cues, audited
 
@@ -110,3 +147,49 @@ Not covered yet:
 - 2026-12-27: `flutter test test/story_panels_render_test.dart`, all 376 panels
   byte-for-byte identical to the snapshots taken before any change (Tamil is
   still gated, so this proves the shared staging changes left Dev alone).
+- 2026-12-28: cast exported twice (974,552 then 974,562 bytes). Every series
+  switched on and all 272 non-Dev panels looked at. Fixed: the Kochi notice
+  shared the artboard name `Notice` with the lake sign, so Dev's s2e03 sign
+  turned into a sheet of paper (renamed `KochiNotice`); the kitchen counter
+  and chai-stall counter covered the faces of people standing behind them
+  (now drawn behind the cast unless someone is `cooking` or the `chaiwala` is
+  there); the cow at Riya's signal was never drawn; the print press roller read
+  as a hair bun; pinned Kochi notices sat beside the speaker's head.
+- 2026-12-28: Flame deleted: 82 files under `lib/views/story/scene/`, the
+  `flame` and `flame_test` packages, the Flame branches of two tests. All 104
+  Dev panels byte-for-byte identical to the snapshots taken before any change.
+- 2027-01-01: Assamese, Nepali and Urdu cast and places. Thirteen new looks on
+  the Hero rig (scene.rml), eight places in `scene_guwahati.rml`,
+  `scene_kathmandu.rml` and `scene_mumbai.rml`. Thirteen 29-frame `--commands`
+  sheets checked. Fixed before export: Nusrat's pallu sat behind her near arm
+  (moved to the far shoulder, like the other sarees), Kabir's and Bina's hair
+  partings poked above the hair, Hajuraama's nose stud sat by her mouth, black
+  gaps under the Guwahati skies, the microbus floor hidden behind its body
+  panel, and One Word a Day's gate scene falling back to Dev's sunny street
+  (now its own `juhu_gate_rain`). Mumbai's Irani cafe is `JuhuCafe`, not
+  Hyderabad's `IraniCafe`, which looks out on the Charminar. Cast exported twice
+  (1,029,260 then 1,031,962 bytes). All 396 earlier panels byte-for-byte
+  identical to the snapshots taken before any change; the 15 new panels looked
+  at in tests and in the web reader (`STORY_PREVIEW=as,ne,ur`). All fifteen
+  scenes recorded and pushed the same day; the series are on the shelf.
+- 2027-01-01: Spanish, German and Italian cast and places. Fifteen new looks
+  on the Hero rig, twelve places in `scene_mexico.rml`, `scene_hamburg.rml`
+  and `scene_napoli.rml`, and a `NapoliChair` the pizzeria puts under whoever
+  sits. Fixed before export: Memo's beard sat low enough to read as a bib,
+  Jonas's beard was see-through, Salvatore's moustache sat on his mouth,
+  Rohan's faded sides read as a beanie, the bakery's coffee machine and cash
+  card made a face, the bar's lever machine read as a robot, the Naples sky
+  and the pizzeria wall stopped short of the ground, and Nonna Titina sat on
+  thin air. Cast exported twice (1,100,504 then 1,101,019 bytes). All 411
+  earlier panels byte-for-byte identical to the snapshots taken before any
+  change. All fifteen scenes recorded, checked against the scripts and pushed
+  the same day; the series are on the shelf.
+- 2027-01-02: episodes 2 to 5 for the six new series. Pema (Maya's friend
+  from the momo shop) on the Hero rig, and five places: `AzoteaDay` (the
+  Coyoacán roof by day, volcano and jacaranda), `HamburgSupermarket` (the
+  Pfand machine), `HamburgBuergeramt` (ticket number board), `GuwahatiGhat`
+  (the Brahmaputra, Umananda and the ferry) and `KtmAsan` (Asan Chowk's
+  market temple). Cast exported once (1,118,162 bytes). Of 546 panels, 535
+  are byte-for-byte identical to snapshots taken with the old cast; the 11
+  that changed are exactly the panels on those five places or with Pema in
+  them, and were looked at.

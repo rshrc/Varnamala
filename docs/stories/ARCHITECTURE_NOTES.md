@@ -90,7 +90,9 @@ only workflows are a release tagger and a Discord notifier. The plan's
 
 ## 9. Flame and assets
 
-Flame was not a dependency; Slice 1 added `flame ^1.38.2`. SVGs load through
+Flame was not a dependency; Slice 1 added `flame ^1.38.2`. It was removed
+again on 2026-12-28, once every series was drawn in Rive
+(`lib/views/story/scene/rive/`, cast exported from `~/Work/characters`). SVGs load through
 `flutter_svg`, PNGs through `Image.asset`, and course JSON through
 `rootBundle`. Asset folders are declared one by one in `pubspec.yaml`.
 

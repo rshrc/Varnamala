@@ -1,0 +1,89 @@
+# s1e03: Irani chai. For the first time in forty years Ameer misses his
+# window table; the second chair was Salim bhai's, and Rustom still pours
+# him a cup. Nikhil waits three hours in the rain at the gate, says the true
+# thing too bluntly, and hands over his own unread notebook. That evening
+# Ameer comes to the café and orders two teas.
+# Format: stories/README.md
+
+p1:
+  set: irani_cafe
+  cast:
+    nikhil: standing_tea @ 0.3
+    rustom: standing @ 0.72
+  beats:
+    b01: { who: narrator, tags: [softly, "softly, the café", "softly, a detail"] }
+    b02: { who: rustom, mood: worried, icons: [calendar, "no"], tags: ["worried, wiping the counter", "worried, the name"], start: [rustom.sigh] }
+    b03: { who: nikhil, mood: guilty, icons: [book, person], tags: ["guilty", "guilty, confessing"], start: [nikhil.sigh] }
+    b04: { who: rustom, mood: amazed, icons: [book, "no"], tags: ["amazed", "amazed, a little impressed"], start: [rustom.shock] }
+    b05: { who: nikhil, mood: curious, icons: [person, question], tags: ["curious, pointing", "puzzled"], start: [nikhil.point] }
+    b06: { who: rustom, mood: fond, icons: [tea, heart], tags: ["fondly, quieter", "fondly, a secret"], start: [rustom.think] }
+    b07: { who: nikhil, mood: gentle, icons: [tea, question], tags: ["gently"], start: [nikhil.think] }
+    b08: { who: rustom, mood: wise, icons: [clock, heart], tags: ["wisely", "wisely, the lesson"], start: [rustom.nod] }
+    b09: { who: rustom, mood: brisk, icons: [plate, ok], tags: ["brisk, a plate", "brisk, a Bombay rule"], start: [rustom.point] }
+
+p2:
+  set: juhu_gate_rain
+  cast:
+    nikhil: standing @ 0.3
+    nusrat: standing @ 0.72
+  beats:
+    b10: { who: narrator, tags: ["softly", "softly", "softly, shut"] }
+    b11: { who: nusrat, mood: worried, icons: [house, "no"], tags: ["worried, at the gate", "worried, low"], start: [nusrat.head_shake] }
+    b12: { who: nikhil, mood: determined, icons: [person, heart], tags: ["determined", "determined, urgent"], start: [nikhil.nod] }
+    b13: { who: nusrat, mood: sad, icons: [book, "no"], tags: ["sadly, gently"], start: [nusrat.sigh] }
+    b14: { who: nikhil, mood: lost, icons: [rain, question], tags: ["lost", "half joking"], start: [nikhil.think] }
+    b15: { who: nusrat, mood: knowing, icons: [window, person], tags: ["knowing", "knowing, firm", "a whisper"], start: [nusrat.point] }
+    b16: { who: narrator, tags: ["slowly", "slowly", "softly, steadily"] }
+    b17: { who: narrator, tags: ["softly, a door"] }
+    b18: { who: nusrat, mood: warm, icons: [house, ok], tags: ["warmly", "warmly, smiling"], start: [nusrat.wave] }
+
+p3:
+  set: juhu_study
+  cast:
+    nikhil: standing @ 0.3
+    ameer:  standing @ 0.7
+  beats:
+    b19: { who: narrator, tags: [tense, "tense, the notebook"] }
+    b20: { who: ameer, mood: dry, icons: [rain, question], tags: ["dry, not turning round"], start: [ameer.nod] }
+    b21: { who: nikhil, mood: sincere, icons: [book, heart], tags: ["sincere", "sincere, plainly", "sincere, quietly"], start: [nikhil.nod] }
+    b22: { who: ameer, mood: cold, icons: [book, "no"], tags: ["cold, turning"], start: [ameer.head_shake] }
+    b23: { who: nikhil, mood: honest, icons: [book, heart], tags: ["honest", "honest", "honest, moved"], start: [nikhil.sigh] }
+    b24: { who: ameer, mood: bitter, icons: [book, "no"], tags: ["bitter", "bitter", "bitter, final"], start: [ameer.fume] }
+    b25: { who: nikhil, mood: brave, icons: [clock, heart], tags: ["brave, quietly", "brave, sure"], start: [nikhil.point] }
+    b26: { who: narrator, tags: ["softly, a first"] }
+    b27: { who: ameer, mood: probing, icons: [book, question], tags: ["probing, slowly"], start: [ameer.think] }
+
+p4:
+  set: juhu_study
+  cast:
+    nikhil: standing @ 0.26
+    ameer:  standing @ 0.58
+    nusrat: standing @ 0.86
+  beats:
+    b28: { who: narrator, tags: ["tense, a mistake"] }
+    b29: { who: nikhil, mood: blunt, icons: [person, clock], tags: ["proud", "bold", "too blunt"], start: [nikhil.point] }
+    b30: { who: ameer, mood: furious, icons: [clock, "no"], tags: ["stunned", "furious, low"], start: [ameer.fume] }
+    b31: { who: nikhil, mood: pressing, icons: [tea, clock], tags: ["pressing", "pressing, softer", "pressing, one word"], start: [nikhil.nod] }
+    b32: { who: ameer, mood: furious, icons: [person, "no"], tags: ["furious, shouting", "furious", "furious, cracking"], start: [ameer.fume] }
+    b33: { who: nusrat, mood: firm, icons: [person, heart], tags: ["firm, from the doorway", "firm, quietly"], start: [nusrat.point] }
+    b34: { who: ameer, mood: betrayed, icons: [person, question], tags: ["betrayed", "betrayed, quieter"], start: [ameer.shock] }
+    b35: { who: nikhil, mood: vulnerable, icons: [book, mic], tags: ["vulnerable", "vulnerable, shy", "vulnerable, quietly"], start: [nikhil.sigh] }
+    b36: { who: nikhil, mood: offering, icons: [book, ok], tags: ["holding it out", "offering", "a small smile"], start: [nikhil.point] }
+    b37: { who: narrator, tags: ["softly, he takes it", "softly, silent"] }
+
+p5:
+  set: irani_cafe
+  cast:
+    nikhil: standing_tea @ 0.26
+    rustom: standing @ 0.56
+    ameer:  standing @ 0.86
+  beats:
+    b38: { who: narrator, tags: [softly, softly, "softly, closing time"] }
+    b39: { who: rustom, mood: teasing, icons: [person, question], tags: ["teasing", "teasing, gently"], start: [rustom.smile] }
+    b40: { who: nikhil, mood: tired, icons: [book, person], tags: ["tired", "tired, proud", "tired, smiling"], start: [nikhil.sigh] }
+    b41: { who: rustom, mood: amazed, icons: [book, question], tags: ["amazed", "amazed, laughing"], start: [rustom.shock] }
+    b42: { who: narrator, tags: ["softly, a bell", "surprised", "surprised", "softly, a first"] }
+    b43: { who: rustom, mood: stunned, icons: [clock, question], tags: ["stunned", "stunned, whispering"], start: [rustom.shock] }
+    b44: { who: ameer, mood: gruff, icons: [tea, window], tags: ["gruff", "gruff, pointing"], start: [ameer.point] }
+    b45: { who: rustom, mood: hopeful, icons: [tea, question], tags: ["surprised", "hopeful, careful"], start: [rustom.think] }
+    b46: { who: ameer, mood: tender, icons: [person, heart], tags: ["quietly", "quietly, an order", "tender, the chair"], start: [ameer.nod], cliffhanger: true }

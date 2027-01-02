@@ -1,0 +1,88 @@
+# s1e05: Station vier. Herr Petersen broke his hip and lies on Anu's own ward,
+# sending nurses away. Emre sends Franzbrötchen; Birgit gives Anu the patient
+# and, for once, the time. He won't let her help: she's his lodger. His wife
+# Ilse died on this ward, room twelve. "Setz dich, Anu. Ich bin Hinnerk." At
+# home the answering machine: his son has found him a care home in Munich.
+# Format: stories/README.md
+
+p1:
+  set: hamburg_ward
+  cast:
+    anumathew: standing @ 0.3
+    jonas:     standing @ 0.7
+  beats:
+    b01: { who: narrator, tags: ["brisk", "brisk, a ward"] }
+    b02: { who: jonas, mood: wry, icons: [bed, person], tags: ["wry", "wry, a report", "wry, counting"], start: [jonas.point] }
+    b03: { who: anumathew, mood: worried, icons: [bed, question], tags: ["worried", "worried, quickly"], start: [anumathew.shock] }
+    b04: { who: jonas, mood: reassuring, icons: [bed, ok], tags: ["reassuring", "reassuring", "amused"], start: [jonas.nod] }
+    b05: { who: anumathew, mood: relieved, icons: [person, heart], tags: ["relieved", "relieved, laughing"], start: [anumathew.sigh] }
+    b06: { who: jonas, mood: grim, icons: [person, "no"], tags: ["grim, joking", "grim"], start: [jonas.head_shake] }
+    b07: { who: anumathew, mood: determined, icons: [tea, ok], tags: ["determined", "determined, rolling up her sleeves"], start: [anumathew.point] }
+    b08: { who: jonas, mood: doubtful, icons: [person, question], tags: ["doubtful"], start: [jonas.think] }
+    b09: { who: anumathew, mood: confident, icons: [house, ok], tags: [confident, "confident, a joke", "confident, a joke"], start: [anumathew.smile] }
+
+p2:
+  set: hamburg_ward
+  cast:
+    anumathew: standing @ 0.3
+    petersen:  sitting @ 0.7
+  beats:
+    b10: { who: narrator, tags: [dry, "dry, a tray", "dry, a tray"] }
+    b11: { who: anumathew, mood: bright, icons: [person, ok], tags: ["brightly", "brightly, a greeting"], start: [anumathew.wave] }
+    b12: { who: petersen, mood: mortified, icons: [bed, "no"], tags: [mortified, "mortified, gruff", "mortified, gruff", "mortified, gruff"], start: [petersen.head_shake] }
+    b13: { who: anumathew, mood: brisk, icons: [plate, ok], tags: ["brisk", "brisk, pointing at the tray"], start: [anumathew.point] }
+    b14: { who: petersen, mood: disgusted, icons: [plate, "no"], tags: ["disgusted", "disgusted, a verdict"], start: [petersen.fume] }
+    b15: { who: anumathew, mood: stern, icons: [calendar, plate], tags: ["stern", "stern", "stern, a deal"], start: [anumathew.nod] }
+    b16: { who: petersen, mood: suspicious, icons: [letter, question], tags: ["suspicious", "suspicious, bargaining"], start: [petersen.think] }
+    b17: { who: anumathew, mood: amused, icons: [letter, ok], tags: ["amused", "amused, a trade"], start: [anumathew.smile] }
+    b18: { who: petersen, mood: grumbling, icons: [plate, ok], tags: [grumbling, "grumbling, eating", "grumbling, eating"], start: [petersen.sigh] }
+
+p3:
+  set: emre_bakery
+  cast:
+    anumathew: standing @ 0.28
+    emre:      standing @ 0.56
+    albers:    standing @ 0.84
+  beats:
+    b19: { who: narrator, tags: ["warmly, a break", "warmly, a surprise"] }
+    b20: { who: emre, mood: generous, icons: [sweets, heart], tags: ["generous", "generous, a bag", "generous, a message"], start: [emre.point] }
+    b21: { who: anumathew, mood: touched, icons: [sweets, question], tags: ["touched", "curious"], start: [anumathew.smile] }
+    b22: { who: emre, mood: proud, icons: [sweets, pin], tags: ["proud", "proud, local"], start: [emre.cheer] }
+    b23: { who: albers, mood: brisk, icons: [person, ok], tags: [brisk, "brisk, an order", "brisk, an order"], start: [albers.point] }
+    b24: { who: anumathew, mood: surprised, icons: [clock, question], tags: [surprised, "surprised, quoting her", "surprised, quoting her"], start: [anumathew.shock] }
+    b25: { who: albers, mood: softer, icons: [clock, heart], tags: ["softer", "softer, a confession", "softer, almost smiling"], start: [albers.sigh] }
+    b26: { who: anumathew, mood: delighted, icons: [person, heart], tags: [delighted, "delighted, teasing", "delighted, teasing"], start: [anumathew.cheer] }
+    b27: { who: albers, mood: dry, icons: [person, "no"], tags: ["dry", "dry, leaving"], start: [albers.head_shake] }
+
+p4:
+  set: hamburg_ward
+  cast:
+    anumathew: standing @ 0.3
+    petersen:  sitting @ 0.7
+  beats:
+    b28: { who: narrator, tags: [tense, "tense, a basin"] }
+    b29: { who: petersen, mood: furious, icons: [bucket, "no"], tags: ["furious", "furious, shouting", "furious, too far"], start: [petersen.fume] }
+    b30: { who: anumathew, mood: firm, icons: [person, ok], tags: ["firm", "firm, professional"], start: [anumathew.point] }
+    b31: { who: petersen, mood: humiliated, icons: [house, "no"], tags: ["humiliated", "humiliated, shouting"], start: [petersen.fume] }
+    b32: { who: anumathew, mood: angry, icons: [person, "no"], tags: ["angry", "angry", "angry, hurt"], start: [anumathew.fume] }
+    b33: { who: petersen, mood: broken, icons: [bed, house], tags: ["broken", "broken, pleading"], start: [petersen.head_shake] }
+    b34: { who: anumathew, mood: gentle, icons: [person, question], tags: ["gently", "gently, a real question"], start: [anumathew.think] }
+    b35: { who: petersen, mood: grieving, icons: [bed, heart], tags: ["grieving, quietly", grieving, "grieving, a whisper", "grieving, a whisper"], start: [petersen.sigh] }
+    b36: { who: petersen, mood: tender, icons: [person, ok], tags: ["tender, gruff", "tender", "tender, the offer"], start: [petersen.nod] }
+    b37: { who: anumathew, mood: moved, icons: [person, heart], tags: ["moved, sitting down", "moved, the new word", "moved, the new word"], start: [anumathew.smile] }
+
+p5:
+  set: hamburg_stairwell_night
+  cast:
+    anumathew: standing @ 0.3
+    jonas:     standing @ 0.72
+  beats:
+    b38: { who: narrator, tags: [softly, "softly, bottles", "softly, bottles"] }
+    b39: { who: jonas, mood: amazed, icons: [person, question], tags: ["amazed", "amazed, laughing", "amazed, a record"], start: [jonas.shock] }
+    b40: { who: anumathew, mood: proud, icons: [person, heart], tags: ["proud", "proud, a little shy"], start: [anumathew.smile] }
+    b41: { who: jonas, mood: fond, icons: [bottle, ok], tags: [fond, "fond, a tip", "fond, a tip"], start: [jonas.point] }
+    b42: { who: narrator, tags: ["softly, a ring", "softly, a machine", "softly, a machine"] }
+    b43: { who: anumathew, mood: listening, icons: [phone, question], tags: ["listening, a whisper", "listening, a whisper"], start: [anumathew.think] }
+    b44: { who: jonas, mood: uneasy, icons: [phone, person], tags: [uneasy, "uneasy, reporting", "uneasy, reporting"], start: [jonas.think] }
+    b45: { who: narrator, tags: ["grave, a voice", "grave, the message", "grave, the message", "grave, the message"] }
+    b46: { who: anumathew, mood: stricken, icons: [house, "no"], tags: ["stricken", "stricken, rising", "stricken, to herself"], start: [anumathew.shock], cliffhanger: true }

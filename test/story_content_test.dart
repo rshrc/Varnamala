@@ -4,8 +4,7 @@ import 'package:words625/courses/story.dart';
 import 'package:words625/domain/story.dart';
 import 'package:words625/views/story/reader/widgets/story_word_gloss.dart';
 import 'package:words625/views/story/scene/bubbles/bubble_icons.dart';
-import 'package:words625/views/story/scene/engine/moves.dart';
-import 'package:words625/views/story/scene/staging/story_backdrops.dart';
+import 'package:words625/views/story/scene/rive/story_rive_moves.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -31,11 +30,32 @@ void main() {
       for (final episode in series.episodes) (episode, series.tellings.first),
   ];
 
-  /// Panels the reader actually shows: those set somewhere already drawn.
+  /// Panels the reader shows: every one, now that Rive draws every set.
   List<String> drawn(StoryEpisode story) => [
-    for (final panel in story.scene.panels)
-      if (storyDrawnBackdrops.contains(panel.background)) panel.id,
+    for (final panel in story.scene.panels) panel.id,
   ];
+
+  /// What a backdrop has going on in it that a cue may address.
+  const backdropActors = <String, Set<String>>{
+    'bg.bus_stand': {'fg.crowd'},
+    'bg.terrace': {'crane'},
+    'bg.chennai_central': {'crowd'},
+    'bg.cinema': {'crowd'},
+    'bg.aunty_house_rain': {'rain'},
+    'bg.terrace_night': {'crane'},
+    'bg.terrace_festival': {'crane'},
+    'bg.terrace_kites': {'crane'},
+    'bg.terrace_lohri': {'crane'},
+    'bg.pg_door_festival': {'lights'},
+    'bg.flood': {'flood', 'rain'},
+    'bg.pg_door_rain': {'rain'},
+    'bg.lake_dawn': {'foam'},
+    'bg.lake_night': {'foam'},
+    'bg.kochi_blue_door_moving': {'door'},
+    'bg.padma_house_rain': {'rain'},
+    'bg.hyd_rain_traffic': {'rain'},
+    'bg.hyd_flood_street': {'rain'},
+  };
 
   group('Story sample episode', () {
     for (final (episode, lang) in tellings) {
@@ -89,9 +109,7 @@ void main() {
                   people.contains(cue.target) ||
                   panel.props.any((p) => p.id == cue.target) ||
                   panel.characters.any((c) => c.id == cue.target) ||
-                  (storyBackdropActors[panel.background]?.contains(
-                        cue.target,
-                      ) ??
+                  (backdropActors[panel.background]?.contains(cue.target) ??
                       false);
               expect(
                 onStage,
@@ -99,7 +117,11 @@ void main() {
                 reason: '$lang $panelId: $id targets nobody in the scene',
               );
               if (people.contains(cue.target)) {
-                expect(storyMoveNames, contains(cue.anim), reason: '$lang $id');
+                expect(
+                  storyRiveMoves.keys,
+                  contains(cue.anim),
+                  reason: '$lang $id',
+                );
               }
             }
           }
@@ -226,6 +248,43 @@ void main() {
       expect(comma.trailingPunctuation(), ['', '', ',', '.']);
     });
 
+    test('Spanish opening marks are kept before their word', () {
+      const line = StoryLine(
+        native: '¿Cuánto cuesta? ¡Gracias!',
+        chunks: [
+          [0, 1, 2],
+        ],
+        tokens: [
+          StoryToken(
+            roman: 'Cuánto',
+            native: 'Cuánto',
+            lemma: 'cuánto',
+            gloss: 'how much',
+          ),
+          StoryToken(
+            roman: 'cuesta',
+            native: 'cuesta',
+            lemma: 'costar',
+            gloss: 'costs',
+          ),
+          StoryToken(
+            roman: 'Gracias',
+            native: 'Gracias',
+            lemma: 'gracias',
+            gloss: 'thank you',
+          ),
+        ],
+      );
+      expect(line.leadingPunctuation(), ['¿', '', '¡']);
+      expect(line.trailingPunctuation(), ['', '?', '!']);
+    });
+
+    test('a Latin-script telling is shown exactly as written', () {
+      final spelling = StorySpelling.forScript('Latn');
+      expect(spelling.show('Moin, Herr Petersen'), 'Moin, Herr Petersen');
+      expect(StorySpelling.forScript('Knda'), StorySpelling.casual);
+    });
+
     test('a danda reads as a full stop', () async {
       final line = (await load('hi')).telling.lines['b01']!;
       expect(line.trailingPunctuation().last, '.');
@@ -272,7 +331,10 @@ void main() {
         final series = StoryCatalogue.forTelling(code);
         expect(series.id, seriesId);
         expect(series.episodes.length, greaterThanOrEqualTo(count));
-        final shelf = await StoryRepository().shelf(series: seriesId, lang: code);
+        final shelf = await StoryRepository().shelf(
+          series: seriesId,
+          lang: code,
+        );
         for (final id in series.episodes) {
           expect(shelf.containsKey(id), isTrue, reason: '$code/$id');
           final story = await load(code, id);

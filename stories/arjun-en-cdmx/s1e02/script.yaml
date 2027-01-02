@@ -1,0 +1,87 @@
+# s1e02: Ahorita. Doña Lupe's "ahorita" at seven in the morning, Memo's at the
+# office, Chayo's at the stand, and Arjun's at three o'clock, which is the one
+# that is not allowed.
+# Format: stories/README.md
+
+p1:
+  set: azotea_day
+  cast:
+    arjun: standing @ 0.3
+    lupe:  standing @ 0.78
+  beats:
+    b01: { who: narrator, tags: [brightly, "brightly, the roof"] }
+    b02: { who: narrator, tags: ["dry", "dry, comic"] }
+    b03: { who: arjun, mood: impatient, icons: [clock, question], tags: ["calling out", "impatient"], start: [arjun.think] }
+    b04: { who: narrator, tags: ["slowly", "slower", "dry, at last"] }
+    b05: { who: lupe, mood: breezy, icons: [sun, question], tags: ["breezy", "breezy, amused"], start: [lupe.smile] }
+    b06: { who: arjun, mood: stiff, icons: [clock, "no"], tags: ["stiff, polite", "stiff, pointed"], start: [arjun.point] }
+    b07: { who: lupe, mood: unbothered, icons: [speech, ok], tags: ["unbothered", "unbothered, a lesson"], start: [lupe.head_shake] }
+    b08: { who: arjun, mood: baffled, icons: [clock, question], tags: ["baffled", "baffled, guessing", "baffled, guessing higher"], start: [arjun.think] }
+    b09: { who: lupe, mood: brisk, icons: [water, tree], tags: ["a shrug", "brisk, handing him the bucket", "brisk, warm"], start: [lupe.point] }
+
+p2:
+  set: office
+  cast:
+    arjun: standing @ 0.3
+    memo:  standing @ 0.7
+  beats:
+    b10: { who: narrator, tags: [brisk, "brisk, a deadline"] }
+    b11: { who: arjun, mood: polite, icons: [laptop, clock], tags: ["polite", "polite, a reminder"], start: [arjun.nod] }
+    b12: { who: memo, mood: easy, icons: [laptop, ok], tags: ["easy, not looking up"], start: [memo.nod] }
+    b13: { who: narrator, tags: ["dry", "drier", "driest", "flat"] }
+    b14: { who: arjun, mood: anxious, icons: [laptop, clock], tags: ["anxious", "anxious", "anxious, pointing at the clock"], start: [arjun.shock] }
+    b15: { who: memo, mood: sheepish, icons: [laptop, "no"], tags: ["sheepish", "sheepish, laughing", "easy again"], start: [memo.smile] }
+    b16: { who: arjun, mood: exasperated, icons: [clock, "no"], tags: ["exasperated", "exasperated, half laughing"], start: [arjun.fume] }
+    b17: { who: memo, mood: proud, icons: [laptop, ok], tags: ["calm", "proud, one click", "proud", "proud, inventing a word"], start: [memo.point] }
+    b18: { who: memo, mood: teaching, icons: [clock, speech], tags: ["teaching, counting", "teaching", "pleased with himself"], start: [memo.smile] }
+
+p3:
+  set: coyoacan_street
+  cast:
+    arjun: standing @ 0.28
+    sofi:  standing @ 0.52
+    chayo: standing @ 0.8
+  beats:
+    b19: { who: narrator, tags: [warmly, "warmly, a warning"] }
+    b20: { who: arjun, mood: hungry, icons: [plate, clock], tags: ["hungry, hopeful", "hungry, checking"], start: [arjun.point] }
+    b21: { who: chayo, mood: cheerful, icons: [plate, ok], tags: ["cheerful, already cooking"], start: [chayo.nod] }
+    b22: { who: sofi, mood: alarmed, icons: [plate, "no"], tags: ["alarmed, running up", "alarmed, whispering"], start: [sofi.shock] }
+    b23: { who: arjun, mood: wary, icons: [speech, question], tags: ["wary"], start: [arjun.think] }
+    b24: { who: sofi, mood: bossy, icons: [clock, speech], tags: ["bossy, of course", "bossy, counting on her fingers", "bossy, the rule"], start: [sofi.point] }
+    b25: { who: arjun, mood: horrified, icons: [clock, "no"], tags: ["horrified", "horrified, quietly"], start: [arjun.shock] }
+    b26: { who: chayo, mood: proud, icons: [plate, ok], tags: ["proud, handing it over", "proud", "proud, a wink"], start: [chayo.smile] }
+    b27: { who: narrator, tags: ["dry", "drier", "dry, trouble coming"] }
+
+p4:
+  set: lupe_kitchen
+  cast:
+    arjun: standing @ 0.26
+    lupe:  standing @ 0.58
+    sofi:  standing @ 0.86
+  beats:
+    b28: { who: narrator, tags: [tense, "tense, quietly"] }
+    b29: { who: lupe, mood: cold, icons: [clock, plate], tags: ["cold, very calm", "cold, the rule"], start: [lupe.point] }
+    b30: { who: arjun, mood: flustered, icons: [clock, speech], tags: ["flustered", "flustered, a weak joke"], start: [arjun.sigh] }
+    b31: { who: lupe, mood: furious, icons: [speech, "no"], tags: ["disbelieving", "furious", "furious, to the whole house"], start: [lupe.fume] }
+    b32: { who: arjun, mood: stung, icons: [sun, clock], tags: ["stung, answering back", "stung, pointing"], start: [arjun.fume] }
+    b33: { who: lupe, mood: fierce, icons: [tree, plate], tags: ["fierce", "fierce", "fierce, final"], start: [lupe.head_shake] }
+    b34: { who: arjun, mood: frustrated, icons: [speech, "no"], tags: ["frustrated, too loud", "frustrated", "frustrated", "frustrated, throwing up his hands"], start: [arjun.fume] }
+    b35: { who: sofi, mood: helpful, icons: [plate, person], tags: ["helpful, too helpful", "helpful", "helpful, oblivious"], start: [sofi.point] }
+    b36: { who: lupe, mood: wounded, icons: [plate, question], tags: ["wounded", "wounded, slower", "wounded, quiet"], start: [lupe.shock] }
+    b37: { who: narrator, tags: ["quietly, a silence"] }
+
+p5:
+  set: azotea_night
+  cast:
+    arjun: standing @ 0.3
+    lupe:  standing @ 0.78
+  beats:
+    b38: { who: narrator, tags: [softly, "softly, the roof"] }
+    b39: { who: arjun, mood: humble, icons: [tea, heart], tags: ["humble", "humble, holding out the cup", "a small joke, careful"], start: [arjun.nod] }
+    b40: { who: lupe, mood: dry, icons: [tea, ok], tags: ["dry, taking it", "dry, almost a smile"], start: [lupe.nod] }
+    b41: { who: lupe, mood: remembering, icons: [person, clock], tags: ["remembering", "remembering, fond"], start: [lupe.sigh] }
+    b42: { who: arjun, mood: gentle, icons: [question, person], tags: ["gentle"], start: [arjun.think] }
+    b43: { who: lupe, mood: tender, icons: [heart, clock], tags: ["a small laugh", "tender, quietly"], start: [lupe.smile] }
+    b44: { who: arjun, mood: fond, icons: [person, clock], tags: ["fond", "fond, smiling"], start: [arjun.smile] }
+    b45: { who: lupe, mood: warm, icons: [person, heart], tags: ["warm"], start: [lupe.nod] }
+    b46: { who: lupe, mood: mischievous, icons: [bolt, clock], tags: ["suddenly remembering", "mischievous, a warning"], start: [lupe.point], cliffhanger: true }

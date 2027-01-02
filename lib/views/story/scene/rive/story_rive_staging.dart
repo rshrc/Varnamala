@@ -159,7 +159,12 @@ extension _Staging on StoryRiveCast {
   bool get room => _set.startsWith('pg_room');
   bool get office => _set == 'office' || _set == 'meeting_room';
   bool get kitchen => _set == 'kitchen';
+
+  /// Somebody works the stove from behind the counter. Otherwise the counter
+  /// stands against the wall, behind whoever is in the kitchen.
+  bool get _cooking => panel.characters.any((p) => p.pose == 'cooking');
   bool get stall => _set == 'chai_stall';
+  bool get _chaiwala => panel.characters.any((p) => p.id == 'chaiwala');
   bool get ward => _set == 'ward_meeting';
   bool get wet => _set == 'flood' || _set.endsWith('rain');
   bool _hit(Offset p) {
@@ -189,6 +194,33 @@ extension _Staging on StoryRiveCast {
       return false;
     }
     return true;
+  }
+
+  void _stallCounter(Canvas c) {
+    _put(c, 'Counter', 141, 178, .91, 0, 1);
+    for (var i = 0; i < 3; i++) {
+      _put(c, 'Tea', 153 + i * 23.0, 157, .72);
+    }
+    _put(c, 'Kettle', 240, 135, .76);
+    _put(c, 'Cloud', 247, 119 + 5 * math.sin(t * 3), .4);
+  }
+
+  void _kitchenCounter(Canvas c) {
+    _put(c, 'Counter', 228, 184, 1);
+    if (_effects['stove'] != 'out') {
+      _put(c, 'Flame', 258, 164, .85 + .08 * math.sin(t * 12));
+    }
+    _put(
+      c,
+      'Cooker',
+      244,
+      142,
+      .79,
+      _age('cooker') < 1.6 ? 0.08 * math.sin(34 * t) : 0,
+    );
+    if (_age('cooker') < 2) {
+      _put(c, 'Cloud', 232, 118 - _age('cooker') * 32, .76);
+    }
   }
 
   void _back(Canvas c) {
@@ -289,6 +321,9 @@ extension _Staging on StoryRiveCast {
       if (stall) {
         _put(c, 'Awning', 0, 0);
         _put(c, 'Lamp', 136, 44, .62);
+        // Without the chaiwala behind it, the counter stands behind the
+        // customers rather than over their faces.
+        if (!_chaiwala) _stallCounter(c);
       }
       if (ward) {
         _put(c, 'Awning', 203, 0, .6);
@@ -296,6 +331,7 @@ extension _Staging on StoryRiveCast {
       }
       if (wet || _effects.containsKey('rain')) _put(c, 'Twilight', 0, 0);
     }
+    if (kitchen && !_cooking) _kitchenCounter(c);
     _seriesOver(c);
     if (festival) {
       for (var i = 0; i < 16; i++) {
@@ -379,31 +415,8 @@ extension _Staging on StoryRiveCast {
   void _front(Canvas c) {
     if (_dev && scene.id.startsWith('s2')) _lakeForeground(c);
     _seriesFront(c);
-    if (stall) {
-      _put(c, 'Counter', 141, 178, .91, 0, 1);
-      for (var i = 0; i < 3; i++) {
-        _put(c, 'Tea', 153 + i * 23.0, 157, .72);
-      }
-      _put(c, 'Kettle', 240, 135, .76);
-      _put(c, 'Cloud', 247, 119 + 5 * math.sin(t * 3), .4);
-    }
-    if (kitchen) {
-      _put(c, 'Counter', 228, 184, 1);
-      if (_effects['stove'] != 'out') {
-        _put(c, 'Flame', 258, 164, .85 + .08 * math.sin(t * 12));
-      }
-      _put(
-        c,
-        'Cooker',
-        244,
-        142,
-        .79,
-        _age('cooker') < 1.6 ? 0.08 * math.sin(34 * t) : 0,
-      );
-      if (_age('cooker') < 2) {
-        _put(c, 'Cloud', 232, 118 - _age('cooker') * 32, .76);
-      }
-    }
+    if (stall && _chaiwala) _stallCounter(c);
+    if (kitchen && _cooking) _kitchenCounter(c);
     if (_has('table')) _put(c, 'Counter', 105, 208, 1.1);
     if (_has('candle')) {
       _put(c, 'Ray', 205, 206, 1.7);

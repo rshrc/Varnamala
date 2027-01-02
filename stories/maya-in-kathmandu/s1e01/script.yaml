@@ -1,0 +1,87 @@
+# s1e01: Nepali Time. Maya, raised in Hong Kong, comes to her grandmother in Patan.
+# Format: stories/README.md
+
+p1:
+  set: ktm_airport
+  cast:
+    maya:  standing_suitcase @ 0.3
+    bibek: standing @ 0.74
+  beats:
+    b01: { who: narrator, tags: [warmly, warmly, "warmly, the mountains"] }
+    b02: { who: maya, mood: nervous, icons: [speech, question], tags: ["nervous, to herself", "nervous, a pep talk", unconvinced], start: [maya.sigh] }
+    b03: { who: narrator, tags: [warmly, "warmly, a little sad"] }
+    b04: { who: narrator, tags: [dry, "dry, comic"] }
+    b05: { who: bibek, mood: breathless, icons: [traffic, person], tags: ["running up, breathless", "breathless, apologetic"], start: [bibek.wave] }
+    b06: { who: maya, mood: annoyed, icons: [clock, "no"], tags: [annoyed, "annoyed, tapping her watch"], start: [maya.fume] }
+    b07: { who: bibek, mood: grinning, icons: [clock, ok], tags: ["grinning, unbothered", "grinning, a joke"], start: [bibek.smile] }
+    b08: { who: maya, mood: incredulous, icons: [clock, question], tags: [incredulous, "half laughing"], start: [maya.shock] }
+    b09: { who: bibek, mood: urgent, icons: [house, clock], tags: ["picking up her bag", "urgent, a little scared of his grandmother"], start: [bibek.point] }
+
+p2:
+  set: micro_bus
+  cast:
+    maya:     standing @ 0.28
+    bibek:    standing @ 0.5
+    microdai: standing @ 0.8
+  beats:
+    b10: { who: narrator, tags: [amused, "amused, deadpan"] }
+    b11: { who: microdai, mood: shouting, icons: [pin, ok], tags: ["shouting from the door", "shouting, a cheerful lie", "waving them in"], start: [microdai.wave] }
+    b12: { who: maya, mood: shocked, icons: [person, "no"], tags: [shocked, "shocked, squashed"], start: [maya.shock] }
+    b13: { who: microdai, mood: brisk, icons: [person, ok], tags: ["brisk, pushing in", "brisk, to everyone"], start: [microdai.point] }
+    b14: { who: bibek, mood: casual, icons: [rupee, question], tags: [casual], start: [bibek.nod] }
+    b15: { who: microdai, mood: matter-of-fact, icons: [rupee, ok], tags: ["matter-of-fact, counting change"], start: [microdai.nod] }
+    b16: { who: maya, mood: surprised, icons: [rupee, heart], tags: [surprised, pleased, "delighted, too loud"], start: [maya.cheer] }
+    b17: { who: microdai, mood: teasing, icons: [plane, speech], tags: ["teasing, friendly", "grinning, a compliment"], start: [microdai.smile] }
+    b18: { who: maya, mood: beaming, icons: [speech, heart], tags: ["beaming, shy"], start: [maya.smile] }
+
+p3:
+  set: patan_gate
+  cast:
+    maya:      standing_suitcase @ 0.28
+    hajuraama: standing @ 0.56
+    bibek:     standing @ 0.82
+  beats:
+    b19: { who: narrator, tags: [warmly, warmly, "warmly, the moment"] }
+    b20: { who: hajuraama, mood: emotional, icons: [heart, person], tags: ["emotional, arms open", "scolding with love"], start: [hajuraama.wave] }
+    b21: { who: maya, mood: tearful, icons: [heart, heart], tags: ["tearful, hugging her", "tearful, happy"], start: [maya.cheer] }
+    b22: { who: hajuraama, mood: firm, icons: [speech, "no"], tags: ["firm, tapping her arm", "firm, but smiling"], start: [hajuraama.point] }
+    b23: { who: maya, mood: shy, icons: [speech, ok], tags: ["shy, trying it"], start: [maya.nod] }
+    b24: { who: hajuraama, mood: angry, icons: [clock, "no"], tags: [satisfied, "turning on him", angry, "angry, scandalised"], start: [hajuraama.fume] }
+    b25: { who: bibek, mood: defensive, icons: [traffic, "no"], tags: [defensive, pleading], start: [bibek.head_shake] }
+    b26: { who: hajuraama, mood: sarcastic, icons: [phone, traffic], tags: [sarcastic, "sarcastic, building", "sharp, a jab"], start: [hajuraama.point] }
+    b27: { who: maya, mood: soothing, icons: [heart, ok], tags: [soothing, "soothing, smiling"], start: [maya.smile] }
+    b28: { who: hajuraama, mood: softening, icons: [house, plate], tags: ["huffing, softening", warmly, "warmly, proud"], start: [hajuraama.wave] }
+
+p4:
+  set: home_dining
+  cast:
+    maya:      standing @ 0.22
+    hajuraama: standing @ 0.5
+    bibek:     standing @ 0.8
+  beats:
+    b29: { who: narrator, tags: [warmly, "amused, warmly"] }
+    b30: { who: hajuraama, mood: insisting, icons: [plate, ok], tags: [insisting, "insisting, watching her"], start: [hajuraama.point] }
+    b31: { who: maya, mood: hesitant, icons: [plate, "no"], tags: [hesitant, "apologetic, firm"], start: [maya.head_shake] }
+    b32: { who: hajuraama, mood: scandalised, icons: [plate, question], tags: [scandalised, "scandalised, rising", "outraged, to the ceiling"], start: [hajuraama.shock] }
+    b33: { who: maya, mood: frustrated, icons: [plate, "no"], tags: [frustrated, "frustrated, too sharp"], start: [maya.fume] }
+    b34: { who: hajuraama, mood: hurt, icons: [flame, clock], tags: ["hurt, sharp", "hurt, quietly"], start: [hajuraama.sigh] }
+    b35: { who: bibek, mood: peacemaking, icons: [bed, ok], tags: [peacemaking, "gently, coaxing"], start: [bibek.wave] }
+    b36: { who: narrator, tags: [softly, "softly, heavy"] }
+    b37: { who: maya, mood: guilty, icons: [heart, question], tags: ["guilty, barely a whisper"], start: [maya.sigh] }
+
+p5:
+  set: terrace_night
+  cast:
+    maya:      standing @ 0.3
+    bibek:     standing @ 0.6
+    hajuraama: standing @ 0.86
+  beats:
+    b38: { who: narrator, tags: [softly, softly, "softly, amused"] }
+    b39: { who: bibek, mood: quiet, icons: [calendar, plate], tags: [quietly, "quietly, pointed"], start: [bibek.think] }
+    b40: { who: maya, mood: ashamed, icons: [speech, question], tags: [ashamed, lost], start: [maya.sigh] }
+    b41: { who: bibek, mood: encouraging, icons: [plate, heart], tags: [encouraging, "teaching, slowly", grinning], start: [bibek.smile] }
+    b42: { who: maya, mood: practising, icons: [speech, ok], tags: ["practising under her breath", "practising, surer"], start: [maya.nod] }
+    b43: { who: narrator, tags: ["softly, a surprise", softly] }
+    b44: { who: hajuraama, mood: tender, icons: [plate, heart], tags: ["gruff, tender", "dry, smiling"], start: [hajuraama.nod] }
+    b45: { who: maya, mood: moved, icons: [plate, heart], tags: ["moved, in careful Nepali", "moved, warm"], start: [maya.smile] }
+    b46: { who: hajuraama, mood: mischievous, icons: [rupee, speech], tags: [laughing, brisk, "mischievous, a new rule"], start: [hajuraama.point], cliffhanger: true }

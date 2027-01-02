@@ -1,0 +1,27 @@
+# Ek Lafz Roz. Indian voices reading Urdu (the Urdu voices in the library are all
+# Pakistani). Ameer Jafri is a fictional poet. Not yet heard.
+model: eleven_v4          # chosen by ear over v3 for Malayalam, 2026-12-18
+output_format: mp3_44100_64
+settings: { stability: 0.3, similarity_boost: 0.75 }   # lower: more emotional range
+gain_db: 6                # v4 is about 6 dB quieter than v3
+words: { model: eleven_v4_turbo, settings: { stability: 0.5, similarity_boost: 0.75 } }   # tapped words
+word_voice: narrator
+delivery_tags:
+  curious: curious
+  happy: warmly
+  shocked: surprised
+  firm: firmly
+voices:
+  ur:
+    narrator: 6kpMXeRmTQXHAKa2goju  # Bhoomika, warm and trustworthy
+    nikhil:   tVeibrRmkweME2rrFZAs  # Abhii, energetic and natural
+    ameer:    r3CPEby3BZ6hrPxHG8h2  # Danish Khan, expressive, poetic, gentle
+    nusrat:   wSMP2ehaozb5I36yi8vg  # Dulari Didi, gentle older woman
+    rustom:   iLpGCYkFnnGoa4bBSlqm  # Nazir Qureshi, seasoned and expressive
+    zoya:     pWnnC09aJXL5Wmv6kiRS  # Keshavi, warm and young
+names:
+  nikhil: نکھل | Nikhil
+  ameer:  امیر | Ameer
+  nusrat: نصرت | Nusrat
+  rustom: رستم | Rustom
+  zoya:   زویا | Zoya

@@ -1,0 +1,21 @@
+# Arjun en la Ciudad de México. Mexican voices (Mexico City Spanish, as the
+# course teaches it). Chosen from the voice library by description; not yet heard.
+model: eleven_v4          # chosen by ear over v3 for Malayalam, 2026-12-18
+output_format: mp3_44100_64
+settings: { stability: 0.3, similarity_boost: 0.75 }   # lower: more emotional range
+gain_db: 6                # v4 is about 6 dB quieter than v3
+words: { model: eleven_v4_turbo, settings: { stability: 0.5, similarity_boost: 0.75 } }   # tapped words
+word_voice: narrator
+delivery_tags:
+  curious: curious
+  happy: warmly
+  shocked: surprised
+  firm: firmly
+voices:
+  es:
+    narrator: EjKV3T7hQ8EC0wGROKqj  # Leticia, kind and attentive
+    arjun:    DzKRthiKRig7AsTpo8jK  # Marcelo, clear and natural, young
+    lupe:     D3ws14YxTqcjPaXEOehR  # Azu, calm and soft, a little rough: seventy-two
+    memo:     nPdFMniyey3RfHffyWRt  # Miguel, casual
+    chayo:    7oWaNuEsJgbzQDsg87PN  # Lupita, cheeky and whimsical
+    sofi:     iujPRurgAYYiZjyDSYeK  # Itzel, cheery and relaxed: the youngest voice there is

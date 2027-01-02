@@ -1,0 +1,21 @@
+# Rohan a Napoli. Italian voices; Gennaro, Chiara and Salvatore are
+# Neapolitan. Chosen from the voice library by description; not yet heard.
+model: eleven_v4          # chosen by ear over v3 for Malayalam, 2026-12-18
+output_format: mp3_44100_64
+settings: { stability: 0.3, similarity_boost: 0.75 }   # lower: more emotional range
+gain_db: 6                # v4 is about 6 dB quieter than v3
+words: { model: eleven_v4_turbo, settings: { stability: 0.5, similarity_boost: 0.75 } }   # tapped words
+word_voice: narrator
+delivery_tags:
+  curious: curious
+  happy: warmly
+  shocked: surprised
+  firm: firmly
+voices:
+  it:
+    narrator:  7itfebRFmfmZSBSR31JR  # Giulia, warm narrator
+    rohan:     iSuyd5DcYz7u5ztIK5CC  # Smascer, young and lively
+    gennaro:   8CLJkNes8MkQ6m3v3ywu  # Pierpaolo, Neapolitan, mature
+    titina:    fnEWQRqybvtowAMZuhpV  # Lisa, an old woman's voice: eighty-two
+    chiara:    0agAAs6kdPUv4MFeK9wx  # Tatiana, Neapolitan, young
+    salvatore: 9EBC4nR8Ez9R9MFRcOx1  # Eddy, Neapolitan, a barman's patter

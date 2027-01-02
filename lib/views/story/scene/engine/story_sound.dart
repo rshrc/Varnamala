@@ -14,7 +14,7 @@ class StorySound {
   /// same shape are one sound.
   static List<StorySound> of(String roman) {
     final sounds = <StorySound>[];
-    for (final match in _spelling.allMatches(roman.toLowerCase())) {
+    for (final match in _spelling.allMatches(_plain(roman.toLowerCase()))) {
       for (final sound in _spelled(match[0]!)) {
         if (sounds.isNotEmpty && sounds.last.mouth == sound.mouth) {
           sounds.last = sounds.last.lengthenedBy(sound.share);
@@ -25,6 +25,23 @@ class StorySound {
     }
     return sounds.isEmpty ? const [StorySound(StoryMouth.e, 1)] : sounds;
   }
+
+  /// Spanish, Italian, German and French letters as the mouth shape they
+  /// make: an accent changes the stress, not the shape, and `ä`, `ö` and `ü`
+  /// are spread or rounded like the vowels they are drawn from.
+  static String _plain(String word) =>
+      word.replaceAllMapped(_accented, (m) => _plainLetter[m[0]!]!);
+
+  static final _accented = RegExp('[áàâéèêëíìîïóòôöúùûüäñçß]');
+
+  static const _plainLetter = {
+    'á': 'a', 'à': 'a', 'â': 'a', 'ä': 'e', //
+    'é': 'e', 'è': 'e', 'ê': 'e', 'ë': 'e', //
+    'í': 'i', 'ì': 'i', 'î': 'i', 'ï': 'i', //
+    'ó': 'o', 'ò': 'o', 'ô': 'o', 'ö': 'o', //
+    'ú': 'u', 'ù': 'u', 'û': 'u', 'ü': 'u', //
+    'ñ': 'n', 'ç': 's', 'ß': 's',
+  };
 
   /// Glides and long vowels, then single vowels, then consonants: doubled or
   /// breathed (`kk`, `dh`), they are one movement.

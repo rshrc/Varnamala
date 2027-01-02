@@ -1,7 +1,5 @@
-import '../../scene/story_panel_game.dart';
 import '../../scene/rive/story_rive_cast.dart';
 
-import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
 import 'package:words625/views/story/reader/story_reader_controller.dart';
 import 'package:words625/views/story/scene/engine/story_palette.dart';
@@ -43,19 +41,10 @@ class StorySceneView extends StatelessWidget {
                   duration: still
                       ? Duration.zero
                       : const Duration(milliseconds: 380),
-                  child: controller.game is StoryRiveCast
-                      ? RivePanel(
-                          controller.game as StoryRiveCast,
-                          key: ObjectKey(controller.game),
-                        )
-                      : GameWidget(
-                          key: ValueKey(controller.panelId),
-                          game: controller.game as StoryPanelGame,
-                          loadingBuilder: (_) => const Align(
-                            alignment: Alignment.bottomCenter,
-                            child: LinearProgressIndicator(),
-                          ),
-                        ),
+                  child: RivePanel(
+                    controller.game,
+                    key: ObjectKey(controller.game),
+                  ),
                 ),
                 if (!controller.started)
                   ColoredBox(

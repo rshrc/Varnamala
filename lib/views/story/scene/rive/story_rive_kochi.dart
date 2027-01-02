@@ -40,7 +40,7 @@ extension _Kochi on StoryRiveCast {
         'prop.kochi_red_bag' => 'RedBag',
         'prop.kochi_door_photo' => 'DoorPhoto',
         'prop.kochi_letter' => 'Letter',
-        'prop.kochi_notice' => 'Notice',
+        'prop.kochi_notice' => 'KochiNotice',
         'prop.kochi_route_map' => 'RouteMap',
         'prop.kochi_wet_route_map' => 'WetRouteMap',
         _ => null,
@@ -51,9 +51,14 @@ extension _Kochi on StoryRiveCast {
       if (board.endsWith('Bag')) {
         // A bag rests on the ground at its owner's feet.
         _put(c, board, x + 8, 198, .8);
-      } else if (board == 'Notice' && owner == null) {
-        // A notice is pinned to the wall.
-        _put(c, board, 318, 104, .9);
+      } else if (board == 'KochiNotice' && owner == null) {
+        // A notice is pinned up between the two speakers: to the jetty's
+        // signpost, or to the door or wall in the middle of the set.
+        if (_set.startsWith('kochi_jetty')) {
+          _put(c, board, 346, 128, .8);
+        } else {
+          _put(c, board, 186, 122, .9);
+        }
       } else {
         // Papers are held up at chest height.
         _put(c, board, x + 10, 150, .75);

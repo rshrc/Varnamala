@@ -137,6 +137,37 @@ class StoryRiveStage {
       'padma' => 0.186,
       'simran' || 'shyamala' || 'sravya' => 0.195,
       'chaitu' || 'ravi' => 0.2,
+      // Kabir in Guwahati. Juri is twelve: taller than the little ones.
+      'juri' => 0.156,
+      'bina' => 0.188,
+      'deuta' => 0.192,
+      'kabir' || 'montu' => 0.2,
+      // Maya in Kathmandu.
+      'hajuraama' => 0.18,
+      'maya' || 'bibek' || 'pema' => 0.195,
+      'microdai' => 0.198,
+      // One Word a Day.
+      'nusrat' => 0.186,
+      'rustom' => 0.19,
+      'ameer' => 0.196,
+      'nikhil' => 0.2,
+      // Arjun en la Ciudad de México. Sofi is nine.
+      'sofi' => 0.156,
+      'lupe' => 0.184,
+      'chayo' => 0.19,
+      'arjun' || 'memo' => 0.2,
+      // Anu in Hamburg.
+      'albers' => 0.19,
+      'petersen' => 0.192,
+      'anumathew' => 0.195,
+      'emre' => 0.198,
+      'jonas' => 0.2,
+      // Rohan a Napoli.
+      'titina' => 0.18,
+      'gennaro' => 0.19,
+      'chiara' => 0.195,
+      'salvatore' => 0.196,
+      'rohan' => 0.2,
       _ => 0.19,
     },
     width: switch (character) {
@@ -149,6 +180,9 @@ class StoryRiveStage {
       'muniamma' || 'manager' || 'basheer' => 1.06,
       'kalyani' => 0.98,
       'rao' => 1.06,
+      'juri' => 1.06,
+      'rustom' || 'montu' => 1.06,
+      'sofi' || 'emre' || 'gennaro' => 1.06,
       _ => 1,
     },
     look: {

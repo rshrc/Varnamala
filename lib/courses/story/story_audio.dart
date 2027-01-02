@@ -23,5 +23,5 @@ abstract final class StoryAudio {
   static String wordKey(String native) =>
       native.replaceAll(_punctuation, '').trim();
 
-  static final _punctuation = RegExp('[.,!?;:।॥۔،؟…"“”‘’]');
+  static final _punctuation = RegExp('[.,!?;:।॥۔،؟¿¡…"“”‘’]');
 }

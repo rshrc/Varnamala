@@ -9,8 +9,12 @@ abstract final class StoryLanguages {
   static const byCode = <String, TargetLanguage>{
     'as': TargetLanguage.assamese,
     'bn': TargetLanguage.bengali,
+    'de': TargetLanguage.german,
+    'es': TargetLanguage.spanish,
+    'fr': TargetLanguage.french,
     'gu': TargetLanguage.gujarati,
     'hi': TargetLanguage.hindi,
+    'it': TargetLanguage.italian,
     'kn': TargetLanguage.kannada,
     'ml': TargetLanguage.malayalam,
     'mr': TargetLanguage.marathi,
@@ -25,12 +29,12 @@ abstract final class StoryLanguages {
   /// Tellings that are written but not offered to learners yet, because
   /// lines in them have no recording, and most browsers have no device voice
   /// to fall back on. Put a code here while its scenes are being recorded, and
-  /// take it out once they are pushed. Empty since 2026-12-24, when the last
-  /// of Meera in Kochi (`ml`) was recorded.
+  /// take it out once they are pushed. Empty: Assamese, Nepali, Urdu,
+  /// Spanish, German and Italian were recorded and pushed on 2027-01-01.
   ///
   /// They stay in [StoryCatalogue], so their episodes are still built and
   /// tested. To read one locally:
-  /// `flutter run -d chrome --dart-define=STORY_PREVIEW=ml`.
+  /// `flutter run -d chrome --dart-define=STORY_PREVIEW=<code>`.
   static const heldBack = <String>{};
 
   static const _preview = String.fromEnvironment('STORY_PREVIEW');

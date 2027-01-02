@@ -1,0 +1,27 @@
+# Maya in Kathmandu. Native Nepali voices from the library; Hajuraama was made with
+# ElevenLabs voice design, 2027-01-01. Not yet heard.
+model: eleven_v4          # chosen by ear over v3 for Malayalam, 2026-12-18
+output_format: mp3_44100_64
+settings: { stability: 0.3, similarity_boost: 0.75 }   # lower: more emotional range
+gain_db: 6                # v4 is about 6 dB quieter than v3
+words: { model: eleven_v4_turbo, settings: { stability: 0.5, similarity_boost: 0.75 } }   # tapped words
+word_voice: narrator
+delivery_tags:
+  curious: curious
+  happy: warmly
+  shocked: surprised
+  firm: firmly
+voices:
+  ne:
+    narrator:  UMlOiFJJEHgdHVoEl2wm  # Muna, warm Nepali storyteller
+    maya:      FtX5TLLA2KyGZEgVeltJ  # Dimple M, warm, natural and sweet
+    hajuraama: Ew7LSyRjgItf7zkuoqhK  # designed: Nepali grandmother of 80, sharp and funny
+    bibek:     Y8dWM5eTBdQsK8NNi92Y  # Kamal Subedi, warm and expressive
+    microdai:  tHnzOfQGHaLcZqbLWPIJ  # Lakpa Kumar, clear and engaging
+    pema:      BTUIboFmihb87sfmikzP  # Kaanchi, expressive and real
+names:
+  maya:      माया | Maya
+  hajuraama: हजुरआमा | Hajuraama
+  bibek:     बिबेक | Bibek
+  microdai:  माइक्रो दाइ | Micro dai
+  pema:      पेमा | Pema

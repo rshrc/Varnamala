@@ -1,0 +1,88 @@
+# s1e01: The Wrong Lane. Kabir comes from Delhi to Guwahati in the monsoon.
+# Format: stories/README.md
+
+p1:
+  set: guwahati_station_rain
+  cast:
+    kabir: standing @ 0.3
+    montu: standing @ 0.72
+  beats:
+    b01: { who: narrator, tags: [warmly, warmly, "warmly, the rain"] }
+    b02: { who: kabir, mood: determined, icons: [calendar, plane], tags: ["muttering to himself", "muttering, determined", "firmly, to himself"], start: [kabir.sigh] }
+    b03: { who: narrator, tags: [warmly, "warmly, amused"] }
+    b04: { who: montu, mood: hustling, icons: [auto, question], tags: ["calling out, brisk", "calling out, loud", "friendly, brisk"], start: [montu.wave] }
+    b05: { who: kabir, mood: wary, icons: [rupee, question], tags: [wary, "wary, bracing"], start: [kabir.think] }
+    b06: { who: montu, mood: sly, icons: [rupee, rain], tags: ["sly, casual", "shrugging, as if it were obvious"], start: [montu.point] }
+    b07: { who: kabir, mood: indignant, icons: [rupee, "no"], tags: [shocked, "indignant, arguing", "firm, haggling"], start: [kabir.shock] }
+    b08: { who: montu, mood: amused, icons: [rupee, ok], tags: ["laughing at the offer", "bargaining, amused", "waving him in"], start: [montu.smile] }
+    b09: { who: kabir, mood: resigned, icons: [auto, ok], tags: ["sighing, giving in"], start: [kabir.sigh] }
+
+p2:
+  set: guwahati_lane_rain
+  cast:
+    kabir: standing @ 0.25
+    montu: standing @ 0.52
+    juri:  standing @ 0.82
+  beats:
+    b10: { who: narrator, tags: [amused, amused, "dry, comic"] }
+    b11: { who: montu, mood: cheerful, icons: [pin, ok], tags: ["cheerful, announcing", cheerful], start: [montu.point] }
+    b12: { who: kabir, mood: confused, icons: [pin, question], tags: [confused, "checking his phone, confused", worried], start: [kabir.think] }
+    b13: { who: montu, mood: joking, icons: [water, ok], tags: [laughing, "joking, pointing at the water", "cheerful, off he goes"], start: [montu.smile] }
+    b14: { who: narrator, tags: [amused] }
+    b15: { who: juri, mood: cheeky, icons: [person, "no"], tags: ["calling from the gate, curious", "cheeky, delighted"], start: [juri.point] }
+    b16: { who: kabir, mood: flustered, icons: [person, question], tags: [flustered, wary], start: [kabir.shock] }
+    b17: { who: juri, mood: proud, icons: [house, water], tags: [proudly, "proudly, matter of fact", "pointing, helpful"], start: [juri.wave] }
+    b18: { who: juri, mood: sly, icons: [book, question], tags: ["sly, bargaining", "sly, grinning"], start: [juri.smile] }
+
+p3:
+  set: home_dining
+  cast:
+    kabir: standing @ 0.2
+    bina:  standing @ 0.46
+    deuta: standing @ 0.7
+    juri:  standing @ 0.9
+  beats:
+    b19: { who: narrator, tags: [warmly, warmly] }
+    b20: { who: bina, mood: stern, icons: [clock, question], tags: ["sizing him up", stern, "firm, a little cross"], start: [bina.think] }
+    b21: { who: kabir, mood: defensive, icons: [auto, "no"], tags: [defensive, "defensive, raising his voice"], start: [kabir.fume] }
+    b22: { who: bina, mood: firm, icons: [house, "no"], tags: [firmly, "firm, cold"], start: [bina.point] }
+    b23: { who: deuta, mood: gentle, icons: [tea, heart], tags: ["gently, calming her", "gently, amused"], start: [deuta.wave] }
+    b24: { who: kabir, mood: polite, icons: [tea, ok], tags: [politely], start: [kabir.nod] }
+    b25: { who: deuta, mood: amused, icons: [person, ok], tags: ["amused, raising an eyebrow", kindly, "a gentle order"], start: [deuta.smile] }
+    b26: { who: bina, mood: brisk, icons: [rupee, lock], tags: ["brisk, listing rules", "brisk, final"], start: [bina.point] }
+    b27: { who: kabir, mood: careless, icons: [calendar, plane], tags: [casual, "reassuring, careless", "cheerful, careless"], start: [kabir.smile] }
+    b28: { who: bina, mood: cutting, icons: [calendar, "no"], tags: ["quietly, cutting"], start: [bina.head_shake] }
+
+p4:
+  set: pg_room
+  cast:
+    kabir: standing @ 0.3
+    bina:  standing @ 0.62
+    juri:  standing @ 0.86
+  beats:
+    b29: { who: narrator, tags: [softly, softly, "softly, a little awed"] }
+    b30: { who: narrator, tags: ["slowly, building", "dry, comic"] }
+    b31: { who: kabir, mood: panicked, icons: [rain, laptop], tags: [startled, panicked, "panicked, shouting down the stairs", shouting], start: [kabir.shock] }
+    b32: { who: bina, mood: irritated, icons: [candle, ok], tags: ["irritated, climbing the stairs", curt], start: [bina.fume] }
+    b33: { who: kabir, mood: angry, icons: [house, rupee], tags: [incredulous, "angry, pointing up", "angry, it isn't fair"], start: [kabir.fume] }
+    b34: { who: bina, mood: angry, icons: [rain, plane], tags: ["snapping back", "angry, pointed"], start: [bina.fume] }
+    b35: { who: juri, mood: pleading, icons: [person, "no"], tags: [protesting, "earnest, defending him", "earnest, telling on her grandfather"], start: [juri.point] }
+    b36: { who: narrator, tags: [softly, "softly, a small peace"] }
+    b37: { who: kabir, mood: sheepish, icons: [bucket, heart], tags: [sheepish, "quietly, embarrassed"], start: [kabir.nod] }
+
+p5:
+  set: terrace_night
+  cast:
+    kabir: standing @ 0.3
+    deuta: standing @ 0.62
+    juri:  standing @ 0.88
+  beats:
+    b38: { who: narrator, tags: [softly, softly, "softly, peaceful"] }
+    b39: { who: deuta, mood: kind, icons: [moon, question], tags: ["kindly, from his chair"], start: [deuta.wave] }
+    b40: { who: kabir, mood: low, icons: [heart, "no"], tags: [tired, low, ashamed], start: [kabir.sigh] }
+    b41: { who: deuta, mood: reassuring, icons: [heart, ok], tags: [chuckling, "gently, advising"], start: [deuta.smile] }
+    b42: { who: narrator, tags: [curious] }
+    b43: { who: kabir, mood: curious, icons: [box, question], tags: [curious, "curious, surprised"], start: [kabir.point] }
+    b44: { who: deuta, mood: wistful, icons: [box, "no"], tags: ["a long pause, quietly", "wistful, closing the subject"], start: [deuta.sigh] }
+    b45: { who: juri, mood: whispering, icons: [heart, moon], tags: ["whispering from the doorway", "whispering, sad"], start: [juri.sigh] }
+    b46: { who: deuta, mood: gruff, icons: [zzz, briefcase], tags: [sharply, gruff, "gruff, covering", "gruff, ending it"], start: [deuta.head_shake], cliffhanger: true }

@@ -1,16 +1,11 @@
 import 'package:words625/views/story/scene/rive/story_rive_cast.dart';
-import 'package:words625/views/story/scene/story_stage.dart';
 
 import 'dart:io';
 import 'dart:ui' as ui;
 
-import 'package:flame/components.dart';
-import 'package:flame_test/flame_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:words625/courses/story.dart';
 import 'package:words625/views/story/scene/engine/story_palette.dart';
-import 'package:words625/views/story/scene/story_panel_game.dart';
-import 'package:words625/views/story/scene/staging/story_backdrops.dart';
 
 /// Every panel of every episode loads and draws its first frame.
 ///
@@ -27,7 +22,6 @@ void main() {
     await tester.runAsync(() async {
       final repository = StoryRepository();
       var drawn = 0;
-      var rivePanels = 0;
       var placements = 0;
       final castIds = <String>{};
       for (final series in StoryCatalogue.all) {
@@ -38,49 +32,34 @@ void main() {
             lang: series.tellings.first,
           );
           for (final panel in story.scene.panels) {
-            if (!StoryRiveCast.supports(story.scene) &&
-                !storyDrawnBackdrops.contains(panel.background))
-              continue;
-            final StoryStage game;
-            if (StoryRiveCast.supports(story.scene)) {
-              final cast = StoryRiveCast(scene: story.scene, panel: panel);
-              await cast.ready;
-              game = cast;
-              rivePanels++;
-              for (final p in panel.characters) {
-                placements++;
-                castIds.add(p.id);
-                if (p.id == 'cow') {
-                  expect(cast.arrival?.panel, 'signal');
-                } else {
-                  final actor = cast.actors[p.id]!;
-                  if (cast.arrival == null && p.pose == 'in_auto_back') {
-                    expect(
-                      actor.stage.model.enumerator('passenger')!.value,
-                      p.id,
-                    );
-                  }
-                  if (cast.arrival == null && !p.pose.startsWith('in_auto')) {
-                    expect(
-                      actor.stage.model.enumerator('character')!.value,
-                      p.id,
-                    );
-                  }
+            final cast = StoryRiveCast(scene: story.scene, panel: panel);
+            await cast.ready;
+            for (final p in panel.characters) {
+              placements++;
+              castIds.add(p.id);
+              if (p.id == 'cow') {
+                expect(cast.arrival?.panel == 'signal' || cast.hasCow, isTrue);
+              } else {
+                final actor = cast.actors[p.id]!;
+                if (cast.arrival == null && p.pose == 'in_auto_back') {
+                  expect(
+                    actor.stage.model.enumerator('passenger')!.value,
+                    p.id,
+                  );
+                }
+                if (cast.arrival == null && !p.pose.startsWith('in_auto')) {
+                  expect(
+                    actor.stage.model.enumerator('character')!.value,
+                    p.id,
+                  );
                 }
               }
-            } else {
-              final legacy = await initializeGame(
-                () => StoryPanelGame(scene: story.scene, panel: panel),
-              );
-              legacy.onGameResize(Vector2(storyWorldWidth, storyWorldHeight));
-              await legacy.ready();
-              game = legacy;
             }
 
-            game.update(0);
+            cast.update(0);
 
             final recorder = ui.PictureRecorder();
-            game.render(ui.Canvas(recorder));
+            cast.render(ui.Canvas(recorder));
             final image = await recorder.endRecording().toImage(
               storyWorldWidth.toInt(),
               storyWorldHeight.toInt(),
@@ -92,18 +71,15 @@ void main() {
                 ..createSync(recursive: true)
                 ..writeAsBytesSync(png!.buffer.asUint8List());
             }
-            game.close();
+            cast.close();
             drawn++;
           }
         }
       }
-      expect(rivePanels, 104);
-      expect(placements, 259);
-      expect(castIds, hasLength(12));
-      expect(
-        drawn,
-        greaterThan(StoryCatalogue.all.expand((s) => s.episodes).length),
-      );
+      // Every panel of every series, everyone placed in it.
+      expect(drawn, 546);
+      expect(placements, 1379);
+      expect(castIds, hasLength(71));
     });
   });
 }

@@ -27,6 +27,12 @@ part 'story_rive_chennai.dart';
 part 'story_rive_kochi.dart';
 part 'story_rive_odisha.dart';
 part 'story_rive_hyderabad.dart';
+part 'story_rive_guwahati.dart';
+part 'story_rive_kathmandu.dart';
+part 'story_rive_mumbai.dart';
+part 'story_rive_mexico.dart';
+part 'story_rive_hamburg.dart';
+part 'story_rive_napoli.dart';
 
 /// The reader owns the timeline. Artboards are private to each panel so the
 /// outgoing frame stays intact during a crossfade.
@@ -39,12 +45,6 @@ class StoryRiveCast extends ChangeNotifier implements StoryStage {
     ready = _load();
   }
 
-  /// The series drawn in Rive. The Kannada and Hindi tellings of Dev in the
-  /// City share panel IDs, actors, poses and cue targets. A series joins only
-  /// once its panels have been checked in an exported cast file; until then it
-  /// keeps the Flame scene.
-  static const riveSeries = {'dev-in-the-city'};
-  static bool supports(StoryScene scene) => riveSeries.contains(scene.series);
   final StoryScene scene;
   final StoryPanel panel;
   @override
@@ -59,6 +59,8 @@ class StoryRiveCast extends ChangeNotifier implements StoryStage {
 
   /// A cow standing in a junction outside the Kannada arrival composite.
   StoryRiveStage? _cow;
+  @visibleForTesting
+  bool get hasCow => _cow != null;
 
   /// The street going by, while somebody rides in the auto.
   StoryRide? ride;
@@ -281,6 +283,7 @@ class StoryRiveCast extends ChangeNotifier implements StoryStage {
     canvas.save();
     canvas.clipRect(const Rect.fromLTWH(0, 0, 400, 260));
     if (arrival == null) _back(canvas);
+    _cow?.draw(canvas);
     for (final stage in stages) {
       canvas.save();
       if (arrival == null) _offset(canvas, stage);

@@ -36,7 +36,7 @@ require_relative 'lib/stories'
 require_relative 'lib/story_takes'
 
 ROOT = File.expand_path('..', __dir__)
-PUNCTUATION = /[.,!?;:।॥۔،؟…"“”‘’]/
+PUNCTUATION = /[.,!?;:।॥۔،؟¿¡…"“”‘’]/
 
 opts = { series: 'dev-in-the-city', langs: %w[kn], episodes: nil, panels: nil, dry: false, force: false,
          retime: false, max_credits: 3000, concurrency: 4 }

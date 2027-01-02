@@ -1,4 +1,3 @@
-import '../scene/story_stage.dart';
 import '../scene/rive/story_rive_cast.dart';
 
 import 'dart:async';
@@ -10,8 +9,6 @@ import 'package:words625/domain/story.dart';
 import 'package:words625/service/speech_service.dart';
 import 'package:words625/views/story/story_delivery.dart';
 import 'package:words625/views/story/reader/story_line_performance.dart';
-import 'package:words625/views/story/scene/story_panel_game.dart';
-import 'package:words625/views/story/scene/staging/story_backdrops.dart';
 import 'package:words625/views/story/voice/story_take.dart';
 import 'package:words625/views/story/voice/story_voice.dart';
 
@@ -41,12 +38,7 @@ class StoryReaderController extends ChangeNotifier {
        // A setter of the same name also updates the game, so no initializing formal.
        // ignore: prefer_initializing_formals
        _reducedMotion = reducedMotion {
-    final drawn = [
-      for (final panel in story.scene.panels)
-        if (StoryRiveCast.supports(story.scene) ||
-            storyDrawnBackdrops.contains(panel.background))
-          panel.id,
-    ];
+    final drawn = [for (final panel in story.scene.panels) panel.id];
     beats = [for (final id in drawn) ...story.scene.beatsIn(id)];
     // Opened from "Continue watching": wait on the line the learner
     // reached, in its own picture, for the tap that plays it.
@@ -90,7 +82,7 @@ class StoryReaderController extends ChangeNotifier {
   /// How many lines ahead to download while one plays.
   static const _lookahead = 3;
 
-  late StoryStage _game;
+  late StoryRiveCast _game;
   late String _panelId;
   bool _reducedMotion;
 
@@ -107,7 +99,7 @@ class StoryReaderController extends ChangeNotifier {
   double _speed = speeds.first;
   bool _pictureOnly = false;
   bool _translations = true;
-  StorySpelling _spelling = StorySpelling.casual;
+  late StorySpelling _spelling = StorySpelling.forScript(story.telling.script);
 
   StoryLinePerformance? _performance;
   Timer? _breath;
@@ -116,7 +108,7 @@ class StoryReaderController extends ChangeNotifier {
   // ---------------------------------------------------------------- state
 
   /// The picture on screen.
-  StoryStage get game => _game;
+  StoryRiveCast get game => _game;
   String get panelId => _panelId;
   StoryPanel get panel => story.scene.panel(_panelId);
 
@@ -328,24 +320,19 @@ class StoryReaderController extends ChangeNotifier {
     _game = _gameFor(panelId);
   }
 
-  StoryStage _gameFor(String panelId) => StoryRiveCast.supports(story.scene)
-      ? StoryRiveCast(
-          scene: story.scene,
-          panel: story.scene.panel(panelId),
-          reducedMotion: _reducedMotion,
-        )
-      : StoryPanelGame(
-          scene: story.scene,
-          panel: story.scene.panel(panelId),
-          reducedMotion: _reducedMotion,
-        );
+  StoryRiveCast _gameFor(String panelId) => StoryRiveCast(
+    scene: story.scene,
+    panel: story.scene.panel(panelId),
+    reducedMotion: _reducedMotion,
+  );
 
   /// Starts downloading the recordings of the lines from [index] on, so the
   /// next one plays the moment it is reached. Lines of a scene recorded in
   /// one take share its file, so this counts files, not lines.
   void _prefetchFrom(int index) => _voice.prefetch(
-    {for (final beat in beats.skip(index)) ?story.audioFor(lineFor(beat))}
-        .take(_lookahead),
+    {
+      for (final beat in beats.skip(index)) ?story.audioFor(lineFor(beat)),
+    }.take(_lookahead),
   );
 
   /// The device voice for [speaker], from the scene's cast. Each character
@@ -390,7 +377,11 @@ class StoryReaderController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// A language with its own spelling has only the one way to show it.
+  bool get canChangeSpelling => _spelling != StorySpelling.asWritten;
+
   void toggleSpelling() {
+    if (!canChangeSpelling) return;
     _spelling = _spelling == StorySpelling.casual
         ? StorySpelling.precise
         : StorySpelling.casual;

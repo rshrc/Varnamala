@@ -1,0 +1,91 @@
+# s1e01: Ek Lafz. Nikhil, an ad copywriter from Pune, is interviewed by the
+# poet Ameer Jafri in Juhu and walks out. Format: stories/README.md
+
+p1:
+  set: irani_cafe
+  ambient: rain
+  cast:
+    nikhil: standing_tea @ 0.3
+    rustom: standing @ 0.72
+  beats:
+    b01: { who: narrator, tags: [warmly, "warmly, the rain", "warmly, nostalgic"] }
+    b02: { who: narrator, tags: ["dry, introducing", "dry, a little mocking"] }
+    b03: { who: nikhil, mood: nervous, icons: [clock, book], tags: ["nervous, stirring his tea", "nervous, confessing"], start: [nikhil.sigh] }
+    b04: { who: rustom, mood: amused, icons: [person, question], tags: ["amused, leaning on the counter", "laughing, to the room"], start: [rustom.smile] }
+    b05: { who: nikhil, mood: alarmed, icons: [person, question], tags: [alarmed, "alarmed, quieter"], start: [nikhil.shock] }
+    b06: { who: rustom, mood: matter-of-fact, icons: [calendar, person], tags: ["counting on his fingers", matter-of-fact, "dry, enjoying it"], start: [rustom.point] }
+    b07: { who: nikhil, mood: boastful, icons: [poster, rupee], tags: ["bravely, unconvinced", "boasting, too loud"], start: [nikhil.cheer] }
+    b08: { who: rustom, mood: warning, icons: [poster, "no"], tags: ["raising an eyebrow", patiently, "warning, serious"], start: [rustom.head_shake] }
+    b09: { who: rustom, mood: fond, icons: [tea, "no"], tags: ["one more thing", "wagging a finger, warmly"], start: [rustom.point] }
+
+p2:
+  set: juhu_gate_rain
+  ambient: rain
+  cast:
+    nikhil: standing @ 0.3
+    nusrat: standing @ 0.72
+  beats:
+    b10: { who: narrator, tags: [softly, "softly, reading"] }
+    b11: { who: narrator, tags: [reading, reading, "amused, reading"] }
+    b12: { who: nusrat, mood: welcoming, icons: [person, house], tags: ["warmly, opening the door", welcoming], start: [nusrat.wave] }
+    b13: { who: nikhil, mood: nervous, icons: [person, question], tags: ["polite, nervous", "trying to flatter"], start: [nikhil.wave] }
+    b14: { who: nusrat, mood: amused, icons: [ring, "no"], tags: [surprised, laughing, delighted, "dry, a warning"], start: [nusrat.shock] }
+    b15: { who: nikhil, mood: embarrassed, icons: [speech, "no"], tags: ["embarrassed, quickly"], start: [nikhil.sigh] }
+    b16: { who: nusrat, mood: brisk, icons: [letter, "no"], tags: [brisk, "whispering, serious"], start: [nusrat.point] }
+    b17: { who: nikhil, mood: nervous, icons: [poster, "no"], tags: [whispering, "whispering, psyching himself up", "a deep breath"], start: [nikhil.nod] }
+
+p3:
+  set: juhu_study
+  ambient: rain
+  cast:
+    nikhil: standing @ 0.26
+    ameer:  standing @ 0.58
+    nusrat: standing @ 0.86
+  beats:
+    b18: { who: narrator, tags: [softly, softly, "softly, the man himself"] }
+    b19: { who: ameer, mood: curt, icons: [person, question], tags: ["without looking up", curt], start: [ameer.nod] }
+    b20: { who: nikhil, mood: nervous, icons: [laptop, poster], tags: [nervous, "nervous, too fast"], start: [nikhil.wave] }
+    b21: { who: ameer, mood: dry, icons: [book, rupee], tags: [dry, "dry, not quite a compliment"], start: [ameer.think] }
+    b22: { who: ameer, mood: testing, icons: [water, question], tags: ["setting a test", "watching him"], start: [ameer.point] }
+    b23: { who: nikhil, mood: unsure, icons: [speech, question], tags: [unsure, hopeful], start: [nikhil.think] }
+    b24: { who: ameer, mood: pressing, icons: [heart, moon], tags: ["nodding, unimpressed", "quietly, pressing"], start: [ameer.nod] }
+    b25: { who: nikhil, mood: confused, icons: [speech, question], tags: [confused, "guessing, worse"], start: [nikhil.think] }
+    b26: { who: ameer, mood: teaching, icons: [heart, book], tags: ["patiently, explaining", "softer, meaning it", "firm, the lesson"], start: [ameer.point] }
+    b27: { who: nusrat, mood: coaxing, icons: [tea, heart], tags: ["gently, from the doorway", coaxing], start: [nusrat.smile] }
+
+p4:
+  set: juhu_study
+  ambient: rain
+  cast:
+    nikhil: standing @ 0.26
+    ameer:  standing @ 0.58
+    nusrat: standing @ 0.86
+  beats:
+    b28: { who: narrator, tags: [tense, "tense, quicker", "tense, his pride"] }
+    b29: { who: nikhil, mood: defiant, icons: [phone, poster], tags: ["stung, polite", "getting bolder", "defiant, proud"], start: [nikhil.point] }
+    b30: { who: ameer, mood: cold, icons: [heart, question], tags: ["cold, repeating", "sharp, a jab"], start: [ameer.think] }
+    b31: { who: nikhil, mood: frustrated, icons: [rupee, mic], tags: [frustrated, "too honest", "cruel without meaning it"], start: [nikhil.fume] }
+    b32: { who: narrator, tags: [softly, "softly, holding the silence"] }
+    b33: { who: ameer, mood: angry, icons: [book, "no"], tags: ["angry, low", "angry, rising", "cold, final"], start: [ameer.fume] }
+    b34: { who: nusrat, mood: protective, icons: [person, question], tags: ["sharp, stepping in", "pointed, protective"], start: [nusrat.point] }
+    b35: { who: nikhil, mood: hurt, icons: [tea, "no"], tags: ["hurt, quietly", "bitter, pointed"], start: [nikhil.head_shake] }
+    b36: { who: narrator, tags: ["softly, heavy", "softly, a detail"] }
+
+p5:
+  set: irani_cafe
+  ambient: rain
+  cast:
+    nikhil: standing_tea @ 0.26
+    rustom: standing @ 0.56
+    nusrat: standing @ 0.86
+  beats:
+    b37: { who: narrator, tags: [softly, softly, "softly, sad"] }
+    b38: { who: rustom, mood: teasing, icons: [question, person], tags: ["teasing, gently", teasing], start: [rustom.smile] }
+    b39: { who: nikhil, mood: ashamed, icons: [book, clock], tags: [flat, "ashamed, confessing", "sarcastic at himself"], start: [nikhil.sigh] }
+    b40: { who: rustom, mood: fond, icons: [calendar, book], tags: [sighing, "fond, remembering", "quietly, a secret"], start: [rustom.think] }
+    b41: { who: nikhil, mood: curious, icons: [person, question], tags: [surprised, curious], start: [nikhil.shock] }
+    b42: { who: rustom, mood: wise, icons: [book, lock], tags: [wisely, "with a grin"], start: [rustom.nod] }
+    b43: { who: narrator, tags: ["softly, a surprise", softly] }
+    b44: { who: nusrat, mood: meaningful, icons: [letter, heart], tags: ["out of breath", meaningfully], start: [nusrat.wave] }
+    b45: { who: nikhil, mood: moved, icons: [letter, clock], tags: ["reading slowly", "reading, starting to smile"], start: [nikhil.smile] }
+    b46: { who: nusrat, mood: mischievous, icons: [letter, question], tags: [smiling, "softly, the word", "mischievous, a dare"], start: [nusrat.smile], cliffhanger: true }

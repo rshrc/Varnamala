@@ -1,0 +1,88 @@
+# s1e04: Gamosa. Kabir can't dance Bihu without a gamosa; Bina says a woven one
+# is not a bought one and goes to the loom she hasn't touched since her mother
+# died. Kabir buys a machine-made one from Montu's contact for 150 rupees, and
+# comes home wearing it on the night she finishes. The storm breaks, and
+# Montu's auto is under water.
+# Format: stories/README.md
+
+p1:
+  set: home_dining
+  cast:
+    kabir: standing @ 0.22
+    bina:  standing @ 0.5
+    juri:  standing @ 0.82
+  beats:
+    b01: { who: narrator, tags: [warmly, "amused"] }
+    b02: { who: juri, mood: laughing, icons: [person, "no"], tags: ["laughing", "laughing, teasing"], start: [juri.smile] }
+    b03: { who: kabir, mood: determined, icons: [person, ok], tags: ["determined, out of breath", "counting the steps"], start: [kabir.wave] }
+    b04: { who: bina, mood: firm, icons: [box, "no"], tags: ["firm", "firm, a rule"], start: [bina.point] }
+    b05: { who: kabir, mood: breezy, icons: [rupee, ok], tags: ["breezy", "breezy, a plan"], start: [kabir.nod] }
+    b06: { who: bina, mood: quiet, icons: [box, heart], tags: ["quietly, pointed"], start: [bina.head_shake] }
+    b07: { who: juri, mood: excited, icons: [house, heart], tags: ["excited", "excited, pointing"], start: [juri.point] }
+    b08: { who: bina, mood: hesitant, icons: [clock, question], tags: ["hesitant", "hesitant, looking at her hands"], start: [bina.think] }
+    b09: { who: kabir, mood: kind, icons: [rupee, ok], tags: ["kindly", "kindly, missing the point"], start: [kabir.smile] }
+
+p2:
+  set: guwahati_lane
+  cast:
+    kabir: standing @ 0.3
+    montu: standing @ 0.72
+  beats:
+    b10: { who: narrator, tags: [brisk, "brisk, a ride"] }
+    b11: { who: montu, mood: salesman, icons: [box, rupee], tags: ["salesman", "salesman, proud", "salesman, a promise"], start: [montu.point] }
+    b12: { who: kabir, mood: practical, icons: [rupee, question], tags: ["practical"], start: [kabir.think] }
+    b13: { who: montu, mood: sly, icons: [rupee, ok], tags: ["sly", "sly, a whisper"], start: [montu.smile] }
+    b14: { who: kabir, mood: pleased, icons: [rupee, ok], tags: ["pleased", "pleased, relieved"], start: [kabir.cheer] }
+    b15: { who: montu, mood: curious, icons: [person, question], tags: ["curious, careful"], start: [montu.think] }
+    b16: { who: kabir, mood: casual, icons: [clock, question], tags: ["casual", "casual, puzzled"], start: [kabir.nod] }
+    b17: { who: montu, mood: thoughtful, icons: [person, heart], tags: ["evasive", "evasive", "thoughtful, a hint"], start: [montu.sigh] }
+    b18: { who: kabir, mood: cheerful, icons: [ok, heart], tags: ["cheerful", "cheerful, missing it"], start: [kabir.smile] }
+
+p3:
+  set: home_dining
+  cast:
+    kabir: standing @ 0.3
+    juri:  standing @ 0.72
+  beats:
+    b19: { who: narrator, tags: ["softly, night", "softly", "softly, a sound"] }
+    b20: { who: juri, mood: puzzled, icons: [box, question], tags: ["puzzled", "puzzled"], start: [juri.think] }
+    b21: { who: kabir, mood: proud, icons: [rupee, ok], tags: ["proud", "proud", "proud, showing it off"], start: [kabir.point] }
+    b22: { who: juri, mood: horrified, icons: [clock, heart], tags: ["horrified", "horrified, whispering"], start: [juri.shock] }
+    b23: { who: kabir, mood: confused, icons: [person, question], tags: ["confused", "confused, defensive"], start: [kabir.shock] }
+    b24: { who: juri, mood: exasperated, icons: [person, "no"], tags: ["exasperated", "exasperated, wise"], start: [juri.head_shake] }
+    b25: { who: narrator, tags: ["hushed, sudden silence"] }
+    b26: { who: juri, mood: panicked, icons: [box, go], tags: ["panicked, hissing", "panicked"], start: [juri.point] }
+    b27: { who: kabir, mood: panicked, icons: [box, question], tags: ["panicked", "panicked, comic"], start: [kabir.shock] }
+
+p4:
+  set: home_dining
+  cast:
+    kabir: standing @ 0.3
+    bina:  standing @ 0.7
+  beats:
+    b28: { who: narrator, tags: ["tense", "tense, a look"] }
+    b29: { who: bina, mood: cold, icons: [box, rupee], tags: ["cold", "cold", "cold, cutting"], start: [bina.nod] }
+    b30: { who: kabir, mood: flustered, icons: [person, "no"], tags: ["flustered", "flustered, defensive"], start: [kabir.head_shake] }
+    b31: { who: bina, mood: hurt, icons: [clock, question], tags: ["hurt", "hurt, rising"], start: [bina.fume] }
+    b32: { who: kabir, mood: angry, icons: [rupee, house], tags: ["angry, frustrated", "angry, louder"], start: [kabir.fume] }
+    b33: { who: bina, mood: fierce, icons: [box, heart], tags: ["fierce", "fierce, the rule"], start: [bina.point] }
+    b34: { who: kabir, mood: angry, icons: [speech, question], tags: ["angry, shouting", "angry, helpless"], start: [kabir.fume] }
+    b35: { who: bina, mood: raw, icons: [box, person], tags: ["quietly, holding it out", "raw, quietly"], start: [bina.sigh] }
+    b36: { who: bina, mood: tender, icons: [house, heart], tags: ["tender, softer", "tender, almost a whisper"], start: [bina.think] }
+    b37: { who: kabir, mood: ashamed, icons: [person, heart], tags: ["ashamed, softly", "ashamed, taking it off"], start: [kabir.sigh] }
+
+p5:
+  set: terrace_night
+  cast:
+    kabir: standing @ 0.3
+    deuta: standing @ 0.72
+  beats:
+    b38: { who: narrator, tags: [softly, "softly", "softly, uneasy"] }
+    b39: { who: deuta, mood: gentle, icons: [person, question], tags: ["gently"], start: [deuta.think] }
+    b40: { who: kabir, mood: sad, icons: [heart, "no"], tags: ["sad", "sad", "sad, honest"], start: [kabir.sigh] }
+    b41: { who: deuta, mood: wise, icons: [box, heart], tags: ["wise, remembering"], start: [deuta.nod] }
+    b42: { who: kabir, mood: resolved, icons: [box, ok], tags: ["resolved", "resolved, a plan"], start: [kabir.nod] }
+    b43: { who: deuta, mood: amused, icons: [rupee, "no"], tags: ["amused", "amused, dry"], start: [deuta.smile] }
+    b44: { who: narrator, tags: ["suddenly, rain", "tense, a phone"] }
+    b45: { who: kabir, mood: alarmed, icons: [phone, question], tags: ["answering, alarmed", "alarmed", "alarmed"], start: [kabir.shock] }
+    b46: { who: kabir, mood: frantic, icons: [rain, auto], tags: ["frantic, to Deuta", "frantic", "frantic, looking down"], start: [kabir.point], cliffhanger: true }

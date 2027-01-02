@@ -1,0 +1,88 @@
+# s1e01: Bonjour d'abord. Ishaan, from Bengaluru, starts a year at a cooking
+# school in Lyon: a concierge who hears nothing until bonjour, the last
+# baguette, Chef Bernard's hollandaise, and a small glass on a windowsill.
+# Format: stories/README.md
+
+p1:
+  set: lyon_courtyard
+  cast:
+    ishaan: standing_suitcase @ 0.3
+    girard: standing @ 0.76
+  beats:
+    b01: { who: narrator, tags: [warmly, "warmly, the slopes"] }
+    b02: { who: narrator, tags: [warmly, "warmly, a new start"] }
+    b03: { who: ishaan, mood: breathless, icons: [suitcase, house], tags: ["out of breath, to himself", "breathless, despairing"], start: [ishaan.sigh] }
+    b04: { who: ishaan, mood: hurried, icons: [key, question], tags: ["hurried, calling out", "hurried, polite enough"], start: [ishaan.wave] }
+    b05: { who: girard, mood: cold, icons: [speech, "no"], tags: ["not looking up", "cold, pointed"], start: [girard.head_shake] }
+    b06: { who: ishaan, mood: louder, icons: [key, house], tags: ["louder", "louder, spelling it out", "loud, impatient"], start: [ishaan.point] }
+    b07: { who: girard, mood: dry, icons: [speech, person], tags: ["dry, over her glasses", "dry, a house rule"], start: [girard.point] }
+    b08: { who: ishaan, mood: sheepish, icons: [person, speech], tags: ["sheepish", "sheepish, apologising", "carefully, trying it"], start: [ishaan.nod] }
+    b09: { who: girard, mood: satisfied, icons: [key, ok], tags: ["satisfied", "handing over the key", "dignified, introducing herself"], start: [girard.smile] }
+
+p2:
+  set: duval_boulangerie
+  cast:
+    ishaan: standing @ 0.28
+    ines: standing @ 0.52
+    duval: standing @ 0.82
+  beats:
+    b10: { who: narrator, tags: [warmly, "warmly, the smell of bread"] }
+    b11: { who: narrator, tags: ["dry, comic"] }
+    b12: { who: ishaan, mood: hopeful, icons: [plate, question], tags: ["hopeful, pointing at it"], start: [ishaan.point] }
+    b13: { who: ines, mood: bright, icons: [person, plate], tags: ["bright, sweeping in", "bright, friendly", "bright, precise"], start: [ines.wave] }
+    b14: { who: duval, mood: warm, icons: [plate, ok], tags: ["warm, beaming at her", "warm, handing it over"], start: [duval.smile] }
+    b15: { who: ishaan, mood: outraged, icons: [person, "no"], tags: ["outraged", "outraged, pointing at himself"], start: [ishaan.fume] }
+    b16: { who: duval, mood: calm, icons: [speech, ok], tags: ["calm, a shrug", "calm, a lesson"], start: [duval.head_shake] }
+    b17: { who: ines, mood: laughing, icons: [person, house], tags: [laughing, "laughing, introducing herself", "warm, a confession"], start: [ines.smile] }
+    b18: { who: ines, mood: teasing, icons: [plate, heart], tags: ["teasing, breaking the baguette", "curious, seeing his knife roll", "teasing"], start: [ines.point] }
+
+p3:
+  set: ecole_cuisine
+  cast:
+    ishaan: standing @ 0.28
+    ines: standing @ 0.5
+    bernard: standing @ 0.8
+  beats:
+    b19: { who: narrator, tags: [warmly, "dry, a warning"] }
+    b20: { who: bernard, mood: stern, icons: [plate, clock], tags: ["stern, to the class", "listing, precise", "stern, the last word"], start: [bernard.point] }
+    b21: { who: ishaan, mood: eager, icons: [flame, ok], tags: ["eager, hand up", "eager, proud", "eager, too loud"], start: [ishaan.wave] }
+    b22: { who: bernard, mood: icy, icons: [person, "no"], tags: ["icy", "icy, slowly", "icy, a correction"], start: [bernard.head_shake] }
+    b23: { who: ishaan, mood: confused, icons: [speech, question], tags: ["confused, to Inès", "confused"], start: [ishaan.think] }
+    b24: { who: ines, mood: whispering, icons: [speech, ok], tags: ["whispering", "whispering, firm"], start: [ines.nod] }
+    b25: { who: ishaan, mood: careful, icons: [person, speech], tags: ["careful, very polite"], start: [ishaan.nod] }
+    b26: { who: bernard, mood: grudging, icons: [ok, plate], tags: ["grudging, a small nod", "grudging", "brisk, an order"], start: [bernard.nod] }
+    b27: { who: narrator, tags: ["dry", "faster", "dry, trouble coming"] }
+
+p4:
+  set: ecole_cuisine
+  cast:
+    ishaan: standing @ 0.28
+    bernard: standing @ 0.6
+    ines: standing @ 0.86
+  beats:
+    b28: { who: bernard, mood: appalled, icons: [plate, question], tags: ["appalled, staring into the bowl"], start: [bernard.shock] }
+    b29: { who: ishaan, mood: defensive, icons: [plate, ok], tags: ["defensive, small"], start: [ishaan.nod] }
+    b30: { who: bernard, mood: furious, icons: [flame, "no"], tags: ["scornful", "furious", "furious, to the whole class", "furious, pointing at the flame"], start: [bernard.fume] }
+    b31: { who: ishaan, mood: stung, icons: [person, heart], tags: ["stung, answering back", "stung, proud", "stung, breaking off"], start: [ishaan.fume] }
+    b32: { who: bernard, mood: cutting, icons: [house, "no"], tags: ["cutting him off, cold", "cold, final"], start: [bernard.point] }
+    b33: { who: ishaan, mood: muttering, icons: [plate, "no"], tags: ["muttering, under his breath"], start: [ishaan.head_shake] }
+    b34: { who: bernard, mood: cold, icons: [house, go], tags: ["cold, very quiet", "quiet, dangerous", "cold, the door"], start: [bernard.point] }
+    b35: { who: ines, mood: pleading, icons: [person, heart], tags: ["pleading, stepping in", "pleading, quickly", "firm, taking his side"], start: [ines.wave] }
+    b36: { who: bernard, mood: gruff, icons: [clock, flame], tags: ["a long pause, gruff", "gruff", "gruff, final"], start: [bernard.sigh] }
+    b37: { who: ines, mood: gentle, icons: [heart, plate], tags: ["gentle, low, to Ishaan", "gentle, coaxing", "smiling, a secret"], start: [ines.smile] }
+
+p5:
+  set: lyon_courtyard_night
+  cast:
+    ishaan: standing @ 0.3
+    girard: standing @ 0.72
+  beats:
+    b38: { who: narrator, tags: [quietly, "quietly", "quietly, warm"] }
+    b39: { who: ishaan, mood: tired, icons: [moon, person], tags: ["tired, remembering to say it"], start: [ishaan.nod] }
+    b40: { who: girard, mood: amused, icons: [person, plate], tags: ["surprised, pleased", warmly, "amused, teasing"], start: [girard.smile] }
+    b41: { who: ishaan, mood: rueful, icons: [plate, "no"], tags: ["rueful, a small laugh", "rueful", "rueful, holding up two fingers"], start: [ishaan.sigh] }
+    b42: { who: girard, mood: tender, icons: [person, heart], tags: ["tender, remembering", "tender, smiling"], start: [girard.nod] }
+    b43: { who: ishaan, mood: moved, icons: [question, heart], tags: ["moved, quietly"], start: [ishaan.think] }
+    b44: { who: girard, mood: warm, icons: [plate, heart], tags: ["warm, proud", "handing over a pot", "warm, firm"], start: [girard.smile] }
+    b45: { who: ishaan, mood: curious, icons: [candle, window], tags: ["grateful", "curious, looking at the windowsill"], start: [ishaan.point] }
+    b46: { who: girard, mood: mysterious, icons: [candle, calendar], tags: ["closing the window a little", "mysterious", "mysterious, softly", "softly, the door closing"], start: [girard.head_shake], cliffhanger: true }

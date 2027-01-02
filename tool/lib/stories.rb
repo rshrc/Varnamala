@@ -25,13 +25,17 @@ module Stories
   SCRIPTS = {
     'as' => 'Beng', 'bn' => 'Beng', 'gu' => 'Gujr', 'hi' => 'Deva', 'kn' => 'Knda',
     'ml' => 'Mlym', 'mr' => 'Deva', 'ne' => 'Deva', 'or' => 'Orya', 'sa' => 'Deva',
-    'ta' => 'Taml', 'te' => 'Telu', 'ur' => 'Arab'
+    'ta' => 'Taml', 'te' => 'Telu', 'ur' => 'Arab',
+    # Languages with a spelling of their own: the word is its own roman.
+    'de' => 'Latn', 'es' => 'Latn', 'fr' => 'Latn', 'it' => 'Latn'
   }.freeze
 
   # Stripped from a sentence's words to get each word's native spelling.
   # Must match storyWordKey in lib/courses/story/story_repository.dart.
-  PUNCTUATION = /[.,!?;:।॥۔،؟…"“”‘’]/
-  SENTENCE_END = /\A['"]?[.!?।॥]/
+  PUNCTUATION = /[.,!?;:।॥۔،؟¿¡…"“”‘’]/
+  # French writes a space before ! and ? ("Pardon ? Je…"), so a sentence can
+  # end one space after its last word.
+  SENTENCE_END = /\A['"]?(?:[.!?।॥۔؟]| [!?])/
   REVIEW = { 'status' => 'beta', 'reviewers' => [] }.freeze
   BEAT_KEYS = %w[who mood icons digits tags start end cliffhanger].freeze
   LINE_KEYS = %w[say en words chunks].freeze
@@ -206,8 +210,11 @@ module Stories
   def quote_if_spaced(text) = text.match?(/\s/) ? "\"#{text}\"" : text
 
   # A sentence's words as the app spells them: split on spaces, punctuation
-  # and quote marks dropped.
-  def sentence_words(native) = native.split(/\s+/).map { |w| w.gsub(PUNCTUATION, '').delete("'") }.reject(&:empty?)
+  # and quote marks dropped. An apostrophe between two letters is part of
+  # the word (Italian dov'è, l'impasto) and stays.
+  def sentence_words(native)
+    native.split(/\s+/).map { |w| w.gsub(PUNCTUATION, '').gsub(/(?<!\p{L})'|'(?!\p{L})/, '') }.reject(&:empty?)
+  end
 
   # Groups of at most three words, never across a sentence end. The band
   # under the picture moves a chunk at a time.

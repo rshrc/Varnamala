@@ -1,0 +1,86 @@
+# s1e01: Moin. Anu, a nurse from Kottayam, starts in Hamburg: Jonas's "Moin",
+# Herr Petersen's stairs, Emre's cash-only bakery, and a head nurse with a plan.
+# Format: stories/README.md
+
+p1:
+  set: hamburg_harbour_rain
+  cast:
+    anumathew:   standing_suitcase @ 0.3
+    jonas: standing @ 0.72
+  beats:
+    b01: { who: narrator, tags: [warmly, "warmly, dry"] }
+    b02: { who: narrator, tags: [warmly, warmly, "warmly, a new start"] }
+    b03: { who: anumathew, mood: shivering, icons: [rain, question], tags: ["shivering, to herself", "shivering, amazed"], start: [anumathew.sigh] }
+    b04: { who: jonas, mood: cheerful, icons: [person, house], tags: ["cheerful, waving", "checking", "friendly"], start: [jonas.wave] }
+    b05: { who: anumathew, mood: formal, icons: [person, book], tags: ["formal, from the book", "formal, polite"], start: [anumathew.nod] }
+    b06: { who: jonas, mood: laughing, icons: [speech, "no"], tags: [laughing, "laughing, easy", "teaching, friendly"], start: [jonas.smile] }
+    b07: { who: anumathew, mood: curious, icons: [moon, question], tags: [curious, "curious, surprised"], start: [anumathew.think] }
+    b08: { who: jonas, mood: proud, icons: [clock, ok], tags: ["counting on his fingers", "counting", "proud"], start: [jonas.point] }
+    b09: { who: jonas, mood: dry, icons: [rain, "no"], tags: ["looking up", "dry, one word", "dry, a local rule"], start: [jonas.head_shake] }
+
+p2:
+  set: hamburg_stairwell
+  cast:
+    anumathew:      standing_suitcase @ 0.28
+    jonas:    standing @ 0.52
+    petersen: standing @ 0.82
+  beats:
+    b10: { who: narrator, tags: [warmly, "warmly, dry"] }
+    b11: { who: narrator, tags: ["dry, comic"] }
+    b12: { who: petersen, mood: furious, icons: [clock, "no"], tags: ["throwing the door open", "furious", "furious, to the whole house"], start: [petersen.fume] }
+    b13: { who: anumathew, mood: apologetic, icons: [suitcase, "no"], tags: ["apologetic, quickly", "apologetic, out of breath"], start: [anumathew.sigh] }
+    b14: { who: petersen, mood: gruff, icons: [suitcase, ok], tags: ["gruff", "gruff, instructing", "gruff, final"], start: [petersen.point] }
+    b15: { who: jonas, mood: cheerful, icons: [person, house], tags: ["cheerful, unbothered", "cheerful, introducing"], start: [jonas.wave] }
+    b16: { who: petersen, mood: grumbling, icons: [person, "no"], tags: ["grumbling", "grumbling, a parting shot"], start: [petersen.head_shake] }
+    b17: { who: narrator, tags: ["dry, a bang"] }
+    b18: { who: jonas, mood: amused, icons: [person, speech], tags: ["amused, whispering", "amused", "amused, a shrug"], start: [jonas.smile] }
+
+p3:
+  set: emre_bakery
+  cast:
+    anumathew:  standing @ 0.34
+    emre: standing @ 0.7
+  beats:
+    b19: { who: narrator, tags: [warmly, "warmly, the smell"] }
+    b20: { who: emre, mood: friendly, icons: [person, question], tags: ["friendly, calling out", "curious, friendly"], start: [emre.wave] }
+    b21: { who: anumathew, mood: proud, icons: [speech, question], tags: ["proud, trying it out", "shy", "pointing at the counter"], start: [anumathew.point] }
+    b22: { who: emre, mood: proud, icons: [biscuit, ok], tags: ["proud, presenting", "listing, lovingly", "proud"], start: [emre.point] }
+    b23: { who: anumathew, mood: happy, icons: [biscuit, question], tags: [happy, "hopeful, holding out her card"], start: [anumathew.smile] }
+    b24: { who: emre, mood: sorry, icons: [phone, "no"], tags: [surprised, "sorry, a shrug"], start: [emre.head_shake] }
+    b25: { who: anumathew, mood: dismayed, icons: [phone, "no"], tags: [dismayed, "dismayed, embarrassed"], start: [anumathew.shock] }
+    b26: { who: emre, mood: kind, icons: [biscuit, heart], tags: ["waving it away", "kind, handing it over", "kind, a wink"], start: [emre.smile] }
+    b27: { who: anumathew, mood: touched, icons: [heart, ok], tags: ["surprised", "touched, grateful"], start: [anumathew.nod] }
+
+p4:
+  set: hamburg_ward
+  cast:
+    anumathew:    standing @ 0.26
+    albers: standing @ 0.56
+    jonas:  standing @ 0.86
+  beats:
+    b28: { who: narrator, tags: [tense, "tense, quicker", "tense, the head nurse"] }
+    b29: { who: albers, mood: strict, icons: [clock, "no"], tags: ["strict, not looking up", "strict, pointing", "cold, final"], start: [albers.point] }
+    b30: { who: anumathew, mood: explaining, icons: [person, heart], tags: ["explaining, calm", "quietly, it mattered"], start: [anumathew.nod] }
+    b31: { who: albers, mood: brisk, icons: [clock, "no"], tags: ["brisk", "brisk, listing"], start: [albers.head_shake] }
+    b32: { who: anumathew, mood: stung, icons: [person, heart], tags: ["stung, polite", "firmer, her pride"], start: [anumathew.point] }
+    b33: { who: albers, mood: cold, icons: [calendar, "no"], tags: ["cold", "cold, the rule", "cold, final"], start: [albers.fume] }
+    b34: { who: anumathew, mood: defiant, icons: [calendar, person], tags: ["defiant, quiet"], start: [anumathew.head_shake] }
+    b35: { who: jonas, mood: worried, icons: [person, "no"], tags: ["stepping in, worried", "urgent, low", "pleading"], start: [jonas.head_shake] }
+    b36: { who: albers, mood: icy, icons: [house, clock], tags: ["icy", "icy, one word", "icy, a threat"], start: [albers.point] }
+    b37: { who: narrator, tags: [softly, "softly, heavy"] }
+
+p5:
+  set: hamburg_stairwell_night
+  cast:
+    anumathew:      standing @ 0.3
+    petersen: standing @ 0.72
+  beats:
+    b38: { who: narrator, tags: [softly, softly, "softly, the radio"] }
+    b39: { who: anumathew, mood: homesick, icons: [water, house], tags: ["softly, listening", "softly, homesick"], start: [anumathew.sigh] }
+    b40: { who: petersen, mood: gruff, icons: [person, question], tags: ["gruff, opening the door", "gruff, a question"], start: [petersen.fume] }
+    b41: { who: anumathew, mood: shy, icons: [speech, heart], tags: ["quickly", "shy, pointing", "shy, honest"], start: [anumathew.point] }
+    b42: { who: petersen, mood: surprised, icons: [boat, water], tags: ["surprised, softer", "proud, remembering"], start: [petersen.think] }
+    b43: { who: anumathew, mood: excited, icons: [boat, person], tags: [surprised, "excited", "excited, home"], start: [anumathew.shock] }
+    b44: { who: petersen, mood: remembering, icons: [boat, fish], tags: ["startled", "remembering", "remembering, the year", "remembering, smiling"], start: [petersen.smile] }
+    b45: { who: anumathew, mood: moved, icons: [house, heart], tags: ["moved, quietly"], start: [anumathew.sigh] }
+    b46: { who: petersen, mood: gruff, icons: [bottle, clock], tags: ["gruff again, closing the door", "gruff, a mystery"], start: [petersen.point], cliffhanger: true }

@@ -68,6 +68,7 @@ class StoryLineView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final punctuation = line.trailingPunctuation();
+    final opening = line.leadingPunctuation();
     final text = Theme.of(context).textTheme;
     final narration = side == StoryLineSide.centre;
     final current = state == StoryLineState.current;
@@ -113,6 +114,7 @@ class StoryLineView extends StatelessWidget {
                       token: line.tokens[index],
                       spelling: spelling,
                       text:
+                          opening[index] +
                           spelling.show(line.tokens[index].roman) +
                           punctuation[index] +
                           (i < line.chunks[c].length - 1 ? ' ' : ''),

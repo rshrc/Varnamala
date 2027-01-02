@@ -133,7 +133,6 @@ abstract final class StoryCatalogue {
     ],
   );
 
-  /// Episodes are listed as their scenes are recorded.
   static const simranInHyderabad = StorySeries(
     id: 'simran-in-hyderabad',
     title: 'Simran in Hyderabad',
@@ -141,7 +140,94 @@ abstract final class StoryCatalogue {
     city: 'Hyderabad',
     tellings: ['te'],
     seasons: [
-      ['s1e01', 's1e02', 's1e03', 's1e04', 's1e05', 's1e06'],
+      [
+        's1e01',
+        's1e02',
+        's1e03',
+        's1e04',
+        's1e05',
+        's1e06',
+        's1e07',
+        's1e08',
+        's1e09',
+        's1e10',
+      ],
+    ],
+  );
+
+  /// The Assamese series: Kabir, a banker from Delhi, in Uzan Bazar.
+  static const kabirInGuwahati = StorySeries(
+    id: 'kabir-in-guwahati',
+    title: 'Kabir in Guwahati',
+    hero: 'Kabir',
+    city: 'Guwahati',
+    tellings: ['as'],
+    seasons: [
+      ['s1e01', 's1e02', 's1e03', 's1e04', 's1e05'],
+    ],
+  );
+
+  /// The Nepali series: Maya, raised in Hong Kong, at her grandmother's in Patan.
+  static const mayaInKathmandu = StorySeries(
+    id: 'maya-in-kathmandu',
+    title: 'Maya in Kathmandu',
+    hero: 'Maya',
+    city: 'Kathmandu',
+    tellings: ['ne'],
+    seasons: [
+      ['s1e01', 's1e02', 's1e03', 's1e04', 's1e05'],
+    ],
+  );
+
+  /// The Urdu series: Nikhil, a copywriter from Pune, and the poet Ameer
+  /// Jafri in Juhu, one word a day. Ameer is invented.
+  static const ekLafzRoz = StorySeries(
+    id: 'ek-lafz-roz',
+    title: 'One Word a Day',
+    hero: 'Nikhil',
+    city: 'Mumbai',
+    tellings: ['ur'],
+    seasons: [
+      ['s1e01', 's1e02', 's1e03', 's1e04', 's1e05'],
+    ],
+  );
+
+  /// The Spanish series: Arjun, a software engineer from Pune, lodging
+  /// with Doña Lupe in Coyoacán.
+  static const arjunEnCdmx = StorySeries(
+    id: 'arjun-en-cdmx',
+    title: 'Arjun en la Ciudad de México',
+    hero: 'Arjun',
+    city: 'Mexico City',
+    tellings: ['es'],
+    seasons: [
+      ['s1e01', 's1e02', 's1e03', 's1e04', 's1e05'],
+    ],
+  );
+
+  /// The German series: Anu, a nurse from Kottayam, starting on a ward in
+  /// Hamburg and living above a retired sailor in Ottensen.
+  static const anuInHamburg = StorySeries(
+    id: 'anu-in-hamburg',
+    title: 'Anu in Hamburg',
+    hero: 'Anu',
+    city: 'Hamburg',
+    tellings: ['de'],
+    seasons: [
+      ['s1e01', 's1e02', 's1e03', 's1e04', 's1e05'],
+    ],
+  );
+
+  /// The Italian series: Rohan, a chef from Delhi, apprenticed to a
+  /// pizzaiolo in the Quartieri Spagnoli.
+  static const rohanANapoli = StorySeries(
+    id: 'rohan-a-napoli',
+    title: 'Rohan a Napoli',
+    hero: 'Rohan',
+    city: 'Naples',
+    tellings: ['it'],
+    seasons: [
+      ['s1e01', 's1e02', 's1e03', 's1e04', 's1e05'],
     ],
   );
 
@@ -151,6 +237,12 @@ abstract final class StoryCatalogue {
     meeraInKochi,
     souravInBhubaneswar,
     simranInHyderabad,
+    kabirInGuwahati,
+    mayaInKathmandu,
+    ekLafzRoz,
+    arjunEnCdmx,
+    anuInHamburg,
+    rohanANapoli,
   ];
 
   /// The series told in [lang].

@@ -1,0 +1,88 @@
+# s1e02: Jariwana. Maya is an hour late to the kitchen, the ten-rupee fines
+# pile up over dal bhat, "phone" turns out to be Nepali too, and the argument
+# finds what the rule is really for: Hajuraama's daughter speaks to her in
+# English now. The fine money buys Maya a Saturday alone on a microbus.
+# Format: stories/README.md
+
+p1:
+  set: kitchen
+  cast:
+    maya:      standing @ 0.3
+    hajuraama: standing @ 0.68
+  beats:
+    b01: { who: narrator, tags: [warmly, "warmly, busy", "dry, a clock"] }
+    b02: { who: hajuraama, mood: scolding, icons: [clock, "no"], tags: ["scolding, not turning round", "scolding, one word at a time", "scolding, tapping the spoon"], start: [hajuraama.fume] }
+    b03: { who: maya, mood: flustered, icons: [clock, "no"], tags: ["flustered, rushing in", "flustered, excuses"], start: [maya.shock] }
+    b04: { who: hajuraama, mood: gleeful, icons: [rupee, ok], tags: ["gleeful, counting", "gleeful, counting on", "gleeful, sweetly"], start: [hajuraama.point] }
+    b05: { who: maya, mood: outraged, icons: [rupee, question], tags: [outraged, "outraged, laughing", "outraged, protesting"], start: [maya.fume] }
+    b06: { who: hajuraama, mood: brisk, icons: [plate, ok], tags: ["brisk, rolling up her sleeves", "listing, proudly"], start: [hajuraama.nod] }
+    b07: { who: maya, mood: eager, icons: [plate, question], tags: ["eager", "eager, looking round"], start: [maya.think] }
+    b08: { who: hajuraama, mood: triumphant, icons: [rupee, book], tags: ["triumphant", "triumphant, holding out her hand", "teaching, slowly"], start: [hajuraama.point] }
+    b09: { who: narrator, tags: ["dry, comic"] }
+
+p2:
+  set: home_dining
+  cast:
+    maya:      standing @ 0.22
+    hajuraama: standing @ 0.5
+    bibek:     standing @ 0.8
+  beats:
+    b10: { who: narrator, tags: [warmly, "amused, warmly"] }
+    b11: { who: bibek, mood: cheerful, icons: [sun, rupee], tags: ["cheerful, breezing in", "amused, the tin", "teasing"], start: [bibek.wave] }
+    b12: { who: hajuraama, mood: gleeful, icons: [rupee, person], tags: ["gleeful, pouncing", "gleeful", "gleeful, holding out her hand"], start: [hajuraama.point] }
+    b13: { who: bibek, mood: pleading, icons: [person, heart], tags: ["pleading, hand on heart", "pleading, charming"], start: [bibek.head_shake] }
+    b14: { who: hajuraama, mood: dry, icons: [rupee, "no"], tags: ["dry, unmoved", "dry, an order"], start: [hajuraama.head_shake] }
+    b15: { who: maya, mood: curious, icons: [plate, question], tags: ["curious, careful"], start: [maya.think] }
+    b16: { who: hajuraama, mood: proud, icons: [plate, house], tags: ["proud", "proud, firm", "proud, the last word"], start: [hajuraama.smile] }
+    b17: { who: bibek, mood: cheerful, icons: [bolt, clock], tags: ["cheerful, a slogan, flexing"], start: [bibek.cheer] }
+    b18: { who: hajuraama, mood: gleeful, icons: [rupee, sun], tags: ["gleeful, pouncing", "gleeful, holding out her hand", "laughing, delighted"], start: [hajuraama.cheer] }
+
+p3:
+  set: patan_gate
+  cast:
+    maya:  standing @ 0.3
+    bibek: standing @ 0.7
+  beats:
+    b19: { who: narrator, tags: [warmly, "warmly, slow"] }
+    b20: { who: maya, mood: plotting, icons: [phone, question], tags: ["plotting, holding up her phone"], start: [maya.point] }
+    b21: { who: bibek, mood: deadpan, icons: [phone, ok], tags: ["deadpan"], start: [bibek.nod] }
+    b22: { who: maya, mood: suspicious, icons: [auto, question], tags: ["suspicious", "suspicious, narrowing her eyes"], start: [maya.think] }
+    b23: { who: bibek, mood: deadpan, icons: [phone, ok], tags: ["deadpan", "deadpan", "deadpan, grinning now"], start: [bibek.smile] }
+    b24: { who: maya, mood: indignant, icons: [rupee, "no"], tags: ["indignant", "indignant, triumphant"], start: [maya.fume] }
+    b25: { who: bibek, mood: warning, icons: [person, lock], tags: ["warning, laughing", "warning, mock solemn"], start: [bibek.head_shake] }
+    b26: { who: maya, mood: thoughtful, icons: [speech, question], tags: ["thoughtful", "thoughtful, quieter"], start: [maya.sigh] }
+    b27: { who: bibek, mood: gentle, icons: [person, heart], tags: ["gently, looking away"], start: [bibek.think] }
+
+p4:
+  set: home_dining
+  cast:
+    maya:      standing @ 0.22
+    hajuraama: standing @ 0.5
+    bibek:     standing @ 0.8
+  beats:
+    b28: { who: narrator, tags: [tense, "tense, the tin", "tense, short"] }
+    b29: { who: maya, mood: frustrated, icons: [speech, "no"], tags: ["frustrated, pushing the tin away", "frustrated, tired"], start: [maya.head_shake] }
+    b30: { who: hajuraama, mood: stern, icons: [person, "no"], tags: ["stern", "stern, cutting"], start: [hajuraama.point] }
+    b31: { who: maya, mood: angry, icons: [speech, plane], tags: ["angry", "angry, shouting"], start: [maya.fume] }
+    b32: { who: hajuraama, mood: hurt, icons: [phone, speech], tags: ["hurt, quiet", "hurt, barely a whisper"], start: [hajuraama.sigh] }
+    b33: { who: maya, mood: stunned, icons: [phone, question], tags: ["stunned", "stunned, softly"], start: [maya.shock] }
+    b34: { who: hajuraama, mood: broken, icons: [person, heart], tags: ["broken, quietly", "broken, almost crying"], start: [hajuraama.sigh] }
+    b35: { who: bibek, mood: gentle, icons: [water, heart], tags: ["gently, helping her sit", "gently, to Maya"], start: [bibek.wave] }
+    b36: { who: narrator, tags: [softly, "softly, heavy"] }
+    b37: { who: maya, mood: tender, icons: [speech, heart], tags: ["tender, in careful Nepali", "tender, a promise"], start: [maya.nod] }
+
+p5:
+  set: terrace_night
+  cast:
+    maya:      standing @ 0.3
+    hajuraama: standing @ 0.66
+  beats:
+    b38: { who: narrator, tags: [softly, softly, "softly, the lights"] }
+    b39: { who: maya, mood: shy, icons: [rupee, heart], tags: ["shy, holding out a note", "shy"], start: [maya.wave] }
+    b40: { who: hajuraama, mood: puzzled, icons: [rupee, question], tags: ["puzzled", "puzzled, teasing"], start: [hajuraama.think] }
+    b41: { who: maya, mood: sheepish, icons: [heart, speech], tags: ["sheepish", "sheepish, smiling"], start: [maya.smile] }
+    b42: { who: hajuraama, mood: tender, icons: [heart, "no"], tags: ["laughing, tender"], start: [hajuraama.smile] }
+    b43: { who: narrator, tags: ["amused, softly", "amused, a jingle"] }
+    b44: { who: maya, mood: curious, icons: [rupee, question], tags: ["curious"], start: [maya.think] }
+    b45: { who: hajuraama, mood: mischievous, icons: [calendar, chili], tags: ["mischievous, slowly"], start: [hajuraama.point] }
+    b46: { who: hajuraama, mood: mischievous, icons: [auto, person], tags: ["a pause", "mischievous, enjoying it", "triumphant, the last word"], start: [hajuraama.cheer], cliffhanger: true }

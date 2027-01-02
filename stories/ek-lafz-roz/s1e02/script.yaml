@@ -1,0 +1,88 @@
+# s1e02: Nuqta. Nikhil answers meherbani in his own words and is set to type
+# up Ameer's old ghazals; he writes jindagi for zindagi, Nusrat aapa shows him
+# the dot that turns khuda into juda, Ameer explodes and is reminded he said
+# jindagi too, once. The notebook's last page holds an unfinished ghazal.
+# Format: stories/README.md
+
+p1:
+  set: juhu_gate_rain
+  cast:
+    nikhil: standing @ 0.3
+    nusrat: standing @ 0.72
+  beats:
+    b01: { who: narrator, tags: [warmly, "warmly, the rain", "amused, approving"] }
+    b02: { who: nusrat, mood: warm, icons: [clock, house], tags: ["surprised, warmly", "amused", "warmly, fussing"], start: [nusrat.wave] }
+    b03: { who: nikhil, mood: eager, icons: [moon, speech], tags: ["eager, a little proud", "eager, the word"], start: [nikhil.point] }
+    b04: { who: nusrat, mood: wise, icons: [person, speech], tags: ["amused", "gently, stopping him", "gently, the advice"], start: [nusrat.head_shake] }
+    b05: { who: nikhil, mood: unsure, icons: [poster, question], tags: ["unsure", "unsure, half joking"], start: [nikhil.think] }
+    b06: { who: nusrat, mood: teaching, icons: [heart, ok], tags: ["teaching, dry", "teaching, warm"], start: [nusrat.smile] }
+    b07: { who: nikhil, mood: rehearsing, icons: [speech, ok], tags: ["to himself", "rehearsing", "rehearsing, surer"], start: [nikhil.nod] }
+    b08: { who: nusrat, mood: warning, icons: [speech, "no"], tags: ["one more thing", "warning, gently"], start: [nusrat.point] }
+    b09: { who: nikhil, mood: alarmed, icons: [speech, question], tags: ["alarmed", "alarmed, offended"], start: [nikhil.shock] }
+
+p2:
+  set: juhu_study
+  cast:
+    nikhil: standing @ 0.26
+    ameer:  standing @ 0.58
+    nusrat: standing @ 0.86
+  beats:
+    b10: { who: narrator, tags: ["softly, the room"] }
+    b11: { who: ameer, mood: curt, icons: [heart, question], tags: ["curt, not looking up", "curt, waiting"], start: [ameer.nod] }
+    b12: { who: nikhil, mood: sincere, icons: [person, heart], tags: ["sincere, slowly", "sincere, remembering"], start: [nikhil.sigh] }
+    b13: { who: nikhil, mood: sincere, icons: [sun, heart], tags: ["quietly", "quietly, finding it", "softly, sure"], start: [nikhil.nod] }
+    b14: { who: narrator, tags: ["softly, a pause", "softly, a smile"] }
+    b15: { who: ameer, mood: gruff, icons: [ok, person], tags: ["gruff, hiding it", "gruff, a gesture"], start: [ameer.point] }
+    b16: { who: ameer, mood: brisk, icons: [book, laptop], tags: ["brisk, a pile of notebooks", "brisk, the job", "exacting"], start: [ameer.point] }
+    b17: { who: nikhil, mood: eager, icons: [laptop, ok], tags: ["eager", "eager, too fast"], start: [nikhil.cheer] }
+    b18: { who: ameer, mood: dry, icons: [water, person], tags: ["dry, picking up his stick", "dry, leaving"], start: [ameer.wave] }
+
+p3:
+  set: juhu_study
+  cast:
+    nikhil: standing @ 0.3
+    nusrat: standing @ 0.7
+  beats:
+    b19: { who: narrator, tags: ["dry, time passing", "amused, proud of himself"] }
+    b20: { who: nusrat, mood: curious, icons: [laptop, question], tags: ["curious, leaning over", "surprised", "amused, reading it out"], start: [nusrat.think] }
+    b21: { who: nikhil, mood: breezy, icons: [speech, ok], tags: ["breezy", "breezy, the same", "breezy, shrugging"], start: [nikhil.smile] }
+    b22: { who: nusrat, mood: teaching, icons: [book, question], tags: ["raising an eyebrow", "teaching, writing it down", "teaching, the word"], start: [nusrat.point] }
+    b23: { who: nikhil, mood: obliging, icons: [book, ok], tags: ["reading it out", "obliging"], start: [nikhil.nod] }
+    b24: { who: nusrat, mood: teaching, icons: [book, "no"], tags: ["teaching, moving the dot", "teaching, the new word", "softly, the meaning"], start: [nusrat.point] }
+    b25: { who: nikhil, mood: amazed, icons: [book, heart], tags: ["amazed, slowly"], start: [nikhil.shock] }
+    b26: { who: nusrat, mood: wise, icons: [book, heart], tags: ["wise", "wise, a teacher's line"], start: [nusrat.smile] }
+    b27: { who: nikhil, mood: sheepish, icons: [laptop, ok], tags: ["sheepish", "sheepish, correcting himself", "careful, the dot"], start: [nikhil.sigh] }
+
+p4:
+  set: juhu_study
+  cast:
+    nikhil: standing @ 0.26
+    ameer:  standing @ 0.58
+    nusrat: standing @ 0.86
+  beats:
+    b28: { who: narrator, tags: [tense, "tense, the page"] }
+    b29: { who: ameer, mood: furious, icons: [book, "no"], tags: ["furious, low", "furious, rising"], start: [ameer.fume] }
+    b30: { who: nikhil, mood: defensive, icons: [laptop, ok], tags: ["defensive, quickly"], start: [nikhil.head_shake] }
+    b31: { who: ameer, mood: bitter, icons: [calendar, book], tags: ["bitter", "bitter, cutting"], start: [ameer.point] }
+    b32: { who: nikhil, mood: frustrated, icons: [book, question], tags: ["frustrated", "frustrated, too loud"], start: [nikhil.fume] }
+    b33: { who: ameer, mood: furious, icons: [speech, "no"], tags: ["furious, repeating", "furious, cruel"], start: [ameer.fume] }
+    b34: { who: nusrat, mood: sharp, icons: [person, pin], tags: ["sharp, stepping in", "pointed, remembering", "pointed, a dare"], start: [nusrat.point] }
+    b35: { who: ameer, mood: flustered, icons: [person, "no"], tags: ["flustered", "flustered, denying it"], start: [ameer.shock] }
+    b36: { who: nusrat, mood: firm, icons: [person, book], tags: ["firm", "firm, quieter", "firm, the point"], start: [nusrat.nod] }
+    b37: { who: ameer, mood: gruff, icons: [laptop, ok], tags: ["a long breath", "gruff, giving in", "gruff", "gruff, the last word"], start: [ameer.sigh] }
+
+p5:
+  set: juhu_gate_rain
+  cast:
+    nikhil: standing @ 0.3
+    nusrat: standing @ 0.72
+  beats:
+    b38: { who: narrator, tags: [softly, softly, "softly, amused"] }
+    b39: { who: nusrat, mood: kind, icons: [speech, heart], tags: ["kindly", "kindly, a request"], start: [nusrat.smile] }
+    b40: { who: nikhil, mood: puzzled, icons: [book, question], tags: ["shaking his head", "puzzled, quietly"], start: [nikhil.think] }
+    b41: { who: nusrat, mood: sad, icons: [mic, heart], tags: ["sadly", "sadly, softer", "sadly, the truth"], start: [nusrat.sigh] }
+    b42: { who: nikhil, mood: gentle, icons: [calendar, question], tags: ["gently"], start: [nikhil.nod] }
+    b43: { who: nusrat, mood: sad, icons: [book, "no"], tags: ["sadly, quietly", "sadly, final"], start: [nusrat.head_shake] }
+    b44: { who: nikhil, mood: hesitant, icons: [book, question], tags: ["hesitant", "hesitant, quietly"], start: [nikhil.think] }
+    b45: { who: narrator, tags: ["softly, a change"] }
+    b46: { who: nusrat, mood: stunned, icons: [book, lock], tags: ["stunned", "stunned, whispering", "shaken, urgent"], start: [nusrat.shock], cliffhanger: true }

@@ -1,0 +1,88 @@
+# s1e03: Tea on the ghat. Kabir says baideu gently and is forgiven; it was
+# Juri on the dhol, and Deuta cried to hear it. Montu da takes Kabir for red
+# tea by the Brahmaputra (ginger in tea is a sin), asks for a loan the bank
+# can't give, and says the one thing that hurts. The auto isn't Montu's.
+# Format: stories/README.md
+
+p1:
+  set: home_dining
+  cast:
+    kabir: standing @ 0.22
+    bina:  standing @ 0.5
+    juri:  standing @ 0.82
+  beats:
+    b01: { who: narrator, tags: [softly, "softly, careful"] }
+    b02: { who: kabir, mood: gentle, icons: [person, heart], tags: ["gently, one word", "gently, sincere"], start: [kabir.nod] }
+    b03: { who: bina, mood: softening, icons: [plate, ok], tags: ["softening", "softening, gruff", "kindly, an order"], start: [bina.smile] }
+    b04: { who: kabir, mood: curious, icons: [moon, question], tags: ["grateful", "curious, lowering his voice"], start: [kabir.think] }
+    b05: { who: juri, mood: guilty, icons: [phone, ok], tags: ["guilty, a small voice", "guilty, proud underneath"], start: [juri.sigh] }
+    b06: { who: bina, mood: alarmed, icons: [box, "no"], tags: ["alarmed", "alarmed, whispering", "alarmed, scolding"], start: [bina.shock] }
+    b07: { who: kabir, mood: gentle, icons: [moon, heart], tags: ["gently", "gently, remembering", "softly, the truth"], start: [kabir.nod] }
+    b08: { who: narrator, tags: [softly, "softly, the cup"] }
+    b09: { who: bina, mood: moved, icons: [calendar, heart], tags: ["moved, barely a whisper", "moved, almost crying"], start: [bina.sigh] }
+
+p2:
+  set: guwahati_lane
+  cast:
+    kabir: standing @ 0.3
+    montu: standing @ 0.72
+  beats:
+    b10: { who: narrator, tags: [warmly, "warmly, a day off", "amused"] }
+    b11: { who: montu, mood: cheerful, icons: [tea, auto], tags: ["cheerful, calling out", "cheerful, a promise", "cheerful, waving him in"], start: [montu.wave] }
+    b12: { who: kabir, mood: proud, icons: [tea, ok], tags: ["amused", "proud, boasting"], start: [kabir.smile] }
+    b13: { who: montu, mood: scornful, icons: [tea, "no"], tags: ["scornful", "scornful, listing", "scornful, the verdict"], start: [montu.head_shake] }
+    b14: { who: kabir, mood: curious, icons: [tea, question], tags: ["curious, amused"], start: [kabir.think] }
+    b15: { who: montu, mood: proud, icons: [tea, water], tags: ["proud", "proud, simple", "proud, the place"], start: [montu.point] }
+    b16: { who: kabir, mood: insistent, icons: [rupee, ok], tags: ["laughing", "insistent, polite"], start: [kabir.nod] }
+    b17: { who: montu, mood: warm, icons: [rupee, heart], tags: ["waving it off", "warmly, meaning it"], start: [montu.smile] }
+    b18: { who: narrator, tags: [warmly, "warmly, a first"] }
+
+p3:
+  set: guwahati_ghat
+  cast:
+    kabir: standing_tea @ 0.3
+    montu: standing_tea @ 0.72
+  beats:
+    b19: { who: narrator, tags: [warmly, "warmly, awed"] }
+    b20: { who: montu, mood: brisk, icons: [tea, ok], tags: ["calling to the stall", "an afterthought"], start: [montu.point] }
+    b21: { who: kabir, mood: delighted, icons: [tea, heart], tags: ["delighted", "delighted, holding it up", "delighted, awed"], start: [kabir.cheer] }
+    b22: { who: montu, mood: proud, icons: [tree, heart], tags: ["proud", "proud, quietly"], start: [montu.nod] }
+    b23: { who: kabir, mood: confiding, icons: [tea, question], tags: ["confiding", "innocent"], start: [kabir.think] }
+    b24: { who: montu, mood: scandalised, icons: [tea, "no"], tags: ["horrified", "scandalised", "calling to the stall, appalled"], start: [montu.shock] }
+    b25: { who: narrator, tags: ["dry, comic", "dry, a sin"] }
+    b26: { who: montu, mood: grand, icons: [book, tea], tags: ["grand, a philosopher", "grand, the punchline"], start: [montu.point] }
+    b27: { who: kabir, mood: surrendering, icons: [tea, ok], tags: ["laughing, giving in", "surrendering", "surrendering, a vow"], start: [kabir.nod] }
+
+p4:
+  set: guwahati_ghat
+  cast:
+    kabir: standing @ 0.3
+    montu: standing @ 0.72
+  beats:
+    b28: { who: narrator, tags: ["tense, a shift"] }
+    b29: { who: montu, mood: hopeful, icons: [rupee, auto], tags: ["hopeful, not looking at him", "hopeful", "hopeful, the favour"], start: [montu.think] }
+    b30: { who: kabir, mood: uncomfortable, icons: [book, "no"], tags: ["uncomfortable", "uncomfortable, the rule"], start: [kabir.head_shake] }
+    b31: { who: montu, mood: bitter, icons: [person, "no"], tags: ["bitter", "bitter, mocking"], start: [montu.fume] }
+    b32: { who: kabir, mood: stung, icons: [book, "no"], tags: ["stung", "stung, louder"], start: [kabir.fume] }
+    b33: { who: montu, mood: cutting, icons: [plane, question], tags: ["cutting", "cutting, quoting him", "cutting, quietly"], start: [montu.point] }
+    b34: { who: kabir, mood: hurt, icons: [person, heart], tags: ["hurt", "hurt, formal"], start: [kabir.sigh] }
+    b35: { who: montu, mood: wounded, icons: [person, question], tags: ["wounded", "wounded, bitter"], start: [montu.shock] }
+    b36: { who: narrator, tags: [softly, "softly, the river"] }
+    b37: { who: montu, mood: quiet, icons: [auto, rupee], tags: ["quietly, the truth", "quietly, ashamed", "quietly, one word"], start: [montu.sigh] }
+
+p5:
+  set: terrace_night
+  cast:
+    kabir: standing @ 0.3
+    deuta: standing @ 0.62
+    juri:  standing @ 0.88
+  beats:
+    b38: { who: narrator, tags: [softly, "softly, busy"] }
+    b39: { who: deuta, mood: teasing, icons: [letter, heart], tags: ["teasing", "teasing, a wink"], start: [deuta.smile] }
+    b40: { who: kabir, mood: earnest, icons: [letter, auto], tags: ["laughing", "earnest", "earnest, proud"], start: [kabir.point] }
+    b41: { who: deuta, mood: proud, icons: [book, heart], tags: ["approving", "proud, quietly"], start: [deuta.nod] }
+    b42: { who: juri, mood: nervous, icons: [box, question], tags: ["nervous, confessing", "nervous, a small voice"], start: [juri.sigh] }
+    b43: { who: deuta, mood: tender, icons: [box, heart], tags: ["tender", "tender, amused", "tender, proud"], start: [deuta.smile] }
+    b44: { who: deuta, mood: warm, icons: [calendar, book], tags: ["warmly, a promise", "warmly, counting"], start: [deuta.point] }
+    b45: { who: juri, mood: delighted, icons: [person, heart], tags: ["delighted", "delighted, mischievous"], start: [juri.cheer] }
+    b46: { who: kabir, mood: horrified, icons: [person, "no"], tags: ["horrified", "horrified, rising", "pleading"], start: [kabir.shock], cliffhanger: true }

@@ -1,0 +1,23 @@
+# Ishaan à Lyon. Not recorded yet. The narrator is the French lessons' voice;
+# the cast was chosen from the voice library by description and not yet heard.
+# No Indian-accented French voice turned up for Ishaan; swap one in if it does.
+# Record the argument scene (p4) and have a person listen before the rest.
+model: eleven_v4          # chosen by ear over v3 for Malayalam, 2026-12-18
+output_format: mp3_44100_64
+settings: { stability: 0.3, similarity_boost: 0.75 }   # lower: more emotional range
+gain_db: 6                # v4 is about 6 dB quieter than v3
+words: { model: eleven_v4_turbo, settings: { stability: 0.5, similarity_boost: 0.75 } }   # tapped words
+word_voice: narrator
+delivery_tags:
+  curious: curious
+  happy: warmly
+  shocked: surprised
+  firm: firmly
+voices:
+  fr:
+    narrator: QbsdzCokdlo98elkq4Pc  # Koraly, the French lessons' voice
+    ishaan:   5Qfm4RqcAer0xoyWtoHC  # Maxime, young and casual
+    girard:   JgQlYGzpXIS8wtMbmdFv  # Valy, a seasoned stage actress
+    bernard:  fEtpdogpDkBrq53KdupV  # David, deep and steady, in his fifties
+    ines:     FvmvwvObRqIHojkEGh5N  # Adina, young and joyful
+    duval:    Qrl71rx6Yg8RvyPYRGCQ  # Guillaume, warm and deep

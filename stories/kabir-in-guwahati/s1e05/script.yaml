@@ -1,0 +1,89 @@
+# s1e05: Banpani. The lane floods; Kabir and Montu push the stalled auto to the
+# namghar's high ground. Morning: water on the ground floor, and Bina gives
+# Kabir her woven gamosa, "not for the cupboard". The Mudra loan comes
+# through, but the owner wants twenty thousand for the engine, and Montu says
+# he'll go to Delhi as a guard: the Brahmaputra ate his father's land twice.
+# At night Kabir's mother calls from Delhi. She's coming to take him home.
+# Format: stories/README.md
+
+p1:
+  set: guwahati_lane_rain
+  cast:
+    kabir: standing @ 0.3
+    montu: standing @ 0.72
+  beats:
+    b01: { who: narrator, tags: ["tense, rain", "tense", "tense, the auto"] }
+    b02: { who: montu, mood: panicked, icons: [auto, "no"], tags: ["panicked, shouting", "panicked", "panicked, despairing"], start: [montu.shock] }
+    b03: { who: kabir, mood: steady, icons: [auto, go], tags: ["steady", "steady, a plan"], start: [kabir.point] }
+    b04: { who: montu, mood: despairing, icons: [water, question], tags: ["despairing", "despairing, shouting over the rain"], start: [montu.fume] }
+    b05: { who: kabir, mood: determined, icons: [house, go], tags: ["determined, pointing", "determined"], start: [kabir.point] }
+    b06: { who: narrator, tags: ["straining", "rain"] }
+    b07: { who: montu, mood: ashamed, icons: [auto, rupee], tags: ["ashamed, panting", "ashamed, the truth"], start: [montu.sigh] }
+    b08: { who: kabir, mood: firm, icons: [auto, ok], tags: ["firm, panting", "firm"], start: [kabir.nod] }
+    b09: { who: montu, mood: touched, icons: [person, heart], tags: ["touched, quietly"], start: [montu.smile] }
+
+p2:
+  set: home_dining
+  cast:
+    kabir: standing @ 0.22
+    bina:  standing @ 0.5
+    juri:  standing @ 0.82
+  beats:
+    b10: { who: narrator, tags: ["softly, water", "softly", "softly, busy"] }
+    b11: { who: juri, mood: gleeful, icons: [book, "no"], tags: ["gleeful", "gleeful, the reason"], start: [juri.cheer] }
+    b12: { who: bina, mood: stern, icons: [book, go], tags: ["stern", "stern, an order"], start: [bina.point] }
+    b13: { who: kabir, mood: awkward, icons: [box, ok], tags: ["awkward, offering"], start: [kabir.think] }
+    b14: { who: bina, mood: brisk, icons: [box, person], tags: ["brisk", "brisk, lifting"], start: [bina.nod] }
+    b15: { who: narrator, tags: ["softly, together", "softly, silence"] }
+    b16: { who: bina, mood: gruff, icons: [water, box], tags: ["gruff, noticing", "gruff, holding it out"], start: [bina.point] }
+    b17: { who: kabir, mood: stunned, icons: [box, question], tags: ["stunned", "stunned, softly"], start: [kabir.shock] }
+    b18: { who: bina, mood: tender, icons: [box, heart], tags: ["tender, firm", "tender, a smile"], start: [bina.smile] }
+
+p3:
+  set: office
+  cast:
+    kabir: standing @ 0.3
+    montu: standing @ 0.72
+  beats:
+    b19: { who: narrator, tags: [quiet, "quiet", "quiet, a visitor"] }
+    b20: { who: montu, mood: defeated, icons: [auto, rupee], tags: ["defeated", "defeated, the number"], start: [montu.sigh] }
+    b21: { who: kabir, mood: excited, icons: [letter, ok], tags: ["shocked", "excited, hiding it"], start: [kabir.smile] }
+    b22: { who: montu, mood: sceptical, icons: [letter, question], tags: ["sceptical", "sceptical, bitter"], start: [montu.think] }
+    b23: { who: kabir, mood: triumphant, icons: [letter, auto], tags: ["triumphant", "triumphant, proud"], start: [kabir.cheer] }
+    b24: { who: montu, mood: stunned, icons: [auto, question], tags: ["stunned", "stunned, a whisper"], start: [montu.shock] }
+    b25: { who: narrator, tags: ["softly, a paper", "softly, trembling"] }
+    b26: { who: montu, mood: worried, icons: [rupee, question], tags: ["worried", "worried, rising"], start: [montu.head_shake] }
+    b27: { who: kabir, mood: calm, icons: [letter, ok], tags: ["calm", "calm, a rule"], start: [kabir.nod] }
+
+p4:
+  set: guwahati_lane
+  cast:
+    kabir: standing @ 0.3
+    montu: standing @ 0.72
+  beats:
+    b28: { who: narrator, tags: ["tense, evening", "tense", "tense, mud"] }
+    b29: { who: montu, mood: resolved, icons: [plane, "no"], tags: ["resolved, not looking at him", "resolved", "resolved, the plan"], start: [montu.head_shake] }
+    b30: { who: kabir, mood: angry, icons: [letter, "no"], tags: ["angry", "angry, counting", "angry, shouting"], start: [kabir.fume] }
+    b31: { who: montu, mood: defensive, icons: [plane, person], tags: ["defensive", "defensive", "defensive, bitter"], start: [montu.fume] }
+    b32: { who: kabir, mood: furious, icons: [house, question], tags: ["furious", "furious, shouting"], start: [kabir.point] }
+    b33: { who: montu, mood: cutting, icons: [rupee, plate], tags: ["cutting", "cutting, quietly"], start: [montu.point] }
+    b34: { who: kabir, mood: softening, icons: [person, question], tags: ["softening", "softening", "softening, a real question"], start: [kabir.sigh] }
+    b35: { who: montu, mood: raw, icons: [water, house], tags: ["raw, remembering", "raw", "raw, a whisper"], start: [montu.sigh] }
+    b36: { who: montu, mood: bitter, icons: [water, person], tags: ["bitter, quoting his father", "bitter, final"], start: [montu.think] }
+    b37: { who: kabir, mood: steady, icons: [person, heart], tags: ["steady, gently", "steady, a promise"], start: [kabir.nod] }
+
+p5:
+  set: terrace_night
+  cast:
+    kabir: standing @ 0.3
+    deuta: standing @ 0.72
+  beats:
+    b38: { who: narrator, tags: [softly, "softly", "softly, stars"] }
+    b39: { who: deuta, mood: curious, icons: [auto, question], tags: ["curious, gently"], start: [deuta.think] }
+    b40: { who: kabir, mood: relieved, icons: [letter, auto], tags: ["relieved", "relieved, proud"], start: [kabir.smile] }
+    b41: { who: deuta, mood: wise, icons: [water, tree], tags: ["wise, slowly", "wise, the river"], start: [deuta.nod] }
+    b42: { who: narrator, tags: ["suddenly, a ring", "softly", "softly, far away"] }
+    b43: { who: kabir, mood: uneasy, icons: [phone, water], tags: ["uneasy, after the call"], start: [kabir.sigh] }
+    b44: { who: deuta, mood: kind, icons: [person, heart], tags: ["kindly"], start: [deuta.smile] }
+    b45: { who: deuta, mood: concerned, icons: [person, question], tags: ["concerned, peering at him"], start: [deuta.think] }
+    b46: { who: kabir, mood: dismayed, icons: [plane, house], tags: ["dismayed", "dismayed, the news", "dismayed, quietly"], start: [kabir.shock], cliffhanger: true }

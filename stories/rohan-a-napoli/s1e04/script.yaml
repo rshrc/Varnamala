@@ -1,0 +1,89 @@
+# s1e04: Il sospeso. Rohan orders his first caffè sospeso and wants to know
+# who has paid one every morning for thirty years; at half past five he finds
+# out: Gennaro. The row in the alley, the year nobody could pay for Peppino's
+# coffee, and Titina: it was me.
+# Format: stories/README.md
+
+p1:
+  set: salvatore_bar
+  cast:
+    rohan:     standing @ 0.28
+    chiara:    standing @ 0.55
+    salvatore: standing @ 0.84
+  beats:
+    b01: { who: narrator, tags: [warmly, "warmly, amused"] }
+    b02: { who: rohan, mood: proud, icons: [tea, ok], tags: ["proud", "proud, ordering", "proud, the new word"], start: [rohan.point] }
+    b03: { who: salvatore, mood: impressed, icons: [tea, question], tags: ["impressed", "curious"], start: [salvatore.cheer] }
+    b04: { who: rohan, mood: warm, icons: [person, heart], tags: ["warmly", "explaining, proud"], start: [rohan.smile] }
+    b05: { who: chiara, mood: proud, icons: [person, question], tags: ["proud, Neapolitan", "explaining", "explaining, the point"], start: [chiara.nod] }
+    b06: { who: rohan, mood: curious, icons: [calendar, question], tags: ["leaning in", "curious", "curious, whispering"], start: [rohan.think] }
+    b07: { who: salvatore, mood: mysterious, icons: [lock, "no"], tags: ["mysterious", "mysterious, wiping a cup"], start: [salvatore.head_shake] }
+    b08: { who: rohan, mood: pleading, icons: [person, question], tags: ["pleading", "pleading, charming"], start: [rohan.wave] }
+    b09: { who: salvatore, mood: wise, icons: [lock, ok], tags: ["wise", "wise, a wink"], start: [salvatore.smile] }
+
+p2:
+  set: napoli_street
+  cast:
+    rohan:  standing @ 0.3
+    chiara: standing @ 0.7
+  beats:
+    b10: { who: narrator, tags: ["softly, watching", "softly, a cup"] }
+    b11: { who: chiara, mood: tender, icons: [tea, heart], tags: ["tender, whispering", "tender", "tender, proud of him"], start: [chiara.point] }
+    b12: { who: rohan, mood: thoughtful, icons: [plate, question], tags: ["thoughtful", "thoughtful", "thoughtful, puzzled"], start: [rohan.think] }
+    b13: { who: chiara, mood: wise, icons: [person, "no"], tags: ["wise", "wise", "wise, a little fierce"], start: [chiara.nod] }
+    b14: { who: rohan, mood: stubborn, icons: [calendar, question], tags: ["stubborn, frustrated"], start: [rohan.fume] }
+    b15: { who: chiara, mood: teasing, icons: [person, question], tags: ["teasing", "teasing, a test"], start: [chiara.smile] }
+    b16: { who: rohan, mood: curious, icons: [speech, question], tags: ["curious", "curious, eager"], start: [rohan.think] }
+    b17: { who: chiara, mood: laughing, icons: [house, speech], tags: ["laughing, explaining", "laughing, the point"], start: [chiara.smile] }
+    b18: { who: rohan, mood: determined, icons: [clock, ok], tags: ["determined", "determined, a plan"], start: [rohan.nod] }
+
+p3:
+  set: salvatore_bar
+  cast:
+    rohan:     standing @ 0.28
+    gennaro:   standing @ 0.55
+    salvatore: standing @ 0.84
+  beats:
+    b19: { who: narrator, tags: ["hushed", "hushed", "hushed, hiding"] }
+    b20: { who: narrator, tags: ["hushed, a figure", "surprised"] }
+    b21: { who: gennaro, mood: gruff, icons: [tea, ok], tags: ["gruff, quietly", "gruff", "gruff, the order"], start: [gennaro.nod] }
+    b22: { who: salvatore, mood: warm, icons: [calendar, heart], tags: ["warmly", "warmly, proud"], start: [salvatore.smile] }
+    b23: { who: rohan, mood: stunned, icons: [person, question], tags: ["stunned, stepping out", "stunned"], start: [rohan.shock] }
+    b24: { who: gennaro, mood: startled, icons: [clock, question], tags: ["startled", "startled, angry", "disbelieving"], start: [gennaro.shock] }
+    b25: { who: rohan, mood: awed, icons: [tea, heart], tags: ["awed", "awed, softly"], start: [rohan.nod] }
+    b26: { who: gennaro, mood: furious, icons: [person, "no"], tags: ["furious, low", "furious, a question", "furious, final"], start: [gennaro.fume] }
+    b27: { who: salvatore, mood: rueful, icons: [lock, "no"], tags: ["rueful, to Rohan", "rueful, a shrug"], start: [salvatore.head_shake] }
+
+p4:
+  set: napoli_street
+  cast:
+    rohan:   standing @ 0.3
+    gennaro: standing @ 0.7
+  beats:
+    b28: { who: narrator, tags: [tense, "tense, angry"] }
+    b29: { who: gennaro, mood: furious, icons: [person, "no"], tags: ["furious", "furious, cutting", "furious, too far"], start: [gennaro.fume] }
+    b30: { who: rohan, mood: angry, icons: [person, "no"], tags: ["angry", "angry, defending himself", "angry, proud"], start: [rohan.fume] }
+    b31: { who: gennaro, mood: stern, icons: [lock, heart], tags: ["stern", "stern, a rule"], start: [gennaro.point] }
+    b32: { who: rohan, mood: hurt, icons: [tea, person], tags: ["hurt", "hurt, shouting"], start: [rohan.fume] }
+    b33: { who: gennaro, mood: gruff, icons: [person, ok], tags: ["gruff, surprised", "gruff, quieter", "gruff, almost kind"], start: [gennaro.head_shake] }
+    b34: { who: rohan, mood: gentle, icons: [tea, question], tags: ["gently", "gently, a real question"], start: [rohan.think] }
+    b35: { who: gennaro, mood: remembering, icons: [rupee, "no"], tags: ["remembering, slowly", "remembering, ashamed"], start: [gennaro.sigh] }
+    b36: { who: gennaro, mood: remembering, icons: [tea, calendar], tags: ["remembering, softer", "remembering, the mystery"], start: [gennaro.think] }
+    b37: { who: rohan, mood: moved, icons: [tea, heart], tags: ["moved, understanding", "moved, softly"], start: [rohan.nod] }
+
+p5:
+  set: pizzeria_night
+  cast:
+    rohan:   standing @ 0.3
+    titina:  sitting @ 0.56
+    gennaro: standing @ 0.84
+  beats:
+    b38: { who: narrator, tags: [warmly, "warmly, telling"] }
+    b39: { who: titina, mood: amused, icons: [person, lock], tags: ["amused", "amused, teasing her son"], start: [titina.smile] }
+    b40: { who: gennaro, mood: embarrassed, icons: [person, "no"], tags: ["embarrassed", "embarrassed, gruff"], start: [gennaro.head_shake] }
+    b41: { who: titina, mood: tender, icons: [tea, heart], tags: ["tender", "tender, remembering"], start: [titina.sigh] }
+    b42: { who: rohan, mood: curious, icons: [person, question], tags: ["curious, gently"], start: [rohan.think] }
+    b43: { who: narrator, tags: ["softly, a long moment"] }
+    b44: { who: titina, mood: wistful, icons: [person, heart], tags: ["wistful", "wistful, fond", "wistful, quietly"], start: [titina.think] }
+    b45: { who: gennaro, mood: realising, icons: [tea, question], tags: ["realising, slowly", "realising, a whisper"], start: [gennaro.shock] }
+    b46: { who: titina, mood: serene, icons: [tea, heart], tags: ["serene, simply", "serene", "serene, smiling"], start: [titina.smile], cliffhanger: true }

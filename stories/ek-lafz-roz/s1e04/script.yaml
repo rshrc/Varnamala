@@ -1,0 +1,88 @@
+# s1e04: Baarish. The local trains stop; Ameer bets Nusrat the boy won't come,
+# the stake his unread notebook. Nikhil walks three hours from Dadar; Rustom
+# tells him Salim bhai once walked through the 2005 flood with a harmonium on
+# his head. Ameer is furious, from fear: Salim spent a month in hospital after.
+# He pays the bet, reads a line from the notebook aloud, and it is a shoe ad.
+# Format: stories/README.md
+
+p1:
+  set: juhu_study
+  cast:
+    ameer:  standing @ 0.3
+    nusrat: standing @ 0.7
+  beats:
+    b01: { who: narrator, tags: ["softly, rain", "softly", "grave, the news"] }
+    b02: { who: ameer, mood: certain, icons: [rain, "no"], tags: ["certain", "certain, a little sad"], start: [ameer.head_shake] }
+    b03: { who: nusrat, mood: confident, icons: [person, ok], tags: ["confident", "confident, a smile"], start: [nusrat.smile] }
+    b04: { who: ameer, mood: playful, icons: [rupee, question], tags: ["playful, a challenge"], start: [ameer.point] }
+    b05: { who: nusrat, mood: sly, icons: [book, ok], tags: ["sly", "sly, the stake", "sly, the twist"], start: [nusrat.point] }
+    b06: { who: ameer, mood: gruff, icons: [book, lock], tags: ["gruff", "gruff, admitting"], start: [ameer.sigh] }
+    b07: { who: nusrat, mood: knowing, icons: [book, heart], tags: ["knowing", "knowing, gently"], start: [nusrat.nod] }
+    b08: { who: ameer, mood: curious, icons: [person, question], tags: ["curious, tempted"], start: [ameer.think] }
+    b09: { who: nusrat, mood: teasing, icons: [sweets, ok], tags: ["teasing, generous"], start: [nusrat.smile] }
+
+p2:
+  set: irani_cafe
+  cast:
+    nikhil: standing_tea @ 0.3
+    rustom: standing @ 0.72
+  beats:
+    b10: { who: narrator, tags: ["brisk", "brisk, a door", "amused, soaked"] }
+    b11: { who: rustom, mood: astonished, icons: [person, question], tags: ["astonished", "astonished", "astonished, the news"], start: [rustom.shock] }
+    b12: { who: nikhil, mood: tired, icons: [pin, clock], tags: ["tired, proud", "tired", "tired, a grin"], start: [nikhil.nod] }
+    b13: { who: rustom, mood: scolding, icons: [water, "no"], tags: ["scolding", "scolding", "scolding, fond"], start: [rustom.head_shake] }
+    b14: { who: nikhil, mood: poetic, icons: [pin, ok], tags: ["poetic, pleased", "poetic"], start: [nikhil.smile] }
+    b15: { who: rustom, mood: warm, icons: [tea, ok], tags: ["warmly, handing it over", "warmly, leaning in"], start: [rustom.point] }
+    b16: { who: rustom, mood: remembering, icons: [rain, person], tags: ["remembering", "remembering", "remembering, amazed"], start: [rustom.think] }
+    b17: { who: nikhil, mood: curious, icons: [rain, question], tags: ["curious", "curious"], start: [nikhil.think] }
+    b18: { who: rustom, mood: proud, icons: [mic, heart], tags: ["proud, remembering", "proud, softly"], start: [rustom.smile] }
+
+p3:
+  set: juhu_gate_rain
+  cast:
+    nikhil: standing @ 0.3
+    nusrat: standing @ 0.7
+  beats:
+    b19: { who: narrator, tags: ["rain", "rain", "rain, a bell"] }
+    b20: { who: nusrat, mood: shocked, icons: [water, person], tags: ["shocked", "shocked, worried", "shocked, urgent"], start: [nusrat.shock] }
+    b21: { who: nikhil, mood: apologetic, icons: [clock, "no"], tags: ["apologetic", "apologetic, out of breath"], start: [nikhil.sigh] }
+    b22: { who: nusrat, mood: delighted, icons: [ok, heart], tags: ["amused", "delighted", "delighted, a secret"], start: [nusrat.cheer] }
+    b23: { who: nikhil, mood: puzzled, icons: [person, question], tags: ["puzzled", "puzzled"], start: [nikhil.think] }
+    b24: { who: nusrat, mood: brisk, icons: [house, ok], tags: ["brisk", "brisk, handing it over", "brisk, a rule"], start: [nusrat.point] }
+    b25: { who: narrator, tags: ["softly, a window"] }
+    b26: { who: nusrat, mood: tender, icons: [rain, heart], tags: ["tender", "tender, the word"], start: [nusrat.smile] }
+    b27: { who: nikhil, mood: moved, icons: [rain, ok], tags: ["repeating it", "moved", "moved, a vow"], start: [nikhil.nod] }
+
+p4:
+  set: juhu_study
+  cast:
+    nikhil: standing @ 0.3
+    ameer:  standing @ 0.7
+  beats:
+    b28: { who: narrator, tags: [tense, "tense"] }
+    b29: { who: ameer, mood: furious, icons: [water, "no"], tags: ["furious", "furious", "furious, shouting"], start: [ameer.fume] }
+    b30: { who: nikhil, mood: defiant, icons: [book, ok], tags: ["defiant", "defiant, quoting him"], start: [nikhil.point] }
+    b31: { who: ameer, mood: furious, icons: [person, "no"], tags: ["furious, roaring", "furious, afraid"], start: [ameer.fume] }
+    b32: { who: nikhil, mood: angry, icons: [lock, book], tags: ["angry, too far", "angry, shouting"], start: [nikhil.fume] }
+    b33: { who: ameer, mood: wounded, icons: [person, "no"], tags: ["wounded, a warning", "wounded, cold"], start: [ameer.point] }
+    b34: { who: nikhil, mood: quiet, icons: [rain, person], tags: ["quietly", "quietly", "quietly, the story"], start: [nikhil.sigh] }
+    b35: { who: ameer, mood: shaken, icons: [clock, heart], tags: ["shaken, quietly", "shaken", "shaken, a whisper"], start: [ameer.sigh] }
+    b36: { who: ameer, mood: raw, icons: [book, rain], tags: ["raw, ashamed", "raw, the vow"], start: [ameer.think] }
+    b37: { who: nikhil, mood: ashamed, icons: [person, heart], tags: ["ashamed", "ashamed", "ashamed, softly"], start: [nikhil.nod] }
+
+p5:
+  set: juhu_study
+  cast:
+    nikhil: standing @ 0.26
+    ameer:  standing @ 0.56
+    nusrat: standing @ 0.86
+  beats:
+    b38: { who: narrator, tags: [warmly, "warmly, quiet", "warmly, a plate"] }
+    b39: { who: nusrat, mood: mischievous, icons: [rupee, question], tags: ["mischievous"], start: [nusrat.smile] }
+    b40: { who: ameer, mood: rueful, icons: [book, ok], tags: ["rueful", "rueful, surrendering"], start: [ameer.sigh] }
+    b41: { who: nikhil, mood: confused, icons: [rupee, question], tags: ["confused"], start: [nikhil.think] }
+    b42: { who: narrator, tags: ["hushed, a page", "hushed", "hushed, aloud"] }
+    b43: { who: ameer, mood: reciting, icons: [book, pin], tags: ["reciting, slowly"], start: [ameer.nod] }
+    b44: { who: nikhil, mood: mortified, icons: [book, "no"], tags: ["mortified", "mortified, confessing"], start: [nikhil.shock] }
+    b45: { who: nusrat, mood: laughing, icons: [book, ok], tags: ["laughing", "laughing, delighted"], start: [nusrat.cheer] }
+    b46: { who: ameer, mood: decisive, icons: [calendar, mic], tags: ["dry, amused", "decisive", "decisive, an order"], start: [ameer.point], cliffhanger: true }

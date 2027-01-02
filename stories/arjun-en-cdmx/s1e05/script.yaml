@@ -1,0 +1,90 @@
+# s1e05: El pilón. At the tianguis Arjun haggles like Pune and offends Chayo;
+# Lupe shows him the Mexican way (a descuentito, with cariño) and Chayo throws
+# in the pilón. A call from Pune: they want him back in a month, and Sofi
+# hears. His speech at Lupe's sixtieth is his own. Memo finds out from Sofi
+# and explodes; everyone leaves. On the roof, Lupe: Tomás was only passing
+# through too, and stayed forty years. The company wants an answer Monday.
+# Format: stories/README.md
+
+p1:
+  set: coyoacan_street
+  cast:
+    arjun: standing @ 0.26
+    lupe:  standing @ 0.54
+    chayo: standing @ 0.84
+  beats:
+    b01: { who: narrator, tags: [bright, "bright, busy", "amused"] }
+    b02: { who: chayo, mood: cheerful, icons: [plate, rupee], tags: ["cheerful, calling out", "cheerful, a price"], start: [chayo.wave] }
+    b03: { who: arjun, mood: cunning, icons: [rupee, "no"], tags: ["cunning", "cunning, a low offer", "cunning, turning away"], start: [arjun.head_shake] }
+    b04: { who: chayo, mood: offended, icons: [rupee, "no"], tags: ["offended", "offended", "offended, hands on hips"], start: [chayo.fume] }
+    b05: { who: arjun, mood: confused, icons: [pin, question], tags: [confused, "confused, explaining", "confused, explaining"], start: [arjun.think] }
+    b06: { who: lupe, mood: amused, icons: [person, heart], tags: ["amused", "amused, teaching", "amused, the magic word"], start: [lupe.point] }
+    b07: { who: arjun, mood: careful, icons: [rupee, question], tags: ["careful, trying it"], start: [arjun.smile] }
+    b08: { who: chayo, mood: charmed, icons: [plate, ok], tags: ["charmed", "charmed, giving in", "charmed, a gift"], start: [chayo.smile] }
+    b09: { who: lupe, mood: proud, icons: [plate, heart], tags: [proud, "proud, the word", "proud, the word"], start: [lupe.nod] }
+
+p2:
+  set: lupe_kitchen
+  cast:
+    arjun: standing @ 0.3
+    sofi:  standing @ 0.72
+  beats:
+    b10: { who: narrator, tags: [warmly, "warmly, a phone", "warmly, a phone"] }
+    b11: { who: arjun, mood: stunned, icons: [phone, calendar], tags: ["on the phone, stunned", "on the phone, quiet", "on the phone, stalling", "on the phone, stalling"], start: [arjun.shock] }
+    b12: { who: narrator, tags: ["softly, a silence", "softly, a silence"] }
+    b13: { who: sofi, mood: alarmed, icons: [plane, question], tags: ["alarmed", "alarmed, accusing"], start: [sofi.shock] }
+    b14: { who: arjun, mood: caught, icons: [lock, "no"], tags: ["caught", "caught, pleading"], start: [arjun.head_shake] }
+    b15: { who: sofi, mood: sulky, icons: [person, question], tags: ["sulky", "sulky, sharp"], start: [sofi.fume] }
+    b16: { who: arjun, mood: gentle, icons: [clock, heart], tags: [gently, "gently, the old word", "gently, the old word"], start: [arjun.nod] }
+    b17: { who: sofi, mood: stubborn, icons: [clock, "no"], tags: ["stubborn", "stubborn, wise"], start: [sofi.point] }
+    b18: { who: arjun, mood: rueful, icons: [clock, ok], tags: ["rueful, laughing", "rueful"], start: [arjun.sigh] }
+
+p3:
+  set: lupe_house
+  cast:
+    arjun: standing @ 0.26
+    lupe:  standing @ 0.54
+    memo:  standing @ 0.84
+  beats:
+    b19: { who: narrator, tags: [festive, "festive", "hushed, a glass"] }
+    b20: { who: memo, mood: excited, icons: [speech, ok], tags: ["excited, whispering", "excited"], start: [memo.point] }
+    b21: { who: arjun, mood: nervous, icons: [speech, heart], tags: ["nervous", "nervous, starting", "nervous, warming up"], start: [arjun.think] }
+    b22: { who: arjun, mood: warm, icons: [clock, heart], tags: ["warm", "warm, the crowd laughs", "warm, softer"], start: [arjun.smile] }
+    b23: { who: arjun, mood: moved, icons: [house, heart], tags: ["moved", "moved, the point"], start: [arjun.nod] }
+    b24: { who: narrator, tags: ["softly, tears", "softly, tears"] }
+    b25: { who: lupe, mood: moved, icons: [person, heart], tags: ["moved, barely", "moved, a laugh"], start: [lupe.smile] }
+    b26: { who: memo, mood: proud, icons: [ok, heart], tags: ["proud, loud", "proud, a toast"], start: [memo.cheer] }
+    b27: { who: narrator, tags: ["amused, a child", "tense, the words"] }
+
+p4:
+  set: azotea_night
+  cast:
+    arjun: standing @ 0.3
+    memo:  standing @ 0.7
+  beats:
+    b28: { who: narrator, tags: ["tense", "tense, music below"] }
+    b29: { who: memo, mood: furious, icons: [plane, "no"], tags: ["furious", "furious, hurt"], start: [memo.fume] }
+    b30: { who: arjun, mood: defensive, icons: [phone, calendar], tags: ["defensive", "defensive", "defensive, pleading"], start: [arjun.head_shake] }
+    b31: { who: memo, mood: bitter, icons: [person, "no"], tags: ["bitter, mocking", bitter, bitter], start: [memo.point] }
+    b32: { who: arjun, mood: angry, icons: [house, question], tags: [angry, "angry, shouting", "angry, shouting"], start: [arjun.fume] }
+    b33: { who: memo, mood: cutting, icons: [plane, person], tags: [cutting, cutting, "cutting, final", "cutting, final"], start: [memo.fume] }
+    b34: { who: arjun, mood: hurt, icons: [person, question], tags: ["hurt, quieter", "hurt, a real question"], start: [arjun.sigh] }
+    b35: { who: memo, mood: raw, icons: [plane, phone], tags: ["raw, remembering", "raw", "raw, quietly"], start: [memo.sigh] }
+    b36: { who: memo, mood: raw, icons: [person, "no"], tags: ["raw, a whisper", "raw, turning away"], start: [memo.head_shake] }
+    b37: { who: arjun, mood: gentle, icons: [person, heart], tags: ["gently", "gently, a promise"], start: [arjun.nod] }
+
+p5:
+  set: azotea_night
+  cast:
+    arjun: standing @ 0.3
+    lupe:  standing @ 0.7
+  beats:
+    b38: { who: narrator, tags: [softly, "softly, the city", "softly, the city"] }
+    b39: { who: lupe, mood: knowing, icons: [plane, question], tags: ["knowing", "knowing, gently"], start: [lupe.think] }
+    b40: { who: arjun, mood: surprised, icons: [person, question], tags: ["surprised", "surprised, resigned"], start: [arjun.shock] }
+    b41: { who: lupe, mood: tender, icons: [pin, heart], tags: ["tender, remembering", "tender", "tender, smiling"], start: [lupe.smile] }
+    b42: { who: arjun, mood: amazed, icons: [calendar, question], tags: [amazed, amazed], start: [arjun.think] }
+    b43: { who: lupe, mood: wise, icons: [calendar, heart], tags: ["wise, amused", "wise", "wise, the real answer"], start: [lupe.nod] }
+    b44: { who: arjun, mood: torn, icons: [phone, calendar], tags: ["torn", "torn, quietly"], start: [arjun.sigh] }
+    b45: { who: narrator, tags: ["softly, a key"] }
+    b46: { who: lupe, mood: serene, icons: [key, clock], tags: [serene, "serene, the offer", "serene, a wink", "serene, a wink"], start: [lupe.smile], cliffhanger: true }

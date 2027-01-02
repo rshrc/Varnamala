@@ -70,6 +70,26 @@ abstract class StoryLine with _$StoryLine {
     return trailing;
   }
 
+  /// The marks that open each token: Spanish puts `¿` and `¡` before the
+  /// first word of a question or an exclamation, and the learner reads them.
+  List<String> leadingPunctuation() {
+    final leading = List.filled(tokens.length, '');
+    var cursor = 0;
+    for (final (i, token) in tokens.indexed) {
+      final at = native.indexOf(token.native, cursor);
+      if (at < 0) continue;
+      var start = at;
+      while (start > cursor && _opening.contains(native[start - 1])) {
+        start--;
+      }
+      leading[i] = native.substring(start, at);
+      cursor = at + token.native.length;
+    }
+    return leading;
+  }
+
+  static const _opening = {'¿', '¡'};
+
   /// The line split into its sentences, each with the tokens it covers and
   /// the native text to speak. A reader pauses between them, the way a person
   /// does after "I will come." and before naming the price.
