@@ -171,9 +171,11 @@ class LanguageOptionTile extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      info.language.isOpen
-                          ? info.region
-                          : '${info.region} · Draft',
+                      switch (info.language) {
+                        final l when !l.isOpen => '${info.region} · Draft',
+                        final l when l.isStarter => '${info.region} · Preview',
+                        _ => info.region,
+                      },
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(

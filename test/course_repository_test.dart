@@ -17,7 +17,9 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('CourseRepository', () {
-    for (final language in TargetLanguage.values.where((l) => l.isOpen)) {
+    for (final language in TargetLanguage.values.where(
+      (l) => l.isOpen && !l.isStarter,
+    )) {
       test('loads every ${language.name} course', () async {
         final courses = await CourseRepository().courses(
           language,
@@ -113,7 +115,9 @@ void main() {
       // The tap-a-word hint silently disappears if the dictionary is looked up
       // against a different language than the lesson came from, so assert the
       // two travel together for every language.
-      for (final language in TargetLanguage.values.where((l) => l.isOpen)) {
+      for (final language in TargetLanguage.values.where(
+        (l) => l.isOpen && !l.isStarter,
+      )) {
         final repository = CourseRepository();
         final courses = await repository.courses(language, firstName: 'Rishi');
         // Not courses.first: the path now opens on First words, which teaches

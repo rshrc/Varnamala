@@ -1,0 +1,721 @@
+{
+  "course": "time",
+  "title": "Time & Days",
+  "description": "Say when - and make plans that stick.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "Days of the week",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "On est quel jour aujourd'hui?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "On est à Lyon.",
+            "On est contents.",
+            "On est mardi."
+          ],
+          "correctAnswer": "On est mardi.",
+          "translatedSentence": "It is Tuesday."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Le marché est le dimanche matin.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The market is on Saturday morning.",
+            "The market is on Sunday morning.",
+            "The market is on Sunday evening."
+          ],
+          "correctAnswer": "The market is on Sunday morning."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu travailles le samedi?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, je travaille ici.",
+            "Non, je suis malade.",
+            "Non, seulement du lundi au vendredi."
+          ],
+          "correctAnswer": "Non, seulement du lundi au vendredi.",
+          "translatedSentence": "No, only Monday to Friday."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Le musée est fermé le lundi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The museum is open on Mondays.",
+            "The museum is closed on Sundays.",
+            "The museum is closed on Mondays."
+          ],
+          "correctAnswer": "The museum is closed on Mondays."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "C'est quand, ton cours de français?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Dans la salle deux.",
+            "Avec Madame Petit.",
+            "Le mercredi soir."
+          ],
+          "correctAnswer": "Le mercredi soir.",
+          "translatedSentence": "On Wednesday evenings."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je fais du sport le jeudi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I do sport on Thursdays.",
+            "I did sport on Thursday.",
+            "I do sport on Tuesdays."
+          ],
+          "correctAnswer": "I do sport on Thursdays."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu es libre vendredi?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, après dix-huit heures.",
+            "Oui, je suis libre.",
+            "Non, c'est loin."
+          ],
+          "correctAnswer": "Oui, après dix-huit heures.",
+          "translatedSentence": "Yes, after six in the evening."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Le week-end, je dors tard.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "At the weekend I get up early.",
+            "During the week I sleep late.",
+            "At the weekend I sleep late."
+          ],
+          "correctAnswer": "At the weekend I sleep late."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Quel jour tu préfères?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Le matin.",
+            "Le soleil.",
+            "Le samedi, il n'y a pas de travail."
+          ],
+          "correctAnswer": "Le samedi, il n'y a pas de travail.",
+          "translatedSentence": "Saturday, there is no work."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Today, tomorrow, later",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu viens aujourd'hui?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Non, demain.",
+            "Oui, hier.",
+            "Non, il est tard."
+          ],
+          "correctAnswer": "Non, demain.",
+          "translatedSentence": "No, tomorrow."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Hier, il a plu toute la journée.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yesterday it rained all day.",
+            "Tomorrow it will rain all day.",
+            "Today it is raining a little."
+          ],
+          "correctAnswer": "Yesterday it rained all day."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "On se voit ce soir?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Pas ce soir, je suis fatigué.",
+            "Ce soir, il fait froid.",
+            "Oui, je vois bien."
+          ],
+          "correctAnswer": "Pas ce soir, je suis fatigué.",
+          "translatedSentence": "Not tonight, I am tired."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je t'appelle plus tard.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I called you earlier.",
+            "Call me later.",
+            "I will call you later."
+          ],
+          "correctAnswer": "I will call you later."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu as fini le rapport?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, il est long.",
+            "Non, je n'ai pas de rapport.",
+            "Pas encore, je le finis cet après-midi."
+          ],
+          "correctAnswer": "Pas encore, je le finis cet après-midi.",
+          "translatedSentence": "Not yet, I will finish it this afternoon."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Après-demain, c'est mon anniversaire.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yesterday was my birthday.",
+            "Tomorrow is my birthday.",
+            "The day after tomorrow is my birthday."
+          ],
+          "correctAnswer": "The day after tomorrow is my birthday."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Quand est-ce qu'il arrive?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "La semaine prochaine.",
+            "La semaine dernière.",
+            "Il arrive en train."
+          ],
+          "correctAnswer": "La semaine prochaine.",
+          "translatedSentence": "Next week."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je suis arrivé à Lyon il y a trois semaines.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I will arrive in Lyon in three weeks.",
+            "I have been in Lyon for three days.",
+            "I arrived in Lyon three weeks ago."
+          ],
+          "correctAnswer": "I arrived in Lyon three weeks ago."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu peux venir tout de suite?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, je viens de Pune.",
+            "Donne-moi cinq minutes.",
+            "Non, c'est tout."
+          ],
+          "correctAnswer": "Donne-moi cinq minutes.",
+          "translatedSentence": "Give me five minutes."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "Telling the clock time",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu as l'heure?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, il est trois heures moins dix.",
+            "Oui, j'ai le temps.",
+            "Non, je n'ai pas de montre."
+          ],
+          "correctAnswer": "Oui, il est trois heures moins dix.",
+          "translatedSentence": "Yes, it is ten to three."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Le cours commence à neuf heures pile.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Class ends at nine on the dot.",
+            "Class starts at nine on the dot.",
+            "Class starts around nine."
+          ],
+          "correctAnswer": "Class starts at nine on the dot."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "La banque ouvre à quelle heure?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "À huit heures et demie.",
+            "Elle est à gauche.",
+            "Le lundi."
+          ],
+          "correctAnswer": "À huit heures et demie.",
+          "translatedSentence": "At half past eight."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je suis en retard d'un quart d'heure.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am a quarter of an hour early.",
+            "I am an hour late.",
+            "I am a quarter of an hour late."
+          ],
+          "correctAnswer": "I am a quarter of an hour late."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "On mange à quelle heure chez toi?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "À la cuisine.",
+            "Vers vingt heures.",
+            "Du riz."
+          ],
+          "correctAnswer": "Vers vingt heures.",
+          "translatedSentence": "Around eight in the evening."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ma montre avance de cinq minutes.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My watch is five minutes slow.",
+            "My watch is five minutes fast.",
+            "My watch stopped five minutes ago."
+          ],
+          "correctAnswer": "My watch is five minutes fast."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Le film finit à quelle heure?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Il est long.",
+            "Vers vingt-trois heures.",
+            "C'est une comédie."
+          ],
+          "correctAnswer": "Vers vingt-trois heures.",
+          "translatedSentence": "Around eleven at night."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Il est déjà midi et demi!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "It is only noon!",
+            "It is already half past midnight!",
+            "It is already half past twelve!"
+          ],
+          "correctAnswer": "It is already half past twelve!"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "À quelle heure tu pars au travail?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "À sept heures et quart.",
+            "En vélo.",
+            "Avec mon collègue."
+          ],
+          "correctAnswer": "À sept heures et quart.",
+          "translatedSentence": "At a quarter past seven."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "Months, dates and seasons",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "C'est quand, ton anniversaire?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Le douze mars.",
+            "Au restaurant.",
+            "J'ai trente ans."
+          ],
+          "correctAnswer": "Le douze mars.",
+          "translatedSentence": "On the twelfth of March."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "En août, tout le monde part en vacances.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "In August nobody goes on holiday.",
+            "In April everyone goes on holiday.",
+            "In August everyone goes on holiday."
+          ],
+          "correctAnswer": "In August everyone goes on holiday."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Quelle saison tu préfères?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Le samedi.",
+            "Le matin.",
+            "L'automne, pour les couleurs."
+          ],
+          "correctAnswer": "L'automne, pour les couleurs.",
+          "translatedSentence": "Autumn, for the colours."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Il fait très froid en janvier.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "It is very cold in January.",
+            "It is very hot in January.",
+            "It is very cold in June."
+          ],
+          "correctAnswer": "It is very cold in January."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "On est le combien aujourd'hui?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Le premier mai.",
+            "Le lundi matin.",
+            "Le premier étage."
+          ],
+          "correctAnswer": "Le premier mai.",
+          "translatedSentence": "The first of May."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "L'école recommence en septembre.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "School starts again in September.",
+            "School ends in September.",
+            "School starts again in December."
+          ],
+          "correctAnswer": "School starts again in September."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu es arrivé en France quand?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "En avion.",
+            "En octobre dernier.",
+            "Avec ma femme."
+          ],
+          "correctAnswer": "En octobre dernier.",
+          "translatedSentence": "Last October."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Au printemps, les jours sont plus longs.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "In spring the days are longer.",
+            "In spring the days are shorter.",
+            "In winter the days are longer."
+          ],
+          "correctAnswer": "In spring the days are longer."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Les vacances de Noël commencent quand?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "À Noël.",
+            "Le vingt décembre.",
+            "Elles sont longues."
+          ],
+          "correctAnswer": "Le vingt décembre.",
+          "translatedSentence": "On the twentieth of December."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "Your daily routine",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu te lèves à quelle heure?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Je me lève vite.",
+            "Vers six heures et demie.",
+            "Dans ma chambre."
+          ],
+          "correctAnswer": "Vers six heures et demie.",
+          "translatedSentence": "Around half past six."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je prends mon petit-déjeuner à sept heures.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I have my lunch at seven.",
+            "I make breakfast at eleven.",
+            "I have my breakfast at seven."
+          ],
+          "correctAnswer": "I have my breakfast at seven."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Qu'est-ce que tu fais le soir?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Je suis dans le bus.",
+            "Il fait nuit.",
+            "Je cuisine et je lis un peu."
+          ],
+          "correctAnswer": "Je cuisine et je lis un peu.",
+          "translatedSentence": "I cook and read a bit."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je me douche avant d'aller au travail.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I shower after work.",
+            "I shower before going to work.",
+            "I walk to work."
+          ],
+          "correctAnswer": "I shower before going to work."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu déjeunes où?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "À midi.",
+            "Du poulet.",
+            "À la cantine, avec mes collègues."
+          ],
+          "correctAnswer": "À la cantine, avec mes collègues.",
+          "translatedSentence": "At the canteen, with my colleagues."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je me couche rarement avant minuit.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I always go to bed before midnight.",
+            "I rarely get up before noon.",
+            "I rarely go to bed before midnight."
+          ],
+          "correctAnswer": "I rarely go to bed before midnight."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu vas au travail comment?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "À huit heures.",
+            "À vélo, quand il fait beau.",
+            "Avec plaisir."
+          ],
+          "correctAnswer": "À vélo, quand il fait beau.",
+          "translatedSentence": "By bike, when the weather is good."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Le dimanche, je fais le ménage et les courses.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "On Sundays I do the cleaning and the shopping.",
+            "On Sundays I do nothing at all.",
+            "On Saturdays I go to the market."
+          ],
+          "correctAnswer": "On Sundays I do the cleaning and the shopping."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu fais une sieste l'après-midi?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Seulement le matin.",
+            "Oui, je fais du thé.",
+            "Seulement le week-end."
+          ],
+          "correctAnswer": "Seulement le week-end.",
+          "translatedSentence": "Only at the weekend."
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "title": "Making plans and appointments",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "On va au cinéma samedi?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Bonne idée, à quelle séance?",
+            "Le cinéma est grand.",
+            "Samedi dernier."
+          ],
+          "correctAnswer": "Bonne idée, à quelle séance?",
+          "translatedSentence": "Good idea, which showing?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "J'ai rendez-vous chez le dentiste jeudi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I went to the dentist on Thursday.",
+            "The dentist is closed on Thursday.",
+            "I have a dentist appointment on Thursday."
+          ],
+          "correctAnswer": "I have a dentist appointment on Thursday."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Je voudrais prendre rendez-vous.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, je prends le bus.",
+            "Mardi à dix heures, ça vous va?",
+            "Non, c'est fermé."
+          ],
+          "correctAnswer": "Mardi à dix heures, ça vous va?",
+          "translatedSentence": "Tuesday at ten, does that suit you?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "On peut déplacer la réunion à lundi?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Can we cancel Monday's meeting?",
+            "Can we move the meeting to Monday?",
+            "The meeting was on Monday."
+          ],
+          "correctAnswer": "Can we move the meeting to Monday?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu es disponible la semaine prochaine?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, je suis à Lyon.",
+            "Non, je suis fatigué.",
+            "Oui, sauf mercredi."
+          ],
+          "correctAnswer": "Oui, sauf mercredi.",
+          "translatedSentence": "Yes, except Wednesday."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Désolé, je dois annuler ce soir.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sorry, I have to cancel tonight.",
+            "Sorry, I am late tonight.",
+            "Great, see you tonight."
+          ],
+          "correctAnswer": "Sorry, I have to cancel tonight."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "On se retrouve où?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "On se retrouve vite.",
+            "Devant le cinéma, à vingt heures.",
+            "Au revoir."
+          ],
+          "correctAnswer": "Devant le cinéma, à vingt heures.",
+          "translatedSentence": "In front of the cinema, at eight."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "N'oublie pas, le dîner est à dix-neuf heures.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Do not forget, lunch is at noon.",
+            "Do not forget, dinner is at seven.",
+            "Dinner was at seven."
+          ],
+          "correctAnswer": "Do not forget, dinner is at seven."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu confirmes pour demain?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, demain il fait beau.",
+            "Non, je ne confirme pas mon âge.",
+            "Oui, c'est noté dans mon agenda."
+          ],
+          "correctAnswer": "Oui, c'est noté dans mon agenda.",
+          "translatedSentence": "Yes, it is in my diary."
+        }
+      ]
+    }
+  ]
+}

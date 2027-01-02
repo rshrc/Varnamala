@@ -46,13 +46,6 @@ const List<UpcomingLanguage> upcomingLanguages = [
     region: 'Basque Country',
   ),
   UpcomingLanguage(
-    id: 'cherokee',
-    group: LanguageRegion.americas,
-    englishName: 'Cherokee',
-    nativeName: 'ᏣᎳᎩ',
-    region: 'Oklahoma & Carolina',
-  ),
-  UpcomingLanguage(
     id: 'irish',
     group: LanguageRegion.europe,
     englishName: 'Irish',

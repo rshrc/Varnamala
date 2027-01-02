@@ -1,0 +1,531 @@
+{
+  "course": "greetings",
+  "title": "Greetings",
+  "description": "Open and close a conversation, and know when to say tu and when to say vous.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "Hello",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Bonjour, madame!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Bonjour, monsieur!",
+            "Bonne nuit, maman.",
+            "J'ai faim."
+          ],
+          "correctAnswer": "Bonjour, monsieur!",
+          "translatedSentence": "Hello, sir!"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Bonsoir, tout le monde.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Good morning, everyone.",
+            "Good evening, everyone.",
+            "Good night, everyone."
+          ],
+          "correctAnswer": "Good evening, everyone."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Salut, ça va?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Au revoir, madame.",
+            "Je vais au marché.",
+            "Ça va bien, et toi?"
+          ],
+          "correctAnswer": "Ça va bien, et toi?",
+          "translatedSentence": "I'm well, and you?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Bonne nuit, papa.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Good night, dad.",
+            "Good evening, dad.",
+            "Good morning, mum."
+          ],
+          "correctAnswer": "Good night, dad."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Comment allez-vous?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "What is your name?",
+            "How are you?",
+            "Where are you going?"
+          ],
+          "correctAnswer": "How are you?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Comment allez-vous, monsieur?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Je m'appelle Léa.",
+            "Il pleut.",
+            "Très bien, merci."
+          ],
+          "correctAnswer": "Très bien, merci.",
+          "translatedSentence": "Very well, thank you."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Salut, Hugo!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Hi, Hugo!",
+            "Thanks, Hugo!",
+            "Sorry, Hugo!"
+          ],
+          "correctAnswer": "Hi, Hugo!"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Bonjour, je suis Léa.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Hello, you are Léa.",
+            "Hello, I am Léa.",
+            "Goodbye, I am Léa."
+          ],
+          "correctAnswer": "Hello, I am Léa."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Names",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vous vous appelez comment?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "C'est loin.",
+            "Je m'appelle Hugo Martin.",
+            "Je vais bien."
+          ],
+          "correctAnswer": "Je m'appelle Hugo Martin.",
+          "translatedSentence": "My name is Hugo Martin."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Moi, c'est Léa.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "You are Léa.",
+            "She is Léa.",
+            "I am Léa."
+          ],
+          "correctAnswer": "I am Léa."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Elle s'appelle Chloé.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Her name is Chloé.",
+            "My name is Chloé.",
+            "His name is Chloé."
+          ],
+          "correctAnswer": "Her name is Chloé."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Enchanté!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Good luck!",
+            "Nice to meet you!",
+            "See you soon!"
+          ],
+          "correctAnswer": "Nice to meet you!"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Je te présente mon ami Karim.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Bonne nuit, Karim.",
+            "Merci, j'ai soif.",
+            "Enchantée, Karim!"
+          ],
+          "correctAnswer": "Enchantée, Karim!",
+          "translatedSentence": "Nice to meet you, Karim!"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Voici ma collègue, Inès.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "This is my colleague, Inès.",
+            "This is my sister, Inès.",
+            "This is my teacher, Inès."
+          ],
+          "correctAnswer": "This is my colleague, Inès."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu t'appelles Lucas?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Non, c'est ma mère.",
+            "Non, je m'appelle Théo.",
+            "Oui, il fait beau."
+          ],
+          "correctAnswer": "Non, je m'appelle Théo.",
+          "translatedSentence": "No, my name is Théo."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ravi de vous rencontrer.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Happy to see you again.",
+            "Sorry to bother you.",
+            "Pleased to meet you."
+          ],
+          "correctAnswer": "Pleased to meet you."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "Please and thank you",
+      "questions": [
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Merci beaucoup.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "You're welcome.",
+            "Excuse me.",
+            "Thank you very much."
+          ],
+          "correctAnswer": "Thank you very much."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "De rien.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "You're welcome.",
+            "Thank you.",
+            "Good evening."
+          ],
+          "correctAnswer": "You're welcome."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "S'il vous plaît.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sorry.",
+            "Please.",
+            "Thank you."
+          ],
+          "correctAnswer": "Please."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Merci pour le café!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Bonne nuit.",
+            "J'ai trois chats.",
+            "Je vous en prie."
+          ],
+          "correctAnswer": "Je vous en prie.",
+          "translatedSentence": "You're welcome."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Excusez-moi, monsieur.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Excuse me, sir.",
+            "Thank you, sir.",
+            "Goodbye, sir."
+          ],
+          "correctAnswer": "Excuse me, sir."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Pardon, je suis en retard.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sorry, you are late.",
+            "Sorry, I am late.",
+            "Sorry, I am early."
+          ],
+          "correctAnswer": "Sorry, I am late."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu peux m'aider, s'il te plaît?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Bonsoir, madame.",
+            "Il est cinq heures.",
+            "Oui, bien sûr."
+          ],
+          "correctAnswer": "Oui, bien sûr.",
+          "translatedSentence": "Yes, of course."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Merci, c'est très gentil.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Thank you, that's very kind.",
+            "Thank you, it's very big.",
+            "Sorry, that's very kind."
+          ],
+          "correctAnswer": "Thank you, that's very kind."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "Goodbye",
+      "questions": [
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Au revoir, madame.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Goodbye, madam.",
+            "Hello, madam.",
+            "Thank you, madam."
+          ],
+          "correctAnswer": "Goodbye, madam."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "À demain!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "J'ai froid.",
+            "Oui, à demain!",
+            "Bonjour, monsieur."
+          ],
+          "correctAnswer": "Oui, à demain!",
+          "translatedSentence": "Yes, see you tomorrow!"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "À bientôt.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "See you tomorrow.",
+            "Good night.",
+            "See you soon."
+          ],
+          "correctAnswer": "See you soon."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Bonne journée!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Have a good day!",
+            "Good night!",
+            "Good evening!"
+          ],
+          "correctAnswer": "Have a good day!"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Bonne soirée, Léa!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "C'est mon frère.",
+            "Merci, toi aussi!",
+            "Je suis médecin."
+          ],
+          "correctAnswer": "Merci, toi aussi!",
+          "translatedSentence": "Thanks, you too!"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je dois partir.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I want to stay.",
+            "You have to go.",
+            "I have to go."
+          ],
+          "correctAnswer": "I have to go."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "À plus tard, Hugo.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "See you later, Hugo.",
+            "See you tomorrow, Hugo.",
+            "Good morning, Hugo."
+          ],
+          "correctAnswer": "See you later, Hugo."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Bon week-end!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Je m'appelle Léa.",
+            "Merci, à lundi!",
+            "Il fait quel temps?"
+          ],
+          "correctAnswer": "Merci, à lundi!",
+          "translatedSentence": "Thanks, see you Monday!"
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "Tu or vous",
+      "questions": [
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Comment vas-tu?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Who are you?",
+            "How are you?",
+            "Where are you?"
+          ],
+          "correctAnswer": "How are you?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Madame, vous êtes la directrice?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Salut, ça va?",
+            "Bonne nuit.",
+            "Oui, c'est moi."
+          ],
+          "correctAnswer": "Oui, c'est moi.",
+          "translatedSentence": "Yes, that's me."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "On peut se tutoyer?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Shall we say tu to each other?",
+            "Can we go now?",
+            "Can you help me?"
+          ],
+          "correctAnswer": "Shall we say tu to each other?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Vous parlez anglais?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Are you English?",
+            "Do you speak English?",
+            "Do you speak French?"
+          ],
+          "correctAnswer": "Do you speak English?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Salut, Maxime! Tu viens ce soir?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Enchanté, monsieur.",
+            "De rien, madame.",
+            "Oui, je viens!"
+          ],
+          "correctAnswer": "Oui, je viens!",
+          "translatedSentence": "Yes, I'm coming!"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je parle un peu français.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I speak a little French.",
+            "I speak a lot of French.",
+            "I speak a little English."
+          ],
+          "correctAnswer": "I speak a little French."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Vous pouvez répéter, s'il vous plaît?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Can you speak slowly, please?",
+            "Can you say that again, please?",
+            "Can you help me, please?"
+          ],
+          "correctAnswer": "Can you say that again, please?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Bonjour, docteur. Comment allez-vous?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Salut, ça va?",
+            "À plus tard, Hugo!",
+            "Bien, merci. Et vous?"
+          ],
+          "correctAnswer": "Bien, merci. Et vous?",
+          "translatedSentence": "Fine, thank you. And you?"
+        }
+      ]
+    }
+  ]
+}

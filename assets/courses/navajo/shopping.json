@@ -1,0 +1,532 @@
+{
+  "course": "shopping",
+  "title": "Shopping",
+  "description": "At the trading post: ask what things cost, and buy them.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "At the trading post",
+      "questions": [
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Naalyéhé bá hooghangóó déyá.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am coming from the trading post.",
+            "I work at the trading post.",
+            "I am going to the trading post."
+          ],
+          "correctAnswer": "I am going to the trading post."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Haʼátʼíí nisin?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Bááh nahashnih.",
+            "Bááh dóó abeʼ nisin.",
+            "Aooʼ, kintahgóó."
+          ],
+          "correctAnswer": "Bááh dóó abeʼ nisin.",
+          "translatedSentence": "I want bread and milk."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Bááh nahideeshnih.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I will buy bread.",
+            "I bought bread.",
+            "I want bread."
+          ],
+          "correctAnswer": "I will buy bread."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Naalyéhé bá hooghan éí áhániʼ.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The trading post is far.",
+            "The trading post is close.",
+            "The trading post is big."
+          ],
+          "correctAnswer": "The trading post is close."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Bááhísh nee hólǫ́?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Aooʼ, bááh nisin.",
+            "Dooda, kintahgóó.",
+            "Aooʼ, bááh shee hólǫ́."
+          ],
+          "correctAnswer": "Aooʼ, bááh shee hólǫ́.",
+          "translatedSentence": "Yes, I have bread."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Gohwééh dóó ashįįh nisin.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I want coffee and salt.",
+            "I want tea and salt.",
+            "I want coffee and sugar."
+          ],
+          "correctAnswer": "I want coffee and salt."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shimá naalyéhé bá hooghandi naalnish.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My mother is going to the trading post.",
+            "My mother works at the trading post.",
+            "My mother buys from the trading post."
+          ],
+          "correctAnswer": "My mother works at the trading post."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Haʼátʼíísh nahidíínih?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Bilasáana nahideeshnih.",
+            "Bilasáana nizhóní.",
+            "Bilasáana shinááhai."
+          ],
+          "correctAnswer": "Bilasáana nahideeshnih.",
+          "translatedSentence": "I will buy apples."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "How much is it?",
+      "questions": [
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Díí díkwíí bááh ílį́?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "How many do you want?",
+            "How much does this cost?",
+            "What is this?"
+          ],
+          "correctAnswer": "How much does this cost?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Bááh díkwíí bááh ílį́?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Tááʼ bááh nisin.",
+            "Tááʼ shinááhai.",
+            "Tááʼ béeso bááh ílį́."
+          ],
+          "correctAnswer": "Tááʼ béeso bááh ílį́.",
+          "translatedSentence": "It costs three dollars."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Naaki béeso bááh ílį́.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "It costs ten dollars.",
+            "I have two dollars.",
+            "It costs two dollars."
+          ],
+          "correctAnswer": "It costs two dollars."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ayóó bááh ílį́!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "It is very expensive!",
+            "It is very cheap!",
+            "It is very pretty!"
+          ],
+          "correctAnswer": "It is very expensive!"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Gohwééh díkwíí bááh ílį́?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ashdlaʼ gohwééh nisin.",
+            "Gohwééh doo nisin da.",
+            "Ashdlaʼ béeso bááh ílį́."
+          ],
+          "correctAnswer": "Ashdlaʼ béeso bááh ílį́.",
+          "translatedSentence": "It costs five dollars."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Tʼáá áłchʼídí bááh ílį́.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "It costs a lot.",
+            "It costs only a little.",
+            "It costs nothing."
+          ],
+          "correctAnswer": "It costs only a little."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Díí éí neeznáá béeso bááh ílį́.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "This costs two dollars.",
+            "This costs a hundred dollars.",
+            "This costs ten dollars."
+          ],
+          "correctAnswer": "This costs ten dollars."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ayóó bááh ílį́ísh?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Dooda, tʼáá áłchʼídí bááh ílį́.",
+            "Dooda, bááh nisin.",
+            "Aooʼ, kintahgóó."
+          ],
+          "correctAnswer": "Dooda, tʼáá áłchʼídí bááh ílį́.",
+          "translatedSentence": "No, it costs only a little."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "Money",
+      "questions": [
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Béeso shee hólǫ́.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I have money.",
+            "I want money.",
+            "I have no money."
+          ],
+          "correctAnswer": "I have money."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Béesoísh nee hólǫ́?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Dooda, bááh nisin.",
+            "Dooda, béeso doo shee hólǫ́ da.",
+            "Aooʼ, kintahdi."
+          ],
+          "correctAnswer": "Dooda, béeso doo shee hólǫ́ da.",
+          "translatedSentence": "No, I do not have money."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Naadiin béeso shee hólǫ́.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I have twenty dollars.",
+            "I want twenty dollars.",
+            "It costs twenty dollars."
+          ],
+          "correctAnswer": "I have twenty dollars."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shizhéʼé béeso bee hólǫ́.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My father wants money.",
+            "My father has money.",
+            "My father has no money."
+          ],
+          "correctAnswer": "My father has money."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Díkwíí béeso nisin?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Tʼáá łaʼ béeso nisin.",
+            "Tʼáá łaʼ bááh.",
+            "Béeso nizhóní."
+          ],
+          "correctAnswer": "Tʼáá łaʼ béeso nisin.",
+          "translatedSentence": "I want just one dollar."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Béeso tʼáá áłchʼídí shee hólǫ́.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I have only a little money.",
+            "I have a lot of money.",
+            "I want a little money."
+          ],
+          "correctAnswer": "I have only a little money."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Béeso ayóó łáʼí nee hólǫ́.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "You have a lot of money.",
+            "You have a little money.",
+            "I have a lot of money."
+          ],
+          "correctAnswer": "You have a lot of money."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Díkwíí béeso nee hólǫ́?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Neeznáá béeso shee hólǫ́.",
+            "Neeznáá shinááhai.",
+            "Béeso nizhóní."
+          ],
+          "correctAnswer": "Neeznáá béeso shee hólǫ́.",
+          "translatedSentence": "I have ten dollars."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "Clothes and jewellery",
+      "questions": [
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Éétsʼózí nahideeshnih.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I will buy a shirt.",
+            "I will buy a hat.",
+            "I will buy shoes."
+          ],
+          "correctAnswer": "I will buy a shirt."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Haʼátʼíí łinígíí kééʼ nisin?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Kééʼ bááh ílį́.",
+            "Kééʼ shinááhai.",
+            "Kééʼ łizhin nisin."
+          ],
+          "correctAnswer": "Kééʼ łizhin nisin.",
+          "translatedSentence": "I want black shoes."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Dootłʼizhii ayóó nizhóní.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The turquoise is very expensive.",
+            "The turquoise is very small.",
+            "The turquoise is very beautiful."
+          ],
+          "correctAnswer": "The turquoise is very beautiful."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Yooʼ nahideeshnih.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I will buy a shirt.",
+            "I will buy a necklace.",
+            "I will buy a rug."
+          ],
+          "correctAnswer": "I will buy a necklace."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Díí diyogí díkwíí bááh ílį́?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Neeznádiin shinááhai.",
+            "Neeznádiin béeso bááh ílį́.",
+            "Diyogí nisin."
+          ],
+          "correctAnswer": "Neeznádiin béeso bááh ílį́.",
+          "translatedSentence": "It costs a hundred dollars."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shimá diyogí nayiisniiʼ.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My mother wove a rug.",
+            "My mother wants a rug.",
+            "My mother bought a rug."
+          ],
+          "correctAnswer": "My mother bought a rug."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Chʼah łitso shił nizhóní.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I want the yellow hat.",
+            "I like the yellow hat.",
+            "I have a yellow hat."
+          ],
+          "correctAnswer": "I like the yellow hat."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Éétsʼózí nizhóní, díkwíí bááh ílį́?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Tádiin shinááhai.",
+            "Éétsʼózí nisin.",
+            "Tádiin béeso bááh ílį́."
+          ],
+          "correctAnswer": "Tádiin béeso bááh ílį́.",
+          "translatedSentence": "It costs thirty dollars."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "Paying and leaving",
+      "questions": [
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ahéheeʼ, díí béeso.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Thank you, here is the money.",
+            "Thank you, here is the bread.",
+            "Thank you, I have no money."
+          ],
+          "correctAnswer": "Thank you, here is the money."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Haʼátʼíísh nááná nisin?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Dooda, bááh nisin.",
+            "Dooda, ahéheeʼ. Tʼáá ákódí.",
+            "Aooʼ, kintahgóó."
+          ],
+          "correctAnswer": "Dooda, ahéheeʼ. Tʼáá ákódí.",
+          "translatedSentence": "No, thank you. That is all."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Tʼáá ákódí.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "That is all.",
+            "That is expensive.",
+            "That is enough."
+          ],
+          "correctAnswer": "That is all."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Nááná tó nisin.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I do not want water.",
+            "I want a little water.",
+            "I want more water."
+          ],
+          "correctAnswer": "I want more water."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Nááná bááhísh nisin?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Aooʼ, shinááhai.",
+            "Aooʼ, nááná łaʼ nisin.",
+            "Dooda, kintahdi."
+          ],
+          "correctAnswer": "Aooʼ, nááná łaʼ nisin.",
+          "translatedSentence": "Yes, I want one more."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Nahashnih dóó shighangóó nááshdááh.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I go back home and then buy.",
+            "I buy and then go to town.",
+            "I buy and then go back home."
+          ],
+          "correctAnswer": "I buy and then go back home."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Hágoóneeʼ, yiską́ągo nááná.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Goodbye, see you today.",
+            "Goodbye, again tomorrow.",
+            "Hello, again tomorrow."
+          ],
+          "correctAnswer": "Goodbye, again tomorrow."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ahéheeʼ! Hágoóneeʼ!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Hágoóneeʼ!",
+            "Bááh nisin!",
+            "Tááʼ béeso!"
+          ],
+          "correctAnswer": "Hágoóneeʼ!",
+          "translatedSentence": "Goodbye!"
+        }
+      ]
+    }
+  ]
+}

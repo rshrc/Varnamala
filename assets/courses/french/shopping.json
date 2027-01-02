@@ -1,0 +1,721 @@
+{
+  "course": "shopping",
+  "title": "Shopping",
+  "description": "Buy things, ask the price, and push back on it.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "How much is this",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "C'est combien, ce sac?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Il est en cuir.",
+            "Trente-cinq euros.",
+            "Il est à ma sœur."
+          ],
+          "correctAnswer": "Trente-cinq euros.",
+          "translatedSentence": "Thirty-five euros."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ces chaussures coûtent cher.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "These shoes are expensive.",
+            "These shoes are cheap.",
+            "These shoes are too small."
+          ],
+          "correctAnswer": "These shoes are expensive."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ça coûte combien, le kilo de cerises?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Elles sont rouges.",
+            "Un kilo, s'il vous plaît.",
+            "Huit euros le kilo."
+          ],
+          "correctAnswer": "Huit euros le kilo.",
+          "translatedSentence": "Eight euros a kilo."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Le prix est écrit sur l'étiquette.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The price is not on the label.",
+            "The label is on the bag.",
+            "The price is written on the label."
+          ],
+          "correctAnswer": "The price is written on the label."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Les pommes sont à combien?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Deux euros le kilo.",
+            "Elles sont bonnes.",
+            "Dans le panier."
+          ],
+          "correctAnswer": "Deux euros le kilo.",
+          "translatedSentence": "Two euros a kilo."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "C'est moins cher au marché.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "It is more expensive at the market.",
+            "The market is closed.",
+            "It is cheaper at the market."
+          ],
+          "correctAnswer": "It is cheaper at the market."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "C'est en solde?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, c'est très salé.",
+            "Non, c'est un sol.",
+            "Oui, moins trente pour cent."
+          ],
+          "correctAnswer": "Oui, moins trente pour cent.",
+          "translatedSentence": "Yes, thirty percent off."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Tout est à un euro dans ce magasin.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Everything is one euro in this shop.",
+            "Nothing is cheap in this shop.",
+            "This shop opens at one."
+          ],
+          "correctAnswer": "Everything is one euro in this shop."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vous avez quelque chose de moins cher?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, il fait chaud.",
+            "Non, je ne suis pas cher.",
+            "Oui, ce modèle-là, à vingt euros."
+          ],
+          "correctAnswer": "Oui, ce modèle-là, à vingt euros.",
+          "translatedSentence": "Yes, that model, at twenty euros."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Asking the shopkeeper",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vous avez du lait d'avoine?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, au rayon des boissons.",
+            "Oui, j'ai un avion.",
+            "Non, je bois du thé."
+          ],
+          "correctAnswer": "Oui, au rayon des boissons.",
+          "translatedSentence": "Yes, in the drinks aisle."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je cherche un cadeau pour ma mère.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I found a present for my mother.",
+            "My mother is looking for a present.",
+            "I am looking for a present for my mother."
+          ],
+          "correctAnswer": "I am looking for a present for my mother."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Où sont les épices?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Elles sont piquantes.",
+            "Au fond du magasin, à gauche.",
+            "J'aime le curry."
+          ],
+          "correctAnswer": "Au fond du magasin, à gauche.",
+          "translatedSentence": "At the back of the shop, on the left."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Vous ouvrez le dimanche?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Are you closed on Sundays?",
+            "Are you open on Sundays?",
+            "Do you open at noon?"
+          ],
+          "correctAnswer": "Are you open on Sundays?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Je peux essayer ce pantalon?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, il est noir.",
+            "Bien sûr, la cabine est là-bas.",
+            "Non, il est petit."
+          ],
+          "correctAnswer": "Bien sûr, la cabine est là-bas.",
+          "translatedSentence": "Of course, the changing room is over there."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je regarde seulement, merci.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am just looking, thank you.",
+            "I am buying this, thank you.",
+            "I am looking for the owner."
+          ],
+          "correctAnswer": "I am just looking, thank you."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vous avez ce livre en anglais?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Non, seulement en français.",
+            "Oui, il est intéressant.",
+            "Non, il est en papier."
+          ],
+          "correctAnswer": "Non, seulement en français.",
+          "translatedSentence": "No, only in French."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "On n'a plus de riz basmati.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We have no more basmati rice.",
+            "We have a lot of basmati rice.",
+            "Basmati rice is cheap here."
+          ],
+          "correctAnswer": "We have no more basmati rice."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vous pouvez faire un paquet cadeau?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, c'est un paquet.",
+            "Avec plaisir, c'est pour offrir?",
+            "Non, il est cher."
+          ],
+          "correctAnswer": "Avec plaisir, c'est pour offrir?",
+          "translatedSentence": "With pleasure, is it a gift?"
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "Bargaining the price",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vous faites un prix si j'en prends deux?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "D'accord, cinquante les deux.",
+            "Oui, il y en a deux.",
+            "Non, je ne fais pas la cuisine."
+          ],
+          "correctAnswer": "D'accord, cinquante les deux.",
+          "translatedSentence": "All right, fifty for the two."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Au marché aux puces, on peut négocier.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "At the flea market the prices are fixed.",
+            "At the flea market you can bargain.",
+            "The flea market is closed today."
+          ],
+          "correctAnswer": "At the flea market you can bargain."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Quarante euros, c'est trop cher.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, il est cher.",
+            "Bon, trente-cinq, c'est mon dernier prix.",
+            "Non, c'est quarante ans."
+          ],
+          "correctAnswer": "Bon, trente-cinq, c'est mon dernier prix.",
+          "translatedSentence": "All right, thirty-five, that is my last price."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Il m'a fait une réduction de dix euros.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "He asked me for ten euros more.",
+            "He gave me ten euros.",
+            "He gave me a ten-euro discount."
+          ],
+          "correctAnswer": "He gave me a ten-euro discount."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vous me le laissez à vingt?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, il est là.",
+            "Non, je pars à vingt heures.",
+            "Vingt-cinq, pas moins."
+          ],
+          "correctAnswer": "Vingt-cinq, pas moins.",
+          "translatedSentence": "Twenty-five, no less."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "En France, on ne marchande pas dans les magasins.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "In France people always haggle in shops.",
+            "In France people do not haggle in shops.",
+            "In France shops are cheap."
+          ],
+          "correctAnswer": "In France people do not haggle in shops."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "C'est le prix final?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, c'est la fin.",
+            "Non, c'est la première fois.",
+            "Oui, désolé, je ne peux pas descendre."
+          ],
+          "correctAnswer": "Oui, désolé, je ne peux pas descendre.",
+          "translatedSentence": "Yes, sorry, I cannot go lower."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Cette lampe ancienne vaut au moins cent euros.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "This new lamp costs a hundred euros.",
+            "This lamp is worth ten euros at most.",
+            "This old lamp is worth at least a hundred euros."
+          ],
+          "correctAnswer": "This old lamp is worth at least a hundred euros."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Et si je paie en liquide?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Alors, je vous fais cinq euros de moins.",
+            "Alors, c'est mouillé.",
+            "Oui, c'est un liquide."
+          ],
+          "correctAnswer": "Alors, je vous fais cinq euros de moins.",
+          "translatedSentence": "Then I will take five euros off."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "Sizes and quantities",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vous faites quelle taille?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Un mètre soixante-dix.",
+            "Du thé, merci.",
+            "Du M, normalement."
+          ],
+          "correctAnswer": "Du M, normalement.",
+          "translatedSentence": "Medium, usually."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ce pull est trop petit pour moi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "This jumper is too big for me.",
+            "This jumper is perfect for me.",
+            "This jumper is too small for me."
+          ],
+          "correctAnswer": "This jumper is too small for me."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vous chaussez du combien?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Deux chaussures.",
+            "Elles sont noires.",
+            "Du quarante-deux."
+          ],
+          "correctAnswer": "Du quarante-deux.",
+          "translatedSentence": "A forty-two."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je voudrais deux cents grammes de fromage.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I would like two kilos of cheese.",
+            "I would like two hundred grams of cheese.",
+            "I would like twelve cheeses."
+          ],
+          "correctAnswer": "I would like two hundred grams of cheese."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vous en voulez combien?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Une douche, s'il vous plaît.",
+            "Une douzaine, s'il vous plaît.",
+            "Oui, je veux."
+          ],
+          "correctAnswer": "Une douzaine, s'il vous plaît.",
+          "translatedSentence": "A dozen, please."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Vous avez la taille au-dessus?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Do you have the next size up?",
+            "Do you have the next size down?",
+            "Do you have another colour?"
+          ],
+          "correctAnswer": "Do you have the next size up?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Le grand ou le petit pot?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Le petit est rouge.",
+            "Le grand, c'est plus économique.",
+            "Le pot est sur la table."
+          ],
+          "correctAnswer": "Le grand, c'est plus économique.",
+          "translatedSentence": "The big one, it is better value."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Un paquet de riz suffit pour la semaine.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "One packet of rice is enough for the week.",
+            "One packet of rice is not enough.",
+            "Two packets of rice are enough for a month."
+          ],
+          "correctAnswer": "One packet of rice is enough for the week."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ça vous va?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "C'est un peu serré aux épaules.",
+            "Je vais bien, merci.",
+            "Oui, je vais au marché."
+          ],
+          "correctAnswer": "C'est un peu serré aux épaules.",
+          "translatedSentence": "It is a bit tight on the shoulders."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "Paying and change",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vous payez comment?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Par le train.",
+            "Par carte, sans contact.",
+            "Avec mon ami."
+          ],
+          "correctAnswer": "Par carte, sans contact.",
+          "translatedSentence": "By card, contactless."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je n'ai pas assez d'argent liquide.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I have a lot of cash.",
+            "I do not have a card.",
+            "I do not have enough cash."
+          ],
+          "correctAnswer": "I do not have enough cash."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vous avez un sac?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Non, je peux en acheter un?",
+            "Oui, il est dans le sac.",
+            "Non, je n'ai pas de frère."
+          ],
+          "correctAnswer": "Non, je peux en acheter un?",
+          "translatedSentence": "No, can I buy one?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Vous m'avez rendu trop de monnaie.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "You did not give me enough change.",
+            "You gave me too much change.",
+            "You gave me the right change."
+          ],
+          "correctAnswer": "You gave me too much change."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vous voulez le ticket de caisse?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, s'il vous plaît, c'est pour un cadeau.",
+            "Oui, un ticket de métro.",
+            "Non, je ne veux pas de caisse."
+          ],
+          "correctAnswer": "Oui, s'il vous plaît, c'est pour un cadeau.",
+          "translatedSentence": "Yes, please, it is for a present."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Le paiement par carte est accepté à partir de cinq euros.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Card payment is not accepted.",
+            "Card payment is accepted from five euros.",
+            "Card payment costs five euros."
+          ],
+          "correctAnswer": "Card payment is accepted from five euros."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vous avez la monnaie sur vingt euros?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, pas de problème.",
+            "Oui, la monnaie est ronde.",
+            "Non, j'ai vingt ans."
+          ],
+          "correctAnswer": "Oui, pas de problème.",
+          "translatedSentence": "Yes, no problem."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "La machine ne marche pas, vous avez du liquide?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The machine is not working, do you have cash?",
+            "The machine is working, pay by card.",
+            "The machine is new, do you have a card?"
+          ],
+          "correctAnswer": "The machine is not working, do you have cash?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ça fait dix-sept euros quarante.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Tenez, vingt euros.",
+            "Merci, au revoir.",
+            "Oui, dix-sept ans."
+          ],
+          "correctAnswer": "Tenez, vingt euros.",
+          "translatedSentence": "Here, twenty euros."
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "title": "Returns and complaints",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Je voudrais rendre cette chemise.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Elle est blanche.",
+            "Vous avez le ticket?",
+            "Bonne journée!"
+          ],
+          "correctAnswer": "Vous avez le ticket?",
+          "translatedSentence": "Do you have the receipt?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Cet appareil ne marche pas du tout.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "This device does not work at all.",
+            "This device works very well.",
+            "This device is brand new."
+          ],
+          "correctAnswer": "This device does not work at all."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Je peux l'échanger contre une autre taille?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, c'est une taille.",
+            "Oui, dans les trente jours.",
+            "Non, il est cher."
+          ],
+          "correctAnswer": "Oui, dans les trente jours.",
+          "translatedSentence": "Yes, within thirty days."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Il manque un bouton sur la veste.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "There is an extra button on the jacket.",
+            "There is a button missing on the jacket.",
+            "The jacket has no buttons."
+          ],
+          "correctAnswer": "There is a button missing on the jacket."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Je voudrais être remboursé.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, il est bon.",
+            "Désolé, on fait seulement des avoirs.",
+            "Non, c'est moi."
+          ],
+          "correctAnswer": "Désolé, on fait seulement des avoirs.",
+          "translatedSentence": "Sorry, we only give store credit."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Le lait était périmé quand je l'ai acheté.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The milk is fresh today.",
+            "The milk was out of date when I bought it.",
+            "I bought the milk yesterday."
+          ],
+          "correctAnswer": "The milk was out of date when I bought it."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Je peux parler au responsable?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Un instant, je vais le chercher.",
+            "Oui, il parle français.",
+            "Non, je suis responsable de rien."
+          ],
+          "correctAnswer": "Un instant, je vais le chercher.",
+          "translatedSentence": "One moment, I will fetch him."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "On m'a vendu un téléphone cassé.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I sold them a broken phone.",
+            "They sold me a broken phone.",
+            "They repaired my phone."
+          ],
+          "correctAnswer": "They sold me a broken phone."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Le colis n'est jamais arrivé.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Le colis est lourd.",
+            "Il arrive à pied.",
+            "Donnez-moi votre numéro de commande."
+          ],
+          "correctAnswer": "Donnez-moi votre numéro de commande.",
+          "translatedSentence": "Give me your order number."
+        }
+      ]
+    }
+  ]
+}

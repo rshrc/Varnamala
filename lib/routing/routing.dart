@@ -18,7 +18,9 @@ class AppRouter extends RootStackRouter {
   RouteType get defaultRouteType => const RouteType.cupertino();
   @override
   List<AutoRoute> get routes => [
-    AutoRoute(page: SplashRoute.page, initial: true),
+    // Every page names its own address. Left out, AutoRoute makes one from
+    // the class name, and learners saw /lang-choice-route in the bar.
+    AutoRoute(page: SplashRoute.page, path: '/', initial: true),
     AutoRoute(page: InteractiveLessonDemoRoute.page, path: '/interactive-lab'),
     // Unguarded, like the lesson lab. Both exist to be shown to somebody,
     // which is hard to do from behind a sign-in wall - and the league is
@@ -32,15 +34,30 @@ class AppRouter extends RootStackRouter {
     // The address it was first shared under.
     RedirectRoute(path: '/katha-lab', redirectTo: '/story'),
     AutoRoute(page: OnboardingRoute.page, path: '/onboarding'),
-    AutoRoute(page: DemoLessonRoute.page, guards: [_argsGuard]),
-    AutoRoute(page: FlashcardsRoute.page, guards: [_argsGuard]),
-    AutoRoute(page: ShowcaseLessonRoute.page, guards: [_argsGuard]),
-    AutoRoute(page: ShowcaseCourseTreeRoute.page),
-    AutoRoute(page: ShowcaseCharacterPracticeRoute.page),
-    AutoRoute(page: ShowcaseMatchRoute.page),
+    AutoRoute(page: DemoLessonRoute.page, path: '/try', guards: [_argsGuard]),
+    AutoRoute(
+      page: FlashcardsRoute.page,
+      path: '/flashcards',
+      guards: [_argsGuard],
+    ),
+    AutoRoute(
+      page: ShowcaseLessonRoute.page,
+      path: '/showcase/lesson',
+      guards: [_argsGuard],
+    ),
+    AutoRoute(page: ShowcaseCourseTreeRoute.page, path: '/showcase/path'),
+    AutoRoute(
+      page: ShowcaseCharacterPracticeRoute.page,
+      path: '/showcase/letters',
+    ),
+    AutoRoute(page: ShowcaseMatchRoute.page, path: '/showcase/match'),
     RedirectRoute(path: '/login', redirectTo: '/'),
-    AutoRoute(page: LoginRoute.page),
-    AutoRoute(page: LangChoiceRoute.page, guards: [_authGuard]),
+    AutoRoute(page: LoginRoute.page, path: '/sign-in'),
+    AutoRoute(
+      page: LangChoiceRoute.page,
+      path: '/choose-language',
+      guards: [_authGuard],
+    ),
     RedirectRoute(path: '/home/script', redirectTo: '/script'),
     AutoRoute(
       page: ScriptRoute.page,
@@ -61,20 +78,37 @@ class AppRouter extends RootStackRouter {
         AutoRoute(page: ShopRoute.page, path: 'practice'),
       ],
     ),
-    // The address home had before its tabs were routes.
+    // Addresses from before every page named its own.
     RedirectRoute(path: '/home-route', redirectTo: '/home'),
+    RedirectRoute(path: '/splash-route', redirectTo: '/'),
+    RedirectRoute(path: '/login-route', redirectTo: '/sign-in'),
+    RedirectRoute(path: '/lang-choice-route', redirectTo: '/choose-language'),
+    RedirectRoute(path: '/settings-route', redirectTo: '/settings'),
+    RedirectRoute(path: '/match-words-route', redirectTo: '/match'),
+    RedirectRoute(path: '/activity-feed-route', redirectTo: '/activity'),
     AutoRoute(
       page: LessonRoute.page,
+      path: '/lesson',
       guards: [_authGuard, _languageGuard, _argsGuard],
     ),
     AutoRoute(
       page: VowelAndConsonantLearningRoute.page,
+      path: '/letters',
       guards: [_authGuard, _languageGuard, _argsGuard],
     ),
-    AutoRoute(page: MatchWordsRoute.page, guards: [_authGuard, _languageGuard]),
-    AutoRoute(page: SettingsRoute.page, guards: [_authGuard, _languageGuard]),
+    AutoRoute(
+      page: MatchWordsRoute.page,
+      path: '/match',
+      guards: [_authGuard, _languageGuard],
+    ),
+    AutoRoute(
+      page: SettingsRoute.page,
+      path: '/settings',
+      guards: [_authGuard, _languageGuard],
+    ),
     AutoRoute(
       page: ActivityFeedRoute.page,
+      path: '/activity',
       guards: [_authGuard, _languageGuard],
     ),
     // An address nobody has goes to the start rather than a blank page.

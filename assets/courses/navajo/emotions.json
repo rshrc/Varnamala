@@ -1,0 +1,532 @@
+{
+  "course": "emotions",
+  "title": "Emotions",
+  "description": "Happy, tired, hungry, fond of someone: say how you feel.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "Happy",
+      "questions": [
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shił hózhǫ́.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am tired.",
+            "I am happy.",
+            "I am hungry."
+          ],
+          "correctAnswer": "I am happy."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Nił hózhǫ́ísh?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Aooʼ, dichin.",
+            "Aooʼ, ayóó shił hózhǫ́.",
+            "Dooda, kintahgóó."
+          ],
+          "correctAnswer": "Aooʼ, ayóó shił hózhǫ́.",
+          "translatedSentence": "Yes, I am very happy."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shimá bił hózhǫ́.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My mother is happy.",
+            "My mother is tired.",
+            "My mother is sick."
+          ],
+          "correctAnswer": "My mother is happy."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Nił hózhǫ́, shił hózhǫ́.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "You are tired, I am tired.",
+            "You are happy, I am tired.",
+            "You are happy, I am happy."
+          ],
+          "correctAnswer": "You are happy, I am happy."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Haʼátʼíí biniinaa nił hózhǫ́?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Shimá kintahdi.",
+            "Dooda, tó.",
+            "Shimá níyá."
+          ],
+          "correctAnswer": "Shimá níyá.",
+          "translatedSentence": "My mother arrived."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Awééʼ adloh.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The baby is laughing.",
+            "The baby is crying.",
+            "The baby is sleeping."
+          ],
+          "correctAnswer": "The baby is laughing."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Dííjį́ shił hózhǫ́ dóó shił yáʼátʼééh.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Today I am happy and tired.",
+            "Today I am happy and well.",
+            "Tomorrow I will be happy."
+          ],
+          "correctAnswer": "Today I am happy and well."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Shikʼis níyá!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Aooʼ, bááh ílį́.",
+            "Dooda, dichin.",
+            "Aooʼ, ayóó shił hózhǫ́!"
+          ],
+          "correctAnswer": "Aooʼ, ayóó shił hózhǫ́!",
+          "translatedSentence": "Yes, I am very happy!"
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Tired, hungry, thirsty",
+      "questions": [
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Chʼééh déyá dóó dichin nishłį́.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am tired and hungry.",
+            "I am happy and hungry.",
+            "I am tired and thirsty."
+          ],
+          "correctAnswer": "I am tired and hungry."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Dibááʼísh nínízin?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Aooʼ, dibááʼ nishłį́. Tó nisin.",
+            "Aooʼ, chʼééh.",
+            "Dooda, kintahdi."
+          ],
+          "correctAnswer": "Aooʼ, dibááʼ nishłį́. Tó nisin.",
+          "translatedSentence": "Yes, I am thirsty. I want water."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Dibááʼ nishłį́.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am hungry.",
+            "I am thirsty.",
+            "I am tired."
+          ],
+          "correctAnswer": "I am thirsty."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shiʼałchíní dichin daniłį́.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My children are tired.",
+            "My children are happy.",
+            "My children are hungry."
+          ],
+          "correctAnswer": "My children are hungry."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Dichin nílį́ísh?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Aooʼ, bááh nisin.",
+            "Aooʼ, tó.",
+            "Dooda, kintahgóó."
+          ],
+          "correctAnswer": "Aooʼ, bááh nisin.",
+          "translatedSentence": "Yes, I want bread."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Naanish biniinaa chʼééh déyá.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am happy because of work.",
+            "I am hungry because of work.",
+            "I am tired because of work."
+          ],
+          "correctAnswer": "I am tired because of work."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Kʼad doo dichin nishłį́ da.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Now I am not hungry.",
+            "Now I am hungry.",
+            "Now I am not tired."
+          ],
+          "correctAnswer": "Now I am not hungry."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Chʼééh díníyá, shikʼis?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Aooʼ, bááh ílį́.",
+            "Dooda, dibé.",
+            "Aooʼ, tʼáá áłchʼídí."
+          ],
+          "correctAnswer": "Aooʼ, tʼáá áłchʼídí.",
+          "translatedSentence": "Yes, a little."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "Liking and not liking",
+      "questions": [
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Dibé bitsįʼ shił likan.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I do not like mutton.",
+            "I like mutton.",
+            "I want mutton."
+          ],
+          "correctAnswer": "I like mutton."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Gohwééh nił likanísh?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Dooda, kintahgóó.",
+            "Dooda, dééh shił likan.",
+            "Aooʼ, naadiin."
+          ],
+          "correctAnswer": "Dooda, dééh shił likan.",
+          "translatedSentence": "No, I like tea."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Díí doo shił yáʼátʼééh da.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I like this.",
+            "This is beautiful.",
+            "I do not like this."
+          ],
+          "correctAnswer": "I do not like this."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Haiʼ doo shił yáʼátʼééh da.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I like winter.",
+            "I do not like summer.",
+            "I do not like winter."
+          ],
+          "correctAnswer": "I do not like winter."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Kintah nił yáʼátʼéehísh?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Aooʼ, kintahgóó déyá.",
+            "Aooʼ, kintah shił yáʼátʼééh.",
+            "Dooda, bááh."
+          ],
+          "correctAnswer": "Aooʼ, kintah shił yáʼátʼééh.",
+          "translatedSentence": "Yes, I like town."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Diné bizaad shił yáʼátʼééh.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I do not like the Navajo language.",
+            "I like the Navajo language.",
+            "I speak the Navajo language."
+          ],
+          "correctAnswer": "I like the Navajo language."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Tʼóó baʼįįh.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "It is good.",
+            "It is beautiful.",
+            "It is bad."
+          ],
+          "correctAnswer": "It is bad."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Díí nił yáʼátʼéehísh?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Dooda, tó.",
+            "Aooʼ, kintahgóó.",
+            "Dooda, tʼóó baʼįįh."
+          ],
+          "correctAnswer": "Dooda, tʼóó baʼįįh.",
+          "translatedSentence": "No, it is bad."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "Crying and laughing",
+      "questions": [
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Awééʼ yicha.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The baby is laughing.",
+            "The baby is crying.",
+            "The baby is hungry."
+          ],
+          "correctAnswer": "The baby is crying."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Haʼátʼíí biniinaa awééʼ yicha?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Dichin.",
+            "Adloh.",
+            "Nizhóní."
+          ],
+          "correctAnswer": "Dichin.",
+          "translatedSentence": "He is hungry."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shideezhí yicha.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My younger sister is crying.",
+            "My younger sister is laughing.",
+            "My older sister is crying."
+          ],
+          "correctAnswer": "My younger sister is crying."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shicheii ayóó adloh.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My grandfather cries a lot.",
+            "My grandfather laughs a lot.",
+            "My grandfather works a lot."
+          ],
+          "correctAnswer": "My grandfather laughs a lot."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Haʼátʼíísh baa nił hózhǫ́?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Shimásání yicha.",
+            "Dooda, bááh.",
+            "Shimásání haneʼ baa shił hózhǫ́."
+          ],
+          "correctAnswer": "Shimásání haneʼ baa shił hózhǫ́.",
+          "translatedSentence": "I am happy about my grandmother's story."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Awééʼ doo yicha da, kʼad adloh.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The baby is not crying, now he is laughing.",
+            "The baby is crying, now he is hungry.",
+            "The baby is laughing, now he is crying."
+          ],
+          "correctAnswer": "The baby is not crying, now he is laughing."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shitsiliʼ yicha, bitsiitʼaʼ neezgai.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My younger brother is laughing, his head hurts.",
+            "My younger brother is crying, he is hungry.",
+            "My younger brother is crying, his head hurts."
+          ],
+          "correctAnswer": "My younger brother is crying, his head hurts."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Haʼátʼíísh baa nadloh?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Łééchąąʼí nisin.",
+            "Łééchąąʼí łizhin.",
+            "Łééchąąʼí baa nishdloh."
+          ],
+          "correctAnswer": "Łééchąąʼí baa nishdloh.",
+          "translatedSentence": "I am laughing at the dog."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "Love and care",
+      "questions": [
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ayóó ánóshʼní.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I love you.",
+            "I miss you.",
+            "I know you."
+          ],
+          "correctAnswer": "I love you."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ayóó ánóshʼní, shimá.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ayóó ánóshʼní ałdóʼ, shiyáázh.",
+            "Kintahgóó déyá.",
+            "Dooda, bááh."
+          ],
+          "correctAnswer": "Ayóó ánóshʼní ałdóʼ, shiyáázh.",
+          "translatedSentence": "I love you too, my son."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shikʼéí shił nizhóní.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My relatives are far from me.",
+            "My relatives are dear to me.",
+            "My relatives are angry with me."
+          ],
+          "correctAnswer": "My relatives are dear to me."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shimásání ayóó shił nizhóní.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My grandmother is very dear to me.",
+            "My grandmother is very tired.",
+            "My grandmother is very far."
+          ],
+          "correctAnswer": "My grandmother is very dear to me."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Nimá nił nizhóníísh?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Aooʼ, shimá kintahgóó.",
+            "Dooda, tó.",
+            "Aooʼ, shimá ayóó shił nizhóní."
+          ],
+          "correctAnswer": "Aooʼ, shimá ayóó shił nizhóní.",
+          "translatedSentence": "Yes, my mother is very dear to me."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Hazhóʼó, shiyáázh.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Take care, my son.",
+            "Go quickly, my son.",
+            "Thank you, my son."
+          ],
+          "correctAnswer": "Take care, my son."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shimá dóó shizhéʼé shá nizhóní.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My mother and father are good to me.",
+            "My mother and father are tired.",
+            "My mother and father are far away."
+          ],
+          "correctAnswer": "My mother and father are good to me."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ahéheeʼ, shikʼis.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Dichin nishłį́.",
+            "Tʼáá íiyisíí ahéheeʼ, shikʼis.",
+            "Bááh nisin."
+          ],
+          "correctAnswer": "Tʼáá íiyisíí ahéheeʼ, shikʼis.",
+          "translatedSentence": "Thank you very much, my friend."
+        }
+      ]
+    }
+  ]
+}

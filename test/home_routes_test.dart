@@ -65,6 +65,31 @@ void main() {
     expect(opens('/home/script'), [ScriptRoute.name]);
     expect(opens('/home-route').first, HomeRoute.name);
     expect(opens('/nowhere'), [SplashRoute.name]);
+    for (final (old, page) in [
+      ('/lang-choice-route', LangChoiceRoute.name),
+      ('/login-route', LoginRoute.name),
+      ('/settings-route', SettingsRoute.name),
+      ('/match-words-route', MatchWordsRoute.name),
+      ('/activity-feed-route', ActivityFeedRoute.name),
+    ]) {
+      expect(opens(old), [page], reason: old);
+    }
+  });
+
+  test('no address says "route"', () {
+    // AutoRoute names a page without a path after its class, which put
+    // /lang-choice-route in the address bar. Every page names its own.
+    Iterable<AutoRoute> pages(List<AutoRoute> routes) => routes.expand(
+      (route) => [
+        if (route is! RedirectRoute) route,
+        ...pages(route.children ?? const []),
+      ],
+    );
+    for (final route in pages(AppRouter().routes)) {
+      expect(route.path, isNot(contains('route')), reason: route.name);
+    }
+    expect(opens('/choose-language'), [LangChoiceRoute.name]);
+    expect(opens('/sign-in'), [LoginRoute.name]);
   });
 
   testWidgets('back returns to the page underneath', (tester) async {

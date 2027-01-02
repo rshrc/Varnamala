@@ -1,0 +1,721 @@
+{
+  "course": "home",
+  "title": "At Home",
+  "description": "The vocabulary of the place you actually live in.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "Rooms of a house",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ton appartement a combien de pièces?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Trois: un salon et deux chambres.",
+            "Trois étages.",
+            "Trois euros."
+          ],
+          "correctAnswer": "Trois: un salon et deux chambres.",
+          "translatedSentence": "Three: a living room and two bedrooms."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "La cuisine est petite mais lumineuse.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The kitchen is big but dark.",
+            "The kitchen is small but bright.",
+            "The bathroom is small but bright."
+          ],
+          "correctAnswer": "The kitchen is small but bright."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Où sont les toilettes?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Au fond du couloir, à droite.",
+            "Elles sont propres.",
+            "Dans la voiture."
+          ],
+          "correctAnswer": "Au fond du couloir, à droite.",
+          "translatedSentence": "At the end of the corridor, on the right."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ma chambre donne sur la cour.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My bedroom looks onto the street.",
+            "My kitchen looks onto the courtyard.",
+            "My bedroom looks onto the courtyard."
+          ],
+          "correctAnswer": "My bedroom looks onto the courtyard."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Il y a un balcon?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, il est au premier.",
+            "Oui, avec une vue sur la Saône.",
+            "Non, il est cassé."
+          ],
+          "correctAnswer": "Oui, avec une vue sur la Saône.",
+          "translatedSentence": "Yes, with a view of the Saône."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "On mange dans la salle à manger le dimanche.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We eat in the kitchen on Sundays.",
+            "We never eat in the dining room.",
+            "We eat in the dining room on Sundays."
+          ],
+          "correctAnswer": "We eat in the dining room on Sundays."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu travailles dans ta chambre?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Non, j'ai un petit bureau.",
+            "Oui, je dors bien.",
+            "Non, je travaille demain."
+          ],
+          "correctAnswer": "Non, j'ai un petit bureau.",
+          "translatedSentence": "No, I have a small study."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "La salle de bains est à côté de la chambre.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The bathroom is opposite the kitchen.",
+            "The bedroom has no bathroom.",
+            "The bathroom is next to the bedroom."
+          ],
+          "correctAnswer": "The bathroom is next to the bedroom."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vous habitez à quel étage?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Au numéro quatre.",
+            "Au quatrième, sans ascenseur!",
+            "Avec mes parents."
+          ],
+          "correctAnswer": "Au quatrième, sans ascenseur!",
+          "translatedSentence": "On the fourth floor, with no lift!"
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Everyday things",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu as vu mes clés?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Elles sont sur la table de l'entrée.",
+            "Elles sont à moi.",
+            "Oui, j'ai une voiture."
+          ],
+          "correctAnswer": "Elles sont sur la table de l'entrée.",
+          "translatedSentence": "They are on the table by the door."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Il n'y a plus de papier toilette.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "There is a lot of toilet paper.",
+            "There is no more toilet paper.",
+            "The toilet is broken."
+          ],
+          "correctAnswer": "There is no more toilet paper."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Où est la télécommande?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sous le coussin du canapé.",
+            "Elle marche bien.",
+            "Elle est noire."
+          ],
+          "correctAnswer": "Sous le coussin du canapé.",
+          "translatedSentence": "Under the sofa cushion."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "J'ai besoin d'une ampoule pour la lampe.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I need a new lamp.",
+            "The lamp has a new bulb.",
+            "I need a bulb for the lamp."
+          ],
+          "correctAnswer": "I need a bulb for the lamp."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu as un chargeur de téléphone?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, il est chargé.",
+            "Oui, dans le tiroir du bureau.",
+            "Non, je n'ai pas faim."
+          ],
+          "correctAnswer": "Oui, dans le tiroir du bureau.",
+          "translatedSentence": "Yes, in the desk drawer."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Le frigo fait un drôle de bruit.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The fridge is very quiet.",
+            "The fridge is making a strange noise.",
+            "The fridge is empty."
+          ],
+          "correctAnswer": "The fridge is making a strange noise."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Je peux prendre une serviette?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, elle est sale.",
+            "Bien sûr, dans l'armoire.",
+            "Non, c'est ma sœur."
+          ],
+          "correctAnswer": "Bien sûr, dans l'armoire.",
+          "translatedSentence": "Of course, in the wardrobe."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mets les assiettes dans le placard.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Take the plates out of the cupboard.",
+            "Put the plates in the cupboard.",
+            "Put the plates on the table."
+          ],
+          "correctAnswer": "Put the plates in the cupboard."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Il y a un parapluie?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, il pleut.",
+            "Oui, derrière la porte.",
+            "Non, il fait beau."
+          ],
+          "correctAnswer": "Oui, derrière la porte.",
+          "translatedSentence": "Yes, behind the door."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "Cleaning and cooking",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu peux faire la vaisselle?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, elle est propre.",
+            "Non, je n'ai pas de vaisselle.",
+            "D'accord, après le film."
+          ],
+          "correctAnswer": "D'accord, après le film.",
+          "translatedSentence": "All right, after the film."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "C'est mon tour de passer l'aspirateur.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "It is my turn to vacuum.",
+            "It is your turn to vacuum.",
+            "The vacuum cleaner is broken."
+          ],
+          "correctAnswer": "It is my turn to vacuum."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "On fait quoi ce soir pour le dîner?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Un dhal avec du riz.",
+            "On dîne à huit heures.",
+            "Ce soir, il pleut."
+          ],
+          "correctAnswer": "Un dhal avec du riz.",
+          "translatedSentence": "A dhal with rice."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Le lave-linge est en panne.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The washing machine has broken down.",
+            "The washing machine is new.",
+            "The dishwasher has broken down."
+          ],
+          "correctAnswer": "The washing machine has broken down."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu sors la poubelle?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, elle est pleine d'amis.",
+            "Oui, c'est le jour du ramassage.",
+            "Non, je sors ce soir."
+          ],
+          "correctAnswer": "Oui, c'est le jour du ramassage.",
+          "translatedSentence": "Yes, it is collection day."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "J'ai brûlé le riz, désolé!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I burnt the rice, sorry!",
+            "I cooked the rice, enjoy!",
+            "I forgot the rice, sorry!"
+          ],
+          "correctAnswer": "I burnt the rice, sorry!"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Qui a fait le ménage cette semaine?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Le ménage est propre.",
+            "Cette semaine, il fait froid.",
+            "Moi, et c'est toi la semaine prochaine."
+          ],
+          "correctAnswer": "Moi, et c'est toi la semaine prochaine.",
+          "translatedSentence": "Me, and it is you next week."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Étends le linge sur le balcon.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Bring the washing in from the balcony.",
+            "Iron the washing on the balcony.",
+            "Hang the washing on the balcony."
+          ],
+          "correctAnswer": "Hang the washing on the balcony."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu peux mettre la table?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, la table est grande.",
+            "Non, elle est lourde.",
+            "Oui, on est combien?"
+          ],
+          "correctAnswer": "Oui, on est combien?",
+          "translatedSentence": "Yes, how many of us are there?"
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "Where things are",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Où est le sel?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Le sel est blanc.",
+            "Dans le placard, à côté du sucre.",
+            "Il y a trop de sel."
+          ],
+          "correctAnswer": "Dans le placard, à côté du sucre.",
+          "translatedSentence": "In the cupboard, next to the sugar."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Le chat dort sous le lit.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The cat is sleeping under the bed.",
+            "The cat is sleeping on the bed.",
+            "The dog is sleeping under the bed."
+          ],
+          "correctAnswer": "The cat is sleeping under the bed."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu as rangé mon livre où?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sur l'étagère, en haut.",
+            "Je l'ai lu.",
+            "Il est intéressant."
+          ],
+          "correctAnswer": "Sur l'étagère, en haut.",
+          "translatedSentence": "On the shelf, at the top."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Les chaussures restent devant la porte.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The shoes are behind the door.",
+            "The shoes stay in the bedroom.",
+            "The shoes stay in front of the door."
+          ],
+          "correctAnswer": "The shoes stay in front of the door."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Les verres sont où?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ils sont propres.",
+            "Au-dessus de l'évier.",
+            "Il y a de l'eau."
+          ],
+          "correctAnswer": "Au-dessus de l'évier.",
+          "translatedSentence": "Above the sink."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Il y a une plante entre le canapé et la fenêtre.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "There is a plant on the sofa.",
+            "There is a plant between the sofa and the window.",
+            "There is a window behind the sofa."
+          ],
+          "correctAnswer": "There is a plant between the sofa and the window."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Où je mets mon manteau?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Il fait froid dehors.",
+            "Sur le portemanteau, dans l'entrée.",
+            "Il est neuf."
+          ],
+          "correctAnswer": "Sur le portemanteau, dans l'entrée.",
+          "translatedSentence": "On the coat rack, in the hall."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mon vélo est dans la cave.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My bike is on the balcony.",
+            "My car is in the cellar.",
+            "My bike is in the cellar."
+          ],
+          "correctAnswer": "My bike is in the cellar."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Le sèche-cheveux est où?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Il est chaud.",
+            "Mes cheveux sont secs.",
+            "Dans le tiroir de la salle de bains."
+          ],
+          "correctAnswer": "Dans le tiroir de la salle de bains.",
+          "translatedSentence": "In the bathroom drawer."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "Guests at home",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Entrez, je vous en prie!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Merci, c'est très joli chez vous.",
+            "Merci, je sors.",
+            "Non, je suis dehors."
+          ],
+          "correctAnswer": "Merci, c'est très joli chez vous.",
+          "translatedSentence": "Thank you, your home is lovely."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Fais comme chez toi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Go home now.",
+            "I am at your home.",
+            "Make yourself at home."
+          ],
+          "correctAnswer": "Make yourself at home."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vous voulez boire quelque chose?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, je veux manger.",
+            "Un verre d'eau, s'il vous plaît.",
+            "Non, je ne bois pas d'eau."
+          ],
+          "correctAnswer": "Un verre d'eau, s'il vous plaît.",
+          "translatedSentence": "A glass of water, please."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "On a des invités samedi soir.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We have guests on Saturday evening.",
+            "We are guests on Saturday evening.",
+            "We had guests last Saturday."
+          ],
+          "correctAnswer": "We have guests on Saturday evening."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Je peux enlever mes chaussures?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, elles sont belles.",
+            "Non, je n'ai pas de chaussures.",
+            "Oui, si tu veux, voilà des chaussons."
+          ],
+          "correctAnswer": "Oui, si tu veux, voilà des chaussons.",
+          "translatedSentence": "Yes, if you like, here are some slippers."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mes beaux-parents restent une semaine chez nous.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My in-laws stayed with us last week.",
+            "We are staying with my in-laws.",
+            "My in-laws are staying with us for a week."
+          ],
+          "correctAnswer": "My in-laws are staying with us for a week."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu restes dîner?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, je reste à Lyon.",
+            "Non, je n'ai pas de dîner.",
+            "Avec plaisir, si ça ne te dérange pas."
+          ],
+          "correctAnswer": "Avec plaisir, si ça ne te dérange pas.",
+          "translatedSentence": "With pleasure, if that is all right with you."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Le canapé se transforme en lit.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The sofa turns into a bed.",
+            "The bed turns into a sofa.",
+            "The sofa is in the bedroom."
+          ],
+          "correctAnswer": "The sofa turns into a bed."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Merci pour cette belle soirée!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Bonsoir, entrez.",
+            "De rien, c'est cher.",
+            "Merci d'être venus, revenez vite!"
+          ],
+          "correctAnswer": "Merci d'être venus, revenez vite!",
+          "translatedSentence": "Thanks for coming, come back soon!"
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "title": "Rent and repairs",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Le loyer est payé quand?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Le cinq de chaque mois.",
+            "Il est de six cents euros.",
+            "Au propriétaire."
+          ],
+          "correctAnswer": "Le cinq de chaque mois.",
+          "translatedSentence": "On the fifth of each month."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Le chauffage ne marche pas depuis lundi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The heating has not worked since Monday.",
+            "The heating works well since Monday.",
+            "The heating will be fixed on Monday."
+          ],
+          "correctAnswer": "The heating has not worked since Monday."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Il y a une fuite sous l'évier.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, il est propre.",
+            "J'appelle le plombier.",
+            "Non, je lave les mains."
+          ],
+          "correctAnswer": "J'appelle le plombier.",
+          "translatedSentence": "I will call the plumber."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Le propriétaire vient réparer la fenêtre demain.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The landlord repaired the window yesterday.",
+            "The landlord is selling the window.",
+            "The landlord is coming to repair the window tomorrow."
+          ],
+          "correctAnswer": "The landlord is coming to repair the window tomorrow."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Les charges sont comprises?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, je comprends.",
+            "Non, je paie en liquide.",
+            "Oui, sauf l'électricité."
+          ],
+          "correctAnswer": "Oui, sauf l'électricité.",
+          "translatedSentence": "Yes, except electricity."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je cherche un appartement plus grand.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I found a bigger flat.",
+            "I am looking for a smaller flat.",
+            "I am looking for a bigger flat."
+          ],
+          "correctAnswer": "I am looking for a bigger flat."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Il faut combien pour la caution?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Un mois de vacances.",
+            "Il faut un stylo.",
+            "Un mois de loyer."
+          ],
+          "correctAnswer": "Un mois de loyer.",
+          "translatedSentence": "One month's rent."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Le bail dure trois ans.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The lease lasts three years.",
+            "The lease ends in three months.",
+            "The flat is three years old."
+          ],
+          "correctAnswer": "The lease lasts three years."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vous pouvez venir voir la porte?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, elle est ouverte.",
+            "Non, je ne vois pas.",
+            "Oui, je passe cet après-midi."
+          ],
+          "correctAnswer": "Oui, je passe cet après-midi.",
+          "translatedSentence": "Yes, I will come by this afternoon."
+        }
+      ]
+    }
+  ]
+}

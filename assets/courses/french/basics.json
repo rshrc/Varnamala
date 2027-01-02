@@ -1,0 +1,530 @@
+{
+  "course": "basics",
+  "title": "Basics",
+  "description": "I am, you are, and this: the sentences everything else builds on.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "I am, you are",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu es étudiant?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, je suis étudiant.",
+            "J'ai soif.",
+            "Il fait froid."
+          ],
+          "correctAnswer": "Oui, je suis étudiant.",
+          "translatedSentence": "Yes, I am a student."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je suis français.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "She is French.",
+            "I am French.",
+            "You are French."
+          ],
+          "correctAnswer": "I am French."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Tu es professeur.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am a teacher.",
+            "He is a doctor.",
+            "You are a teacher."
+          ],
+          "correctAnswer": "You are a teacher."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Comment tu t'appelles?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Je m'appelle Léa.",
+            "Je suis fatigué.",
+            "C'est un livre."
+          ],
+          "correctAnswer": "Je m'appelle Léa.",
+          "translatedSentence": "My name is Léa."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Elle est médecin.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "She is a teacher.",
+            "She is a doctor.",
+            "He is a doctor."
+          ],
+          "correctAnswer": "She is a doctor."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "C'est mon ami.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "This is my brother.",
+            "He is your friend.",
+            "This is my friend."
+          ],
+          "correctAnswer": "This is my friend."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Nous sommes ici.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We are here.",
+            "You are here.",
+            "They are there."
+          ],
+          "correctAnswer": "We are here."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vous êtes d'où?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "J'ai vingt ans.",
+            "Je suis de Lyon.",
+            "Je m'appelle Hugo."
+          ],
+          "correctAnswer": "Je suis de Lyon.",
+          "translatedSentence": "I am from Lyon."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Hungry and thirsty",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu as faim?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "C'est ma sœur.",
+            "Oui, j'ai très faim.",
+            "Non, je suis ici."
+          ],
+          "correctAnswer": "Oui, j'ai très faim.",
+          "translatedSentence": "Yes, I am very hungry."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "J'ai soif.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am hungry.",
+            "I am tired.",
+            "I am thirsty."
+          ],
+          "correctAnswer": "I am thirsty."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Il a froid.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "He is cold.",
+            "He is hot.",
+            "She is cold."
+          ],
+          "correctAnswer": "He is cold."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu veux de l'eau?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Il pleut.",
+            "Oui, merci.",
+            "Je suis médecin."
+          ],
+          "correctAnswer": "Oui, merci.",
+          "translatedSentence": "Yes, thank you."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je suis fatigué.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am thirsty.",
+            "You are tired.",
+            "I am tired."
+          ],
+          "correctAnswer": "I am tired."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Nous avons chaud.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We are hot.",
+            "We are cold.",
+            "They are hot."
+          ],
+          "correctAnswer": "We are hot."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Elle a sommeil.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "He is sleepy.",
+            "She is sleepy.",
+            "She is hungry."
+          ],
+          "correctAnswer": "She is sleepy."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu as soif?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, c'est mon père.",
+            "Il fait beau.",
+            "Non merci, ça va."
+          ],
+          "correctAnswer": "Non merci, ça va.",
+          "translatedSentence": "No thanks, I'm fine."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "Family",
+      "questions": [
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Voici ma mère.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "This is my sister.",
+            "Here is my father.",
+            "This is my mother."
+          ],
+          "correctAnswer": "This is my mother."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mon frère a dix ans.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My brother is ten.",
+            "My sister is ten.",
+            "My brother is two."
+          ],
+          "correctAnswer": "My brother is ten."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu as des frères?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, il fait chaud.",
+            "Oui, j'ai un frère et une sœur.",
+            "Non, j'ai soif."
+          ],
+          "correctAnswer": "Oui, j'ai un frère et une sœur.",
+          "translatedSentence": "Yes, I have a brother and a sister."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ma grand-mère habite à Paris.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My grandfather lives in Paris.",
+            "My mother works in Paris.",
+            "My grandmother lives in Paris."
+          ],
+          "correctAnswer": "My grandmother lives in Paris."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Le bébé dort.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The baby is sleeping.",
+            "The baby is eating.",
+            "The dog is sleeping."
+          ],
+          "correctAnswer": "The baby is sleeping."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "C'est mon père.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "He is your father.",
+            "This is my father.",
+            "This is my grandfather."
+          ],
+          "correctAnswer": "This is my father."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "C'est qui?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "J'ai faim.",
+            "Il est huit heures.",
+            "C'est ma cousine."
+          ],
+          "correctAnswer": "C'est ma cousine.",
+          "translatedSentence": "That's my cousin."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Nous sommes une grande famille.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We are a big family.",
+            "We are a small family.",
+            "They are a big family."
+          ],
+          "correctAnswer": "We are a big family."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "Going places",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu vas où?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Je vais à l'école.",
+            "Je suis fatigué.",
+            "C'est ma mère."
+          ],
+          "correctAnswer": "Je vais à l'école.",
+          "translatedSentence": "I'm going to school."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je vais au marché.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am at the market.",
+            "I am going to the market.",
+            "I am going to the station."
+          ],
+          "correctAnswer": "I am going to the market."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Elle va à la gare.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "She is going to school.",
+            "He is going to the station.",
+            "She is going to the station."
+          ],
+          "correctAnswer": "She is going to the station."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "On prend le bus?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Non, on y va à pied.",
+            "Oui, j'ai faim.",
+            "Je m'appelle Hugo."
+          ],
+          "correctAnswer": "Non, on y va à pied.",
+          "translatedSentence": "No, let's walk there."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "La banque est à gauche.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The station is on the left.",
+            "The bank is on the left.",
+            "The bank is on the right."
+          ],
+          "correctAnswer": "The bank is on the left."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Le musée est près d'ici.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The museum is far from here.",
+            "The market is near here.",
+            "The museum is near here."
+          ],
+          "correctAnswer": "The museum is near here."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Nous rentrons à la maison.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We are going home.",
+            "We are leaving home.",
+            "They are going home."
+          ],
+          "correctAnswer": "We are going home."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "C'est loin?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Merci, j'ai soif.",
+            "Non, c'est tout près.",
+            "Oui, je suis professeur."
+          ],
+          "correctAnswer": "Non, c'est tout près.",
+          "translatedSentence": "No, it's very close."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "Numbers and weather",
+      "questions": [
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Il fait beau aujourd'hui.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "It is raining today.",
+            "The weather is nice today.",
+            "It is cold today."
+          ],
+          "correctAnswer": "The weather is nice today."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Il pleut.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "It is snowing.",
+            "It is hot.",
+            "It is raining."
+          ],
+          "correctAnswer": "It is raining."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Il fait quel temps?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Il fait froid.",
+            "J'ai deux frères.",
+            "C'est ma maison."
+          ],
+          "correctAnswer": "Il fait froid.",
+          "translatedSentence": "It's cold."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "J'ai trois chats.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I have three dogs.",
+            "I have three cats.",
+            "I have two cats."
+          ],
+          "correctAnswer": "I have three cats."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Il est cinq heures.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "It is four o'clock.",
+            "It is five minutes past.",
+            "It is five o'clock."
+          ],
+          "correctAnswer": "It is five o'clock."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu as quel âge?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "J'ai vingt ans.",
+            "Il fait chaud.",
+            "Je vais à la gare."
+          ],
+          "correctAnswer": "J'ai vingt ans.",
+          "translatedSentence": "I am twenty."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Il fait chaud en été.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "It is hot in spring.",
+            "It is hot in summer.",
+            "It is cold in summer."
+          ],
+          "correctAnswer": "It is hot in summer."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Il neige en hiver.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "It rains in winter.",
+            "It snows in autumn.",
+            "It snows in winter."
+          ],
+          "correctAnswer": "It snows in winter."
+        }
+      ]
+    }
+  ]
+}

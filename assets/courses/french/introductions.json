@@ -1,0 +1,721 @@
+{
+  "course": "introductions",
+  "title": "Introductions",
+  "description": "Introduce yourself and get someone to open up.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "Name and hometown",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Comment vous appelez-vous?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "J'ai vingt ans.",
+            "J'habite ici.",
+            "Je m'appelle {name}."
+          ],
+          "correctAnswer": "Je m'appelle {name}.",
+          "translatedSentence": "My name is {name}."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je viens de Bombay.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I come from Mumbai.",
+            "I am going to Mumbai.",
+            "I live near Mumbai."
+          ],
+          "correctAnswer": "I come from Mumbai."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu viens d'où?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Je viens d'Inde, de Pune.",
+            "Je vais à Pune.",
+            "Je viens demain."
+          ],
+          "correctAnswer": "Je viens d'Inde, de Pune.",
+          "translatedSentence": "I come from India, from Pune."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "J'habite à Lyon depuis un mois.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am moving to Lyon next month.",
+            "I lived in Lyon for a year.",
+            "I have lived in Lyon for a month."
+          ],
+          "correctAnswer": "I have lived in Lyon for a month."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "C'est ton prénom?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, c'est mon frère.",
+            "Oui, et mon nom, c'est Sharma.",
+            "Non, c'est loin."
+          ],
+          "correctAnswer": "Oui, et mon nom, c'est Sharma.",
+          "translatedSentence": "Yes, and my surname is Sharma."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mon nom de famille est difficile.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My first name is easy.",
+            "My family is difficult.",
+            "My surname is difficult."
+          ],
+          "correctAnswer": "My surname is difficult."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vous habitez dans quel quartier?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Près de la place Bellecour.",
+            "J'habite avec ma sœur.",
+            "Depuis deux ans."
+          ],
+          "correctAnswer": "Près de la place Bellecour.",
+          "translatedSentence": "Near the place Bellecour."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ma ville est au bord de la mer.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My town is in the mountains.",
+            "My mother is at the seaside.",
+            "My town is by the sea."
+          ],
+          "correctAnswer": "My town is by the sea."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vous êtes indien?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, je suis né à Delhi.",
+            "Oui, je parle indien.",
+            "Non, je suis fatigué."
+          ],
+          "correctAnswer": "Oui, je suis né à Delhi.",
+          "translatedSentence": "Yes, I was born in Delhi."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Age and work",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu as quel âge?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "J'ai deux frères.",
+            "Il est huit heures.",
+            "J'ai vingt-huit ans."
+          ],
+          "correctAnswer": "J'ai vingt-huit ans.",
+          "translatedSentence": "I am twenty-eight."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je suis ingénieur.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am a teacher.",
+            "I want to be an engineer.",
+            "I am an engineer."
+          ],
+          "correctAnswer": "I am an engineer."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Qu'est-ce que vous faites dans la vie?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Je vais bien, merci.",
+            "J'habite à Lyon.",
+            "Je suis infirmière à l'hôpital."
+          ],
+          "correctAnswer": "Je suis infirmière à l'hôpital.",
+          "translatedSentence": "I am a nurse at the hospital."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je travaille dans une banque.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am going to the bank.",
+            "I work in a bank.",
+            "I worked in a bank."
+          ],
+          "correctAnswer": "I work in a bank."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu es étudiant ou tu travailles?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Je fais un master à l'université.",
+            "Je travaille à pied.",
+            "Je suis content."
+          ],
+          "correctAnswer": "Je fais un master à l'université.",
+          "translatedSentence": "I am doing a master's at the university."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Elle cherche du travail.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "She has a lot of work.",
+            "She is looking for work.",
+            "She finished work."
+          ],
+          "correctAnswer": "She is looking for work."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vous travaillez où?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Dans une entreprise de logiciels.",
+            "À huit heures.",
+            "Avec plaisir."
+          ],
+          "correctAnswer": "Dans une entreprise de logiciels.",
+          "translatedSentence": "At a software company."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je commence mon nouveau travail lundi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I start my new job on Monday.",
+            "I finished my old job on Monday.",
+            "I found a new job on Monday."
+          ],
+          "correctAnswer": "I start my new job on Monday."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ça te plaît, ton travail?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, j'ai vingt ans.",
+            "Non, je ne mange pas.",
+            "Oui, mes collègues sont sympas."
+          ],
+          "correctAnswer": "Oui, mes collègues sont sympas.",
+          "translatedSentence": "Yes, my colleagues are nice."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "Languages you speak",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vous parlez français?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, je suis à Paris.",
+            "Non, je n'ai pas faim.",
+            "Un peu, j'apprends."
+          ],
+          "correctAnswer": "Un peu, j'apprends.",
+          "translatedSentence": "A little, I am learning."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je parle hindi et anglais.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I understand Hindi but not English.",
+            "I speak Hindi and English.",
+            "I am learning Hindi and English."
+          ],
+          "correctAnswer": "I speak Hindi and English."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu parles combien de langues?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "J'ai trois frères.",
+            "Trois: le marathi, l'hindi et l'anglais.",
+            "Je parle lentement."
+          ],
+          "correctAnswer": "Trois: le marathi, l'hindi et l'anglais.",
+          "translatedSentence": "Three: Marathi, Hindi and English."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je ne comprends pas bien.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I do not understand well.",
+            "I understand very well.",
+            "I do not speak well."
+          ],
+          "correctAnswer": "I do not understand well."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vous pouvez parler plus lentement?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Bien sûr, pardon.",
+            "Oui, je parle anglais.",
+            "Non, je suis pressé."
+          ],
+          "correctAnswer": "Bien sûr, pardon.",
+          "translatedSentence": "Of course, sorry."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "J'apprends le français depuis six mois.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I have been learning French for six months.",
+            "I learned French six months ago.",
+            "I will learn French in six months."
+          ],
+          "correctAnswer": "I have been learning French for six months."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Comment on dit \"thank you\" en français?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "On dit \"merci\".",
+            "On dit bonjour.",
+            "On est à Lyon."
+          ],
+          "correctAnswer": "On dit \"merci\".",
+          "translatedSentence": "You say \"merci\"."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ma mère parle seulement tamoul.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My mother also speaks Tamil.",
+            "My mother only speaks Tamil.",
+            "My mother speaks Tamil well."
+          ],
+          "correctAnswer": "My mother only speaks Tamil."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ton français est très bien!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Merci, je suis ingénieur.",
+            "Merci, mais j'ai encore un accent.",
+            "Oui, il est très grand."
+          ],
+          "correctAnswer": "Merci, mais j'ai encore un accent.",
+          "translatedSentence": "Thanks, but I still have an accent."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "Asking about someone",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Et toi, tu viens d'où?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Moi, j'ai trente ans.",
+            "Toi, tu es sympa.",
+            "Moi, je suis de Marseille."
+          ],
+          "correctAnswer": "Moi, je suis de Marseille.",
+          "translatedSentence": "Me, I am from Marseille."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Il est marié?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Is he a mechanic?",
+            "Is he married?",
+            "Is he tired?"
+          ],
+          "correctAnswer": "Is he married?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vous avez des enfants?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, un chat noir.",
+            "Non, je n'ai pas le temps.",
+            "Oui, une fille de six ans."
+          ],
+          "correctAnswer": "Oui, une fille de six ans.",
+          "translatedSentence": "Yes, a six-year-old daughter."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Qu'est-ce que tu aimes faire le week-end?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "What do you like doing at the weekend?",
+            "What are you doing this weekend?",
+            "What did you do at the weekend?"
+          ],
+          "correctAnswer": "What do you like doing at the weekend?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu es à Lyon pour combien de temps?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Depuis deux heures.",
+            "En train.",
+            "Pour deux ans, pour mon travail."
+          ],
+          "correctAnswer": "Pour deux ans, pour mon travail.",
+          "translatedSentence": "For two years, for my work."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Elle habite chez ses parents.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "She is going to her parents' place.",
+            "She lives with her parents.",
+            "She lives near her parents."
+          ],
+          "correctAnswer": "She lives with her parents."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vous êtes ici en vacances?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, je suis ici.",
+            "Non, je suis ici pour mes études.",
+            "Non, je n'ai pas de vacances."
+          ],
+          "correctAnswer": "Non, je suis ici pour mes études.",
+          "translatedSentence": "No, I am here for my studies."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Tu connais quelqu'un ici?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Do you know this place?",
+            "Do you know anyone here?",
+            "Is someone here?"
+          ],
+          "correctAnswer": "Do you know anyone here?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Pourquoi tu es venu en France?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "En avion.",
+            "Pour un nouveau travail.",
+            "Le mois dernier."
+          ],
+          "correctAnswer": "Pour un nouveau travail.",
+          "translatedSentence": "For a new job."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "This is my friend",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Je te présente Camille.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Camille est partie.",
+            "Enchanté, Camille!",
+            "Merci, Camille."
+          ],
+          "correctAnswer": "Enchanté, Camille!",
+          "translatedSentence": "Nice to meet you, Camille!"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "C'est ma voisine, Madame Roux.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "This is my teacher, Madame Roux.",
+            "This is my neighbour, Madame Roux.",
+            "This is my neighbour's house."
+          ],
+          "correctAnswer": "This is my neighbour, Madame Roux."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vous vous connaissez?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, je connais Lyon.",
+            "Oui, on travaille ensemble.",
+            "Non, je ne sais pas."
+          ],
+          "correctAnswer": "Oui, on travaille ensemble.",
+          "translatedSentence": "Yes, we work together."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Nous sommes amis depuis l'école.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We met at school yesterday.",
+            "We have been friends since school.",
+            "We are friends from work."
+          ],
+          "correctAnswer": "We have been friends since school."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "C'est qui, la fille avec Karim?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "C'est à Karim.",
+            "C'est sa sœur, Nadia.",
+            "C'est une fille gentille."
+          ],
+          "correctAnswer": "C'est sa sœur, Nadia.",
+          "translatedSentence": "It's his sister, Nadia."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Voici mon colocataire, Thomas.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Here is my flatmate, Thomas.",
+            "Here is my colleague, Thomas.",
+            "Thomas is my cousin."
+          ],
+          "correctAnswer": "Here is my flatmate, Thomas."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu peux me présenter à ton chef?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, c'est mon chef.",
+            "Oui, viens, il est là-bas.",
+            "Non, je suis fatigué."
+          ],
+          "correctAnswer": "Oui, viens, il est là-bas.",
+          "translatedSentence": "Yes, come, he is over there."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "On s'est rencontrés au cours de français.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We will meet at French class.",
+            "We met at French class.",
+            "We teach the French class."
+          ],
+          "correctAnswer": "We met at French class."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ravi de vous connaître.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Moi non plus.",
+            "Je vous connais.",
+            "Moi aussi, enchanté."
+          ],
+          "correctAnswer": "Moi aussi, enchanté.",
+          "translatedSentence": "Me too, pleased to meet you."
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "title": "Numbers and staying in touch",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu as un numéro de téléphone?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, j'ai un téléphone rouge.",
+            "Non, je n'ai pas de frère.",
+            "Oui, c'est le zéro six, douze, trente-quatre..."
+          ],
+          "correctAnswer": "Oui, c'est le zéro six, douze, trente-quatre...",
+          "translatedSentence": "Yes, it's oh six, twelve, thirty-four."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je t'envoie un message ce soir.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I sent you a message last night.",
+            "Send me a message tonight.",
+            "I will send you a message tonight."
+          ],
+          "correctAnswer": "I will send you a message tonight."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vous avez une adresse e-mail?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, je vous l'écris ici.",
+            "Oui, j'habite ici.",
+            "Non, je n'ai pas d'argent."
+          ],
+          "correctAnswer": "Oui, je vous l'écris ici.",
+          "translatedSentence": "Yes, I will write it here for you."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Appelle-moi quand tu arrives.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Call me before you leave.",
+            "I will call you when I arrive.",
+            "Call me when you arrive."
+          ],
+          "correctAnswer": "Call me when you arrive."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "On se revoit quand?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, je te vois.",
+            "Samedi, au café?",
+            "Non, je ne vois pas."
+          ],
+          "correctAnswer": "Samedi, au café?",
+          "translatedSentence": "Saturday, at the café?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mon numéro a changé.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My number is the same.",
+            "My number has changed.",
+            "My phone is broken."
+          ],
+          "correctAnswer": "My number has changed."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu es sur WhatsApp?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, ajoute-moi.",
+            "Oui, je suis sur le bus.",
+            "Non, je suis sur la table."
+          ],
+          "correctAnswer": "Oui, ajoute-moi.",
+          "translatedSentence": "Yes, add me."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je n'ai pas ton numéro.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I lost your phone.",
+            "I do not have your number.",
+            "I do not know your name."
+          ],
+          "correctAnswer": "I do not have your number."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "C'était un plaisir de parler avec toi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Pour moi aussi, à bientôt!",
+            "Pour moi, un café.",
+            "Non, c'est fermé."
+          ],
+          "correctAnswer": "Pour moi aussi, à bientôt!",
+          "translatedSentence": "For me too, see you soon!"
+        }
+      ]
+    }
+  ]
+}

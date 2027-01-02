@@ -1,0 +1,536 @@
+{
+  "course": "health",
+  "title": "Health",
+  "description": "Say what is wrong and understand the advice.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "I am not well",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Imaynallam kashanki?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Manam cineman rinichu.",
+            "Mana allinchu kashani.",
+            "Ancha allinmi kashani."
+          ],
+          "correctAnswer": "Mana allinchu kashani.",
+          "translatedSentence": "I am not well."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Tutamantamanta umay nanawan.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My head has hurt since this morning.",
+            "My head hurt yesterday morning.",
+            "My head is fine this morning."
+          ],
+          "correctAnswer": "My head has hurt since this morning."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Sayk'usqa rikch'akunki!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, wiksay nanawan.",
+            "Arí, sumaq p'unchawmi.",
+            "Manam, Qusqupim kashani."
+          ],
+          "correctAnswer": "Arí, wiksay nanawan.",
+          "translatedSentence": "Yes, my stomach hurts."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Payqa unqusqam, kunan wasipi kashan.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "She is better, today she is going out.",
+            "She is ill, today she is at home.",
+            "She is ill, today she is going to work."
+          ],
+          "correctAnswer": "She is ill, today she is at home."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Allintachu puñurqanki?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, wasipi.",
+            "Manam, tukuy tuta uhuspa.",
+            "Manam, paqarin puñusaq."
+          ],
+          "correctAnswer": "Manam, tukuy tuta uhuspa.",
+          "translatedSentence": "No, I coughed all night."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Churiyqa q'uñi unquyniyuqmi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My son has a fever.",
+            "My son has a warm drink.",
+            "My daughter has a fever."
+          ],
+          "correctAnswer": "My son has a fever."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Hampiqta waqyasaqchu?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, hampiqmi.",
+            "Manam, taytaymi.",
+            "Manam, pasapunqam."
+          ],
+          "correctAnswer": "Manam, pasapunqam.",
+          "translatedSentence": "No, it will pass."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Kay p'unchawkunapi ancha sayk'usqam kashani.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "These days I am very busy.",
+            "These days I am very tired.",
+            "I am never tired."
+          ],
+          "correctAnswer": "These days I am very tired."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Parts of the body",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Maypitaq nanasunki?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Kaypi, wasaypi.",
+            "Qayna tuta.",
+            "Wawqiywan."
+          ],
+          "correctAnswer": "Kaypi, wasaypi.",
+          "translatedSentence": "Here, in my back."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Kiruy nanawan.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My tooth hurts.",
+            "My throat hurts.",
+            "My teeth are white."
+          ],
+          "correctAnswer": "My tooth hurts."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "K'irichikurqankichu?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, wayk'ushanim.",
+            "Manam, sayk'usqam kani.",
+            "Arí, makiypi, wayk'ushaspa."
+          ],
+          "correctAnswer": "Arí, makiypi, wayk'ushaspa.",
+          "translatedSentence": "Yes, on my hand, while cooking."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ñawiy ruphawan.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My eyes are burning.",
+            "My ears are ringing.",
+            "My eyes are brown."
+          ],
+          "correctAnswer": "My eyes are burning."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Pelotata pukllashaspa makinta p'akikurqan.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "He broke his leg playing football.",
+            "He hurt his arm at work.",
+            "He broke his arm playing football."
+          ],
+          "correctAnswer": "He broke his arm playing football."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Kunkaykichu nanasunki?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, ch'akisqam kani.",
+            "Arí, millp'uyta mana atinichu.",
+            "Manam, chalinniyuqmi kani."
+          ],
+          "correctAnswer": "Arí, millp'uyta mana atinichu.",
+          "translatedSentence": "Yes, I cannot swallow."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Urquta purisqaymanta chakiy nanawan.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My feet hurt from walking on the mountain.",
+            "My feet were fine after the walk.",
+            "My hands hurt after the walk."
+          ],
+          "correctAnswer": "My feet hurt from walking on the mountain."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Paña muqutuy nanawan.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My left knee hurts.",
+            "My right hand hurts.",
+            "My right knee hurts."
+          ],
+          "correctAnswer": "My right knee hurts."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "At the clinic",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Imataq kaman apamusunki?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Isqun kaq bus.",
+            "Kimsa p'unchawñam q'uñi unquyniyuq kani.",
+            "Masiy."
+          ],
+          "correctAnswer": "Kimsa p'unchawñam q'uñi unquyniyuq kani.",
+          "translatedSentence": "I have had a fever for three days now."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Hampiqqa hampita quwan.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The doctor gave me medicine.",
+            "The doctor gave me an appointment.",
+            "I gave the doctor medicine."
+          ],
+          "correctAnswer": "The doctor gave me medicine."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Imamantapas alergiayuqchu kanki?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, cinemanta.",
+            "Arí, penicilinamanta.",
+            "Manam, casarasqam kani."
+          ],
+          "correctAnswer": "Arí, penicilinamanta.",
+          "translatedSentence": "Yes, to penicillin."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Hatunta samay, ama hina kaspa.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Breathe deeply, please.",
+            "Sit down, please.",
+            "Drink water, please."
+          ],
+          "correctAnswer": "Breathe deeply, please."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Hampita upyashankichu?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, busta hap'ishani.",
+            "Manam, matita upyashani.",
+            "Arí, yawar presionpaq."
+          ],
+          "correctAnswer": "Arí, yawar presionpaq.",
+          "translatedSentence": "Yes, for blood pressure."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Yawarniykita qhawanayku.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We need to send you to hospital.",
+            "We need to check your blood.",
+            "You need to drink more water."
+          ],
+          "correctAnswer": "We need to check your blood."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Sasachu, doctor?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, doctorm kani.",
+            "Manam, chhullillam.",
+            "Manam, kaypim."
+          ],
+          "correctAnswer": "Manam, chhullillam.",
+          "translatedSentence": "No, it is just a cold."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Huk semanamanta kutimuy.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Come back tomorrow.",
+            "Come back in a week.",
+            "You do not need to come back."
+          ],
+          "correctAnswer": "Come back in a week."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "Medicine and plants",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Uhuspaq imallapas kanchu?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, chayllam.",
+            "Manam, uhushanim.",
+            "Arí, kay jarabeqa allinmi."
+          ],
+          "correctAnswer": "Arí, kay jarabeqa allinmi.",
+          "translatedSentence": "Yes, this syrup is good."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Huk pastillata kimsa kuti p'unchawpi upyay.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Take three tablets once a day.",
+            "Take one tablet a week.",
+            "Take one tablet three times a day."
+          ],
+          "correctAnswer": "Take one tablet three times a day."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Recetachu necesitakun?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, kaypim.",
+            "Manam, hampiqmi.",
+            "Manam, rantikullanmi."
+          ],
+          "correctAnswer": "Manam, rantikullanmi.",
+          "translatedSentence": "No, it is just for sale."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mikhusqa qhipallanta upyay.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Take it before eating.",
+            "Take it after eating.",
+            "Take it without food."
+          ],
+          "correctAnswer": "Take it after eating."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wawapaqchu?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, wawaymi.",
+            "Arí, pichqa watayuqmi.",
+            "Manam, chaniyuqmi."
+          ],
+          "correctAnswer": "Arí, pichqa watayuqmi.",
+          "translatedSentence": "Yes, she is five."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Awichayqa muña matita upyachiwan wiksay nanaqtin.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My grandmother gives me coffee when I am tired.",
+            "My grandmother gives me muña tea when my stomach hurts.",
+            "My grandmother never drinks tea."
+          ],
+          "correctAnswer": "My grandmother gives me muña tea when my stomach hurts."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Venditakuna kanchu?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, paña estantepi.",
+            "Arí, yuyanim.",
+            "Manam, mana imapas nanawanchu."
+          ],
+          "correctAnswer": "Arí, paña estantepi.",
+          "translatedSentence": "Yes, on the right shelf."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Kay hampiqa puñuchisunkimanmi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "This medicine helps you wake up.",
+            "This medicine could make you sleep.",
+            "This medicine is for headaches."
+          ],
+          "correctAnswer": "This medicine could make you sleep."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "Getting better",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Aswan allinñachu kashanki?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, matita muskhini.",
+            "Arí, ancha allinñam, sulpayki.",
+            "Manam, mana imatapas muskhinichu."
+          ],
+          "correctAnswer": "Arí, ancha allinñam, sulpayki.",
+          "translatedSentence": "Yes, much better now, thank you."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Hampiqqa puñunapi kanaypaq niwan.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The doctor told me to go for a walk.",
+            "The doctor told me to stay in bed.",
+            "The doctor told me to go back to work."
+          ],
+          "correctAnswer": "The doctor told me to stay in bed."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Haykaptaq llamk'anaman kutinki?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oficinapi.",
+            "Llamk'aq masiywan.",
+            "Lunispi, tukuy allin kaqtin."
+          ],
+          "correctAnswer": "Lunispi, tukuy allin kaqtin.",
+          "translatedSentence": "On Monday, if all is well."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Achka yakuta upyay, samakuytaq.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Drink lots of water, and rest.",
+            "Drink less water and go out.",
+            "Drink tea and go to work."
+          ],
+          "correctAnswer": "Drink lots of water, and rest."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Sopata apamusqaykichu?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, sopam.",
+            "Manam, cuchara mana kanchu.",
+            "Arí, sulpayki, sumaq sunqum kanki."
+          ],
+          "correctAnswer": "Arí, sulpayki, sumaq sunqum kanki.",
+          "translatedSentence": "Yes, thank you, you are kind."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Qayna p'unchawmantapacha manañam q'uñi unquyniyuqchu kani.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Since yesterday I have had a fever.",
+            "Since yesterday I no longer have a fever.",
+            "Tomorrow I will have no fever."
+          ],
+          "correctAnswer": "Since yesterday I no longer have a fever."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Awichaykiqa hampina wasimantachu lluqsimunña?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, hampina wasiqa hatunmi.",
+            "Manam, cinemanmi lluqsirqan.",
+            "Arí, qayna tuta, wasinpiñam."
+          ],
+          "correctAnswer": "Arí, qayna tuta, wasinpiñam.",
+          "translatedSentence": "Yes, last night, she is home now."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Allinta qhawakuy, utqaylla allinyay!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Take good care of yourself, get well soon!",
+            "Take care of the children!",
+            "Get up quickly and go to work!"
+          ],
+          "correctAnswer": "Take good care of yourself, get well soon!"
+        }
+      ]
+    }
+  ]
+}

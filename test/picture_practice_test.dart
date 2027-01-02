@@ -20,79 +20,89 @@ import 'package:words625/views/theme.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('every optional word plays with four distinct choices and valid art', () async {
-    final pictures = <String>{};
-    for (final language in TargetLanguage.values) {
-      for (final module in PicturePractice.values) {
-        final course = await module.load(language);
-        expect(course.language, language.name);
-        expect(
-          course.levels!.map((level) => level.words!.length),
-          module == PicturePractice.colours ? [11] : [11, 10, 8, 6, 4],
-        );
-        for (final level in course.levels!) {
-          final words = level.words!;
-          final concepts = PicturePractice.conceptsFor(course, level)!;
-          final seen = <String>{};
+  test(
+    'every optional word plays with four distinct choices and valid art',
+    () async {
+      final pictures = <String>{};
+      for (final language in TargetLanguage.values.where(
+        PicturePractice.offeredIn,
+      )) {
+        for (final module in PicturePractice.values) {
+          final course = await module.load(language);
+          expect(course.language, language.name);
           expect(
-            words.map((w) => spellingKey(w.word)).toSet(),
-            hasLength(words.length),
-            reason: '$language ${level.level} ${words.map((w) => w.word)}',
+            course.levels!.map((level) => level.words!.length),
+            module == PicturePractice.colours ? [11] : [11, 10, 8, 6, 4],
           );
-          for (final stage in LessonStageKind.values) {
-            final generated = const VocabularyExerciseFactory().buildStage(
-              context: CourseExerciseContext(
-                language: language,
-                courseId: course.courseId!,
-                levelNumber: level.level!,
-                dictionary: const {},
-              ),
-              words: words,
-              concepts: concepts,
-              stage: stage,
+          for (final level in course.levels!) {
+            final words = level.words!;
+            final concepts = PicturePractice.conceptsFor(course, level)!;
+            final seen = <String>{};
+            expect(
+              words.map((w) => spellingKey(w.word)).toSet(),
+              hasLength(words.length),
+              reason: '$language ${level.level} ${words.map((w) => w.word)}',
             );
-            for (final item in generated.exercises) {
-              seen.add(item.sourceSentence);
-              if (item.exercise case final PictureChoiceExercise choice) {
-                expect(choice.options.map((o) => o.text).toSet(), hasLength(4));
-                expect(
-                  choice.isCorrect(
-                    ChoiceExerciseResponse(choice.correctOptionId),
-                  ),
-                  isTrue,
-                );
-              } else {
-                final typed = item.exercise as FillBlankTextExercise;
-                for (final other in words.where(
-                  (w) => w.word != item.sourceSentence,
-                )) {
+            for (final stage in LessonStageKind.values) {
+              final generated = const VocabularyExerciseFactory().buildStage(
+                context: CourseExerciseContext(
+                  language: language,
+                  courseId: course.courseId!,
+                  levelNumber: level.level!,
+                  dictionary: const {},
+                ),
+                words: words,
+                concepts: concepts,
+                stage: stage,
+              );
+              for (final item in generated.exercises) {
+                seen.add(item.sourceSentence);
+                if (item.exercise case final PictureChoiceExercise choice) {
                   expect(
-                    typed.isCorrect(TextExerciseResponse(other.word)),
-                    isFalse,
-                    reason:
-                        '$language: ${other.word} accepted for ${item.sourceSentence}',
+                    choice.options.map((o) => o.text).toSet(),
+                    hasLength(4),
+                  );
+                  expect(
+                    choice.isCorrect(
+                      ChoiceExerciseResponse(choice.correctOptionId),
+                    ),
+                    isTrue,
+                  );
+                } else {
+                  final typed = item.exercise as FillBlankTextExercise;
+                  for (final other in words.where(
+                    (w) => w.word != item.sourceSentence,
+                  )) {
+                    expect(
+                      typed.isCorrect(TextExerciseResponse(other.word)),
+                      isFalse,
+                      reason:
+                          '$language: ${other.word} accepted for ${item.sourceSentence}',
+                    );
+                  }
+                  expect(
+                    typed.isCorrect(TextExerciseResponse(item.sourceSentence)),
+                    isTrue,
                   );
                 }
-                expect(
-                  typed.isCorrect(TextExerciseResponse(item.sourceSentence)),
-                  isTrue,
-                );
               }
             }
+            expect(seen, words.map((w) => w.word).toSet());
+            pictures.addAll(concepts.values.map((c) => c.art));
           }
-          expect(seen, words.map((w) => w.word).toSet());
-          pictures.addAll(concepts.values.map((c) => c.art));
         }
       }
-    }
-    expect(pictures, hasLength(48));
-    pictures.addAll((await ConceptCatalogue().load()).values.map((c) => c.art));
-    for (final path in pictures) {
-      final data = await vg.loadPicture(SvgAssetLoader(path), null);
-      expect(data.size.isEmpty, isFalse, reason: path);
-      data.picture.dispose();
-    }
-  });
+      expect(pictures, hasLength(48));
+      pictures.addAll(
+        (await ConceptCatalogue().load()).values.map((c) => c.art),
+      );
+      for (final path in pictures) {
+        final data = await vg.loadPicture(SvgAssetLoader(path), null);
+        expect(data.size.isEmpty, isFalse, reason: path);
+        data.picture.dispose();
+      }
+    },
+  );
 
   testWidgets(
     'optional progress is separate from the path and switches with language',

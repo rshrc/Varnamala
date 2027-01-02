@@ -1,0 +1,532 @@
+{
+  "course": "introductions",
+  "title": "Introductions",
+  "description": "Introduce yourself and get someone to open up.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "Name and home",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Haash yinilyé?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Kintahgóó déyá.",
+            "Aooʼ, ahéheeʼ.",
+            "Shí éí {name} yinishyé."
+          ],
+          "correctAnswer": "Shí éí {name} yinishyé.",
+          "translatedSentence": "My name is {name}."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Indiadę́ęʼ naashá.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am from India.",
+            "I am going to India.",
+            "I live in India."
+          ],
+          "correctAnswer": "I am from India."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Háádę́ęʼ naniná?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Mumbaigóó déyá.",
+            "Mumbaidę́ęʼ naashá.",
+            "Naashnish."
+          ],
+          "correctAnswer": "Mumbaidę́ęʼ naashá.",
+          "translatedSentence": "I am from Mumbai."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Kʼad Tségháhoodzánídi kééhashtʼį́.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Now I work in Window Rock.",
+            "Now I am going to Window Rock.",
+            "Now I live in Window Rock."
+          ],
+          "correctAnswer": "Now I live in Window Rock."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shinááʼí éí Raj wolyé.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My father is called Raj.",
+            "My older brother is called Raj.",
+            "My friend is called Raj."
+          ],
+          "correctAnswer": "My older brother is called Raj."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Háadi naniná?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Indiadę́ęʼ naashá.",
+            "Kintahdi naashá.",
+            "Tʼáá íiyisíí ahéheeʼ."
+          ],
+          "correctAnswer": "Kintahdi naashá.",
+          "translatedSentence": "I get around in town."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shighan éí ayóó nízaad.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My home is very far away.",
+            "My home is very close.",
+            "My house is very big."
+          ],
+          "correctAnswer": "My home is very far away."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shikin éí áhániʼ.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My house is far.",
+            "My house is close.",
+            "My house is big."
+          ],
+          "correctAnswer": "My house is close."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Work and school",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Óltaʼíísh nílį́?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Dooda, kintahgóó déyá.",
+            "Aooʼ, dichin nishłį́.",
+            "Dooda, báʼóltaʼí nishłį́."
+          ],
+          "correctAnswer": "Dooda, báʼóltaʼí nishłį́.",
+          "translatedSentence": "No, I am a teacher."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Azeeʼííłʼíní nishłį́.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am a teacher.",
+            "I am a student.",
+            "I am a doctor."
+          ],
+          "correctAnswer": "I am a doctor."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Háadi nanilnish?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Óltaʼgóó déyá.",
+            "Naanish nizhóní.",
+            "Óltaʼdi naashnish."
+          ],
+          "correctAnswer": "Óltaʼdi naashnish.",
+          "translatedSentence": "I work at the school."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Azeeʼáłʼį́įdi naashnish.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am going to the hospital.",
+            "I am sick at the hospital.",
+            "I work at the hospital."
+          ],
+          "correctAnswer": "I work at the hospital."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shí éí óltaʼí nishłį́.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am a teacher.",
+            "I am a doctor.",
+            "I am a student."
+          ],
+          "correctAnswer": "I am a student."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Naanishísh nee hólǫ́?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Aooʼ, naanish shee hólǫ́.",
+            "Aooʼ, chidí shee hólǫ́.",
+            "Dooda, tó doo nisin da."
+          ],
+          "correctAnswer": "Aooʼ, naanish shee hólǫ́.",
+          "translatedSentence": "Yes, I have work."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shádí éí naanish yinízin.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My older sister wants work.",
+            "My older sister has a lot of work.",
+            "My older sister finished work."
+          ],
+          "correctAnswer": "My older sister wants work."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shinaanish éí nizhóní.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My work is hard.",
+            "My work is good.",
+            "My work is far away."
+          ],
+          "correctAnswer": "My work is good."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "Languages you speak",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Diné kʼehjí yáníłtiʼísh?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Aooʼ, yáʼátʼééh.",
+            "Aooʼ, tʼáá áłchʼídí.",
+            "Dooda, dichin doo nishłį́ da."
+          ],
+          "correctAnswer": "Aooʼ, tʼáá áłchʼídí.",
+          "translatedSentence": "Yes, a little."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Hindi dóó Bilagáana kʼehjí yáshtiʼ.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I speak Navajo and English.",
+            "I speak Hindi and English.",
+            "I am learning Hindi and English."
+          ],
+          "correctAnswer": "I speak Hindi and English."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Bilagáana kʼehjí yáníłtiʼísh?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Aooʼ, Bilagáana kʼehjí yáshtiʼ.",
+            "Aooʼ, naashnish.",
+            "Dooda, tó nisin."
+          ],
+          "correctAnswer": "Aooʼ, Bilagáana kʼehjí yáshtiʼ.",
+          "translatedSentence": "Yes, I speak English."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Diné bizaad shił nizhóní.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I find the Navajo language hard.",
+            "I find the Navajo language beautiful.",
+            "I do not know the Navajo language."
+          ],
+          "correctAnswer": "I find the Navajo language beautiful."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Diné kʼehjí doo yáshtiʼ da.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I speak Navajo well.",
+            "I am learning Navajo.",
+            "I do not speak Navajo."
+          ],
+          "correctAnswer": "I do not speak Navajo."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Shimásání Diné kʼehjí yáłtiʼísh?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Aooʼ, tʼáá Diné kʼehjí yáłtiʼ.",
+            "Aooʼ, shighan nizhóní.",
+            "Dooda, dibé yaa áháyą́."
+          ],
+          "correctAnswer": "Aooʼ, tʼáá Diné kʼehjí yáłtiʼ.",
+          "translatedSentence": "Yes, she speaks only Navajo."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shimá tʼáá Tamil kʼehjí yáłtiʼ.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My mother also speaks Tamil.",
+            "My mother speaks only Tamil.",
+            "My mother speaks Tamil well."
+          ],
+          "correctAnswer": "My mother speaks only Tamil."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shicheii shá Diné kʼehjí yáłtiʼ.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My grandfather speaks English for me.",
+            "My grandfather speaks Navajo for me.",
+            "My grandfather does not speak Navajo."
+          ],
+          "correctAnswer": "My grandfather speaks Navajo for me."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "Asking about someone",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ni éí háádę́ęʼ naniná?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Shí éí Tó Naneesdizídę́ęʼ naashá.",
+            "Shí éí yáʼátʼééh.",
+            "Ni éí shikʼis nílį́."
+          ],
+          "correctAnswer": "Shí éí Tó Naneesdizídę́ęʼ naashá.",
+          "translatedSentence": "I am from Tuba City."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Awééʼísh nee hólǫ́?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Do you have a baby?",
+            "Do you have a car?",
+            "Do you have a dog?"
+          ],
+          "correctAnswer": "Do you have a baby?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Chidíísh nee hólǫ́?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Dooda, doo nisin da.",
+            "Dooda, chidí doo shee hólǫ́ da.",
+            "Aooʼ, naashnish."
+          ],
+          "correctAnswer": "Dooda, chidí doo shee hólǫ́ da.",
+          "translatedSentence": "No, I do not have a car."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Háadi naanish nee hólǫ́?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "When do you have work?",
+            "Where do you have work?",
+            "What work do you have?"
+          ],
+          "correctAnswer": "Where do you have work?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shimá éí Indiadi kééhatʼį́.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My mother is going to India.",
+            "My mother lives in India.",
+            "My mother is from Mumbai."
+          ],
+          "correctAnswer": "My mother lives in India."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Kintahgóósh díníyá?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Aooʼ, kintahdę́ęʼ naashá.",
+            "Dooda, dichin nishłį́.",
+            "Aooʼ, kintahgóó déyá."
+          ],
+          "correctAnswer": "Aooʼ, kintahgóó déyá.",
+          "translatedSentence": "Yes, I am going to town."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Haʼátʼíísh baa naniná?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Where are you from?",
+            "What are you up to?",
+            "What is your name?"
+          ],
+          "correctAnswer": "What are you up to?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Díí éí shikʼis. Ben wolyé.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "This is my brother. He is called Ben.",
+            "This is my teacher. He is called Ben.",
+            "This is my friend. He is called Ben."
+          ],
+          "correctAnswer": "This is my friend. He is called Ben."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "Clans and kin",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Haʼátʼíísh dóonéʼé nílį́?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Óltaʼí nishłį́.",
+            "Kinyaaʼáanii nishłį́.",
+            "Indiadę́ęʼ naashá."
+          ],
+          "correctAnswer": "Kinyaaʼáanii nishłį́.",
+          "translatedSentence": "I am of the Towering House clan."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Tódíchʼíiʼnii nishłį́.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am of the Towering House clan.",
+            "I am of the Bitter Water clan.",
+            "I am from Bitter Water."
+          ],
+          "correctAnswer": "I am of the Bitter Water clan."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Díí éí háí?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Díí éí shichidí.",
+            "Díí éí shikʼis, Ana wolyé.",
+            "Díí éí bááh."
+          ],
+          "correctAnswer": "Díí éí shikʼis, Ana wolyé.",
+          "translatedSentence": "This is my friend, she is called Ana."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Díí éí shimásání.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "This is my grandfather.",
+            "This is my grandmother.",
+            "This is my mother."
+          ],
+          "correctAnswer": "This is my grandmother."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ana éí shikʼis nilį́.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ana is my friend.",
+            "Ana is my teacher.",
+            "Ana is my sister."
+          ],
+          "correctAnswer": "Ana is my friend."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ni éí shikʼéí nílį́ísh?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Aooʼ, kintahgóó déyá.",
+            "Aooʼ, shikʼéí nílį́!",
+            "Dooda, tó nisin."
+          ],
+          "correctAnswer": "Aooʼ, shikʼéí nílį́!",
+          "translatedSentence": "Yes, you are my relative!"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shí éí Diné doo nishłį́ da, Indiadę́ęʼ naashá.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am not Navajo, I am from India.",
+            "I am Navajo, I am from Window Rock.",
+            "I am not from India."
+          ],
+          "correctAnswer": "I am not Navajo, I am from India."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Yáʼátʼééh, shikʼéí. Shí éí Ravi yinishyé.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Goodbye, my relatives. My name is Ravi.",
+            "Hello, my relatives. My name is Ravi.",
+            "Hello, my friend. I am going to Ravi's."
+          ],
+          "correctAnswer": "Hello, my relatives. My name is Ravi."
+        }
+      ]
+    }
+  ]
+}

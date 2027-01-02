@@ -1,0 +1,215 @@
+{
+  "course": "food",
+  "title": "Food & Drink",
+  "description": "Say what you want to eat and drink, and say when you are hungry.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "I want",
+      "questions": [
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Svgta aquaduliha.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I want an apple.",
+            "I want bread.",
+            "She wants an apple."
+          ],
+          "correctAnswer": "I want an apple."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Nuna aquaduliha.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "You want potatoes.",
+            "I want potatoes.",
+            "I want water."
+          ],
+          "correctAnswer": "I want potatoes."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Gado tsaduliha?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Osiyo.",
+            "Tsitsalagi.",
+            "Ama aquaduliha."
+          ],
+          "correctAnswer": "Ama aquaduliha.",
+          "translatedSentence": "I want water."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ama tsaduliha?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Do you want water?",
+            "Do you want milk?",
+            "Does she want water?"
+          ],
+          "correctAnswer": "Do you want water?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Unvdi tsaduliha?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Donadagohvi.",
+            "Vv, unvdi aquaduliha.",
+            "Osda svnoyi."
+          ],
+          "correctAnswer": "Vv, unvdi aquaduliha.",
+          "translatedSentence": "Yes, I want milk."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Atsadi uduliha.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I want fish.",
+            "She wants bread.",
+            "She wants fish."
+          ],
+          "correctAnswer": "She wants fish."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Gadu ale ama aquaduliha.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I want bread and water.",
+            "I want bread and milk.",
+            "You want bread and water."
+          ],
+          "correctAnswer": "I want bread and water."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Uganasda aquaduliha.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I want water.",
+            "I want sugar.",
+            "I want milk."
+          ],
+          "correctAnswer": "I want sugar."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Hungry",
+      "questions": [
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Agiyosiha, gadu aquaduliha.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I'm hungry, I want fish.",
+            "I'm hungry, I want bread.",
+            "I'm thirsty, I want water."
+          ],
+          "correctAnswer": "I'm hungry, I want bread."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Agitadegiha, ama aquaduliha.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I'm hungry, I want water.",
+            "I'm thirsty, I want milk.",
+            "I'm thirsty, I want water."
+          ],
+          "correctAnswer": "I'm thirsty, I want water."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tsayosiha?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Vv, agiyosiha.",
+            "Osda sunalei.",
+            "Sarah daquadoa."
+          ],
+          "correctAnswer": "Vv, agiyosiha.",
+          "translatedSentence": "Yes, I'm hungry."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Osda gadu.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Good water.",
+            "Good bread.",
+            "Bad bread."
+          ],
+          "correctAnswer": "Good bread."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Uyo ama.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Good water.",
+            "Bad milk.",
+            "Bad water."
+          ],
+          "correctAnswer": "Bad water."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Osda?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Vv, osda.",
+            "Donadagohvi.",
+            "Hisgi."
+          ],
+          "correctAnswer": "Vv, osda.",
+          "translatedSentence": "Yes, it's good."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Tali svgta aquaduliha.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I want two potatoes.",
+            "I want two apples.",
+            "I want three apples."
+          ],
+          "correctAnswer": "I want two apples."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Selu ale tuya.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Corn and potatoes.",
+            "Bread and beans.",
+            "Corn and beans."
+          ],
+          "correctAnswer": "Corn and beans."
+        }
+      ]
+    }
+  ]
+}

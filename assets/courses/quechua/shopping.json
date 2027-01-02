@@ -1,0 +1,536 @@
+{
+  "course": "shopping",
+  "title": "Shopping",
+  "description": "Buy things, ask the price, and push back on it.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "How much is this",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Hayk'ataq kay lliklla?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Alpaca millwam.",
+            "Pachak sulis.",
+            "Ñañaypam."
+          ],
+          "correctAnswer": "Pachak sulis.",
+          "translatedSentence": "A hundred soles."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Kay zapatokunaqa ancha chaniyuqmi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "These shoes are cheap.",
+            "These shoes are too small.",
+            "These shoes are very expensive."
+          ],
+          "correctAnswer": "These shoes are very expensive."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Latanuqa hayk'ataq?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Misk'im.",
+            "Pichqa latanu huk sulis.",
+            "Canastapim."
+          ],
+          "correctAnswer": "Pichqa latanu huk sulis.",
+          "translatedSentence": "Five bananas for one sol."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Chaninqa etiquetapi qillqasqam.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The price is not on the label.",
+            "The price is written on the label.",
+            "The label is on the bag."
+          ],
+          "correctAnswer": "The price is written on the label."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Qhatupiqa aswan pisi chaniyuqmi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "At the market it is cheaper.",
+            "At the market it is more expensive.",
+            "The market is closed."
+          ],
+          "correctAnswer": "At the market it is cheaper."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Kay ch'ullu hayk'ataq?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Iskay chunka sulis.",
+            "Q'uñim.",
+            "Umaypim."
+          ],
+          "correctAnswer": "Iskay chunka sulis.",
+          "translatedSentence": "Twenty soles."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Tukuy imam huk sulis kay tiendapi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Everything is one sol in this shop.",
+            "Nothing is cheap in this shop.",
+            "This shop opens at one."
+          ],
+          "correctAnswer": "Everything is one sol in this shop."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Aswan pisi chaniyuqta kapunkichu?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, q'uñim.",
+            "Arí, kayqa chunka sulis.",
+            "Manam, pisi chaniyuqchu kani."
+          ],
+          "correctAnswer": "Arí, kayqa chunka sulis.",
+          "translatedSentence": "Yes, this one is ten soles."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Asking the seller",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Arusta kapunkichu?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, avionniyuqmi kani.",
+            "Arí, kaypi, iskay kaq estantepi.",
+            "Manam, matita upyani."
+          ],
+          "correctAnswer": "Arí, kaypi, iskay kaq estantepi.",
+          "translatedSentence": "Yes, here, on the second shelf."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mamaypaq suñayta maskhashani.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I found a present for my mother.",
+            "I am looking for a present for my mother.",
+            "My mother is looking for a present."
+          ],
+          "correctAnswer": "I am looking for a present for my mother."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Maypitaq uchu?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Tiendaq qhipanpi, lluq'iman.",
+            "Ancha hayam.",
+            "Curryta munani."
+          ],
+          "correctAnswer": "Tiendaq qhipanpi, lluq'iman.",
+          "translatedSentence": "At the back of the shop, on the left."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Duminkupi kichankichu?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Do you open on Sunday?",
+            "Do you close on Sunday?",
+            "Do you open at noon?"
+          ],
+          "correctAnswer": "Do you open on Sunday?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Kay pantalónta churakuykuymanchu?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, yanam.",
+            "Arí, chaypi churakunapaq cuarto kan.",
+            "Manam, huch'uym."
+          ],
+          "correctAnswer": "Arí, chaypi churakunapaq cuarto kan.",
+          "translatedSentence": "Yes, there is a room to try it on there."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Qhawallashanim, sulpayki.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am buying this, thank you.",
+            "I am just looking, thank you.",
+            "I am looking for the owner."
+          ],
+          "correctAnswer": "I am just looking, thank you."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Kunanqa manam papa kanchu.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Today there are many potatoes.",
+            "Today there are no potatoes.",
+            "Potatoes are cheap today."
+          ],
+          "correctAnswer": "Today there are no potatoes."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Huk bolsata qumuway, ama hina kaspa.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Give me the change, please.",
+            "No bag, please.",
+            "Give me a bag, please."
+          ],
+          "correctAnswer": "Give me a bag, please."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "Bargaining the price",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Iskayta rantiqtiy pisiyachiwankichu?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, iskaymi.",
+            "Manam, mana wayk'unichu.",
+            "Allinmi, pachak sulis iskayninmanta."
+          ],
+          "correctAnswer": "Allinmi, pachak sulis iskayninmanta.",
+          "translatedSentence": "All right, a hundred soles for both."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Qhatupiqa chaninta rimanakuyta atinki.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "At the market the prices are fixed.",
+            "The market is closed today.",
+            "At the market you can bargain on the price."
+          ],
+          "correctAnswer": "At the market you can bargain on the price."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Suqta chunka sulisqa ancha chaniyuqmi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, chaniyuqmi.",
+            "Manam, suqta chunka watam.",
+            "Allinmi, pichqa chunka, qhipa chanin."
+          ],
+          "correctAnswer": "Allinmi, pichqa chunka, qhipa chanin.",
+          "translatedSentence": "All right, fifty, the last price."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Chunka sulista pisiyachiwan.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "He lowered it by ten soles for me.",
+            "He asked me for ten soles more.",
+            "He gave me ten soles."
+          ],
+          "correctAnswer": "He lowered it by ten soles for me."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Iskay chunka sulispi qumuwankichu?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, kashanmi.",
+            "Iskay chunka pichqayuq, manam pisichu.",
+            "Manam, kunan ripushani."
+          ],
+          "correctAnswer": "Iskay chunka pichqayuq, manam pisichu.",
+          "translatedSentence": "Twenty-five, no less."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Hatun tiendakunapiqa chaninqa manam tikrakunchu.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "In big shops you can always bargain.",
+            "Big shops are cheap.",
+            "In big shops the price does not change."
+          ],
+          "correctAnswer": "In big shops the price does not change."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Kaychu qhipa chanin?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, qhipapim.",
+            "Manam, ñawpaqmi.",
+            "Arí, pampachaway, manam aswan pisiyachiyta atinichu."
+          ],
+          "correctAnswer": "Arí, pampachaway, manam aswan pisiyachiyta atinichu.",
+          "translatedSentence": "Yes, forgive me, I cannot lower it more."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Caserita, huk yapata qumuway!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Dear seller, give me a little extra!",
+            "Dear seller, give me my change!",
+            "Dear seller, it is too expensive!"
+          ],
+          "correctAnswer": "Dear seller, give me a little extra!"
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "Paying and change",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Imaynatataq qulqichanki?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Tarjetawan.",
+            "Trenpi.",
+            "Masiywan."
+          ],
+          "correctAnswer": "Tarjetawan.",
+          "translatedSentence": "By card."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Manam aypanapaq qullqiyuqchu kani.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I have a lot of money.",
+            "I do not have enough money.",
+            "I do not have a card."
+          ],
+          "correctAnswer": "I do not have enough money."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Bolsayuqchu kanki?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, bolsapim.",
+            "Manam, wawqiyuqchu kani.",
+            "Manam, hukta rantiymanchu?"
+          ],
+          "correctAnswer": "Manam, hukta rantiymanchu?",
+          "translatedSentence": "No, can I buy one?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ancha achka vueltota quwanki.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "You gave me too much change.",
+            "You did not give me enough change.",
+            "You gave me the right change."
+          ],
+          "correctAnswer": "You gave me too much change."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Boletata munankichu?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, ama hina kaspa, suñaymi.",
+            "Arí, bus boletota.",
+            "Manam, mana imatapas munanichu."
+          ],
+          "correctAnswer": "Arí, ama hina kaspa, suñaymi.",
+          "translatedSentence": "Yes, please, it is a present."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Maquinaqa manam llamk'anchu, qullqiyuqchu kanki?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The machine works, pay by card.",
+            "The machine is new, do you have a card?",
+            "The machine is not working, do you have cash?"
+          ],
+          "correctAnswer": "The machine is not working, do you have cash?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Pachak sulispaq sencilloyuqchu kanki?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, sencilloqa muyum.",
+            "Arí, mana imamanta.",
+            "Manam, pachak watayuqmi kani."
+          ],
+          "correctAnswer": "Arí, mana imamanta.",
+          "translatedSentence": "Yes, no problem."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Qanchis chunka pichqayuq sulis.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Seventy soles.",
+            "Fifty-five soles.",
+            "Seventy-five soles."
+          ],
+          "correctAnswer": "Seventy-five soles."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "Returns and complaints",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Kay camisata kutichiyta munani.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yuraqmi.",
+            "Boletayuqchu kanki?",
+            "Allin p'unchaw!"
+          ],
+          "correctAnswer": "Boletayuqchu kanki?",
+          "translatedSentence": "Do you have the receipt?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Kay maquinaqa manam llamk'anchu.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "This machine works very well.",
+            "This machine is brand new.",
+            "This machine does not work."
+          ],
+          "correctAnswer": "This machine does not work."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Hatunwan tikraymanchu?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, hatunmi.",
+            "Manam, chaniyuqmi.",
+            "Arí, kimsa chunka p'unchawkama."
+          ],
+          "correctAnswer": "Arí, kimsa chunka p'unchawkama.",
+          "translatedSentence": "Yes, up to thirty days."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Kay casacapi huk botonmi pisin.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "A button is missing on this jacket.",
+            "This jacket has an extra button.",
+            "This jacket has no buttons."
+          ],
+          "correctAnswer": "A button is missing on this jacket."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Qullqiyta kutichiway.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Pampachaway, huk valellatam qunchik.",
+            "Arí, misk'im.",
+            "Manam, ñuqam."
+          ],
+          "correctAnswer": "Pampachaway, huk valellatam qunchik.",
+          "translatedSentence": "Forgive me, we only give a voucher."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Lichiqa ñam p'uchqusqa karqan rantisqay p'unchaw.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The milk is fresh today.",
+            "The milk was already sour the day I bought it.",
+            "I bought the milk yesterday."
+          ],
+          "correctAnswer": "The milk was already sour the day I bought it."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Dueñowan rimaymanchu?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, runasimita riman.",
+            "Suyaykuy, waqyamusaq.",
+            "Manam, mana dueñochu kani."
+          ],
+          "correctAnswer": "Suyaykuy, waqyamusaq.",
+          "translatedSentence": "Wait a moment, I will call him."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "P'akisqa celularta rantiwarqanku.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I sold them a broken phone.",
+            "They fixed my phone.",
+            "They sold me a broken phone."
+          ],
+          "correctAnswer": "They sold me a broken phone."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,721 @@
+{
+  "course": "work",
+  "title": "Work & School",
+  "description": "Talk about what you do all day.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "What work you do",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu fais quoi comme travail?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Je fais la cuisine.",
+            "Je suis développeur.",
+            "Je travaille demain."
+          ],
+          "correctAnswer": "Je suis développeur.",
+          "translatedSentence": "I am a developer."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Elle travaille dans un hôpital.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "She is going to the hospital.",
+            "She works in a hotel.",
+            "She works in a hospital."
+          ],
+          "correctAnswer": "She works in a hospital."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu travailles depuis longtemps ici?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Depuis trois ans.",
+            "Depuis ce matin.",
+            "Ici, à Lyon."
+          ],
+          "correctAnswer": "Depuis trois ans.",
+          "translatedSentence": "For three years."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mon entreprise a des bureaux à Paris et à Pune.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My company is moving to Paris.",
+            "My office is in Pune.",
+            "My company has offices in Paris and Pune."
+          ],
+          "correctAnswer": "My company has offices in Paris and Pune."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu travailles à temps plein?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Non, à mi-temps, le matin.",
+            "Oui, il est plein.",
+            "Non, j'ai le temps."
+          ],
+          "correctAnswer": "Non, à mi-temps, le matin.",
+          "translatedSentence": "No, part-time, in the mornings."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je cherche un stage pour l'été.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I found a job for the summer.",
+            "I am looking for an internship for the summer.",
+            "I am on holiday this summer."
+          ],
+          "correctAnswer": "I am looking for an internship for the summer."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu aimes ton chef?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, elle est exigeante mais juste.",
+            "Oui, il fait chaud.",
+            "Non, je ne mange pas."
+          ],
+          "correctAnswer": "Oui, elle est exigeante mais juste.",
+          "translatedSentence": "Yes, she is demanding but fair."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je travaille de chez moi le vendredi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I work from home on Fridays.",
+            "I go to the office on Fridays.",
+            "I do not work on Fridays."
+          ],
+          "correctAnswer": "I work from home on Fridays."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vous êtes dans quel service?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Au deuxième étage.",
+            "Au service du café.",
+            "Au service comptabilité."
+          ],
+          "correctAnswer": "Au service comptabilité.",
+          "translatedSentence": "In the accounts department."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "In the classroom",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Je peux poser une question?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, je pose le livre.",
+            "Oui, bien sûr, allez-y.",
+            "Non, je ne sais pas."
+          ],
+          "correctAnswer": "Oui, bien sûr, allez-y.",
+          "translatedSentence": "Yes, of course, go ahead."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ouvrez vos livres à la page vingt.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Open your books at page twenty.",
+            "Close your books at page twenty.",
+            "Read twenty pages of your book."
+          ],
+          "correctAnswer": "Open your books at page twenty."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Comment ça s'écrit?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ça s'écrit bien.",
+            "Je n'écris pas.",
+            "C-H-A-T, chat."
+          ],
+          "correctAnswer": "C-H-A-T, chat.",
+          "translatedSentence": "C-H-A-T, chat."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Le professeur parle trop vite.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The teacher speaks too slowly.",
+            "The student speaks too fast.",
+            "The teacher speaks too fast."
+          ],
+          "correctAnswer": "The teacher speaks too fast."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu as un stylo à me prêter?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, tiens, garde-le.",
+            "Oui, j'ai un livre.",
+            "Non, je ne prête pas d'argent."
+          ],
+          "correctAnswer": "Oui, tiens, garde-le.",
+          "translatedSentence": "Yes, here, keep it."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je ne comprends pas cet exercice.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I finished this exercise.",
+            "I like this exercise.",
+            "I do not understand this exercise."
+          ],
+          "correctAnswer": "I do not understand this exercise."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Qu'est-ce que ça veut dire, \"bavard\"?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Quelqu'un qui mange beaucoup.",
+            "C'est un bus.",
+            "Quelqu'un qui parle beaucoup."
+          ],
+          "correctAnswer": "Quelqu'un qui parle beaucoup.",
+          "translatedSentence": "Someone who talks a lot."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Aujourd'hui, on étudie le passé composé.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Tomorrow we will study the past tense.",
+            "Yesterday we studied the future tense.",
+            "Today we are studying the past tense."
+          ],
+          "correctAnswer": "Today we are studying the past tense."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Le cours est dans quelle salle?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "À dix heures.",
+            "Salle douze, au premier étage.",
+            "Avec Monsieur Bernard."
+          ],
+          "correctAnswer": "Salle douze, au premier étage.",
+          "translatedSentence": "Room twelve, on the first floor."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "Desk, email and meetings",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "La réunion est à quelle heure?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Elle est longue.",
+            "Avec les clients.",
+            "À quinze heures, en salle B."
+          ],
+          "correctAnswer": "À quinze heures, en salle B.",
+          "translatedSentence": "At three, in room B."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je t'envoie le document par e-mail.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "You sent me the document by email.",
+            "I printed the document.",
+            "I will send you the document by email."
+          ],
+          "correctAnswer": "I will send you the document by email."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu as reçu mon message?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, je reçois des amis.",
+            "Non, je n'ai pas de téléphone.",
+            "Oui, je te réponds tout de suite."
+          ],
+          "correctAnswer": "Oui, je te réponds tout de suite.",
+          "translatedSentence": "Yes, I will reply right away."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "L'imprimante est encore en panne.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The printer is working again.",
+            "The printer has broken down again.",
+            "The printer is new."
+          ],
+          "correctAnswer": "The printer has broken down again."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "On peut faire la réunion en visio?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, je vois bien.",
+            "Non, je n'ai pas de vélo.",
+            "Oui, je t'envoie le lien."
+          ],
+          "correctAnswer": "Oui, je t'envoie le lien.",
+          "translatedSentence": "Yes, I will send you the link."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mon ordinateur est très lent aujourd'hui.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My computer is very fast today.",
+            "My computer is very slow today.",
+            "My phone is very slow today."
+          ],
+          "correctAnswer": "My computer is very slow today."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Qui prend des notes?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Les notes sont bonnes.",
+            "Dans le cahier.",
+            "Moi, je m'en occupe."
+          ],
+          "correctAnswer": "Moi, je m'en occupe.",
+          "translatedSentence": "Me, I will do it."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "La présentation est prête pour demain.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The presentation was yesterday.",
+            "The presentation is ready for tomorrow.",
+            "The presentation is not ready."
+          ],
+          "correctAnswer": "The presentation is ready for tomorrow."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu peux relire mon rapport?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, je lis un roman.",
+            "Non, je n'ai pas de rapport avec lui.",
+            "Bien sûr, envoie-le-moi."
+          ],
+          "correctAnswer": "Bien sûr, envoie-le-moi.",
+          "translatedSentence": "Of course, send it to me."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "Homework and exams",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu as fait tes devoirs?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Presque, il me reste les maths.",
+            "Oui, je fais la cuisine.",
+            "Non, je n'ai pas de devoir."
+          ],
+          "correctAnswer": "Presque, il me reste les maths.",
+          "translatedSentence": "Almost, I still have maths left."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "L'examen est dans deux semaines.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The exam was two weeks ago.",
+            "The exam lasts two weeks.",
+            "The exam is in two weeks."
+          ],
+          "correctAnswer": "The exam is in two weeks."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu as eu combien à l'examen?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Seize sur vingt.",
+            "Seize ans.",
+            "À seize heures."
+          ],
+          "correctAnswer": "Seize sur vingt.",
+          "translatedSentence": "Sixteen out of twenty."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "J'ai révisé toute la nuit.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I slept all night.",
+            "I revised all night.",
+            "I will revise all night."
+          ],
+          "correctAnswer": "I revised all night."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu es stressé pour demain?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Un peu, c'est l'oral.",
+            "Oui, demain il pleut.",
+            "Non, je suis à l'heure."
+          ],
+          "correctAnswer": "Un peu, c'est l'oral.",
+          "translatedSentence": "A bit, it is the oral exam."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Il faut rendre le mémoire avant vendredi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The dissertation was handed in on Friday.",
+            "The dissertation must be handed in before Friday.",
+            "The dissertation starts on Friday."
+          ],
+          "correctAnswer": "The dissertation must be handed in before Friday."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "On révise ensemble à la bibliothèque?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, elle est grande.",
+            "Oui, vers quatorze heures?",
+            "Non, je n'ai pas de livre."
+          ],
+          "correctAnswer": "Oui, vers quatorze heures?",
+          "translatedSentence": "Yes, around two?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Elle a réussi son bac avec mention.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "She failed her baccalaureate.",
+            "She passed her baccalaureate with honours.",
+            "She is preparing for her baccalaureate."
+          ],
+          "correctAnswer": "She passed her baccalaureate with honours."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu as les résultats?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, j'ai réussi!",
+            "Oui, j'ai un résultat.",
+            "Non, je n'ai pas fini de manger."
+          ],
+          "correctAnswer": "Oui, j'ai réussi!",
+          "translatedSentence": "Yes, I passed!"
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "Timings and leave",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu commences à quelle heure?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Je commence un livre.",
+            "Demain.",
+            "À neuf heures, mais j'arrive avant."
+          ],
+          "correctAnswer": "À neuf heures, mais j'arrive avant.",
+          "translatedSentence": "At nine, but I arrive earlier."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je pars en congé la semaine prochaine.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am going on leave next week.",
+            "I came back from leave last week.",
+            "I have no leave next week."
+          ],
+          "correctAnswer": "I am going on leave next week."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Je peux partir plus tôt aujourd'hui?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, il est tôt.",
+            "Non, je suis parti.",
+            "Oui, si ton travail est fini."
+          ],
+          "correctAnswer": "Oui, si ton travail est fini.",
+          "translatedSentence": "Yes, if your work is done."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "J'ai fait des heures supplémentaires hier.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I left early yesterday.",
+            "I did overtime yesterday.",
+            "I will do overtime tomorrow."
+          ],
+          "correctAnswer": "I did overtime yesterday."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu as combien de jours de congé?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Cinq jours de travail.",
+            "Le lundi.",
+            "Cinq semaines par an."
+          ],
+          "correctAnswer": "Cinq semaines par an.",
+          "translatedSentence": "Five weeks a year."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je suis en arrêt maladie jusqu'à jeudi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I was on sick leave until Thursday.",
+            "I am on holiday until Thursday.",
+            "I am on sick leave until Thursday."
+          ],
+          "correctAnswer": "I am on sick leave until Thursday."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu prends ta pause déjeuner quand?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "À la cantine.",
+            "Vers midi et demi.",
+            "Un sandwich."
+          ],
+          "correctAnswer": "Vers midi et demi.",
+          "translatedSentence": "Around half past twelve."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Le bureau est fermé entre Noël et le Nouvel An.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The office is open between Christmas and New Year.",
+            "The office is closed between Christmas and New Year.",
+            "The office closes at Christmas only."
+          ],
+          "correctAnswer": "The office is closed between Christmas and New Year."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu pars en vacances quand?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "En avion.",
+            "En août, trois semaines en Inde.",
+            "Avec ma valise."
+          ],
+          "correctAnswer": "En août, trois semaines en Inde.",
+          "translatedSentence": "In August, three weeks in India."
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "title": "Goals and promotions",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu veux faire quoi dans cinq ans?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Diriger ma propre équipe.",
+            "Dormir cinq ans.",
+            "J'ai cinq ans."
+          ],
+          "correctAnswer": "Diriger ma propre équipe.",
+          "translatedSentence": "Lead my own team."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "J'ai eu une promotion!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I lost my job!",
+            "I asked for a promotion!",
+            "I got a promotion!"
+          ],
+          "correctAnswer": "I got a promotion!"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu as demandé une augmentation?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, j'ai demandé l'heure.",
+            "Non, je suis content.",
+            "Oui, j'attends la réponse."
+          ],
+          "correctAnswer": "Oui, j'attends la réponse.",
+          "translatedSentence": "Yes, I am waiting for the answer."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Elle veut changer de métier.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "She wants to change careers.",
+            "She wants to change offices.",
+            "She loves her job."
+          ],
+          "correctAnswer": "She wants to change careers."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Pourquoi tu apprends le français?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Parce que j'ai faim.",
+            "En France.",
+            "Pour trouver un meilleur travail ici."
+          ],
+          "correctAnswer": "Pour trouver un meilleur travail ici.",
+          "translatedSentence": "To find a better job here."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je prépare un concours pour devenir professeur.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am preparing for an exam to become a teacher.",
+            "I became a teacher last year.",
+            "I want to stop being a teacher."
+          ],
+          "correctAnswer": "I am preparing for an exam to become a teacher."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu as un entretien demain?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, je suis entretenu.",
+            "Oui, à dix heures, je suis nerveux.",
+            "Non, je vais bien."
+          ],
+          "correctAnswer": "Oui, à dix heures, je suis nerveux.",
+          "translatedSentence": "Yes, at ten, I am nervous."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mon objectif est de parler français couramment.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My goal is to speak French fluently.",
+            "My goal is to visit France.",
+            "I already speak French fluently."
+          ],
+          "correctAnswer": "My goal is to speak French fluently."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu as eu le poste?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, à la poste.",
+            "Non, je n'ai pas de lettre.",
+            "Oui, je commence le mois prochain!"
+          ],
+          "correctAnswer": "Oui, je commence le mois prochain!",
+          "translatedSentence": "Yes, I start next month!"
+        }
+      ]
+    }
+  ]
+}

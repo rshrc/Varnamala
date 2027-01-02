@@ -1,0 +1,721 @@
+{
+  "course": "health",
+  "title": "Health",
+  "description": "Say what is wrong and understand the advice.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "I am not well",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ça ne va pas?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Non, je ne me sens pas bien.",
+            "Non, je ne vais pas au cinéma.",
+            "Oui, je suis en forme."
+          ],
+          "correctAnswer": "Non, je ne me sens pas bien.",
+          "translatedSentence": "No, I do not feel well."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "J'ai mal à la tête depuis ce matin.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I have had a headache since this morning.",
+            "I had a headache yesterday morning.",
+            "My head is fine this morning."
+          ],
+          "correctAnswer": "I have had a headache since this morning."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu es tout pâle!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, j'ai mal au ventre.",
+            "Oui, il fait beau.",
+            "Non, je suis à Lyon."
+          ],
+          "correctAnswer": "Oui, j'ai mal au ventre.",
+          "translatedSentence": "Yes, I have a stomach ache."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Elle est malade, elle reste à la maison.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "She is better, she is going out.",
+            "She is ill, she is staying at home.",
+            "She is ill, she is going to work."
+          ],
+          "correctAnswer": "She is ill, she is staying at home."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu as dormi?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, à la maison.",
+            "Très mal, j'ai toussé toute la nuit.",
+            "Non, je dors demain."
+          ],
+          "correctAnswer": "Très mal, j'ai toussé toute la nuit.",
+          "translatedSentence": "Very badly, I coughed all night."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je suis très fatigué en ce moment.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am very busy at the moment.",
+            "I am never tired.",
+            "I am very tired at the moment."
+          ],
+          "correctAnswer": "I am very tired at the moment."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu veux que j'appelle un médecin?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Non, ça va passer.",
+            "Oui, il est médecin.",
+            "Non, c'est mon père."
+          ],
+          "correctAnswer": "Non, ça va passer.",
+          "translatedSentence": "No, it will pass."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mon fils a de la fièvre.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My son has a cold drink.",
+            "My daughter has a fever.",
+            "My son has a fever."
+          ],
+          "correctAnswer": "My son has a fever."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu as pris quelque chose?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Un café, merci.",
+            "Le bus, ce matin.",
+            "Un doliprane, il y a une heure."
+          ],
+          "correctAnswer": "Un doliprane, il y a une heure.",
+          "translatedSentence": "A paracetamol, an hour ago."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Parts of the body",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Où est-ce que vous avez mal?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Hier soir.",
+            "Avec mon frère.",
+            "Ici, au dos."
+          ],
+          "correctAnswer": "Ici, au dos.",
+          "translatedSentence": "Here, in my back."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "J'ai mal aux dents.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I have toothache.",
+            "I have a sore throat.",
+            "My teeth are white."
+          ],
+          "correctAnswer": "I have toothache."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu t'es fait mal?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, je fais la cuisine.",
+            "Non, je suis fatigué.",
+            "Oui, à la main, en cuisinant."
+          ],
+          "correctAnswer": "Oui, à la main, en cuisinant.",
+          "translatedSentence": "Yes, my hand, while cooking."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "J'ai les yeux qui piquent.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My eyes are stinging.",
+            "My ears are ringing.",
+            "My eyes are blue."
+          ],
+          "correctAnswer": "My eyes are stinging."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Pourquoi tu boites?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Je bois du thé.",
+            "Il fait froid.",
+            "J'ai mal au genou droit."
+          ],
+          "correctAnswer": "J'ai mal au genou droit.",
+          "translatedSentence": "My right knee hurts."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Il s'est cassé le bras au foot.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "He broke his leg playing football.",
+            "He broke his arm playing football.",
+            "He hurt his arm at work."
+          ],
+          "correctAnswer": "He broke his arm playing football."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vous avez mal à la gorge?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, j'ai soif.",
+            "Oui, j'ai du mal à avaler.",
+            "Non, j'ai une écharpe."
+          ],
+          "correctAnswer": "Oui, j'ai du mal à avaler.",
+          "translatedSentence": "Yes, it is hard to swallow."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "J'ai mal aux pieds après la randonnée.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My feet hurt after the hike.",
+            "My feet were fine after the hike.",
+            "My hands hurt after the hike."
+          ],
+          "correctAnswer": "My feet hurt after the hike."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "C'est ton oreille?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, elle est petite.",
+            "Oui, j'entends mal de ce côté.",
+            "Non, c'est ma tête."
+          ],
+          "correctAnswer": "Oui, j'entends mal de ce côté.",
+          "translatedSentence": "Yes, I cannot hear well on this side."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "At the doctor",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Qu'est-ce qui vous amène?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Le bus numéro dix.",
+            "J'ai de la fièvre depuis trois jours.",
+            "Mon ami."
+          ],
+          "correctAnswer": "J'ai de la fièvre depuis trois jours.",
+          "translatedSentence": "I have had a fever for three days."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Le médecin m'a donné une ordonnance.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The doctor gave me an appointment.",
+            "I gave the doctor a prescription.",
+            "The doctor gave me a prescription."
+          ],
+          "correctAnswer": "The doctor gave me a prescription."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vous êtes allergique à quelque chose?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, au cinéma.",
+            "Non, je suis marié.",
+            "Oui, à la pénicilline."
+          ],
+          "correctAnswer": "Oui, à la pénicilline.",
+          "translatedSentence": "Yes, to penicillin."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Respirez profondément, s'il vous plaît.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sit down, please.",
+            "Drink water, please.",
+            "Breathe deeply, please."
+          ],
+          "correctAnswer": "Breathe deeply, please."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vous prenez des médicaments?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, je prends le métro.",
+            "Non, je prends un café.",
+            "Oui, pour la tension."
+          ],
+          "correctAnswer": "Oui, pour la tension.",
+          "translatedSentence": "Yes, for blood pressure."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Vous devez faire une prise de sang.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "You need to go to hospital.",
+            "You need to drink more water.",
+            "You need to have a blood test."
+          ],
+          "correctAnswer": "You need to have a blood test."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "C'est grave, docteur?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Non, c'est juste une grippe.",
+            "Oui, je suis docteur.",
+            "Non, c'est ici."
+          ],
+          "correctAnswer": "Non, c'est juste une grippe.",
+          "translatedSentence": "No, it is just flu."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Revenez me voir dans une semaine.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Come back and see me in a week.",
+            "Come back and see me tomorrow.",
+            "You do not need to come back."
+          ],
+          "correctAnswer": "Come back and see me in a week."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Il faut combien de temps pour guérir?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Une dizaine de jours, avec du repos.",
+            "Dix minutes à pied.",
+            "Il faut un ticket."
+          ],
+          "correctAnswer": "Une dizaine de jours, avec du repos.",
+          "translatedSentence": "About ten days, with rest."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "At the pharmacy",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vous avez quelque chose contre la toux?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, ce sirop est très efficace.",
+            "Oui, c'est tout.",
+            "Non, je tousse."
+          ],
+          "correctAnswer": "Oui, ce sirop est très efficace.",
+          "translatedSentence": "Yes, this syrup works very well."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Prenez un comprimé trois fois par jour.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Take three tablets once a day.",
+            "Take one tablet a week.",
+            "Take one tablet three times a day."
+          ],
+          "correctAnswer": "Take one tablet three times a day."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Il faut une ordonnance?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, elle est là.",
+            "Non, c'est le médecin.",
+            "Non, c'est en vente libre."
+          ],
+          "correctAnswer": "Non, c'est en vente libre.",
+          "translatedSentence": "No, it is over the counter."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "À prendre après les repas.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "To be taken before meals.",
+            "To be taken after meals.",
+            "To be taken without food."
+          ],
+          "correctAnswer": "To be taken after meals."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "C'est pour un enfant?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, c'est mon enfant.",
+            "Oui, il a cinq ans.",
+            "Non, c'est cher."
+          ],
+          "correctAnswer": "Oui, il a cinq ans.",
+          "translatedSentence": "Yes, he is five."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "La pharmacie de garde est ouverte toute la nuit.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The pharmacy is closed at night.",
+            "The duty pharmacy opens in the morning.",
+            "The duty pharmacy is open all night."
+          ],
+          "correctAnswer": "The duty pharmacy is open all night."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vous avez des pansements?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, au rayon à droite.",
+            "Oui, je pense.",
+            "Non, je n'ai pas mal."
+          ],
+          "correctAnswer": "Oui, au rayon à droite.",
+          "translatedSentence": "Yes, on the shelf on the right."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ce médicament peut donner sommeil.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "This medicine helps you wake up.",
+            "This medicine is for sleep.",
+            "This medicine can make you sleepy."
+          ],
+          "correctAnswer": "This medicine can make you sleepy."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Je peux boire de l'alcool avec ça?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, c'est de l'eau.",
+            "Non, je ne bois pas de lait.",
+            "Non, il vaut mieux éviter."
+          ],
+          "correctAnswer": "Non, il vaut mieux éviter.",
+          "translatedSentence": "No, better to avoid it."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "Fever, cold and injury",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu as pris ta température?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, il fait vingt degrés.",
+            "Oui, trente-neuf, c'est beaucoup.",
+            "Non, je n'ai pas le temps."
+          ],
+          "correctAnswer": "Oui, trente-neuf, c'est beaucoup.",
+          "translatedSentence": "Yes, thirty-nine, that is a lot."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je suis enrhumé, j'ai le nez qui coule.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I have a cold, my throat hurts.",
+            "I have a cold, my nose is running.",
+            "I am fine, my nose is blocked."
+          ],
+          "correctAnswer": "I have a cold, my nose is running."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu es tombé comment?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "J'ai glissé dans l'escalier.",
+            "Je suis tombé amoureux.",
+            "En vélo, hier."
+          ],
+          "correctAnswer": "J'ai glissé dans l'escalier.",
+          "translatedSentence": "I slipped on the stairs."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mets de la glace sur ta cheville.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Put ice on your ankle.",
+            "Put a bandage on your ankle.",
+            "Put ice in your drink."
+          ],
+          "correctAnswer": "Put ice on your ankle."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu saignes!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, je chante.",
+            "Non, je suis fatigué.",
+            "Ce n'est rien, je me suis coupé."
+          ],
+          "correctAnswer": "Ce n'est rien, je me suis coupé.",
+          "translatedSentence": "It is nothing, I cut myself."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Il faut aller aux urgences tout de suite.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We can go to the doctor tomorrow.",
+            "We must go to A and E right away.",
+            "There is no need to go to hospital."
+          ],
+          "correctAnswer": "We must go to A and E right away."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu tousses encore?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, je tousse bien.",
+            "Moins qu'hier, ça va mieux.",
+            "Non, je suis en retard."
+          ],
+          "correctAnswer": "Moins qu'hier, ça va mieux.",
+          "translatedSentence": "Less than yesterday, it is getting better."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "J'ai attrapé un rhume dans le train.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I caught the train with a cold.",
+            "I lost my scarf on the train.",
+            "I caught a cold on the train."
+          ],
+          "correctAnswer": "I caught a cold on the train."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Appelle le quinze!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, il est quinze heures.",
+            "Non, j'ai quinze ans.",
+            "Oui, c'est le numéro du SAMU."
+          ],
+          "correctAnswer": "Oui, c'est le numéro du SAMU.",
+          "translatedSentence": "Yes, it is the ambulance number."
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "title": "Rest and getting better",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu te sens mieux?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, beaucoup mieux, merci.",
+            "Oui, je sens le café.",
+            "Non, je ne sens rien."
+          ],
+          "correctAnswer": "Oui, beaucoup mieux, merci.",
+          "translatedSentence": "Yes, much better, thanks."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Le médecin m'a dit de rester au lit.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The doctor told me to go for a walk.",
+            "The doctor told me to stay in bed.",
+            "The doctor told me to go back to work."
+          ],
+          "correctAnswer": "The doctor told me to stay in bed."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu reprends le travail quand?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Au bureau.",
+            "Lundi, si tout va bien.",
+            "Avec mes collègues."
+          ],
+          "correctAnswer": "Lundi, si tout va bien.",
+          "translatedSentence": "On Monday, if all goes well."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Bois beaucoup d'eau et repose-toi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Drink less water and go out.",
+            "Drink tea and go to work.",
+            "Drink lots of water and rest."
+          ],
+          "correctAnswer": "Drink lots of water and rest."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Je t'apporte une soupe?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, c'est une soupe.",
+            "Non, je n'ai pas de cuillère.",
+            "Oh, oui, c'est gentil."
+          ],
+          "correctAnswer": "Oh, oui, c'est gentil.",
+          "translatedSentence": "Oh yes, that is kind."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je n'ai plus de fièvre depuis hier.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I have had a fever since yesterday.",
+            "I have had no fever since yesterday.",
+            "I will have no fever tomorrow."
+          ],
+          "correctAnswer": "I have had no fever since yesterday."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu as besoin de quelque chose?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Juste un billet de train.",
+            "Juste dormir, merci.",
+            "Oui, un taxi."
+          ],
+          "correctAnswer": "Juste dormir, merci.",
+          "translatedSentence": "Just sleep, thanks."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Prends soin de toi et guéris vite!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Take care of the children!",
+            "Take care of yourself and get well soon!",
+            "Get up quickly and go to work!"
+          ],
+          "correctAnswer": "Take care of yourself and get well soon!"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ta grand-mère est sortie de l'hôpital?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, l'hôpital est grand.",
+            "Non, elle est sortie au cinéma.",
+            "Oui, hier soir, elle est à la maison."
+          ],
+          "correctAnswer": "Oui, hier soir, elle est à la maison.",
+          "translatedSentence": "Yes, last night, she is at home."
+        }
+      ]
+    }
+  ]
+}

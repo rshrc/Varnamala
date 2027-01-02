@@ -1,0 +1,532 @@
+{
+  "course": "travel",
+  "title": "Travel",
+  "description": "Get around the Navajo Nation: towns, roads, near and far.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "Where are you going?",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Háágóósh díníyá?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Kintahgóó déyá.",
+            "Kintahdę́ęʼ naashá.",
+            "Aooʼ, ahéheeʼ."
+          ],
+          "correctAnswer": "Kintahgóó déyá.",
+          "translatedSentence": "I am going to town."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Naʼnízhoozhígóó déyá.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am from Gallup.",
+            "I live in Gallup.",
+            "I am going to Gallup."
+          ],
+          "correctAnswer": "I am going to Gallup."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Tségháhoodzánígóó deeshááł.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I will go to Window Rock.",
+            "I went to Window Rock.",
+            "I live in Window Rock."
+          ],
+          "correctAnswer": "I will go to Window Rock."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Yiską́ągo háágóó dínóołdááł?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Kinłánígóó deeshááł.",
+            "Kinłánídę́ęʼ naashá.",
+            "Kinłání nizhóní."
+          ],
+          "correctAnswer": "Kinłánígóó deeshááł.",
+          "translatedSentence": "I will go to Flagstaff."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shimá Naatʼáanii Néezgóó deeyá.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My mother is from Shiprock.",
+            "My mother is going to Shiprock.",
+            "My mother lives in Shiprock."
+          ],
+          "correctAnswer": "My mother is going to Shiprock."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Óltaʼgóó déyá.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am going to school.",
+            "I am coming from school.",
+            "I work at school."
+          ],
+          "correctAnswer": "I am going to school."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Kintahgóósh díníyá?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Dooda, bááh nisin.",
+            "Aooʼ, kintahdę́ęʼ.",
+            "Dooda, shighangóó déyá."
+          ],
+          "correctAnswer": "Dooda, shighangóó déyá.",
+          "translatedSentence": "No, I am going home."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Chʼínílį́góó deeshááł.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am going to Chinle.",
+            "I am from Chinle.",
+            "I will go to Chinle."
+          ],
+          "correctAnswer": "I will go to Chinle."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "By car and by plane",
+      "questions": [
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Chidí bee déyá.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am going by car.",
+            "I am going on foot.",
+            "I am going by plane."
+          ],
+          "correctAnswer": "I am going by car."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Haʼátʼíí bee díníyá?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Chidí nisin.",
+            "Chidí naatʼaʼí bee déyá.",
+            "Kintahdi."
+          ],
+          "correctAnswer": "Chidí naatʼaʼí bee déyá.",
+          "translatedSentence": "I am going by plane."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Chidí naatʼaʼí bee Indiadę́ęʼ níyá.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I came from India by plane.",
+            "I am going to India by plane.",
+            "I came from India by car."
+          ],
+          "correctAnswer": "I came from India by plane."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Tʼáá shikeeʼ bee déyá.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am going by car.",
+            "I am going by horse.",
+            "I am going on foot."
+          ],
+          "correctAnswer": "I am going on foot."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Chidíísh nee hólǫ́?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Aooʼ, dibé.",
+            "Aooʼ, chidí łichííʼ shee hólǫ́.",
+            "Dooda, tó nisin."
+          ],
+          "correctAnswer": "Aooʼ, chidí łichííʼ shee hólǫ́.",
+          "translatedSentence": "Yes, I have a red car."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Łį́į́ʼ bee déyá.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am going by horse.",
+            "I am going by car.",
+            "I am going on foot."
+          ],
+          "correctAnswer": "I am going by horse."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shinááʼí bichidí bee kintahgóó déyá.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am going to town in my older brother's car.",
+            "I am going to town with my older brother.",
+            "My older brother is going to town by car."
+          ],
+          "correctAnswer": "I am going to town in my older brother's car."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Chidí naatʼaʼí háágóó deeyá?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Phoenixdę́ęʼ naashá.",
+            "Phoenixgóó deeyá.",
+            "Chidí naatʼaʼí nizhóní."
+          ],
+          "correctAnswer": "Phoenixgóó deeyá.",
+          "translatedSentence": "It is going to Phoenix."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "Near and far",
+      "questions": [
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Kintah éí áhániʼ.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The town is close.",
+            "The town is far.",
+            "The town is big."
+          ],
+          "correctAnswer": "The town is close."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Naʼnízhoozhí nízaadísh?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Aooʼ, nizhóní.",
+            "Dooda, tó.",
+            "Aooʼ, ayóó nízaad."
+          ],
+          "correctAnswer": "Aooʼ, ayóó nízaad.",
+          "translatedSentence": "Yes, it is very far."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "India éí ayóó nízaad.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "India is very close.",
+            "India is very far away.",
+            "India is very big."
+          ],
+          "correctAnswer": "India is very far away."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Óltaʼ éí shighan bíighahgi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The school is far from my home.",
+            "The school is next to my home.",
+            "The school is in town."
+          ],
+          "correctAnswer": "The school is next to my home."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Azeeʼáłʼį́ áhániʼísh?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Aooʼ, tʼáá áhániʼ.",
+            "Aooʼ, azeeʼ nisin.",
+            "Dooda, kintahgóó."
+          ],
+          "correctAnswer": "Aooʼ, tʼáá áhániʼ.",
+          "translatedSentence": "Yes, it is just nearby."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Tséhootsooígóó nízaad.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "It is far to Fort Defiance.",
+            "It is close to Fort Defiance.",
+            "I am going to Fort Defiance."
+          ],
+          "correctAnswer": "It is far to Fort Defiance."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Dził éí nízaad, tooh éí áhániʼ.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The mountain is close, the river is far.",
+            "The mountain is far, the river is close.",
+            "The mountain and the river are far."
+          ],
+          "correctAnswer": "The mountain is far, the river is close."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Háadi óltaʼ?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Kintahgóó déyá.",
+            "Kintahdi óltaʼ.",
+            "Óltaʼí nishłį́."
+          ],
+          "correctAnswer": "Kintahdi óltaʼ.",
+          "translatedSentence": "The school is in town."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "Directions",
+      "questions": [
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Nishnáájígo.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "To the right.",
+            "To the left.",
+            "Straight ahead."
+          ],
+          "correctAnswer": "To the right."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Kintah háájígo?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Nishtłʼajígo déyá.",
+            "Nishtłʼajígo.",
+            "Kintah nizhóní."
+          ],
+          "correctAnswer": "Nishtłʼajígo.",
+          "translatedSentence": "To the left."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Atiin nishtłʼajígo deeyá.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The road goes to the right.",
+            "The road goes to the left.",
+            "The road is far."
+          ],
+          "correctAnswer": "The road goes to the left."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Haʼaʼaahjígo déyá.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am going east.",
+            "I am going west.",
+            "I am going north."
+          ],
+          "correctAnswer": "I am going east."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Háájígo Kinłání?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Kinłánígóó.",
+            "Kinłání nízaad.",
+            "Eʼeʼaahjígo."
+          ],
+          "correctAnswer": "Eʼeʼaahjígo.",
+          "translatedSentence": "To the west."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Dził éí náhookǫsjígo.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The mountain is to the south.",
+            "The mountain is to the east.",
+            "The mountain is to the north."
+          ],
+          "correctAnswer": "The mountain is to the north."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shádaʼą́ą́hjígo Phoenix.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Phoenix is to the south.",
+            "Phoenix is to the north.",
+            "Phoenix is close."
+          ],
+          "correctAnswer": "Phoenix is to the south."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Atiin éí háájígo deeyá?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Atiin nizhóní.",
+            "Aooʼ, ahéheeʼ.",
+            "Haʼaʼaahjígo deeyá."
+          ],
+          "correctAnswer": "Haʼaʼaahjígo deeyá.",
+          "translatedSentence": "It goes east."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "Arriving",
+      "questions": [
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Kʼad níyá!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am leaving now!",
+            "I will arrive tomorrow!",
+            "I have arrived now!"
+          ],
+          "correctAnswer": "I have arrived now!"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Háádę́ęʼ yíníyá?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Tségháhoodzánígóó déyá.",
+            "Tségháhoodzání nizhóní.",
+            "Tségháhoodzánídę́ęʼ níyá."
+          ],
+          "correctAnswer": "Tségháhoodzánídę́ęʼ níyá.",
+          "translatedSentence": "I came from Window Rock."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Adą́ądą́ą́ʼ Tó Naneesdizídę́ęʼ níyá.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Tomorrow I will go to Tuba City.",
+            "Today I am going to Tuba City.",
+            "Yesterday I came from Tuba City."
+          ],
+          "correctAnswer": "Yesterday I came from Tuba City."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shikʼis Naʼnízhoozhígóó níyá.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My friend arrived in Gallup.",
+            "My friend is from Gallup.",
+            "My friend is going to Gallup."
+          ],
+          "correctAnswer": "My friend arrived in Gallup."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ahéheeʼ, nizhóní atiin.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Aooʼ, dichin nishłį́.",
+            "Aooʼ, hágoóneeʼ!",
+            "Dooda, chidí."
+          ],
+          "correctAnswer": "Aooʼ, hágoóneeʼ!",
+          "translatedSentence": "Yes, goodbye!"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shighangóó nááshdááh.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am going back home.",
+            "I am leaving home.",
+            "I am staying home."
+          ],
+          "correctAnswer": "I am going back home."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Chidí naatʼaʼí kʼad níyá.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The plane has arrived now.",
+            "The plane is leaving now.",
+            "The plane will arrive tomorrow."
+          ],
+          "correctAnswer": "The plane has arrived now."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Yáʼátʼééh, yíníyáásh?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Aooʼ, yiską́ągo.",
+            "Dooda, bááh.",
+            "Aooʼ, kʼad níyá."
+          ],
+          "correctAnswer": "Aooʼ, kʼad níyá.",
+          "translatedSentence": "Yes, I have arrived now."
+        }
+      ]
+    }
+  ]
+}

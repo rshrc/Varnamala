@@ -1,0 +1,536 @@
+{
+  "course": "health",
+  "title": "Health",
+  "description": "Say what is wrong and understand the advice.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "I am not well",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Unjani?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Angizizwa kahle.",
+            "Angiyi esinema.",
+            "Ngiyaphila kakhulu."
+          ],
+          "correctAnswer": "Angizizwa kahle.",
+          "translatedSentence": "I do not feel well."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngiphethwe yikhanda kusukela ekuseni.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I have had a headache since the morning.",
+            "I had a headache yesterday morning.",
+            "My head is fine this morning."
+          ],
+          "correctAnswer": "I have had a headache since the morning."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ubukeka ukhathele!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yebo, lihle izulu.",
+            "Cha, ngiseThekwini.",
+            "Yebo, ngiphethwe yisisu."
+          ],
+          "correctAnswer": "Yebo, ngiphethwe yisisu.",
+          "translatedSentence": "Yes, I have a stomach ache."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Uyagula, uhlala ekhaya namuhla.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "She is better, she is going out today.",
+            "She is ill, she is going to work today.",
+            "She is ill, she is staying at home today."
+          ],
+          "correctAnswer": "She is ill, she is staying at home today."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ulale kahle?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yebo, ekhaya.",
+            "Cha, bengikhwehlela ubusuku bonke.",
+            "Cha, ngizolala kusasa."
+          ],
+          "correctAnswer": "Cha, bengikhwehlela ubusuku bonke.",
+          "translatedSentence": "No, I was coughing all night."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Indodana yami inomkhuhlane.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My son has a cold drink.",
+            "My daughter has a fever.",
+            "My son has a fever."
+          ],
+          "correctAnswer": "My son has a fever."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ngibize udokotela?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Cha, kuzodlula.",
+            "Yebo, ungudokotela.",
+            "Cha, ngubaba."
+          ],
+          "correctAnswer": "Cha, kuzodlula.",
+          "translatedSentence": "No, it will pass."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngikhathele kakhulu kulezi zinsuku.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am very busy these days.",
+            "I am never tired.",
+            "I am very tired these days."
+          ],
+          "correctAnswer": "I am very tired these days."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Parts of the body",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Kubuhlungu kuphi?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Izolo kusihlwa.",
+            "Nomfowethu.",
+            "Lapha, eqolo."
+          ],
+          "correctAnswer": "Lapha, eqolo.",
+          "translatedSentence": "Here, in my back."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngiphethwe ngamazinyo.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I have a sore throat.",
+            "My teeth are white.",
+            "I have toothache."
+          ],
+          "correctAnswer": "I have toothache."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Uzilimazile?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yebo, ngiyapheka.",
+            "Cha, ngikhathele.",
+            "Yebo, esandleni, ngipheka."
+          ],
+          "correctAnswer": "Yebo, esandleni, ngipheka.",
+          "translatedSentence": "Yes, my hand, while cooking."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Amehlo ami ayababa.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My ears are ringing.",
+            "My eyes are brown.",
+            "My eyes are stinging."
+          ],
+          "correctAnswer": "My eyes are stinging."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Waphuka ingalo ebholeni.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "He broke his leg at football.",
+            "He hurt his arm at work.",
+            "He broke his arm at football."
+          ],
+          "correctAnswer": "He broke his arm at football."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Umphimbo ubuhlungu?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yebo, kunzima ukugwinya.",
+            "Yebo, ngomile.",
+            "Cha, nginesikhafu."
+          ],
+          "correctAnswer": "Yebo, kunzima ukugwinya.",
+          "translatedSentence": "Yes, it is hard to swallow."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Izinyawo zami zibuhlungu emva kohambo.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My feet were fine after the walk.",
+            "My feet hurt after the walk.",
+            "My hands hurt after the walk."
+          ],
+          "correctAnswer": "My feet hurt after the walk."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Idolo lami langakwesokudla liyangiqaqamba.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My right knee hurts.",
+            "My left knee hurts.",
+            "My right hand hurts."
+          ],
+          "correctAnswer": "My right knee hurts."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "At the doctor",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Yini ekulethe lapha?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ibhasi lesishiyagalolunye.",
+            "Umngane wami.",
+            "Nginomkhuhlane izinsuku ezintathu."
+          ],
+          "correctAnswer": "Nginomkhuhlane izinsuku ezintathu.",
+          "translatedSentence": "I have had a fever for three days."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Udokotela unginike umuthi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The doctor gave me medicine.",
+            "The doctor gave me an appointment.",
+            "I gave the doctor medicine."
+          ],
+          "correctAnswer": "The doctor gave me medicine."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Kukhona ongezwani nakho?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yebo, isinema.",
+            "Yebo, iphenisilini.",
+            "Cha, ngishadile."
+          ],
+          "correctAnswer": "Yebo, iphenisilini.",
+          "translatedSentence": "Yes, penicillin."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Phefumula kakhulu, ngiyacela.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sit down, please.",
+            "Drink water, please.",
+            "Breathe deeply, please."
+          ],
+          "correctAnswer": "Breathe deeply, please."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Uthatha umuthi othile?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yebo, ngithatha ibhasi.",
+            "Cha, ngithatha ikhofi.",
+            "Yebo, wegazi eliphakeme."
+          ],
+          "correctAnswer": "Yebo, wegazi eliphakeme.",
+          "translatedSentence": "Yes, for high blood pressure."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Kufanele uhlolwe igazi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "You must go to hospital.",
+            "You must drink more water.",
+            "You must have a blood test."
+          ],
+          "correctAnswer": "You must have a blood test."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Kubi yini, dokotela?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Cha, ngumkhuhlane nje.",
+            "Yebo, ngingudokotela.",
+            "Cha, kulapha."
+          ],
+          "correctAnswer": "Cha, ngumkhuhlane nje.",
+          "translatedSentence": "No, it is just flu."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Buya ungibone emva kwesonto.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Come back and see me in a week.",
+            "Come back and see me tomorrow.",
+            "You do not need to come back."
+          ],
+          "correctAnswer": "Come back and see me in a week."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "At the pharmacy",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ninakho okokukhwehlela?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yebo, yikho konke.",
+            "Yebo, lo muthi usebenza kahle.",
+            "Cha, ngiyakhwehlela."
+          ],
+          "correctAnswer": "Yebo, lo muthi usebenza kahle.",
+          "translatedSentence": "Yes, this medicine works well."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Thatha iphilisi elilodwa kathathu ngosuku.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Take three tablets once a day.",
+            "Take one tablet a week.",
+            "Take one tablet three times a day."
+          ],
+          "correctAnswer": "Take one tablet three times a day."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Kudingeka incwadi kadokotela?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Cha, ungawuthenga nje.",
+            "Yebo, nansi.",
+            "Cha, ngudokotela."
+          ],
+          "correctAnswer": "Cha, ungawuthenga nje.",
+          "translatedSentence": "No, you can just buy it."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Uwuthathe emva kokudla.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Take it after meals.",
+            "Take it before meals.",
+            "Take it without food."
+          ],
+          "correctAnswer": "Take it after meals."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ngowengane?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yebo, ineminyaka emihlanu.",
+            "Yebo, yingane yami.",
+            "Cha, uyadula."
+          ],
+          "correctAnswer": "Yebo, ineminyaka emihlanu.",
+          "translatedSentence": "Yes, she is five."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Leli khemisi livulekile ubusuku bonke.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "This pharmacy is closed at night.",
+            "This pharmacy opens in the morning.",
+            "This pharmacy is open all night."
+          ],
+          "correctAnswer": "This pharmacy is open all night."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ninazo izingcezu zokubopha amanxeba?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yebo, ngiyacabanga.",
+            "Cha, angiphethwe lutho.",
+            "Yebo, eshalofini kwesokudla."
+          ],
+          "correctAnswer": "Yebo, eshalofini kwesokudla.",
+          "translatedSentence": "Yes, on the shelf on the right."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Lo muthi ungakwenza ulale.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "This medicine helps you wake up.",
+            "This medicine can make you sleepy.",
+            "This medicine is for headaches."
+          ],
+          "correctAnswer": "This medicine can make you sleepy."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "Getting better",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Usuzizwa ungcono?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yebo, ngizwa ikhofi.",
+            "Cha, angizwa lutho.",
+            "Yebo, ngcono kakhulu, ngiyabonga."
+          ],
+          "correctAnswer": "Yebo, ngcono kakhulu, ngiyabonga.",
+          "translatedSentence": "Yes, much better, thank you."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Udokotela uthe ngihlale embhedeni.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The doctor said I should go for a walk.",
+            "The doctor said I should stay in bed.",
+            "The doctor said I should go back to work."
+          ],
+          "correctAnswer": "The doctor said I should stay in bed."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ubuyela nini emsebenzini?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ehhovisi.",
+            "Nozakwethu.",
+            "NgoMsombuluko, uma konke kuhamba kahle."
+          ],
+          "correctAnswer": "NgoMsombuluko, uma konke kuhamba kahle.",
+          "translatedSentence": "On Monday, if all goes well."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Phuza amanzi amaningi bese uphumula.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Drink lots of water and rest.",
+            "Drink less water and go out.",
+            "Drink tea and go to work."
+          ],
+          "correctAnswer": "Drink lots of water and rest."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ngikulethele isobho?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yebo, yisobho.",
+            "Yebo, ngiyabonga, unomusa.",
+            "Cha, anginasipuni."
+          ],
+          "correctAnswer": "Yebo, ngiyabonga, unomusa.",
+          "translatedSentence": "Yes, thank you, you are kind."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Angisenawo umkhuhlane kusukela izolo.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I have had no fever since yesterday.",
+            "I have had a fever since yesterday.",
+            "I will have no fever tomorrow."
+          ],
+          "correctAnswer": "I have had no fever since yesterday."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ugogo wakho usephumile esibhedlela?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yebo, isibhedlela sikhulu.",
+            "Cha, uphumile uye esinema.",
+            "Yebo, izolo kusihlwa, usekhaya."
+          ],
+          "correctAnswer": "Yebo, izolo kusihlwa, usekhaya.",
+          "translatedSentence": "Yes, last night, she is at home."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Zinakekele futhi ululame masinyane!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Take care of the children!",
+            "Get up quickly and go to work!",
+            "Take care of yourself and get well soon!"
+          ],
+          "correctAnswer": "Take care of yourself and get well soon!"
+        }
+      ]
+    }
+  ]
+}

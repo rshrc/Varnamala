@@ -1,0 +1,534 @@
+{
+  "course": "travel",
+  "title": "Travel",
+  "description": "Get from one place to another and ask for help doing it.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "Buses and trains",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Kay busqa plazamanchu rin?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, anqasmi.",
+            "Manam, qhipallanmi.",
+            "Manam, qanchis kaqta hap'iy."
+          ],
+          "correctAnswer": "Manam, qanchis kaqta hap'iy.",
+          "translatedSentence": "No, take number seven."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Sapa tutamanta busta hap'ini.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I take the bus every morning.",
+            "I took the bus this morning.",
+            "I never take the bus."
+          ],
+          "correctAnswer": "I take the bus every morning."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Maypitaq bus suyana?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ñanpa chimpanpi.",
+            "Busqa chayamushan.",
+            "Puka busmi."
+          ],
+          "correctAnswer": "Ñanpa chimpanpi.",
+          "translatedSentence": "Across the road."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Busqa runawan hunt'am.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The bus is empty.",
+            "The bus is late.",
+            "The bus is full of people."
+          ],
+          "correctAnswer": "The bus is full of people."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Kaypi uraykuyta munani.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I want to get on here.",
+            "I want to wait here.",
+            "I want to get off here."
+          ],
+          "correctAnswer": "I want to get off here."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Haykaptaq hamun qatiq bus?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Chunka minutomanta.",
+            "Hatunmi.",
+            "Qusqupi."
+          ],
+          "correctAnswer": "Chunka minutomanta.",
+          "translatedSentence": "In ten minutes."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Trenpi Machu Picchuman risun.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We came from Machu Picchu by train.",
+            "We will go to Machu Picchu by train.",
+            "We will go to Machu Picchu on foot."
+          ],
+          "correctAnswer": "We will go to Machu Picchu by train."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Kay busqa Urubambapichu sayan?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Does this bus go to Urubamba?",
+            "Does this bus stop in Urubamba?",
+            "Is this bus full?"
+          ],
+          "correctAnswer": "Does this bus stop in Urubamba?"
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Tickets and timings",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Huk boletota Punuman, ama hina kaspa.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Rinallapaqchu, kutimunapaqpaschu?",
+            "Iskay kaq tren.",
+            "Allinta riy!"
+          ],
+          "correctAnswer": "Rinallapaqchu, kutimunapaqpaschu?",
+          "translatedSentence": "One-way or return?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Boletoyta internetpi rantirqani.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I bought my ticket online.",
+            "I will buy my ticket online.",
+            "I lost my ticket online."
+          ],
+          "correctAnswer": "I bought my ticket online."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tarjetawan qulqichayta atinichu?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, atinkim.",
+            "Arí, tarjetam.",
+            "Manam, busmi."
+          ],
+          "correctAnswer": "Arí, atinkim.",
+          "translatedSentence": "Yes, you can."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Puriyqa iskay horam.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The journey starts at two.",
+            "The journey is two hours.",
+            "The journey costs two soles."
+          ],
+          "correctAnswer": "The journey is two hours."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Trenqa horanpichu chayamun?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Manam, Punupim.",
+            "Arí, hatunmi.",
+            "Manam, iskay chunka minuto qhipallanmi."
+          ],
+          "correctAnswer": "Manam, iskay chunka minuto qhipallanmi.",
+          "translatedSentence": "No, it is twenty minutes late."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Qhipa kaq busqa chawpi tutapi lluqsin.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The first bus leaves at midnight.",
+            "The last bus leaves at midnight.",
+            "The last bus leaves at noon."
+          ],
+          "correctAnswer": "The last bus leaves at midnight."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Avionqa ancha tutamanta lluqsin.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The plane leaves late at night.",
+            "The plane arrives early in the morning.",
+            "The plane leaves very early in the morning."
+          ],
+          "correctAnswer": "The plane leaves very early in the morning."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Boletoyta rikuchinaychu?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, controladorman.",
+            "Arí, trenpim kashani.",
+            "Manam, chaniyuqmi."
+          ],
+          "correctAnswer": "Arí, controladorman.",
+          "translatedSentence": "Yes, to the inspector."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "Asking for directions",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Imaynalla, maypitaq plaza?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Chiqanta riy, chaymanta lluq'iman muyuy.",
+            "Trenqa chawpi p'unchawpi lluqsin.",
+            "Qhipallanim."
+          ],
+          "correctAnswer": "Chiqanta riy, chaymanta lluq'iman muyuy.",
+          "translatedSentence": "Go straight, then turn left."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Correoqa bancoq waqtanpim.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The post office is next to the bank.",
+            "The post office is opposite the bank.",
+            "The bank is closed."
+          ],
+          "correctAnswer": "The post office is next to the bank."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Karupichu mercado?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, sumaqmi.",
+            "Manam, wisq'asqam.",
+            "Manam, chunka minuto chakillapi."
+          ],
+          "correctAnswer": "Manam, chunka minuto chakillapi.",
+          "translatedSentence": "No, ten minutes on foot."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Semaforopi pañaman muyuy.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Turn left at the traffic lights.",
+            "Turn right at the traffic lights.",
+            "Stop at the traffic lights."
+          ],
+          "correctAnswer": "Turn right at the traffic lights."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Chinkasqam kashani, yanapawankimanchu?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am late, could you help me?",
+            "I am lost, could you help me?",
+            "I lost my bag, could you help me?"
+          ],
+          "correctAnswer": "I am lost, could you help me?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Kaypi qayllapichu farmacia kan?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, ñanpa tukukuyninpi.",
+            "Arí, unqusqam kani.",
+            "Manam, paramushan."
+          ],
+          "correctAnswer": "Arí, ñanpa tukukuyninpi.",
+          "translatedSentence": "Yes, at the end of the road."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Chakata chimpay, chaymanta chiqanta riy.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Go under the bridge and turn left.",
+            "Cross the road and stop.",
+            "Cross the bridge, then go straight."
+          ],
+          "correctAnswer": "Cross the bridge, then go straight."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Hampina wasiqa yachay wasiq qhipanpim.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The clinic is in front of the school.",
+            "The clinic is behind the school.",
+            "The school is behind the clinic."
+          ],
+          "correctAnswer": "The clinic is behind the school."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "Arriving and staying",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Allin tuta, huk reservayuqmi kani.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Pipa sutinpitaq?",
+            "Arí, cuartom.",
+            "Allinta riy."
+          ],
+          "correctAnswer": "Pipa sutinpitaq?",
+          "translatedSentence": "In whose name?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Cuartoqa kimsa kaq pisopim.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The room is on the third floor.",
+            "The room has three beds.",
+            "The room is on the ground floor."
+          ],
+          "correctAnswer": "The room is on the third floor."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Desayunoqa kashanchu?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, misk'im.",
+            "Arí, qanchis horamanta.",
+            "Manam, mana yarqasqachu kani."
+          ],
+          "correctAnswer": "Arí, qanchis horamanta.",
+          "translatedSentence": "Yes, from seven o'clock."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Bañopi manam toallakuna kanchu.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "There are two towels in the bathroom.",
+            "There are no towels in the bathroom.",
+            "There is no soap in the bathroom."
+          ],
+          "correctAnswer": "There are no towels in the bathroom."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Q'uñi yaku manam kanchu.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "There is a lot of hot water.",
+            "The water is very cold.",
+            "There is no hot water."
+          ],
+          "correctAnswer": "There is no hot water."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wayaykunata kaypi saqiymanchu?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, haykapkama?",
+            "Arí, llasam.",
+            "Manam, paqarin ripusaq."
+          ],
+          "correctAnswer": "Arí, haykapkama?",
+          "translatedSentence": "Yes, until when?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Upallalla cuartota munani.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I want a big room.",
+            "I want a quiet room.",
+            "I want a room near the plaza."
+          ],
+          "correctAnswer": "I want a quiet room."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Chawpi p'unchaw manaraq chayaqtin cuartomanta lluqsinanchik.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We must leave the room before noon.",
+            "We can stay in the room until evening.",
+            "We arrive in the room at noon."
+          ],
+          "correctAnswer": "We must leave the room before noon."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "Altitude and delays",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Avionniy cancelasqam!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ventanillaman riy, yanapasunkim.",
+            "Allinta riy!",
+            "Avionqa hatunmi."
+          ],
+          "correctAnswer": "Ventanillaman riy, yanapasunkim.",
+          "translatedSentence": "Go to the counter, they will help you."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Trenqa huk hora qhipallan paramanta.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The train is an hour late because of the rain.",
+            "The train left an hour early because of the rain.",
+            "The train is on time despite the rain."
+          ],
+          "correctAnswer": "The train is an hour late because of the rain."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Maletay manam chayamunchu.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Kay papelta hunt'achiy, ama hina kaspa.",
+            "Maletaykiqa hatunmi.",
+            "Chakillam hamun."
+          ],
+          "correctAnswer": "Kay papelta hunt'achiy, ama hina kaspa.",
+          "translatedSentence": "Fill in this paper, please."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Wayayta taxipi qunqarqani.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I found my bag in the taxi.",
+            "I forgot my bag in the taxi.",
+            "I put my bag in the taxi."
+          ],
+          "correctAnswer": "I forgot my bag in the taxi."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Qusqupi umay nanawan.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Umayqa hatunmi.",
+            "Coca matita upyay, samakuy.",
+            "Arí, sumaq llaqtam."
+          ],
+          "correctAnswer": "Coca matita upyay, samakuy.",
+          "translatedSentence": "Drink coca tea and rest."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Qusquqa ancha hanaqpim, allillamanta puriy.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Cusco is very low, walk fast.",
+            "Cusco is far, take a taxi.",
+            "Cusco is very high up, walk slowly."
+          ],
+          "correctAnswer": "Cusco is very high up, walk slowly."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Busqa qhipallanmi ñan p'akisqa kasqanrayku.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The bus is late because the road is broken.",
+            "The bus is early because the road is new.",
+            "The bus is late because of the rain."
+          ],
+          "correctAnswer": "The bus is late because the road is broken."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Haykaptaq maletayta chaskisaq?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Anqasmi.",
+            "Paqarin, hotelniykiman apamusaqku.",
+            "Qayna tuta."
+          ],
+          "correctAnswer": "Paqarin, hotelniykiman apamusaqku.",
+          "translatedSentence": "Tomorrow, we will bring it to your hotel."
+        }
+      ]
+    }
+  ]
+}

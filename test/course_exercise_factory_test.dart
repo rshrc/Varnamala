@@ -248,8 +248,8 @@ void main() {
       }
     }
 
-    expect(courseCount, 240);
-    expect(questionCount, 12960);
+    expect(courseCount, 303);
+    expect(questionCount, 15616);
     expect(playableLessonCount, authoredLevelCount * 3);
   });
 }

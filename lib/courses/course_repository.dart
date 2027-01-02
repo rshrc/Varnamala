@@ -122,8 +122,9 @@ class CourseRepository {
 
   Future<_LanguageContent> _load(TargetLanguage language) async {
     // A stalled Firestore connection should not block the bundled lessons.
-    final remote = await _remoteContent(language)
-        .timeout(const Duration(seconds: 3), onTimeout: () => null);
+    final remote = await _remoteContent(
+      language,
+    ).timeout(const Duration(seconds: 3), onTimeout: () => null);
     if (remote != null) {
       _cache[language] = remote;
       return remote;
@@ -151,9 +152,9 @@ class CourseRepository {
     Map<String, dynamic>? dictionary;
     Map<String, dynamic>? notes;
     try {
-      dictionary = (jsonDecode(
-        await _bundle.loadString('$dir/dictionary.json'),
-      ) as Map).cast<String, dynamic>();
+      dictionary =
+          (jsonDecode(await _bundle.loadString('$dir/dictionary.json')) as Map)
+              .cast<String, dynamic>();
     } catch (error) {
       logger.e('No usable dictionary for ${language.name}: $error');
     }
@@ -217,8 +218,9 @@ class CourseRepository {
         logger.e('${language.name} release $releaseId has no readable course');
         return null;
       }
-      final dictionary = _storedJson(byId['dictionary'])
-          ?.cast<String, dynamic>();
+      final dictionary = _storedJson(
+        byId['dictionary'],
+      )?.cast<String, dynamic>();
       final notes = _storedJson(byId['notes'])?.cast<String, dynamic>();
       logger.i('Loaded ${language.name} release $releaseId from Firestore');
       return _buildContent(manifest, rawCourses, dictionary, notes, language);

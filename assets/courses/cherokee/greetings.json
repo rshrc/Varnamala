@@ -1,0 +1,321 @@
+{
+  "course": "greetings",
+  "title": "Greetings",
+  "description": "Greet the day, greet your elders by what they are to you, and say until we meet again.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "Good morning",
+      "questions": [
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Osda sunalei.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Good morning.",
+            "Good night.",
+            "Good evening."
+          ],
+          "correctAnswer": "Good morning."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Osda svnoyi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Good day.",
+            "Good night.",
+            "Good morning."
+          ],
+          "correctAnswer": "Good night."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Osda sunalei, edoda!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Tali svgta.",
+            "Agitadegiha.",
+            "Osda sunalei!"
+          ],
+          "correctAnswer": "Osda sunalei!",
+          "translatedSentence": "Good morning!"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Osda iga.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Good day.",
+            "Good night.",
+            "Thank you."
+          ],
+          "correctAnswer": "Good day."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Osda usvhi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Thank you.",
+            "Good evening.",
+            "Good morning."
+          ],
+          "correctAnswer": "Good evening."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Osda svnoyi, etsi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Gadu aquaduliha.",
+            "Hisgi.",
+            "Osda svnoyi."
+          ],
+          "correctAnswer": "Osda svnoyi.",
+          "translatedSentence": "Good night."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Osiyo, edudu.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Hello, grandfather.",
+            "Hello, grandmother.",
+            "Thank you, grandfather."
+          ],
+          "correctAnswer": "Hello, grandfather."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Osiyo, elisi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Thank you, grandmother.",
+            "Hello, grandmother.",
+            "Hello, mother."
+          ],
+          "correctAnswer": "Hello, grandmother."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Names",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Gado detsadoa?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Osda svnoyi.",
+            "Tom daquadoa.",
+            "Vv, osda."
+          ],
+          "correctAnswer": "Tom daquadoa.",
+          "translatedSentence": "My name is Tom."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Sarah daquadoa.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sarah is hungry.",
+            "Sarah wants water.",
+            "My name is Sarah."
+          ],
+          "correctAnswer": "My name is Sarah."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Tsitsalagi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am Cherokee.",
+            "You are Cherokee.",
+            "I am hungry."
+          ],
+          "correctAnswer": "I am Cherokee."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tsatsalagi?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Tali.",
+            "Vv, tsitsalagi.",
+            "Osda sunalei."
+          ],
+          "correctAnswer": "Vv, tsitsalagi.",
+          "translatedSentence": "Yes, I am Cherokee."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Tsatsalagi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am Cherokee.",
+            "You are hungry.",
+            "You are Cherokee."
+          ],
+          "correctAnswer": "You are Cherokee."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Osda, nihina?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Good, and you?",
+            "Good morning.",
+            "Good, thank you."
+          ],
+          "correctAnswer": "Good, and you?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Osiyo, Tom daquadoa.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Hisgi nuna.",
+            "Osiyo, Sarah daquadoa.",
+            "Vtla, uyo."
+          ],
+          "correctAnswer": "Osiyo, Sarah daquadoa.",
+          "translatedSentence": "Hello, my name is Sarah."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Hawa.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "No.",
+            "Thank you.",
+            "Okay."
+          ],
+          "correctAnswer": "Okay."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "Thank you, and until we meet again",
+      "questions": [
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Donadagohvi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Good morning.",
+            "Thank you.",
+            "Until we meet again."
+          ],
+          "correctAnswer": "Until we meet again."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Donadagohvi, elisi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Donadagohvi.",
+            "Tali svgta.",
+            "Agiyosiha."
+          ],
+          "correctAnswer": "Donadagohvi.",
+          "translatedSentence": "Until we meet again."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Wado, edoda.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Hello, father.",
+            "Thank you, father.",
+            "Thank you, mother."
+          ],
+          "correctAnswer": "Thank you, father."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Wado, etsi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Hello, mother.",
+            "Thank you, grandmother.",
+            "Thank you, mother."
+          ],
+          "correctAnswer": "Thank you, mother."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Gadu tsaduliha?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Vtla, wado.",
+            "Osda svnoyi.",
+            "Tom daquadoa."
+          ],
+          "correctAnswer": "Vtla, wado.",
+          "translatedSentence": "No, thank you."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Osda, wado.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Good morning.",
+            "Good, thank you.",
+            "Bad, thank you."
+          ],
+          "correctAnswer": "Good, thank you."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Vv, wado.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "No, thank you.",
+            "Yes, it's good.",
+            "Yes, thank you."
+          ],
+          "correctAnswer": "Yes, thank you."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Donadagohvi, Sarah!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Donadagohvi, Tom!",
+            "Osda sunalei!",
+            "Sgohi."
+          ],
+          "correctAnswer": "Donadagohvi, Tom!",
+          "translatedSentence": "Until we meet again, Tom!"
+        }
+      ]
+    }
+  ]
+}

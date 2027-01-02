@@ -49,11 +49,25 @@ const List<LanguageInfo> supportedLanguages = [
     region: 'West Bengal',
   ),
   LanguageInfo(
+    language: TargetLanguage.french,
+    group: LanguageRegion.europe,
+    englishName: 'French',
+    nativeName: 'Français',
+    region: 'France & beyond',
+  ),
+  LanguageInfo(
     language: TargetLanguage.german,
     group: LanguageRegion.europe,
     englishName: 'German',
     nativeName: 'Deutsch',
     region: 'Germany & Austria',
+  ),
+  LanguageInfo(
+    language: TargetLanguage.cherokee,
+    group: LanguageRegion.americas,
+    englishName: 'Cherokee',
+    nativeName: 'ᏣᎳᎩ',
+    region: 'Oklahoma & Carolina',
   ),
   LanguageInfo(
     language: TargetLanguage.gujarati,

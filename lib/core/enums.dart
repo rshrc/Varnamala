@@ -17,7 +17,9 @@ enum TargetLanguage {
   spanish,
   italian,
   german,
+  french,
   navajo,
+  cherokee,
   quechua,
   zulu,
 }
@@ -42,15 +44,17 @@ extension TargetLanguageSpeech on TargetLanguage {
     TargetLanguage.assamese => 'as-IN',
     TargetLanguage.gujarati => 'gu-IN',
     TargetLanguage.marathi => 'mr-IN',
-    TargetLanguage.urdu => 'ur-PK',
+    TargetLanguage.urdu => 'ur-IN',
     // Sanskrit voices barely exist. Hindi shares its script and most of
     // its sounds, so it is a far better reader than English is.
     TargetLanguage.sanskrit => 'sa-IN',
     TargetLanguage.spanish => 'es-MX',
     TargetLanguage.italian => 'it-IT',
     TargetLanguage.german => 'de-DE',
+    TargetLanguage.french => 'fr-FR',
     // Starter courses are text-only pending pronunciation review.
     TargetLanguage.navajo => 'nv-US',
+    TargetLanguage.cherokee => 'chr-US',
     TargetLanguage.quechua => 'qu-PE',
     TargetLanguage.zulu => 'zu-ZA',
   };
@@ -58,25 +62,35 @@ extension TargetLanguageSpeech on TargetLanguage {
   /// Locales to try, in order, before giving up on a native voice.
   List<String> get speechLocaleFallbacks => switch (this) {
     TargetLanguage.sanskrit => const ['sa-IN', 'hi-IN'],
-    TargetLanguage.assamese => const ['as-IN', 'bn-IN'],
-    TargetLanguage.nepali => const ['ne-NP', 'ne-IN', 'hi-IN'],
-    TargetLanguage.urdu => const ['ur-PK', 'ur-IN', 'hi-IN'],
+    // Never a neighbour's voice: a Hindi reader made Nepali and Urdu sound
+    // like Hindi, and a Bengali one does the same to Assamese. Their lessons
+    // are recorded, so a device without the real voice plays the recording.
+    TargetLanguage.assamese => const ['as-IN'],
+    TargetLanguage.nepali => const ['ne-NP', 'ne-IN'],
+    TargetLanguage.urdu => const ['ur-IN', 'ur-PK'],
     TargetLanguage.odia => const ['or-IN', 'od-IN'],
     TargetLanguage.spanish => const ['es-MX', 'es-US', 'es-419', 'es-ES', 'es'],
     TargetLanguage.italian => const ['it-IT', 'it'],
     TargetLanguage.german => const ['de-DE', 'de-AT', 'de-CH', 'de'],
+    TargetLanguage.french => const ['fr-FR', 'fr-BE', 'fr-CH', 'fr-CA', 'fr'],
     _ => [speechLocale],
   };
 
-  /// Whether its courses are written, so learners may choose it. A language
-  /// whose content is still being authored keeps its place in the enum, and
-  /// the picker shows it under Coming soon until this turns true.
-  bool get isOpen => switch (this) {
-    // Drafts awaiting a native speaker's review: see docs/review/.
+  /// Whether learners may choose it. Every language ships as soon as it has
+  /// courses, reviewed or not (a decision of 2027-01-02): drafts show as a
+  /// Preview through [isStarter], and `docs/review/` lists what to check.
+  /// A language added to the enum before its courses exist goes false here.
+  bool get isOpen => true;
+
+  /// Shown as a Preview: drafted without a fluent speaker's review. Navajo,
+  /// Quechua and Zulu have all sixteen courses; Cherokee only its four
+  /// starter courses (First words, Basics, Greetings, Food).
+  bool get isStarter => switch (this) {
     TargetLanguage.navajo ||
+    TargetLanguage.cherokee ||
     TargetLanguage.quechua ||
-    TargetLanguage.zulu => false,
-    _ => true,
+    TargetLanguage.zulu => true,
+    _ => false,
   };
 
   /// Local testers can select the drafts before public release.
@@ -84,6 +98,8 @@ extension TargetLanguageSpeech on TargetLanguage {
 
   /// Keep starter previews text-only until pronunciation is checked.
   bool get isSpoken => switch (this) {
+    // No speech model reads Cherokee at all, ElevenLabs' included.
+    TargetLanguage.cherokee ||
     TargetLanguage.navajo ||
     TargetLanguage.quechua ||
     TargetLanguage.zulu => false,
@@ -101,6 +117,7 @@ extension TargetLanguageSpeech on TargetLanguage {
     TargetLanguage.spanish ||
     TargetLanguage.italian ||
     TargetLanguage.german ||
+    TargetLanguage.french ||
     TargetLanguage.navajo ||
     TargetLanguage.quechua ||
     TargetLanguage.zulu => true,

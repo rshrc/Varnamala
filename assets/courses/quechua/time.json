@@ -1,0 +1,533 @@
+{
+  "course": "time",
+  "title": "Time & Days",
+  "description": "Say when - and make plans that stick.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "Days of the week",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ima p'unchawtaq kunan?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Kunanqa Kusim.",
+            "Allillanmi.",
+            "Kunanqa martismi."
+          ],
+          "correctAnswer": "Kunanqa martismi.",
+          "translatedSentence": "Today is Tuesday."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Qhatuqa duminku tutamanta kichakun.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The market opens on Saturday morning.",
+            "The market opens on Sunday evening.",
+            "The market opens on Sunday morning."
+          ],
+          "correctAnswer": "The market opens on Sunday morning."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Sawarupichu llamk'anki?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, kaypi llamk'ani.",
+            "Manam, unqusqam kani.",
+            "Manam, lunismanta wirniskamalla."
+          ],
+          "correctAnswer": "Manam, lunismanta wirniskamalla.",
+          "translatedSentence": "No, only Monday to Friday."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Tiendaqa lunispi wisq'asqam.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The shop is open on Monday.",
+            "The shop is closed on Monday.",
+            "The shop is closed on Sunday."
+          ],
+          "correctAnswer": "The shop is closed on Monday."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mirkulis tutapi runasimita yachakuni.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "On Thursday evenings I study Quechua.",
+            "On Wednesday evenings I study Quechua.",
+            "On Wednesday evenings I teach Quechua."
+          ],
+          "correctAnswer": "On Wednesday evenings I study Quechua."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Wirnispi mana llamk'anayuqchu kanki?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, kusisqam kani.",
+            "Arí, pichqa horamanta.",
+            "Manam, karupim."
+          ],
+          "correctAnswer": "Arí, pichqa horamanta.",
+          "translatedSentence": "Yes, after five o'clock."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Sawaru duminkupi unaytam puñuni.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "On Saturday and Sunday I get up early.",
+            "During the week I sleep late.",
+            "On Saturday and Sunday I sleep late."
+          ],
+          "correctAnswer": "On Saturday and Sunday I sleep late."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Juywispi pelotata pukllani.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "On Tuesday I play football.",
+            "On Thursday I play football.",
+            "On Thursday I watch football."
+          ],
+          "correctAnswer": "On Thursday I play football."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Today, tomorrow, yesterday",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Kunan hamunkichu?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, qayna p'unchaw.",
+            "Manam, tardeñam.",
+            "Manam, paqarin."
+          ],
+          "correctAnswer": "Manam, paqarin.",
+          "translatedSentence": "No, tomorrow."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Qayna p'unchawqa tukuy p'unchaw pararqan.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Tomorrow it will rain all day.",
+            "Today it is raining a little.",
+            "Yesterday it rained all day."
+          ],
+          "correctAnswer": "Yesterday it rained all day."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Kunan tuta tupasunchu?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Manam, kunan tutaqa sayk'usqam kani.",
+            "Kunan tutaqa chirim.",
+            "Arí, allintam rikuni."
+          ],
+          "correctAnswer": "Manam, kunan tutaqa sayk'usqam kani.",
+          "translatedSentence": "No, tonight I am tired."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Qhipaman waqyasqayki.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I called you earlier.",
+            "Call me later.",
+            "I will call you later."
+          ],
+          "correctAnswer": "I will call you later."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Kimsa semana ñawpaqtam Qusquman chayamurqani.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I will arrive in Cusco in three weeks.",
+            "I have been in Cusco for three days.",
+            "I arrived in Cusco three weeks ago."
+          ],
+          "correctAnswer": "I arrived in Cusco three weeks ago."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Haykaptaq chayamunqa?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Qayna semanapi.",
+            "Hamuq semanapi.",
+            "Avionpi chayamunqa."
+          ],
+          "correctAnswer": "Hamuq semanapi.",
+          "translatedSentence": "Next week."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Minchaqa p'unchawniymi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yesterday was my birthday.",
+            "The day after tomorrow is my birthday.",
+            "Tomorrow is my birthday."
+          ],
+          "correctAnswer": "The day after tomorrow is my birthday."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Sukhapi llamk'ayta tukusaq.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I will finish the work in the afternoon.",
+            "I finished the work in the afternoon.",
+            "I will start the work in the afternoon."
+          ],
+          "correctAnswer": "I will finish the work in the afternoon."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "Telling the time",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Hayk'a horañataq?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Kimsa horañam.",
+            "Sulpayki.",
+            "Mirkulismi."
+          ],
+          "correctAnswer": "Kimsa horañam.",
+          "translatedSentence": "It is already three o'clock."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Yachayqa isqun horapi qallarin.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The class ends at nine o'clock.",
+            "The class starts at nine o'clock.",
+            "The class starts at ten o'clock."
+          ],
+          "correctAnswer": "The class starts at nine o'clock."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Hayk'a horapitaq banco kichakun?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Lluq'ipim.",
+            "Lunispi.",
+            "Isqun horapi tutamanta."
+          ],
+          "correctAnswer": "Isqun horapi tutamanta.",
+          "translatedSentence": "At nine in the morning."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Chunka pichqayuq minutota qhipallani.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am fifteen minutes late.",
+            "I am fifteen minutes early.",
+            "I am an hour late."
+          ],
+          "correctAnswer": "I am fifteen minutes late."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Qanchis horapi tutapi mikhuyku.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We eat at seven in the morning.",
+            "We cook at seven at night.",
+            "We eat at seven at night."
+          ],
+          "correctAnswer": "We eat at seven at night."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Hayk'a horapitaq llamk'anaman rinki?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Bicicletapi.",
+            "Llamk'aq masiywan.",
+            "Qanchis horapi tutamanta."
+          ],
+          "correctAnswer": "Qanchis horapi tutamanta.",
+          "translatedSentence": "At seven in the morning."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Chawpi p'unchawñam!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "It is only morning!",
+            "It is already midnight!",
+            "It is already noon!"
+          ],
+          "correctAnswer": "It is already noon!"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Tiendaqa suqta horapi wisq'akun.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The shop opens at six o'clock.",
+            "The shop closes at six o'clock.",
+            "The shop closes at seven o'clock."
+          ],
+          "correctAnswer": "The shop closes at six o'clock."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "Months and seasons",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Haykaptaq p'unchawniyki?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Marzo killapi.",
+            "Mikhuna wasipi.",
+            "Kimsa chunka watayuqmi kani."
+          ],
+          "correctAnswer": "Marzo killapi.",
+          "translatedSentence": "In March."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Junio killapi ancha chirin.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "In June it is very hot.",
+            "In January it is very cold.",
+            "In June it is very cold."
+          ],
+          "correctAnswer": "In June it is very cold."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Mayqin pachatataq aswan munanki?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Puquy pachata, q'umir kasqanrayku.",
+            "Sawarupi.",
+            "Tutamanta."
+          ],
+          "correctAnswer": "Puquy pachata, q'umir kasqanrayku.",
+          "translatedSentence": "The rainy season, because it is green."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Inti Raymiqa junio killapim.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Inti Raymi is in January.",
+            "Inti Raymi is in December.",
+            "Inti Raymi is in June."
+          ],
+          "correctAnswer": "Inti Raymi is in June."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Yachay wasiqa marzo killapi qallarimun.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "School ends in March.",
+            "School starts again in March.",
+            "School starts again in June."
+          ],
+          "correctAnswer": "School starts again in March."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Haykaptaq Perúman chayamurqanki?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Avionpi.",
+            "Warmiywan.",
+            "Qayna wata octubre killapi."
+          ],
+          "correctAnswer": "Qayna wata octubre killapi.",
+          "translatedSentence": "Last year in October."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Chiraw pachapi tutakunaqa ancha chirim.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "In the cold season the nights are warm.",
+            "In the cold season the nights are very cold.",
+            "In the rainy season the nights are very cold."
+          ],
+          "correctAnswer": "In the cold season the nights are very cold."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Enero killapi achkatam paran.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "In January it rains a lot.",
+            "In January it does not rain.",
+            "In July it rains a lot."
+          ],
+          "correctAnswer": "In January it rains a lot."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "Daily routine and plans",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Hayk'a horapitaq hatarinki?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Suqta horapi tutamanta.",
+            "Utqayllam hatarini.",
+            "Puñunaypim."
+          ],
+          "correctAnswer": "Suqta horapi tutamanta.",
+          "translatedSentence": "At six in the morning."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Qanchis horapi desayunota mikhuni.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I eat lunch at seven o'clock.",
+            "I make breakfast at eleven.",
+            "I eat breakfast at seven o'clock."
+          ],
+          "correctAnswer": "I eat breakfast at seven o'clock."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tutapi imatataq ruwanki?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Wayk'uni, chaymanta pisillata ñawinchani.",
+            "Buspim kashani.",
+            "Tutayaqmi."
+          ],
+          "correctAnswer": "Wayk'uni, chaymanta pisillata ñawinchani.",
+          "translatedSentence": "I cook, then I read a little."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Llamk'anaman manaraq rishaspa armakuni.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I wash after work.",
+            "I walk to work.",
+            "I wash before going to work."
+          ],
+          "correctAnswer": "I wash before going to work."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Sawaru cineman risunchu?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Cineqa hatunmi.",
+            "Qayna sawarupi.",
+            "Allinmi, hayk'a horapitaq?"
+          ],
+          "correctAnswer": "Allinmi, hayk'a horapitaq?",
+          "translatedSentence": "Good, at what time?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Juywispi hampiqwan tupanay kan.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I have an appointment with the doctor on Thursday.",
+            "I saw the doctor on Thursday.",
+            "The doctor is closed on Thursday."
+          ],
+          "correctAnswer": "I have an appointment with the doctor on Thursday."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Hamuq semanapi mana llamk'anayuqchu kanki?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Arí, Qusqupim kashani.",
+            "Arí, mirkulis mana.",
+            "Manam, sayk'usqam kani."
+          ],
+          "correctAnswer": "Arí, mirkulis mana.",
+          "translatedSentence": "Yes, except Wednesday."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Pampachaway, kunan tutaqa manam hamuyta atisaqchu.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Forgive me, tonight I will not be able to come.",
+            "Forgive me, I am late tonight.",
+            "Good, see you tonight."
+          ],
+          "correctAnswer": "Forgive me, tonight I will not be able to come."
+        }
+      ]
+    }
+  ]
+}

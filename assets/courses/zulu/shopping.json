@@ -1,0 +1,536 @@
+{
+  "course": "shopping",
+  "title": "Shopping",
+  "description": "Buy things, ask the price, and push back on it.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "How much is this",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Kubiza malini lesi sikhwama?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Amarandi ayikhulu namashumi amahlanu.",
+            "Sisikhumba.",
+            "Esikadadewethu."
+          ],
+          "correctAnswer": "Amarandi ayikhulu namashumi amahlanu.",
+          "translatedSentence": "A hundred and fifty rand."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Lezi zicathulo ziyadula.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "These shoes are expensive.",
+            "These shoes are cheap.",
+            "These shoes are too small."
+          ],
+          "correctAnswer": "These shoes are expensive."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ubhanana ubiza malini?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Umnandi.",
+            "Amarandi amabili ngamunye.",
+            "Usebhasikidini."
+          ],
+          "correctAnswer": "Amarandi amabili ngamunye.",
+          "translatedSentence": "Two rand each."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Intengo ibhalwe kulebula.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The price is not on the label.",
+            "The label is on the bag.",
+            "The price is written on the label."
+          ],
+          "correctAnswer": "The price is written on the label."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Kushibhile emakethe.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "It is more expensive at the market.",
+            "The market is closed.",
+            "It is cheaper at the market."
+          ],
+          "correctAnswer": "It is cheaper at the market."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Kusethengisweni yini?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yebo, kunosawoti.",
+            "Yebo, kwehliswe ngamaphesenti angamashumi amathathu.",
+            "Cha, kusesitolo."
+          ],
+          "correctAnswer": "Yebo, kwehliswe ngamaphesenti angamashumi amathathu.",
+          "translatedSentence": "Yes, thirty percent off."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Konke kuyirandi elilodwa kulesi sitolo.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Everything is one rand in this shop.",
+            "Nothing is cheap in this shop.",
+            "This shop opens at one."
+          ],
+          "correctAnswer": "Everything is one rand in this shop."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ninakho okushibhile kunalokhu?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yebo, lokhu kungamarandi angamashumi amabili.",
+            "Yebo, kuyashisa.",
+            "Cha, angishibhile."
+          ],
+          "correctAnswer": "Yebo, lokhu kungamarandi angamashumi amabili.",
+          "translatedSentence": "Yes, this one is twenty rand."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Asking the shopkeeper",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ninalo ilayisi lebasmati?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yebo, nginendiza.",
+            "Cha, ngiphuza itiye.",
+            "Yebo, eshalofini lesibili."
+          ],
+          "correctAnswer": "Yebo, eshalofini lesibili.",
+          "translatedSentence": "Yes, on the second shelf."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngifuna isipho sikamama.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I found a present for my mother.",
+            "My mother is looking for a present.",
+            "I am looking for a present for my mother."
+          ],
+          "correctAnswer": "I am looking for a present for my mother."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ziphi izinongo?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ngemuva esitolo, kwesobunxele.",
+            "Ziyababa.",
+            "Ngithanda ikhari."
+          ],
+          "correctAnswer": "Ngemuva esitolo, kwesobunxele.",
+          "translatedSentence": "At the back of the shop, on the left."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Niyavula ngeSonto?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Are you closed on Sunday?",
+            "Do you open at noon?",
+            "Are you open on Sunday?"
+          ],
+          "correctAnswer": "Are you open on Sunday?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ngingazama leli bhulukwe?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yebo, limnyama.",
+            "Yebo, igumbi lokushintsha likhona.",
+            "Cha, lincane."
+          ],
+          "correctAnswer": "Yebo, igumbi lokushintsha likhona.",
+          "translatedSentence": "Yes, the changing room is there."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngiyabuka nje, ngiyabonga.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am buying this, thank you.",
+            "I am just looking, thank you.",
+            "I am looking for the owner."
+          ],
+          "correctAnswer": "I am just looking, thank you."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Asinalo ilayisi namuhla.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We have no rice today.",
+            "We have a lot of rice today.",
+            "Rice is cheap today."
+          ],
+          "correctAnswer": "We have no rice today."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngicela isikhwama sepulasitiki.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "A paper bag, please.",
+            "No bag, please.",
+            "A plastic bag, please."
+          ],
+          "correctAnswer": "A plastic bag, please."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "Bargaining the price",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ungangehlisela intengo uma ngithatha ezimbili?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Kulungile, amarandi ayikhulu zombili.",
+            "Yebo, zimbili.",
+            "Cha, angiphekile."
+          ],
+          "correctAnswer": "Kulungile, amarandi ayikhulu zombili.",
+          "translatedSentence": "All right, a hundred rand for both."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Emakethe ungaxoxisana ngentengo.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "At the market you can bargain on the price.",
+            "At the market the prices are fixed.",
+            "The market is closed today."
+          ],
+          "correctAnswer": "At the market you can bargain on the price."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Amarandi angamashumi ayisithupha kuyadula.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Kulungile, amashumi amahlanu, intengo yokugcina.",
+            "Yebo, kuyadula.",
+            "Cha, yiminyaka engamashumi ayisithupha."
+          ],
+          "correctAnswer": "Kulungile, amashumi amahlanu, intengo yokugcina.",
+          "translatedSentence": "All right, fifty, the last price."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ungehlisele amarandi ayishumi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "He asked me for ten rand more.",
+            "He gave me a ten rand discount.",
+            "He gave me ten rand."
+          ],
+          "correctAnswer": "He gave me a ten rand discount."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ungayinika mina ngamarandi angamashumi amabili?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yebo, ikhona.",
+            "Amashumi amabili nanhlanu, hhayi ngaphansi.",
+            "Cha, ngihamba manje."
+          ],
+          "correctAnswer": "Amashumi amabili nanhlanu, hhayi ngaphansi.",
+          "translatedSentence": "Twenty-five, no less."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ezitolo ezinkulu intengo ayishintshi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "In big shops the price does not change.",
+            "In big shops you can always bargain.",
+            "Big shops are cheap."
+          ],
+          "correctAnswer": "In big shops the price does not change."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Yintengo yokugcina le?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yebo, uxolo, angikwazi ukwehlisa.",
+            "Yebo, ekugcineni.",
+            "Cha, okokuqala."
+          ],
+          "correctAnswer": "Yebo, uxolo, angikwazi ukwehlisa.",
+          "translatedSentence": "Yes, sorry, I cannot go lower."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Uma ngikhokha ngokheshi, kuzoshibha.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "If I pay in cash, it will be cheaper.",
+            "If I pay by card, it will be cheaper.",
+            "Cash is not accepted here."
+          ],
+          "correctAnswer": "If I pay in cash, it will be cheaper."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "Paying and change",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Uzokhokha kanjani?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ngekhadi.",
+            "Ngesitimela.",
+            "Nomngane wami."
+          ],
+          "correctAnswer": "Ngekhadi.",
+          "translatedSentence": "By card."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Anginayo imali eyanele.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I do not have enough money.",
+            "I have a lot of money.",
+            "I do not have a card."
+          ],
+          "correctAnswer": "I do not have enough money."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Unaso isikhwama?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yebo, sisesikhwameni.",
+            "Cha, ngingathenga esisodwa?",
+            "Cha, anginamfowethu."
+          ],
+          "correctAnswer": "Cha, ngingathenga esisodwa?",
+          "translatedSentence": "No, can I buy one?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Unginike ushintshi omningi kakhulu.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "You did not give me enough change.",
+            "You gave me the right change.",
+            "You gave me too much change."
+          ],
+          "correctAnswer": "You gave me too much change."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ufuna irisidi?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yebo, ithikithi lebhasi.",
+            "Cha, angifuni lutho.",
+            "Yebo, ngiyacela, yisipho."
+          ],
+          "correctAnswer": "Yebo, ngiyacela, yisipho.",
+          "translatedSentence": "Yes, please, it is a present."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Umshini awusebenzi, unayo imali?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The machine is working, pay by card.",
+            "The machine is new, do you have a card?",
+            "The machine is not working, do you have cash?"
+          ],
+          "correctAnswer": "The machine is not working, do you have cash?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Unashintshi wamarandi ayikhulu?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yebo, ushintshi uyindilinga.",
+            "Yebo, akukho nkinga.",
+            "Cha, ngineminyaka eyikhulu."
+          ],
+          "correctAnswer": "Yebo, akukho nkinga.",
+          "translatedSentence": "Yes, no problem."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Kungamarandi angamashumi ayisikhombisa nanhlanu.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "That is seventy-five rand.",
+            "That is seventy rand.",
+            "That is fifty-five rand."
+          ],
+          "correctAnswer": "That is seventy-five rand."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "Returns and complaints",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ngifuna ukubuyisela leli hembe.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Limhlophe.",
+            "Usuku oluhle!",
+            "Unayo irisidi?"
+          ],
+          "correctAnswer": "Unayo irisidi?",
+          "translatedSentence": "Do you have the receipt?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Lo mshini awusebenzi nhlobo.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "This machine works very well.",
+            "This machine is brand new.",
+            "This machine does not work at all."
+          ],
+          "correctAnswer": "This machine does not work at all."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ngingalishintsha ngesayizi elikhulu?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yebo, zingakapheli izinsuku ezingamashumi amathathu.",
+            "Yebo, yisayizi.",
+            "Cha, liyadula."
+          ],
+          "correctAnswer": "Yebo, zingakapheli izinsuku ezingamashumi amathathu.",
+          "translatedSentence": "Yes, within thirty days."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Kukhona inkinobho eshodayo kulejakhethi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "There is a button missing on this jacket.",
+            "There is an extra button on this jacket.",
+            "This jacket has no buttons."
+          ],
+          "correctAnswer": "There is a button missing on this jacket."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ngifuna imali yami ibuyiswe.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yebo, imnandi.",
+            "Uxolo, sinikeza ivawusha kuphela.",
+            "Cha, yimina."
+          ],
+          "correctAnswer": "Uxolo, sinikeza ivawusha kuphela.",
+          "translatedSentence": "Sorry, we only give vouchers."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ubisi beseludlulelwe yisikhathi lapho ngiluthenga.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The milk is fresh today.",
+            "I bought the milk yesterday.",
+            "The milk was already out of date when I bought it."
+          ],
+          "correctAnswer": "The milk was already out of date when I bought it."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ngingakhuluma nomphathi?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ake ume kancane, ngizombiza.",
+            "Yebo, ukhuluma isiZulu.",
+            "Cha, angiphathi lutho."
+          ],
+          "correctAnswer": "Ake ume kancane, ngizombiza.",
+          "translatedSentence": "Wait a moment, I will call him."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Bangithengisele ucingo oluphukile.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I sold them a broken phone.",
+            "They sold me a broken phone.",
+            "They fixed my phone."
+          ],
+          "correctAnswer": "They sold me a broken phone."
+        }
+      ]
+    }
+  ]
+}

@@ -33,6 +33,18 @@ module ValidateCourses
   # for these; anything else missing is a broken build. Empty this list once
   # every language has one.
   PILOT_COURSES = %w[words].freeze
+
+  # Drafts kept to what can be stood behind rather than padded to the usual
+  # shape: fewer words and levels are a warning for these, not an error.
+  # Cherokee waits on a fluent speaker (docs/review/cherokee.yaml).
+  PARTIAL_DRAFTS = %w[cherokee].freeze
+
+  def self.partial?(where) = PARTIAL_DRAFTS.any? { |language| where.start_with?("#{language}/") }
+
+  # An error, or only a warning in a partial draft.
+  def self.shape(report, where, message)
+    partial?(where) ? report.warn(where, message) : report.error(where, message)
+  end
   NAME_TOKEN = '{name}'
   NAME_ALLOWED_IN = %w[basics introductions].freeze
 
@@ -115,7 +127,7 @@ module ValidateCourses
     return check_word_course(data, where, report) if data['schema'] == WORD_SCHEMA
 
     levels = data['levels'] || []
-    report.error(where, "#{levels.size} levels, expected #{LEVELS.min}-#{LEVELS.max}") unless LEVELS.cover?(levels.size)
+    shape(report, where, "#{levels.size} levels, expected #{LEVELS.min}-#{LEVELS.max}") unless LEVELS.cover?(levels.size)
 
     sentences = Hash.new(0)
     levels.each_with_index do |level, index|
@@ -161,7 +173,7 @@ module ValidateCourses
   def check_word_course(data, where, report)
     levels = data['levels'] || []
     unless levels.size == WORDS_PER_LEVEL.size
-      report.error(where, "#{levels.size} levels, expected #{WORDS_PER_LEVEL.size}")
+      shape(report, where, "#{levels.size} levels, expected #{WORDS_PER_LEVEL.size}")
     end
 
     seen = Hash.new(0)
@@ -180,7 +192,7 @@ module ValidateCourses
 
       words = level['words'] || []
       unless words.size == WORDS_PER_LEVEL[index]
-        report.error(level_where, "#{words.size} words, expected #{WORDS_PER_LEVEL[index]}")
+        shape(report, level_where, "#{words.size} words, expected #{WORDS_PER_LEVEL[index]}")
       end
 
       words.each_with_index do |word, position|
@@ -194,8 +206,8 @@ module ValidateCourses
     end
     missing = concepts.keys - seen.keys
     unless missing.empty?
-      report.error(where,
-                   "#{missing.size} concepts never taught: #{missing.first(6).join(', ')}")
+      shape(report, where,
+            "#{missing.size} concepts never taught: #{missing.first(6).join(', ')}")
     end
 
     # A word course has no questions; the caller only totals them.
@@ -225,8 +237,9 @@ module ValidateCourses
     if target != target.strip
       report.error(where, "word #{target.inspect} has surrounding whitespace")
     end
-    # Navajo has descriptive compounds, e.g. béésh bee haneʼé (phone).
-    if target.include?(' ') && !where.start_with?('navajo/')
+    # Navajo has descriptive compounds, e.g. béésh bee haneʼé (phone), and
+    # French compound nouns, e.g. pomme de terre (potato).
+    if target.include?(' ') && !where.start_with?('navajo/', 'french/')
       report.error(where, "word #{target.inspect} contains a space")
     end
     report.error(where, 'unfinished vocabulary') if target.start_with?('review_')

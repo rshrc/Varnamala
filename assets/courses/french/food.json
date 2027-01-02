@@ -1,0 +1,527 @@
+{
+  "course": "food",
+  "title": "Food & Drink",
+  "description": "Order at the café, buy bread at the bakery and talk about a meal.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "Drinks",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu bois quoi?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Un café, s'il te plaît.",
+            "Je suis de Lyon.",
+            "Il neige."
+          ],
+          "correctAnswer": "Un café, s'il te plaît.",
+          "translatedSentence": "A coffee, please."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je voudrais un thé.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I drink tea.",
+            "I would like a tea.",
+            "I would like a coffee."
+          ],
+          "correctAnswer": "I would like a tea."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Un verre d'eau, s'il vous plaît.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "A bottle of water, please.",
+            "A glass of milk, please.",
+            "A glass of water, please."
+          ],
+          "correctAnswer": "A glass of water, please."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Le café est chaud.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The coffee is hot.",
+            "The coffee is cold.",
+            "The tea is hot."
+          ],
+          "correctAnswer": "The coffee is hot."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vous voulez du lait?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Bonne nuit, maman.",
+            "Oui, un peu, merci.",
+            "Non, je suis médecin."
+          ],
+          "correctAnswer": "Oui, un peu, merci.",
+          "translatedSentence": "Yes, a little, thank you."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Elle boit un jus d'orange.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "She is drinking an apple juice.",
+            "He is drinking an orange juice.",
+            "She is drinking an orange juice."
+          ],
+          "correctAnswer": "She is drinking an orange juice."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je ne bois pas de café.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I don't drink coffee.",
+            "I drink coffee.",
+            "I don't drink tea."
+          ],
+          "correctAnswer": "I don't drink coffee."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Une bouteille d'eau gazeuse.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "A bottle of still water.",
+            "A bottle of sparkling water.",
+            "A glass of sparkling water."
+          ],
+          "correctAnswer": "A bottle of sparkling water."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "At the bakery",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Bonjour, vous désirez?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "J'ai dix ans.",
+            "Une baguette, s'il vous plaît.",
+            "Au revoir, madame."
+          ],
+          "correctAnswer": "Une baguette, s'il vous plaît.",
+          "translatedSentence": "A baguette, please."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je voudrais deux croissants.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I would like three croissants.",
+            "I would like two baguettes.",
+            "I would like two croissants."
+          ],
+          "correctAnswer": "I would like two croissants."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Le pain est frais.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The bread is fresh.",
+            "The bread is stale.",
+            "The cake is fresh."
+          ],
+          "correctAnswer": "The bread is fresh."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "C'est combien?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Where is it?",
+            "How much is it?",
+            "How many are there?"
+          ],
+          "correctAnswer": "How much is it?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ce sera tout?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Non, je suis fatigué.",
+            "Il est loin.",
+            "Oui, merci."
+          ],
+          "correctAnswer": "Oui, merci.",
+          "translatedSentence": "Yes, thank you."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ça fait trois euros.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "That's three euros.",
+            "That's two euros.",
+            "That's thirteen euros."
+          ],
+          "correctAnswer": "That's three euros."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Un pain au chocolat, s'il vous plaît.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "A hot chocolate, please.",
+            "A pain au chocolat, please.",
+            "A chocolate cake, please."
+          ],
+          "correctAnswer": "A pain au chocolat, please."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "La boulangerie ouvre à sept heures.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The bakery closes at seven.",
+            "The bakery opens at six.",
+            "The bakery opens at seven."
+          ],
+          "correctAnswer": "The bakery opens at seven."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "On the table",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu peux me passer le sel?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Bonsoir, monsieur.",
+            "Je vais à la gare.",
+            "Oui, voilà."
+          ],
+          "correctAnswer": "Oui, voilà.",
+          "translatedSentence": "Yes, here you go."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Le poisson est délicieux.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The fish is delicious.",
+            "The chicken is delicious.",
+            "The fish is cold."
+          ],
+          "correctAnswer": "The fish is delicious."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je mange une pomme.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "You are eating an apple.",
+            "I am eating an apple.",
+            "I am eating a banana."
+          ],
+          "correctAnswer": "I am eating an apple."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Il y a du fromage?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Is there any bread?",
+            "Do you like cheese?",
+            "Is there any cheese?"
+          ],
+          "correctAnswer": "Is there any cheese?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu aimes les légumes?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, surtout les carottes.",
+            "Non, il fait froid.",
+            "Oui, c'est mon père."
+          ],
+          "correctAnswer": "Oui, surtout les carottes.",
+          "translatedSentence": "Yes, especially carrots."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je ne mange pas de viande.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I don't eat fish.",
+            "I don't eat meat.",
+            "I eat meat."
+          ],
+          "correctAnswer": "I don't eat meat."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "La soupe est trop chaude.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The soup is too cold.",
+            "The sauce is too hot.",
+            "The soup is too hot."
+          ],
+          "correctAnswer": "The soup is too hot."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Bon appétit!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Enjoy your meal!",
+            "Good night!",
+            "Cheers!"
+          ],
+          "correctAnswer": "Enjoy your meal!"
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "At the café",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vous avez choisi?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, le menu du jour, s'il vous plaît.",
+            "Non, j'ai vingt ans.",
+            "Oui, il pleut."
+          ],
+          "correctAnswer": "Oui, le menu du jour, s'il vous plaît.",
+          "translatedSentence": "Yes, today's set menu, please."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Une table pour deux, s'il vous plaît.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Two coffees, please.",
+            "A table for two, please.",
+            "A table for four, please."
+          ],
+          "correctAnswer": "A table for two, please."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "L'addition, s'il vous plaît.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The menu, please.",
+            "The water, please.",
+            "The bill, please."
+          ],
+          "correctAnswer": "The bill, please."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je prends le poulet.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I'll have the chicken.",
+            "I'll have the fish.",
+            "I'll have the soup."
+          ],
+          "correctAnswer": "I'll have the chicken."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Et comme dessert?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Je suis fatigué.",
+            "Une tarte aux pommes.",
+            "Bonjour, madame."
+          ],
+          "correctAnswer": "Une tarte aux pommes.",
+          "translatedSentence": "An apple tart."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "C'est pour moi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "It's for you.",
+            "It's for her.",
+            "It's for me."
+          ],
+          "correctAnswer": "It's for me."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "On partage une pizza?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Shall we share a pizza?",
+            "Shall we order a pizza?",
+            "Do you like pizza?"
+          ],
+          "correctAnswer": "Shall we share a pizza?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Le service est compris.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The service is not included.",
+            "The service is included.",
+            "The service is slow."
+          ],
+          "correctAnswer": "The service is included."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "One or more",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Combien de baguettes?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Je m'appelle Léa.",
+            "Deux, s'il vous plaît.",
+            "Bonsoir, madame."
+          ],
+          "correctAnswer": "Deux, s'il vous plaît.",
+          "translatedSentence": "Two, please."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "J'achète des pommes.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am buying an apple.",
+            "I am eating some apples.",
+            "I am buying some apples."
+          ],
+          "correctAnswer": "I am buying some apples."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Les œufs sont frais.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The eggs are fresh.",
+            "The egg is fresh.",
+            "The eggs are old."
+          ],
+          "correctAnswer": "The eggs are fresh."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Un kilo de tomates, s'il vous plaît.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "A kilo of potatoes, please.",
+            "A kilo of tomatoes, please.",
+            "Half a kilo of tomatoes, please."
+          ],
+          "correctAnswer": "A kilo of tomatoes, please."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vous voulez un croissant ou deux?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Au revoir.",
+            "Il fait beau.",
+            "Deux, merci."
+          ],
+          "correctAnswer": "Deux, merci.",
+          "translatedSentence": "Two, thanks."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Les fraises sont chères.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The strawberries are expensive.",
+            "The strawberry is expensive.",
+            "The strawberries are cheap."
+          ],
+          "correctAnswer": "The strawberries are expensive."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je voudrais trois citrons.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I would like three oranges.",
+            "I would like three lemons.",
+            "I would like two lemons."
+          ],
+          "correctAnswer": "I would like three lemons."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Tous les fruits sont bons.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Some of the fruit is good.",
+            "All the vegetables are good.",
+            "All the fruit is good."
+          ],
+          "correctAnswer": "All the fruit is good."
+        }
+      ]
+    }
+  ]
+}

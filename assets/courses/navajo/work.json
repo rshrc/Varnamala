@@ -1,0 +1,532 @@
+{
+  "course": "work",
+  "title": "Work",
+  "description": "Talk about jobs: teaching, weaving, silversmithing, herding.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "What do you do?",
+      "questions": [
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Naashnish.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "You work.",
+            "I do not work.",
+            "I work."
+          ],
+          "correctAnswer": "I work."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Háadi nanilnish?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Kintahgóó déyá.",
+            "Naanish nizhóní.",
+            "Kintahdi naashnish."
+          ],
+          "correctAnswer": "Kintahdi naashnish.",
+          "translatedSentence": "I work in town."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shizhéʼé ayóó naalnish.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My father works a little.",
+            "My father does not work.",
+            "My father works a lot."
+          ],
+          "correctAnswer": "My father works a lot."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Naanish doo shee hólǫ́ da.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I do not have work.",
+            "I have work.",
+            "I want work."
+          ],
+          "correctAnswer": "I do not have work."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Nanilnishísh?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Aooʼ, óltaʼí.",
+            "Dooda, dibé.",
+            "Aooʼ, óltaʼdi naashnish."
+          ],
+          "correctAnswer": "Aooʼ, óltaʼdi naashnish.",
+          "translatedSentence": "Yes, I work at the school."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Naanish nisin.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I have work.",
+            "I want work.",
+            "I finished work."
+          ],
+          "correctAnswer": "I want work."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shádí naalyéhé bá hooghandi naalnish.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My older sister goes to the trading post.",
+            "My older sister works at the trading post.",
+            "My older sister works at the school."
+          ],
+          "correctAnswer": "My older sister works at the trading post."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Naanish nee hólǫ́ísh?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Aooʼ, naanish ayóó łáʼí shee hólǫ́.",
+            "Aooʼ, naadiin shinááhai.",
+            "Dooda, kintahgóó."
+          ],
+          "correctAnswer": "Aooʼ, naanish ayóó łáʼí shee hólǫ́.",
+          "translatedSentence": "Yes, I have a lot of work."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Teachers and doctors",
+      "questions": [
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Báʼóltaʼí nishłį́.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am a student.",
+            "I am a teacher.",
+            "I am a doctor."
+          ],
+          "correctAnswer": "I am a teacher."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Báʼóltaʼíísh nílį́?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Dooda, kintahgóó déyá.",
+            "Dooda, azeeʼííłʼíní nishłį́.",
+            "Aooʼ, bááh nisin."
+          ],
+          "correctAnswer": "Dooda, azeeʼííłʼíní nishłį́.",
+          "translatedSentence": "No, I am a doctor."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shimá éí báʼóltaʼí nilį́.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My mother is a teacher.",
+            "My mother is a student.",
+            "My mother is a doctor."
+          ],
+          "correctAnswer": "My mother is a teacher."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Azeeʼííłʼíní azeeʼáłʼį́įdi naalnish.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The doctor works at the school.",
+            "The teacher works at the hospital.",
+            "The doctor works at the hospital."
+          ],
+          "correctAnswer": "The doctor works at the hospital."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Nimá haʼátʼíí naalnish?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Shimá kintahgóó.",
+            "Shimá dichin.",
+            "Shimá éí azeeʼííłʼíní nilį́."
+          ],
+          "correctAnswer": "Shimá éí azeeʼííłʼíní nilį́.",
+          "translatedSentence": "My mother is a doctor."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Báʼóltaʼí Diné kʼehjí yáłtiʼ.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The teacher speaks English.",
+            "The teacher speaks Navajo.",
+            "The student speaks Navajo."
+          ],
+          "correctAnswer": "The teacher speaks Navajo."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Óltaʼí ayóó łáʼí.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "There are a lot of students.",
+            "There are a few students.",
+            "There are a lot of teachers."
+          ],
+          "correctAnswer": "There are a lot of students."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Báʼóltaʼí háadi?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Óltaʼgóó déyá.",
+            "Óltaʼdi.",
+            "Báʼóltaʼí nizhóní."
+          ],
+          "correctAnswer": "Óltaʼdi.",
+          "translatedSentence": "At the school."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "Weaving and silver",
+      "questions": [
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shimásání atłʼó.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My grandmother sings.",
+            "My grandmother works in town.",
+            "My grandmother weaves."
+          ],
+          "correctAnswer": "My grandmother weaves."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Nimásání haʼátʼíí yitłʼó?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Diyogí yitłʼó.",
+            "Diyogí nisin.",
+            "Diyogí łichííʼ."
+          ],
+          "correctAnswer": "Diyogí yitłʼó.",
+          "translatedSentence": "She weaves rugs."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shicheii atsidí nilį́.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My grandfather is a weaver.",
+            "My grandfather is a silversmith.",
+            "My grandfather is a teacher."
+          ],
+          "correctAnswer": "My grandfather is a silversmith."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Diyogí nizhóní ayóó bááh ílį́.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "A beautiful rug is very expensive.",
+            "A beautiful rug is cheap.",
+            "A small rug is very expensive."
+          ],
+          "correctAnswer": "A beautiful rug is very expensive."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Atsidí háadi naalnish?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Tségháhoodzánídi naalnish.",
+            "Atsidí nizhóní.",
+            "Bááh nisin."
+          ],
+          "correctAnswer": "Tségháhoodzánídi naalnish.",
+          "translatedSentence": "He works in Window Rock."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shicheii dootłʼizhii ííłʼį́.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My grandfather buys turquoise.",
+            "My grandfather sells rugs.",
+            "My grandfather makes turquoise jewellery."
+          ],
+          "correctAnswer": "My grandfather makes turquoise jewellery."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shimá dóó shimásání atłʼó.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My mother and grandmother weave.",
+            "My mother and grandmother sing.",
+            "My mother and grandmother work in town."
+          ],
+          "correctAnswer": "My mother and grandmother weave."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Diyogí nił nizhóníísh?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Aooʼ, diyogí bááh.",
+            "Aooʼ, ayóó shił nizhóní.",
+            "Dooda, tó."
+          ],
+          "correctAnswer": "Aooʼ, ayóó shił nizhóní.",
+          "translatedSentence": "Yes, I find it very beautiful."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "Sheep and fields",
+      "questions": [
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Dibé yaa áháshyą́.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I sell sheep.",
+            "I want sheep.",
+            "I look after sheep."
+          ],
+          "correctAnswer": "I look after sheep."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Haʼátʼíí baa naniná?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Dibé nizhóní.",
+            "Dibé łigai.",
+            "Dibé yaa áháshyą́."
+          ],
+          "correctAnswer": "Dibé yaa áháshyą́.",
+          "translatedSentence": "I look after sheep."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Daʼákʼehdi naashnish.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I work in town.",
+            "I work at home.",
+            "I work in the field."
+          ],
+          "correctAnswer": "I work in the field."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shidáʼí naadą́ą́ʼ yaa áhályą́.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My uncle looks after the corn.",
+            "My uncle buys corn.",
+            "My uncle wants corn."
+          ],
+          "correctAnswer": "My uncle looks after the corn."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Daʼákʼeh háadi?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Daʼákʼeh nisin.",
+            "Shighan bíighahgi.",
+            "Aooʼ, ahéheeʼ."
+          ],
+          "correctAnswer": "Shighan bíighahgi.",
+          "translatedSentence": "Next to my home."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Abínígo dibé yaa áháshyą́.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "In the evening I look after the sheep.",
+            "In the morning I look after the horses.",
+            "In the morning I look after the sheep."
+          ],
+          "correctAnswer": "In the morning I look after the sheep."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Łééchąąʼí ałdóʼ naalnish.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The dog works too.",
+            "The dog does not work.",
+            "The horse works too."
+          ],
+          "correctAnswer": "The dog works too."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Dibéísh nee hólǫ́?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Aooʼ, neeznádiin béeso.",
+            "Dooda, kintahgóó.",
+            "Aooʼ, neeznádiin dibé shee hólǫ́."
+          ],
+          "correctAnswer": "Aooʼ, neeznádiin dibé shee hólǫ́.",
+          "translatedSentence": "Yes, I have a hundred sheep."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "Office and town",
+      "questions": [
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Naaltsoos bá hooghandi naashnish.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I work at the school.",
+            "I work at the office.",
+            "I work at the trading post."
+          ],
+          "correctAnswer": "I work at the office."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Haʼátʼíí bee nanilnish?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Béésh nitsékeesí bee naashnish.",
+            "Béésh nitsékeesí nisin.",
+            "Naanish nizhóní."
+          ],
+          "correctAnswer": "Béésh nitsékeesí bee naashnish.",
+          "translatedSentence": "I work with a computer."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Naaltsoos shee hólǫ́.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I have a book.",
+            "I want a book.",
+            "I have paper and a pen."
+          ],
+          "correctAnswer": "I have a book."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Kintahdi naashnish dóó shighangóó nááshdááh.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I go home and then work in town.",
+            "I work at home and then go to town.",
+            "I work in town and then go back home."
+          ],
+          "correctAnswer": "I work in town and then go back home."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Hahgosh nanilnish?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Damóo nizhóní.",
+            "Naanish nisin.",
+            "Damóo Biiskání naashnish."
+          ],
+          "correctAnswer": "Damóo Biiskání naashnish.",
+          "translatedSentence": "I work on Monday."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shinááʼí chidí yaa áhályą́.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My older brother looks after cars.",
+            "My older brother wants a car.",
+            "My older brother sells cars."
+          ],
+          "correctAnswer": "My older brother looks after cars."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Naanish éí chʼééh déyá.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Work makes me happy.",
+            "Work is close.",
+            "Work makes me tired."
+          ],
+          "correctAnswer": "Work makes me tired."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Dííjį́ naanishísh nee hólǫ́?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Dooda, bááh.",
+            "Aooʼ, tó nisin.",
+            "Dooda, dííjį́ doo naashnish da."
+          ],
+          "correctAnswer": "Dooda, dííjį́ doo naashnish da.",
+          "translatedSentence": "No, today I do not work."
+        }
+      ]
+    }
+  ]
+}

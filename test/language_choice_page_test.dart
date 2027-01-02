@@ -53,10 +53,14 @@ void main() {
       LanguageRegion.americas,
       LanguageRegion.europe,
       LanguageRegion.africa,
-      LanguageRegion.americas,
       LanguageRegion.oceania,
     ]);
-    expect(sections[0].count + sections[1].count, openLanguages.length);
+    // Debug builds can choose drafts too, so every language in the app is in
+    // the first four sections, and only languages still to come after them.
+    expect(
+      sections.take(4).fold<int>(0, (sum, s) => sum + s.count),
+      supportedLanguages.length,
+    );
     expect(
       find.byType(SliverGrid, skipOffstage: false),
       findsNWidgets(sections.length),
@@ -99,6 +103,7 @@ void main() {
 
     for (final language in [
       TargetLanguage.zulu,
+      TargetLanguage.cherokee,
       TargetLanguage.navajo,
       TargetLanguage.quechua,
     ]) {

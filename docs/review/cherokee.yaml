@@ -1,0 +1,50 @@
+# Cherokee (ᏣᎳᎩ) starter courses: what a fluent speaker should check first.
+#
+# The courses in assets/courses/cherokee/ were drafted without a fluent
+# speaker. Cherokee is open as a Preview (TargetLanguage.isStarter), text-only
+# because no speech model reads it. Close it again by adding
+# TargetLanguage.cherokee to the false branch of isOpen in lib/core/enums.dart.
+#
+# It is deliberately small: 42 of the 85 First words and 64 questions, all
+# built from words and phrases common in learner materials. The 43 missing
+# words (tea, rice, egg, window, bed, phone, colours...) were left out rather
+# than guessed. tool/validate_courses.rb treats Cherokee as a partial draft
+# (PARTIAL_DRAFTS), so the gaps warn instead of failing the build.
+#
+# Lessons show the phonetic spelling learners use (osiyo, dohiju); the
+# syllabary rides above it on word tiles and hints, from
+# assets/courses/cherokee/word_scripts.json. Each syllabary spelling is made
+# from a syllable list (o si yo -> ᎣᏏᏲ), never guessed from the spelling, so
+# a wrong one is a wrong syllable list: check the pairs below.
+
+spelling_choices:
+  - j and ts are mixed the way learner materials mix them: dohiju, tsalagi.
+    Pick one (Cherokee Nation materials lean to j) and the script is unchanged.
+  - tone and vowel length are not written.
+
+words_unsure:   # a reasonable guess, or the right word in the wrong form
+  - food: alisdayvdi ᎠᎵᏍᏓᏴᏗ        # meal; is there a plainer word?
+  - doctor: didanvwisgi ᏗᏓᏅᏫᏍᎩ    # healer; used for a doctor?
+  - teacher: didehyohvsgi ᏗᏕᏲᎲᏍᎩ
+  - house: galitsode ᎦᎵᏦᏕ          # home; adanelv ᎠᏓᏁᎸ for the building?
+  - door: galohisdi ᎦᎶᎯᏍᏗ
+  - ear: galeni ᎦᎴᏂ
+  - hand: uwoyeni ᎤᏬᏰᏂ              # also arm?
+  - milk: unvdi ᎤᏅᏗ
+  - baby: usdi ᎤᏍᏗ                  # also "little"
+
+grammar_to_check:
+  - agiyosiha / tsayosiha / uyosiha   # I am / you are / she is hungry
+  - aquaduliha / tsaduliha / uduliha  # I / you / she want(s)
+  - agitadegiha                       # I am thirsty
+  - tsitsalagi / tsatsalagi           # I am / you are Cherokee
+  - gado detsadoa? / ___ daquadoa     # what is your name? / my name is
+  - Tsayosiha? Ama tsaduliha?         # yes/no questions by intonation; should they take -sgo?
+  - Osda gadu. Uyo ama.               # taught as "good bread", "bad water"
+  - Hia gadu. Nasgi ama.              # taught as "this is bread", "that is water"
+
+next_if_reviewed:
+  - the missing 43 First words, then colours and numbers rows in
+    assets/courses/pictures.yaml (PicturePractice.offeredIn excludes Cherokee
+    until they exist)
+  - two more levels in each of basics, greetings and food

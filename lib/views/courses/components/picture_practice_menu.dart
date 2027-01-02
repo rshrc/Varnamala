@@ -22,7 +22,8 @@ class _PicturePracticeMenuState extends State<PicturePracticeMenu> {
   late Future<List<Course>> _courses = _load();
 
   Future<List<Course>> _load() => Future.wait([
-    for (final module in PicturePractice.values) module.load(widget.language),
+    if (PicturePractice.offeredIn(widget.language))
+      for (final module in PicturePractice.values) module.load(widget.language),
   ]);
 
   @override
@@ -62,7 +63,8 @@ class _PicturePracticeMenuState extends State<PicturePracticeMenu> {
           label: const Text('Retry picture practice'),
         );
       }
-      if (snapshot.connectionState != ConnectionState.done) {
+      if (snapshot.connectionState != ConnectionState.done ||
+          snapshot.requireData.isEmpty) {
         return const SizedBox.shrink();
       }
       return Padding(

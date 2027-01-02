@@ -1,0 +1,532 @@
+{
+  "course": "health",
+  "title": "Health",
+  "description": "Say what hurts, see the doctor, and take care of yourself.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "I am not well",
+      "questions": [
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shitah doo hatʼéeh da.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am well.",
+            "I am hungry.",
+            "I am sick."
+          ],
+          "correctAnswer": "I am sick."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Nitah doo hatʼéeh daʼísh?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Aooʼ, shitah doo hatʼéeh da.",
+            "Aooʼ, dichin nishłį́.",
+            "Dooda, kintahgóó."
+          ],
+          "correctAnswer": "Aooʼ, shitah doo hatʼéeh da.",
+          "translatedSentence": "Yes, I am sick."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Chʼééh déyá.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am sick.",
+            "I am tired.",
+            "I am happy."
+          ],
+          "correctAnswer": "I am tired."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shimá bitah doo hatʼéeh da.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My mother is well.",
+            "My mother is sick.",
+            "My mother is tired."
+          ],
+          "correctAnswer": "My mother is sick."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Nitah yáʼátʼéehísh?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Aooʼ, tó nisin.",
+            "Dooda, bááh.",
+            "Aooʼ, shitah yáʼátʼééh."
+          ],
+          "correctAnswer": "Aooʼ, shitah yáʼátʼééh.",
+          "translatedSentence": "Yes, I am well."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Dikos shee hólǫ́.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I have a cough.",
+            "I have a fever.",
+            "I have medicine."
+          ],
+          "correctAnswer": "I have a cough."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Awééʼ bitah doo hatʼéeh da.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The baby is hungry.",
+            "The baby is sick.",
+            "The baby is crying."
+          ],
+          "correctAnswer": "The baby is sick."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Chʼééh díníyáásh?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Aooʼ, ayóó chʼééh déyá.",
+            "Aooʼ, kintahgóó.",
+            "Dooda, bááh nisin."
+          ],
+          "correctAnswer": "Aooʼ, ayóó chʼééh déyá.",
+          "translatedSentence": "Yes, I am very tired."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "What hurts?",
+      "questions": [
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shitsiitʼaʼ neezgai.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My stomach hurts.",
+            "My foot hurts.",
+            "My head hurts."
+          ],
+          "correctAnswer": "My head hurts."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Háadi neezgai?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Shibid nizhóní.",
+            "Azeeʼ nisin.",
+            "Shibid neezgai."
+          ],
+          "correctAnswer": "Shibid neezgai.",
+          "translatedSentence": "My stomach hurts."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shiwoʼ neezgai.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My head hurts.",
+            "My arm hurts.",
+            "My tooth hurts."
+          ],
+          "correctAnswer": "My tooth hurts."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shikeeʼ neezgai.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My foot hurts.",
+            "My leg hurts.",
+            "My hand hurts."
+          ],
+          "correctAnswer": "My foot hurts."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Nitsiitʼaʼísh neezgai?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Aooʼ, ayóó neezgai.",
+            "Aooʼ, nizhóní.",
+            "Dooda, tó."
+          ],
+          "correctAnswer": "Aooʼ, ayóó neezgai.",
+          "translatedSentence": "Yes, it hurts a lot."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shigaan neezgai.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My arm hurts.",
+            "My foot hurts.",
+            "My ear hurts."
+          ],
+          "correctAnswer": "My arm hurts."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shijáád tʼáá áłchʼídí neezgai.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My leg hurts a lot.",
+            "My arm hurts a little.",
+            "My leg hurts a little."
+          ],
+          "correctAnswer": "My leg hurts a little."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Nibidísh neezgai?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Dooda, dichin.",
+            "Aooʼ, kintahgóó.",
+            "Dooda, shitsiitʼaʼ neezgai."
+          ],
+          "correctAnswer": "Dooda, shitsiitʼaʼ neezgai.",
+          "translatedSentence": "No, my head hurts."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "At the doctor",
+      "questions": [
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Azeeʼííłʼínígóó déyá.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am going to the doctor.",
+            "I am coming from the doctor.",
+            "I am a doctor."
+          ],
+          "correctAnswer": "I am going to the doctor."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Azeeʼáłʼį́ háadi?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Azeeʼ nisin.",
+            "Kintahdi azeeʼáłʼį́.",
+            "Azeeʼííłʼíní nishłį́."
+          ],
+          "correctAnswer": "Kintahdi azeeʼáłʼį́.",
+          "translatedSentence": "The hospital is in town."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Azeeʼííłʼíní éí shaa níyá.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The doctor came to see me.",
+            "The doctor is going home.",
+            "The doctor is sick."
+          ],
+          "correctAnswer": "The doctor came to see me."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Azeeʼáłʼį́góó deeshááł.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I will go to the hospital.",
+            "I went to the hospital.",
+            "I work at the hospital."
+          ],
+          "correctAnswer": "I will go to the hospital."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Azeeʼííłʼíníísh nisin?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Aooʼ, azeeʼííłʼíní nisin.",
+            "Aooʼ, bááh nisin.",
+            "Dooda, kintahdi."
+          ],
+          "correctAnswer": "Aooʼ, azeeʼííłʼíní nisin.",
+          "translatedSentence": "Yes, I want a doctor."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shimá azeeʼáłʼį́įdi naalnish.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My mother is at the hospital.",
+            "My mother is going to the hospital.",
+            "My mother works at the hospital."
+          ],
+          "correctAnswer": "My mother works at the hospital."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Azeeʼííłʼíní Diné kʼehjí yáłtiʼ.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The doctor speaks Navajo.",
+            "The doctor speaks English.",
+            "The doctor does not speak Navajo."
+          ],
+          "correctAnswer": "The doctor speaks Navajo."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Háádę́ęʼ níyá?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Azeeʼáłʼį́góó déyá.",
+            "Azeeʼáłʼį́įdę́ęʼ níyá.",
+            "Azeeʼ nizhóní."
+          ],
+          "correctAnswer": "Azeeʼáłʼį́įdę́ęʼ níyá.",
+          "translatedSentence": "I came from the hospital."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "Medicine and water",
+      "questions": [
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Azeeʼ nisin.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I want medicine.",
+            "I have medicine.",
+            "I do not want medicine."
+          ],
+          "correctAnswer": "I want medicine."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Azeeʼísh nee hólǫ́?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Aooʼ, azeeʼ shee hólǫ́.",
+            "Aooʼ, azeeʼííłʼíní.",
+            "Dooda, bááh."
+          ],
+          "correctAnswer": "Aooʼ, azeeʼ shee hólǫ́.",
+          "translatedSentence": "Yes, I have medicine."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Tó ayóó łáʼí nisin.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I want a little water.",
+            "I do not want water.",
+            "I want a lot of water."
+          ],
+          "correctAnswer": "I want a lot of water."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shicheii azeeʼ yinízin.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My grandfather wants medicine.",
+            "My grandfather has medicine.",
+            "My grandfather is a doctor."
+          ],
+          "correctAnswer": "My grandfather wants medicine."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tóísh nisin?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Aooʼ, azeeʼííłʼíní.",
+            "Aooʼ, tó tʼáá áłchʼídí nisin.",
+            "Dooda, kintahgóó."
+          ],
+          "correctAnswer": "Aooʼ, tó tʼáá áłchʼídí nisin.",
+          "translatedSentence": "Yes, I want a little water."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Dééh nisin, shitah doo hatʼéeh da.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I want tea, I am sick.",
+            "I want coffee, I am sick.",
+            "I want tea, I am tired."
+          ],
+          "correctAnswer": "I want tea, I am sick."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Hataałii éí azeeʼ shá ííłʼį́.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The doctor makes medicine for me.",
+            "The medicine man makes medicine for me.",
+            "The medicine man wants medicine."
+          ],
+          "correctAnswer": "The medicine man makes medicine for me."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Azeeʼ nee hólǫ́ísh?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Dooda, tó.",
+            "Aooʼ, kintahgóó.",
+            "Dooda, azeeʼ doo shee hólǫ́ da."
+          ],
+          "correctAnswer": "Dooda, azeeʼ doo shee hólǫ́ da.",
+          "translatedSentence": "No, I do not have medicine."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "Getting better",
+      "questions": [
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Kʼad shitah yáʼátʼééh.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Now I am sick.",
+            "Now I am well.",
+            "Now I am tired."
+          ],
+          "correctAnswer": "Now I am well."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Kʼad nitah yáʼátʼéehísh?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Aooʼ, kʼad shitah yáʼátʼééh.",
+            "Aooʼ, kʼad dichin.",
+            "Dooda, kintahgóó."
+          ],
+          "correctAnswer": "Aooʼ, kʼad shitah yáʼátʼééh.",
+          "translatedSentence": "Yes, now I am well."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Shitsiitʼaʼ kʼad doo neezgai da.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My head hurts now.",
+            "My stomach does not hurt now.",
+            "My head does not hurt now."
+          ],
+          "correctAnswer": "My head does not hurt now."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Hazhóʼó.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Take care.",
+            "Go quickly.",
+            "Thank you."
+          ],
+          "correctAnswer": "Take care."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Nimá bitah yáʼátʼéehísh?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Aooʼ, kʼad bitah yáʼátʼééh.",
+            "Aooʼ, azeeʼ.",
+            "Dooda, bááh."
+          ],
+          "correctAnswer": "Aooʼ, kʼad bitah yáʼátʼééh.",
+          "translatedSentence": "Yes, she is well now."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Yiską́ągo naashnish, kʼad shitah yáʼátʼééh.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Tomorrow I work, now I am sick.",
+            "Today I work, now I am well.",
+            "Tomorrow I work, now I am well."
+          ],
+          "correctAnswer": "Tomorrow I work, now I am well."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Tó dóó bááh shił yáʼátʼééh.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Water and bread are bad for me.",
+            "Water and bread are good for me.",
+            "I want water and bread."
+          ],
+          "correctAnswer": "Water and bread are good for me."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Hazhóʼó, shikʼis!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Dichin nishłį́.",
+            "Ahéheeʼ, shikʼis.",
+            "Tó nisin."
+          ],
+          "correctAnswer": "Ahéheeʼ, shikʼis.",
+          "translatedSentence": "Thank you, my friend."
+        }
+      ]
+    }
+  ]
+}

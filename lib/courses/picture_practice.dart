@@ -23,6 +23,12 @@ enum PicturePractice {
 
   String get id => 'picture_$name';
 
+  /// Whether [language] has a row in every group of pictures.yaml. Cherokee
+  /// does not yet: its colours and larger numbers wait on a fluent speaker,
+  /// and a half-filled board would teach guesses.
+  static bool offeredIn(TargetLanguage language) =>
+      language != TargetLanguage.cherokee;
+
   static Map<String, Concept>? conceptsFor(Course course, Level level) {
     if (!values.any((module) => module.id == course.courseId)) return null;
     return {

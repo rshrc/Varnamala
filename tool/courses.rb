@@ -22,7 +22,7 @@ NON_COURSE_FILES = ['manifest.json', 'dictionary.json', 'notes.json', 'word_scri
 # Languages with one standard spelling, written in it - accents, umlauts,
 # Navajo's glottal stop - instead of an ASCII romanization. Mirrors
 # TargetLanguage.hasStandardSpelling in lib/core/enums.dart.
-STANDARD_SPELLING = %w[spanish italian german navajo quechua zulu].freeze
+STANDARD_SPELLING = %w[spanish italian german french navajo quechua zulu].freeze
 
   module_function
 

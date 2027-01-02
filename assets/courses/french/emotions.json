@@ -1,0 +1,721 @@
+{
+  "course": "emotions",
+  "title": "Feelings",
+  "description": "Say how you feel and respond when someone else does.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "Happy and sad",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu as l'air content!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, j'ai l'air.",
+            "Oui, j'ai réussi mon examen!",
+            "Non, je suis à Lyon."
+          ],
+          "correctAnswer": "Oui, j'ai réussi mon examen!",
+          "translatedSentence": "Yes, I passed my exam!"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Elle est triste parce que son chat est malade.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "She is happy because her cat is better.",
+            "She is sad because she is ill.",
+            "She is sad because her cat is ill."
+          ],
+          "correctAnswer": "She is sad because her cat is ill."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Pourquoi tu pleures?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Je pleure demain.",
+            "Il pleut dehors.",
+            "Je regarde un film très triste."
+          ],
+          "correctAnswer": "Je regarde un film très triste.",
+          "translatedSentence": "I am watching a very sad film."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je suis très heureux ici.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am very unhappy here.",
+            "I am very happy here.",
+            "I was happy here."
+          ],
+          "correctAnswer": "I am very happy here."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ça va, tu as le moral?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, j'ai un mortier.",
+            "Non, je n'ai pas le temps.",
+            "Pas trop, ma famille me manque."
+          ],
+          "correctAnswer": "Pas trop, ma famille me manque.",
+          "translatedSentence": "Not really, I miss my family."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ce cadeau me fait vraiment plaisir.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "This present is really expensive.",
+            "This present really makes me happy.",
+            "I really want this present."
+          ],
+          "correctAnswer": "This present really makes me happy."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu es déçu?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, je suis dessus.",
+            "Non, je suis dedans.",
+            "Un peu, je voulais ce travail."
+          ],
+          "correctAnswer": "Un peu, je voulais ce travail.",
+          "translatedSentence": "A bit, I wanted that job."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Il sourit tout le temps.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "He cries all the time.",
+            "He is never happy.",
+            "He smiles all the time."
+          ],
+          "correctAnswer": "He smiles all the time."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "C'est une bonne nouvelle!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, c'est un journal.",
+            "Oui, je suis ravi!",
+            "Non, c'est nouveau."
+          ],
+          "correctAnswer": "Oui, je suis ravi!",
+          "translatedSentence": "Yes, I am delighted!"
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Tired and angry",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu as l'air fatigué.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, j'ai l'air bien.",
+            "Non, je vais au lit.",
+            "Oui, j'ai mal dormi."
+          ],
+          "correctAnswer": "Oui, j'ai mal dormi.",
+          "translatedSentence": "Yes, I slept badly."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mon voisin fait du bruit toute la nuit, ça m'énerve!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My neighbour is very quiet at night.",
+            "I make noise all night.",
+            "My neighbour makes noise all night, it annoys me!"
+          ],
+          "correctAnswer": "My neighbour makes noise all night, it annoys me!"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Pourquoi tu es en colère?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Le bus est encore en retard!",
+            "Je suis à la maison.",
+            "C'est une couleur."
+          ],
+          "correctAnswer": "Le bus est encore en retard!",
+          "translatedSentence": "The bus is late again!"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je n'en peux plus de ce travail.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I really love this job.",
+            "I can do this job easily.",
+            "I cannot take this job any more."
+          ],
+          "correctAnswer": "I cannot take this job any more."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu es fâché contre moi?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Non, je suis à Paris.",
+            "Oui, je suis fatigué de toi.",
+            "Non, juste un peu stressé."
+          ],
+          "correctAnswer": "Non, juste un peu stressé.",
+          "translatedSentence": "No, just a bit stressed."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Calme-toi, ce n'est pas grave.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Hurry up, it is serious.",
+            "Calm down, it is not serious.",
+            "Be quiet, I am working."
+          ],
+          "correctAnswer": "Calm down, it is not serious."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu as passé une mauvaise journée?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, elle est longue.",
+            "Horrible, tout a raté.",
+            "Non, c'est la nuit."
+          ],
+          "correctAnswer": "Horrible, tout a raté.",
+          "translatedSentence": "Horrible, everything went wrong."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Elle est épuisée après le voyage.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "She is excited before the journey.",
+            "She is exhausted after the journey.",
+            "She is rested after the journey."
+          ],
+          "correctAnswer": "She is exhausted after the journey."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu veux en parler?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, je parle français.",
+            "Oui, mais pas maintenant.",
+            "Non, je ne parle pas."
+          ],
+          "correctAnswer": "Oui, mais pas maintenant.",
+          "translatedSentence": "Yes, but not now."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "How are you feeling",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Comment tu te sens aujourd'hui?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Je sens le café.",
+            "Aujourd'hui, c'est lundi.",
+            "Mieux qu'hier, merci."
+          ],
+          "correctAnswer": "Mieux qu'hier, merci.",
+          "translatedSentence": "Better than yesterday, thanks."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "J'ai un peu peur de l'avion.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am a bit scared of flying.",
+            "I really love flying.",
+            "I am a bit tired of flying."
+          ],
+          "correctAnswer": "I am a bit scared of flying."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu es nerveux pour l'entretien?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, c'est un nerf.",
+            "Non, il est fini.",
+            "Oui, j'ai le trac."
+          ],
+          "correctAnswer": "Oui, j'ai le trac.",
+          "translatedSentence": "Yes, I have the jitters."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je me sens seul le soir.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I feel happy in the evenings.",
+            "I go out alone in the evenings.",
+            "I feel lonely in the evenings."
+          ],
+          "correctAnswer": "I feel lonely in the evenings."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu t'ennuies?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, j'ai des ennuis.",
+            "Un peu, il n'y a rien à faire.",
+            "Non, je suis un nuage."
+          ],
+          "correctAnswer": "Un peu, il n'y a rien à faire.",
+          "translatedSentence": "A bit, there is nothing to do."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je suis fier de mon fils.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am angry with my son.",
+            "I am proud of my son.",
+            "My son is proud of me."
+          ],
+          "correctAnswer": "I am proud of my son."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu es surpris?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, je suis pris.",
+            "Non, je suis à l'heure.",
+            "Oui, je ne m'attendais pas à ça!"
+          ],
+          "correctAnswer": "Oui, je ne m'attendais pas à ça!",
+          "translatedSentence": "Yes, I was not expecting that!"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Il est jaloux de son frère.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "He is proud of his brother.",
+            "He is jealous of his brother.",
+            "His brother is jealous of him."
+          ],
+          "correctAnswer": "He is jealous of his brother."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu es stressé en ce moment?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, j'ai trop de travail.",
+            "Oui, c'est le moment.",
+            "Non, je suis en train."
+          ],
+          "correctAnswer": "Oui, j'ai trop de travail.",
+          "translatedSentence": "Yes, I have too much work."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "Comforting a friend",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "J'ai raté mon examen.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Bravo, c'est super!",
+            "Moi aussi, j'ai faim.",
+            "Ce n'est pas grave, tu vas réussir la prochaine fois."
+          ],
+          "correctAnswer": "Ce n'est pas grave, tu vas réussir la prochaine fois.",
+          "translatedSentence": "It does not matter, you will pass next time."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je suis là si tu as besoin de moi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I need you here.",
+            "I am here if you need me.",
+            "I am not here tomorrow."
+          ],
+          "correctAnswer": "I am here if you need me."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Mon grand-père est mort.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Je suis vraiment désolé.",
+            "C'est une bonne nouvelle.",
+            "Bon anniversaire!"
+          ],
+          "correctAnswer": "Je suis vraiment désolé.",
+          "translatedSentence": "I am really sorry."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ne t'inquiète pas, tout va bien se passer.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Do not worry, everything will be fine.",
+            "Be worried, it will go badly.",
+            "Do not wait, everything is ready."
+          ],
+          "correctAnswer": "Do not worry, everything will be fine."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Je me suis disputé avec ma sœur.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Appelle-la, vous allez vous réconcilier.",
+            "Ta sœur est grande.",
+            "Bonne idée!"
+          ],
+          "correctAnswer": "Appelle-la, vous allez vous réconcilier.",
+          "translatedSentence": "Call her, you will make up."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Tu veux un câlin?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Do you want a hug?",
+            "Do you want a coffee?",
+            "Do you want to go out?"
+          ],
+          "correctAnswer": "Do you want a hug?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Je n'ai pas trouvé de travail.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Bravo!",
+            "Courage, ça va venir.",
+            "Oui, il fait beau."
+          ],
+          "correctAnswer": "Courage, ça va venir.",
+          "translatedSentence": "Keep going, it will come."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Viens, on va boire un thé et parler.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Go away, I do not want to talk.",
+            "Come, we are going to work.",
+            "Come on, let us go and have a tea and talk."
+          ],
+          "correctAnswer": "Come on, let us go and have a tea and talk."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Je me sens nul.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Mais non, tu as fait de ton mieux.",
+            "Oui, tu es nul.",
+            "Non, il fait beau."
+          ],
+          "correctAnswer": "Mais non, tu as fait de ton mieux.",
+          "translatedSentence": "Not at all, you did your best."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "Likes and wishes",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu aimes le cinéma?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "J'adore, surtout les comédies.",
+            "Je vais au cinéma.",
+            "Il est fermé."
+          ],
+          "correctAnswer": "J'adore, surtout les comédies.",
+          "translatedSentence": "I love it, especially comedies."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je déteste me lever tôt.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I hate getting up early.",
+            "I love getting up early.",
+            "I hate going to bed late."
+          ],
+          "correctAnswer": "I hate getting up early."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Qu'est-ce que tu aimerais faire ce week-end?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "J'ai fait du vélo.",
+            "J'aimerais visiter Annecy.",
+            "Ce week-end, il pleut."
+          ],
+          "correctAnswer": "J'aimerais visiter Annecy.",
+          "translatedSentence": "I would like to visit Annecy."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "J'ai envie d'une glace.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I feel like an ice cream.",
+            "I have an ice cream.",
+            "I do not like ice cream."
+          ],
+          "correctAnswer": "I feel like an ice cream."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu préfères la mer ou la montagne?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "La mer est bleue.",
+            "J'aime le thé.",
+            "La montagne, pour marcher."
+          ],
+          "correctAnswer": "La montagne, pour marcher.",
+          "translatedSentence": "The mountains, for walking."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mon rêve, c'est d'ouvrir un restaurant indien.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My dream is to open an Indian restaurant.",
+            "My dream is to eat at an Indian restaurant.",
+            "I opened an Indian restaurant."
+          ],
+          "correctAnswer": "My dream is to open an Indian restaurant."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ça te dirait d'aller au concert?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, je dis bonjour.",
+            "Oh oui, avec plaisir!",
+            "Non, je n'ai pas dit ça."
+          ],
+          "correctAnswer": "Oh oui, avec plaisir!",
+          "translatedSentence": "Oh yes, gladly!"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je n'aime pas trop la cuisine épicée.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I really like spicy food.",
+            "I do not really like spicy food.",
+            "I do not like cooking."
+          ],
+          "correctAnswer": "I do not really like spicy food."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Si tu pouvais, tu habiterais où?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Au bord de la mer, au Portugal.",
+            "J'habite à Lyon.",
+            "Oui, je pouvais."
+          ],
+          "correctAnswer": "Au bord de la mer, au Portugal.",
+          "translatedSentence": "By the sea, in Portugal."
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "title": "Opinions and apologies",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Qu'est-ce que tu penses de ce film?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Je pense à toi.",
+            "Il est à vingt heures.",
+            "Je l'ai trouvé un peu long."
+          ],
+          "correctAnswer": "Je l'ai trouvé un peu long.",
+          "translatedSentence": "I found it a bit long."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "À mon avis, c'est une mauvaise idée.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "In my opinion, it is a great idea.",
+            "I have no opinion about it.",
+            "In my opinion, it is a bad idea."
+          ],
+          "correctAnswer": "In my opinion, it is a bad idea."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Je suis désolé pour hier.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, hier il pleuvait.",
+            "Moi aussi, je suis fatigué.",
+            "Ce n'est pas grave, c'est oublié."
+          ],
+          "correctAnswer": "Ce n'est pas grave, c'est oublié.",
+          "translatedSentence": "It does not matter, it is forgotten."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je ne suis pas d'accord avec toi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I do not agree with you.",
+            "I completely agree with you.",
+            "I am not coming with you."
+          ],
+          "correctAnswer": "I do not agree with you."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu es d'accord avec moi?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, tu as faim.",
+            "Oui, tu as raison.",
+            "Non, je suis en retard."
+          ],
+          "correctAnswer": "Oui, tu as raison.",
+          "translatedSentence": "Yes, you are right."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Excuse-moi, je ne voulais pas te blesser.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Sorry, I did not mean to be late.",
+            "You hurt me on purpose.",
+            "Sorry, I did not mean to hurt you."
+          ],
+          "correctAnswer": "Sorry, I did not mean to hurt you."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu trouves que j'ai eu tort?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, c'est une tortue.",
+            "Un peu, tu aurais dû l'appeler.",
+            "Non, tu as tout."
+          ],
+          "correctAnswer": "Un peu, tu aurais dû l'appeler.",
+          "translatedSentence": "A bit, you should have called him."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Franchement, je préfère l'ancien appartement.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Honestly, I prefer the old flat.",
+            "Honestly, I prefer the new flat.",
+            "The old flat was too expensive."
+          ],
+          "correctAnswer": "Honestly, I prefer the old flat."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Pardon, c'était ma faute.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Merci de le dire, ce n'est pas grave.",
+            "Oui, c'est un fruit.",
+            "Pardon, c'est ma place."
+          ],
+          "correctAnswer": "Merci de le dire, ce n'est pas grave.",
+          "translatedSentence": "Thanks for saying so, it is fine."
+        }
+      ]
+    }
+  ]
+}

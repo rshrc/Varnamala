@@ -1,0 +1,721 @@
+{
+  "course": "colours",
+  "title": "Colours",
+  "description": "Describe and choose things by colour.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "The basic colours",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ta voiture est de quelle couleur?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Elle est rapide.",
+            "Elle est à moi.",
+            "Elle est rouge."
+          ],
+          "correctAnswer": "Elle est rouge.",
+          "translatedSentence": "It is red."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Le ciel est très bleu aujourd'hui.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The sky is very blue today.",
+            "The sea is very blue today.",
+            "The sky is very grey today."
+          ],
+          "correctAnswer": "The sky is very blue today."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu aimes le jaune?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, j'ai faim.",
+            "Oui, c'est ma couleur préférée.",
+            "Non, il est tard."
+          ],
+          "correctAnswer": "Oui, c'est ma couleur préférée.",
+          "translatedSentence": "Yes, it is my favourite colour."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Les feuilles sont vertes au printemps.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The leaves are yellow in autumn.",
+            "The leaves are green in spring.",
+            "The flowers are green in spring."
+          ],
+          "correctAnswer": "The leaves are green in spring."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "De quelle couleur est ton chat?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Il a trois ans.",
+            "Il est noir avec des taches blanches.",
+            "Il dort beaucoup."
+          ],
+          "correctAnswer": "Il est noir avec des taches blanches.",
+          "translatedSentence": "He is black with white spots."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je n'aime pas le marron.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I like brown a lot.",
+            "I do not like chestnuts.",
+            "I do not like brown."
+          ],
+          "correctAnswer": "I do not like brown."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Quelle est ta couleur préférée?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Le violet.",
+            "Le vendredi.",
+            "Le voisin."
+          ],
+          "correctAnswer": "Le violet.",
+          "translatedSentence": "Purple."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "La neige est blanche.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The snow is cold.",
+            "The salt is white.",
+            "The snow is white."
+          ],
+          "correctAnswer": "The snow is white."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Le drapeau indien a quelles couleurs?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Bleu, blanc et rouge.",
+            "Il est grand.",
+            "Orange, blanc et vert."
+          ],
+          "correctAnswer": "Orange, blanc et vert.",
+          "translatedSentence": "Orange, white and green."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Describing objects",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu as vu mon sac?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, c'est un sac.",
+            "Non, je n'ai pas de voiture.",
+            "Le sac noir? Il est sur la chaise."
+          ],
+          "correctAnswer": "Le sac noir? Il est sur la chaise.",
+          "translatedSentence": "The black bag? It is on the chair."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "J'ai une vieille valise bleue.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I have an old blue suitcase.",
+            "I have a new blue suitcase.",
+            "I have an old green suitcase."
+          ],
+          "correctAnswer": "I have an old blue suitcase."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "C'est quelle maison?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "La maison est grande.",
+            "C'est ma maison.",
+            "La maison aux volets verts."
+          ],
+          "correctAnswer": "La maison aux volets verts.",
+          "translatedSentence": "The house with green shutters."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Il y a une tache rouge sur ma chemise.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "There is a red shirt on the chair.",
+            "My shirt has red stripes.",
+            "There is a red stain on my shirt."
+          ],
+          "correctAnswer": "There is a red stain on my shirt."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ton téléphone est de quelle couleur?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Il est cassé.",
+            "Il est dans ma poche.",
+            "Gris, avec une coque rose."
+          ],
+          "correctAnswer": "Gris, avec une coque rose.",
+          "translatedSentence": "Grey, with a pink case."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Les tomates ne sont pas encore rouges.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The tomatoes are already red.",
+            "The tomatoes are not red yet.",
+            "The apples are not red yet."
+          ],
+          "correctAnswer": "The tomatoes are not red yet."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu cherches quel stylo?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Le stylo bleu, pas le noir.",
+            "Le stylo est sur la table.",
+            "J'écris une lettre."
+          ],
+          "correctAnswer": "Le stylo bleu, pas le noir.",
+          "translatedSentence": "The blue pen, not the black one."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ma grand-mère a les cheveux blancs.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My grandmother has black hair.",
+            "My grandmother has white hair.",
+            "My grandmother has a white cat."
+          ],
+          "correctAnswer": "My grandmother has white hair."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Quel vélo est à toi?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Le petit vélo jaune.",
+            "Je vais à vélo.",
+            "Il est neuf."
+          ],
+          "correctAnswer": "Le petit vélo jaune.",
+          "translatedSentence": "The small yellow bike."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "Choosing a colour",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vous le voulez en quelle couleur?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "En bleu marine, si vous avez.",
+            "En taille moyenne.",
+            "Demain matin."
+          ],
+          "correctAnswer": "En bleu marine, si vous avez.",
+          "translatedSentence": "In navy blue, if you have it."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "On peint la chambre en vert clair?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Shall we paint the room dark green?",
+            "Shall we clean the green room?",
+            "Shall we paint the room light green?"
+          ],
+          "correctAnswer": "Shall we paint the room light green?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu préfères le rouge ou le noir?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Le noir, c'est plus élégant.",
+            "Le rouge est une couleur.",
+            "Je préfère le thé."
+          ],
+          "correctAnswer": "Le noir, c'est plus élégant.",
+          "translatedSentence": "Black, it is more elegant."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Cette couleur ne me plaît pas.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I do not like this colour.",
+            "I really like this colour.",
+            "This colour suits me."
+          ],
+          "correctAnswer": "I do not like this colour."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Vous avez ce modèle en blanc?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, il est propre.",
+            "Non, seulement en gris ou en beige.",
+            "Non, il est cher."
+          ],
+          "correctAnswer": "Non, seulement en gris ou en beige.",
+          "translatedSentence": "No, only in grey or beige."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je voudrais un cahier orange.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I would like an orange juice.",
+            "I would like an orange notebook.",
+            "I would like a red notebook."
+          ],
+          "correctAnswer": "I would like an orange notebook."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Quelle couleur pour les rideaux?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Les rideaux sont longs.",
+            "Demain, peut-être.",
+            "Jaune, ça fait plus de lumière."
+          ],
+          "correctAnswer": "Jaune, ça fait plus de lumière.",
+          "translatedSentence": "Yellow, it makes more light."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Elle a choisi des fleurs roses pour la table.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "She bought a pink table.",
+            "She chose pink flowers for the table.",
+            "She chose red flowers for the table."
+          ],
+          "correctAnswer": "She chose pink flowers for the table."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu prends quelle tasse?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Un café, s'il te plaît.",
+            "Oui, je prends le bus.",
+            "La verte, elle est plus grande."
+          ],
+          "correctAnswer": "La verte, elle est plus grande.",
+          "translatedSentence": "The green one, it is bigger."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "Colours of clothes",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Qu'est-ce que tu mets pour le mariage?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Je mets la table.",
+            "Une robe rouge et dorée.",
+            "Je vais à la mairie."
+          ],
+          "correctAnswer": "Une robe rouge et dorée.",
+          "translatedSentence": "A red and gold dress."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Il porte une chemise blanche et un pantalon noir.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "He is wearing a black shirt and white trousers.",
+            "He is wearing a white shirt and black trousers.",
+            "He is buying a white shirt."
+          ],
+          "correctAnswer": "He is wearing a white shirt and black trousers."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Où est mon pull gris?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Il fait froid.",
+            "Dans le tiroir du bas.",
+            "Il est en laine."
+          ],
+          "correctAnswer": "Dans le tiroir du bas.",
+          "translatedSentence": "In the bottom drawer."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ces chaussures marron sont très confortables.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "These brown shoes are very comfortable.",
+            "These brown shoes are too small.",
+            "These black shoes are very comfortable."
+          ],
+          "correctAnswer": "These brown shoes are very comfortable."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Je mets la veste bleue ou la verte?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Il pleut dehors.",
+            "Elle est chère.",
+            "La bleue, elle va avec ton jean."
+          ],
+          "correctAnswer": "La bleue, elle va avec ton jean.",
+          "translatedSentence": "The blue one, it goes with your jeans."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Mon fils veut un tee-shirt avec un dinosaure vert.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "My son has a green dinosaur.",
+            "My son wants a T-shirt with a green dinosaur.",
+            "My son wants a green T-shirt."
+          ],
+          "correctAnswer": "My son wants a T-shirt with a green dinosaur."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu as une écharpe?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, il fait beau.",
+            "Oui, une écharpe rouge en laine.",
+            "Non, je n'ai pas froid aux pieds."
+          ],
+          "correctAnswer": "Oui, une écharpe rouge en laine.",
+          "translatedSentence": "Yes, a red wool scarf."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "On ne porte pas de blanc à un mariage ici.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "People always wear white to a wedding here.",
+            "We are not going to a wedding here.",
+            "People do not wear white to a wedding here."
+          ],
+          "correctAnswer": "People do not wear white to a wedding here."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Le costume noir te va bien.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Merci, je suis noir.",
+            "Non, je vais bien.",
+            "Merci, je l'ai acheté hier."
+          ],
+          "correctAnswer": "Merci, je l'ai acheté hier.",
+          "translatedSentence": "Thanks, I bought it yesterday."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "Colours around town",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Le bus pour la gare, c'est lequel?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Le bus est en retard.",
+            "Le bus jaune, le numéro trois.",
+            "La gare est fermée."
+          ],
+          "correctAnswer": "Le bus jaune, le numéro trois.",
+          "translatedSentence": "The yellow bus, number three."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Les toits de Lyon sont orange.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The roofs of Lyon are orange.",
+            "The walls of Lyon are orange.",
+            "The roofs of Lyon are grey."
+          ],
+          "correctAnswer": "The roofs of Lyon are orange."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu vois le panneau bleu?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, c'est la pharmacie?",
+            "Oui, je vois bien.",
+            "Non, je n'ai pas de voiture."
+          ],
+          "correctAnswer": "Oui, c'est la pharmacie?",
+          "translatedSentence": "Yes, is it the pharmacy?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Le feu est rouge, attends!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The light is red, wait!",
+            "The light is green, go!",
+            "The fire is red, wait!"
+          ],
+          "correctAnswer": "The light is red, wait!"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Où est la boîte aux lettres?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "La boîte jaune, au coin de la rue.",
+            "J'ai une lettre.",
+            "Elle est petite."
+          ],
+          "correctAnswer": "La boîte jaune, au coin de la rue.",
+          "translatedSentence": "The yellow box, at the corner of the street."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "La pharmacie a une croix verte.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The pharmacy has a green cross.",
+            "The hospital has a red cross.",
+            "The pharmacy is green."
+          ],
+          "correctAnswer": "The pharmacy has a green cross."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Le café est dans quel bâtiment?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Le café est bon.",
+            "Le bâtiment rose, à côté de la banque.",
+            "Au deuxième étage."
+          ],
+          "correctAnswer": "Le bâtiment rose, à côté de la banque.",
+          "translatedSentence": "The pink building, next to the bank."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "En automne, le parc devient rouge et doré.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "In spring the park turns green.",
+            "In autumn the park turns red and gold.",
+            "In autumn the park is closed."
+          ],
+          "correctAnswer": "In autumn the park turns red and gold."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Quelle ligne de métro je prends?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "La ligne verte, direction Perrache.",
+            "Le métro est rapide.",
+            "Prends un ticket."
+          ],
+          "correctAnswer": "La ligne verte, direction Perrache.",
+          "translatedSentence": "The green line, towards Perrache."
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "title": "Lighter, darker, suits you",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu as la même couleur en plus clair?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, en plus grand.",
+            "Oui, en bleu ciel.",
+            "Non, il fait nuit."
+          ],
+          "correctAnswer": "Oui, en bleu ciel.",
+          "translatedSentence": "Yes, in sky blue."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ce vert est trop foncé pour la cuisine.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "This green is too light for the kitchen.",
+            "This kitchen is too dark.",
+            "This green is too dark for the kitchen."
+          ],
+          "correctAnswer": "This green is too dark for the kitchen."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Le rouge me va bien?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Oui, je vais bien.",
+            "Oui, ça te va très bien.",
+            "Non, je vais au marché."
+          ],
+          "correctAnswer": "Oui, ça te va très bien.",
+          "translatedSentence": "Yes, it really suits you."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Je préfère les couleurs claires en été.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I prefer light colours in summer.",
+            "I prefer dark colours in summer.",
+            "I prefer light colours in winter."
+          ],
+          "correctAnswer": "I prefer light colours in summer."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Cette couleur est trop vive, non?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Un peu, prends plutôt le beige.",
+            "Oui, elle est vivante.",
+            "Non, elle est morte."
+          ],
+          "correctAnswer": "Un peu, prends plutôt le beige.",
+          "translatedSentence": "A bit, take the beige instead."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Avec le temps, le rouge devient rose.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Over time the red turns pink.",
+            "Over time the pink turns red.",
+            "The red stays red for a long time."
+          ],
+          "correctAnswer": "Over time the red turns pink."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Tu trouves que le noir me vieillit?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Non, tu es très élégante en noir.",
+            "Non, je n'ai pas le temps.",
+            "Oui, il fait noir."
+          ],
+          "correctAnswer": "Non, tu es très élégante en noir.",
+          "translatedSentence": "No, you look very elegant in black."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Cette robe était bleu foncé avant le lavage.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "This dress is dark blue after washing.",
+            "This dress was light blue before washing.",
+            "This dress was dark blue before washing."
+          ],
+          "correctAnswer": "This dress was dark blue before washing."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "On prend le gris foncé ou le gris clair pour le salon?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Le salon est grand.",
+            "On prend le bus.",
+            "Le gris clair, la pièce est petite."
+          ],
+          "correctAnswer": "Le gris clair, la pièce est petite.",
+          "translatedSentence": "The light grey, the room is small."
+        }
+      ]
+    }
+  ]
+}

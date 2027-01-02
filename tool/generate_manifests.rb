@@ -74,7 +74,9 @@ module GenerateManifests
   'spanish' => ['Español', 'Standard Spanish spelling'],
   'italian' => ['Italiano', 'Standard Italian spelling'],
   'german' => ['Deutsch', 'Standard German spelling'],
+  'french' => ['Français', 'Standard French spelling'],
   'navajo' => ['Diné bizaad', 'Standard Navajo orthography'],
+  'cherokee' => ['ᏣᎳᎩ', 'Cherokee phonetic spelling'],
   'quechua' => ['Runasimi', 'Southern Quechua unified alphabet'],
   'zulu' => ['isiZulu', 'Standard isiZulu orthography']
 }.freeze
@@ -83,9 +85,7 @@ module GenerateManifests
 # written without a native speaker to hand, so kept to what can be checked
 # well, and text-only because no voice reads them.
 STARTERS = {
-  'navajo' => %w[words basics greetings food],
-  'quechua' => %w[words basics greetings food],
-  'zulu' => %w[words basics greetings food]
+  'cherokee' => %w[words basics greetings food]
 }.freeze
 
   module_function

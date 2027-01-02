@@ -1,0 +1,534 @@
+{
+  "course": "travel",
+  "title": "Travel",
+  "description": "Get from one place to another and ask for help doing it.",
+  "levels": [
+    {
+      "level": 1,
+      "title": "Buses and taxis",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Leli bhasi liya edolobheni?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Cha, thatha elinombolo yesikhombisa.",
+            "Yebo, liluhlaza.",
+            "Cha, liphuzile."
+          ],
+          "correctAnswer": "Cha, thatha elinombolo yesikhombisa.",
+          "translatedSentence": "No, take number seven."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngithatha itekisi njalo ekuseni.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I took a taxi this morning.",
+            "I take a taxi every morning.",
+            "I never take a taxi."
+          ],
+          "correctAnswer": "I take a taxi every morning."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Siphi isiteshi samabhasi?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ibhasi liyafika.",
+            "Yibhasi elibomvu.",
+            "Ngaphesheya komgwaqo."
+          ],
+          "correctAnswer": "Ngaphesheya komgwaqo.",
+          "translatedSentence": "Across the road."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Itekisi ligcwele.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The taxi is empty.",
+            "The taxi is full.",
+            "The taxi is late."
+          ],
+          "correctAnswer": "The taxi is full."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngicela ukwehla lapha.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I would like to get off here, please.",
+            "I would like to get on here, please.",
+            "I would like to wait here, please."
+          ],
+          "correctAnswer": "I would like to get off here, please."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ibhasi elilandelayo lifika nini?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Lide.",
+            "EThekwini.",
+            "Emva kwemizuzu eyishumi."
+          ],
+          "correctAnswer": "Emva kwemizuzu eyishumi.",
+          "translatedSentence": "In ten minutes."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Sihamba ngesitimela siya eGoli.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We are going to Johannesburg by train.",
+            "We are coming from Johannesburg by train.",
+            "We are going to Johannesburg by plane."
+          ],
+          "correctAnswer": "We are going to Johannesburg by train."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Itekisi liyama lapha?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Does the taxi go there?",
+            "Does the taxi stop here?",
+            "Is the taxi full?"
+          ],
+          "correctAnswer": "Does the taxi stop here?"
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "Tickets and timings",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ngicela ithikithi lokuya eGoli.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Elokuya kuphela noma elokuya nokubuya?",
+            "Isitimela sesibili.",
+            "Uhambe kahle!"
+          ],
+          "correctAnswer": "Elokuya kuphela noma elokuya nokubuya?",
+          "translatedSentence": "One-way or return?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngibhuke ithikithi lami ku-inthanethi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I will book my ticket online.",
+            "I booked my ticket online.",
+            "I lost my ticket online."
+          ],
+          "correctAnswer": "I booked my ticket online."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ngingakhokha ngekhadi?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yebo, yikhadi.",
+            "Cha, yibhasi.",
+            "Yebo, kunjalo."
+          ],
+          "correctAnswer": "Yebo, kunjalo.",
+          "translatedSentence": "Yes, of course."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Uhambo luthatha amahora amabili.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The journey starts at two.",
+            "The journey takes two hours.",
+            "The journey costs two rand."
+          ],
+          "correctAnswer": "The journey takes two hours."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Isitimela sifika ngesikhathi?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Cha, siseGoli.",
+            "Yebo, sikhulu.",
+            "Cha, siphuze imizuzu engamashumi amabili."
+          ],
+          "correctAnswer": "Cha, siphuze imizuzu engamashumi amabili.",
+          "translatedSentence": "No, it is twenty minutes late."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ibhasi lokugcina lihamba phakathi kwamabili.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The last bus leaves at midnight.",
+            "The first bus leaves at midnight.",
+            "The last bus leaves at noon."
+          ],
+          "correctAnswer": "The last bus leaves at midnight."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Indiza ihamba ekuseni kakhulu.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The plane leaves very early in the morning.",
+            "The plane leaves late at night.",
+            "The plane arrives early in the morning."
+          ],
+          "correctAnswer": "The plane leaves very early in the morning."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Kufanele ngilikhombise ithikithi?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yebo, kumhloli.",
+            "Yebo, ngisesitimeleni.",
+            "Cha, liyadula."
+          ],
+          "correctAnswer": "Yebo, kumhloli.",
+          "translatedSentence": "Yes, to the inspector."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "Asking for directions",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Uxolo, siphi isiteshi?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Qonda phambili, bese ujika kwesobunxele.",
+            "Isitimela sihamba emini.",
+            "Ngiphuzile."
+          ],
+          "correctAnswer": "Qonda phambili, bese ujika kwesobunxele.",
+          "translatedSentence": "Go straight, then turn left."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Iposi liseduze nebhange.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The post office is near the bank.",
+            "The post office is opposite the bank.",
+            "The bank is closed."
+          ],
+          "correctAnswer": "The post office is near the bank."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Kude yini ulwandle?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yebo, luhle.",
+            "Cha, imizuzu eyishumi ngezinyawo.",
+            "Cha, luvaliwe."
+          ],
+          "correctAnswer": "Cha, imizuzu eyishumi ngezinyawo.",
+          "translatedSentence": "No, ten minutes on foot."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Jika kwesokudla erobhothini.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Turn left at the traffic lights.",
+            "Stop at the traffic lights.",
+            "Turn right at the traffic lights."
+          ],
+          "correctAnswer": "Turn right at the traffic lights."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngilahlekile, ungangisiza?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I am late, can you help me?",
+            "I lost my bag, can you help me?",
+            "I am lost, can you help me?"
+          ],
+          "correctAnswer": "I am lost, can you help me?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Likhona ikhemisi eduze?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yebo, ngiyagula.",
+            "Yebo, ekugcineni komgwaqo.",
+            "Cha, liyana."
+          ],
+          "correctAnswer": "Yebo, ekugcineni komgwaqo.",
+          "translatedSentence": "Yes, at the end of the road."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Wela ibhuloho bese uqonda phambili.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Go under the bridge and turn left.",
+            "Cross the road and stop.",
+            "Cross the bridge and go straight."
+          ],
+          "correctAnswer": "Cross the bridge and go straight."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Isibhedlela singemuva kwesikole.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The hospital is in front of the school.",
+            "The school is behind the hospital.",
+            "The hospital is behind the school."
+          ],
+          "correctAnswer": "The hospital is behind the school."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "Arriving and staying",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Sawubona, nginokubhuka.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yebo, yigumbi.",
+            "Ngaphansi kwaliphi igama?",
+            "Hamba kahle."
+          ],
+          "correctAnswer": "Ngaphansi kwaliphi igama?",
+          "translatedSentence": "Under what name?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Igumbi lisesitezi sesithathu.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The room has three beds.",
+            "The room is on the ground floor.",
+            "The room is on the third floor."
+          ],
+          "correctAnswer": "The room is on the third floor."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ibhulakufesi lifakiwe?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yebo, limnandi.",
+            "Yebo, kusukela ngehora lesikhombisa.",
+            "Cha, angilambile."
+          ],
+          "correctAnswer": "Yebo, kusukela ngehora lesikhombisa.",
+          "translatedSentence": "Yes, from seven o'clock."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Awekho amathawula endlini yokugezela.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "There are two towels in the bathroom.",
+            "There is no soap in the bathroom.",
+            "There are no towels in the bathroom."
+          ],
+          "correctAnswer": "There are no towels in the bathroom."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "I-ekhondishana ayisebenzi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The air conditioning is working well.",
+            "The fan is not working.",
+            "The air conditioning is not working."
+          ],
+          "correctAnswer": "The air conditioning is not working."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ngingashiya izikhwama zami lapha?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Yebo, zisindile.",
+            "Yebo, kuze kube nini?",
+            "Cha, ngihamba kusasa."
+          ],
+          "correctAnswer": "Yebo, kuze kube nini?",
+          "translatedSentence": "Yes, until when?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngifuna igumbi elithulile.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I want a big room.",
+            "I want a quiet room.",
+            "I want a room near the sea."
+          ],
+          "correctAnswer": "I want a quiet room."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Kufanele siphume egumbini ngaphambi kwemini.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "We can stay in the room until evening.",
+            "We arrive in the room at noon.",
+            "We must leave the room before noon."
+          ],
+          "correctAnswer": "We must leave the room before noon."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "title": "Delays and lost bags",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Indiza yami ikhanseliwe!",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Uhambe kahle!",
+            "Indiza inde.",
+            "Yana ekhawuntareni, bazokusiza."
+          ],
+          "correctAnswer": "Yana ekhawuntareni, bazokusiza.",
+          "translatedSentence": "Go to the counter, they will help you."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Isitimela siphuze ihora ngenxa yemvula.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The train left an hour early because of the rain.",
+            "The train is an hour late because of the rain.",
+            "The train is on time despite the rain."
+          ],
+          "correctAnswer": "The train is an hour late because of the rain."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Isutikesi lami alifikanga.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Gcwalisa leli fomu, ngiyacela.",
+            "Isutikesi lakho likhulu.",
+            "Lifika ngezinyawo."
+          ],
+          "correctAnswer": "Gcwalisa leli fomu, ngiyacela.",
+          "translatedSentence": "Fill in this form, please."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngishiye isikhwama sami etekisini.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I left my bag in the taxi.",
+            "I found my bag in the taxi.",
+            "I put my bag in the taxi."
+          ],
+          "correctAnswer": "I left my bag in the taxi."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ulahlekelwe yini?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Ngilahlekile.",
+            "Isikhwama esimnyama nekhompyutha yami.",
+            "Yebo, ngiyabonga."
+          ],
+          "correctAnswer": "Isikhwama esimnyama nekhompyutha yami.",
+          "translatedSentence": "A black bag with my computer."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Indiza ibambezelekile.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "The flight is cancelled.",
+            "The flight left early.",
+            "The flight is delayed."
+          ],
+          "correctAnswer": "The flight is delayed."
+        },
+        {
+          "type": "translate",
+          "prompt": "Translate the sentence",
+          "sentence": "Ngiphuthelwe yibhasi.",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "I caught the bus.",
+            "I missed the bus.",
+            "The bus is waiting for me."
+          ],
+          "correctAnswer": "I missed the bus."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose an appropriate response",
+          "sentence": "Ngizolithola nini isutikesi lami?",
+          "sentenceIsTargetLanguage": true,
+          "options": [
+            "Kusasa, sizoliletha ehhotela.",
+            "Liluhlaza.",
+            "Izolo kusihlwa."
+          ],
+          "correctAnswer": "Kusasa, sizoliletha ehhotela.",
+          "translatedSentence": "Tomorrow, we will bring it to the hotel."
+        }
+      ]
+    }
+  ]
+}
