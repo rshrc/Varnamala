@@ -16,7 +16,17 @@ class MatchCoach extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final words = match.mode == MatchMode.words;
-    final (action, line, accent) = match.missedPair != null
+    // A miss is the moment to learn the word, so say what the tapped one
+    // actually means rather than only that it was wrong.
+    // It stays up until the next match, long enough to read.
+    final tapped = match.lastMistake;
+    final (action, line, accent) = tapped != null
+        ? (
+            'glasses',
+            '${tapped.script ?? tapped.shown} is “${tapped.meaning}”.',
+            match.missedPair != null ? context.appDanger : context.appInfo,
+          )
+        : match.missedPair != null
         ? (
             'glasses',
             'Not that one. ${MatchProvider.missPenaltySeconds} seconds lost.',
@@ -31,7 +41,13 @@ class MatchCoach extends StatelessWidget {
             context.appWarning,
           )
         : match.totalMatches > 0
-        ? ('biceps', 'Three in a row doubles your points.', null)
+        ? (
+            'biceps',
+            words && match.bonusSecondsLeft > 0
+                ? 'Five in a row puts ${MatchProvider.streakBonusSeconds} seconds back.'
+                : 'Three in a row doubles your points.',
+            null,
+          )
         : (
             'match_madness',
             words

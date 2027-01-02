@@ -6,6 +6,7 @@ import 'package:words625/application/audio_controller.dart';
 import 'package:words625/application/match_provider.dart';
 import 'package:words625/core/enums.dart';
 import 'package:words625/di/injection.dart';
+import 'package:words625/domain/match/learned_word.dart';
 import 'package:words625/service/locator.dart';
 import 'package:words625/service/speech_service.dart';
 import 'package:words625/views/match/components/match_board.dart';
@@ -39,9 +40,36 @@ class _ListeningSpeech implements SpeechService {
     bool waitUntilSpoken = false,
   }) async => spoken.add(text);
 
+  /// Words with a script can be heard; the rest only have Latin letters.
+  @override
+  Future<bool> canSay(
+    String text,
+    TargetLanguage language, {
+    String? script,
+  }) async => script != null;
+
   @override
   dynamic noSuchMethod(Invocation invocation) => null;
 }
+
+/// Twelve words from a learner's first lessons, half with their script.
+final _words = [
+  for (final (index, (word, meaning, script)) in const [
+    ('neeru', 'water', 'ನೀರು'),
+    ('haalu', 'milk', 'ಹಾಲು'),
+    ('akki', 'rice', 'ಅಕ್ಕಿ'),
+    ('mane', 'house', 'ಮನೆ'),
+    ('amma', 'mother', 'ಅಮ್ಮ'),
+    ('appa', 'father', 'ಅಪ್ಪ'),
+    ('hesaru', 'name', null),
+    ('nanna', 'my', null),
+    ('nimma', 'your', null),
+    ('elli', 'where', null),
+    ('yaaru', 'who', null),
+    ('dodda', 'big', null),
+  ].indexed)
+    LearnedWord(word: word, meaning: meaning, script: script, step: index),
+];
 
 void main() {
   late MatchProvider match;
@@ -53,7 +81,9 @@ void main() {
       AppPrefs(await StreamingSharedPreferences.instance),
     );
     audio = _SilentAudio();
-    match = MatchProvider(audio)..start(MatchMode.words);
+    match = MatchProvider(audio);
+    await match.prepareWith(_words, TargetLanguage.kannada);
+    match.start(MatchMode.words);
   });
 
   tearDown(() async {
@@ -130,11 +160,113 @@ void main() {
     },
   );
 
-  testWidgets('in Word Match nothing is read aloud', (tester) async {
+  testWidgets('in Word Match a word is read aloud only if it can be heard', (
+    tester,
+  ) async {
     final speech = _ListeningSpeech();
     getIt.registerSingleton<SpeechService>(speech);
-    match.selectAnswer(match.answers.first);
+    await tester.runAsync(
+      () => match.prepareWith(_words, TargetLanguage.kannada),
+    );
+    match.start(MatchMode.words);
+
+    final heard = match.answers.where(match.canHear).toList();
+    final unheard = match.answers.where((word) => !match.canHear(word));
+    expect(
+      heard,
+      everyElement(isIn(['neeru', 'haalu', 'akki', 'mane', 'amma', 'appa'])),
+    );
+
+    for (final word in unheard) {
+      match.selectAnswer(word);
+      match.selectAnswer(word);
+    }
     expect(speech.spoken, isEmpty);
+    if (heard.isNotEmpty) {
+      match.selectAnswer(heard.first);
+      expect(speech.spoken, [heard.first]);
+    }
+    match.stop();
+  });
+
+  testWidgets('a miss says what the tapped word means', (tester) async {
+    final [first, second, ...] = match.prompts;
+    final tapped = match.pairsInPlay[second]!;
+    match
+      ..selectPrompt(first)
+      ..selectAnswer(tapped);
+    expect(match.lastMistake?.word, tapped);
+    await tester.pump(const Duration(milliseconds: 500));
+    // Still up after the tiles stop shaking, until the next match.
+    expect(match.lastMistake?.word, tapped);
+
+    final next = match.prompts.first;
+    match
+      ..selectPrompt(next)
+      ..selectAnswer(match.pairsInPlay[next]!);
+    expect(match.lastMistake, isNull);
+    await tester.pump(const Duration(milliseconds: 500));
+    match.stop();
+  });
+
+  testWidgets('five in a row puts time back on the clock', (tester) async {
+    for (var i = 0; i < MatchProvider.streakBonusEvery; i++) {
+      final prompt = match.prompts.firstWhere(
+        (prompt) => !match.matchedPrompts.contains(prompt),
+      );
+      match
+        ..selectPrompt(prompt)
+        ..selectAnswer(match.pairsInPlay[prompt]!);
+    }
+    expect(
+      match.secondsRemaining,
+      MatchProvider.startingSeconds + MatchProvider.streakBonusSeconds,
+    );
+    expect(match.timePulse, 1);
+    await tester.pump(const Duration(milliseconds: 500));
+    match.stop();
+  });
+
+  for (final mode in MatchMode.values) {
+    testWidgets('a faultless ${mode.title} game still ends', (tester) async {
+      match.start(mode);
+      var elapsed = Duration.zero;
+      // The clock runs out, then the next tick ends the game.
+      const limit = Duration(
+        seconds:
+            MatchProvider.startingSeconds + MatchProvider.maxBonusSeconds + 2,
+      );
+      while (!match.isGameOver && elapsed <= limit) {
+        final prompt = match.prompts.firstWhere(
+          (prompt) => !match.matchedPrompts.contains(prompt),
+        );
+        match
+          ..selectPrompt(prompt)
+          ..selectAnswer(match.pairsInPlay[prompt]!);
+        await tester.pump(const Duration(milliseconds: 500));
+        elapsed += const Duration(milliseconds: 500);
+      }
+      expect(match.isGameOver, isTrue);
+      expect(match.bonusSecondsLeft, 0);
+      expect(match.totalMatches, greaterThan(100));
+      match.stop();
+    });
+  }
+
+  testWidgets('the board never shows a word without its meaning', (
+    tester,
+  ) async {
+    for (var i = 0; i < 30; i++) {
+      final prompt = match.prompts.first;
+      match
+        ..selectPrompt(prompt)
+        ..selectAnswer(match.pairsInPlay[prompt]!);
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(match.prompts.toSet(), match.pairsInPlay.keys.toSet());
+      expect(match.answers.toSet(), match.pairsInPlay.values.toSet());
+      expect(match.answers, hasLength(MatchProvider.boardSize));
+    }
+    match.stop();
   });
 
   testWidgets('the clock stops when the learner leaves', (tester) async {

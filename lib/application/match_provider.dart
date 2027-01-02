@@ -9,20 +9,23 @@ import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 
 // Project imports:
-import 'package:words625/courses/word_dictionary.dart';
 import 'package:words625/application/audio_controller.dart';
+import 'package:words625/application/match/match_deck.dart';
+import 'package:words625/application/match/match_memory.dart';
 import 'package:words625/core/enums.dart';
 import 'package:words625/core/extensions.dart';
+import 'package:words625/core/logger.dart';
 import 'package:words625/courses/alphabets/resource.dart';
-import 'package:words625/courses/courses.dart';
+import 'package:words625/courses/match/learned_words_loader.dart';
 import 'package:words625/di/injection.dart';
-import 'package:words625/match_levels.dart';
+import 'package:words625/domain/match/learned_word.dart';
+import 'package:words625/domain/match/word_memory.dart';
 import 'package:words625/service/locator.dart';
 import 'package:words625/service/speech_service.dart';
 
 /// What the learner is matching.
 enum MatchMode {
-  /// English meaning against the romanized word.
+  /// English meaning against a word from the learner's own lessons.
   words,
 
   /// Romanized sound against the letter in the language's own script.
@@ -64,13 +67,112 @@ class MatchProvider extends ChangeNotifier {
   /// A wrong pair costs time — the pressure is what makes it a game.
   static const int missPenaltySeconds = 3;
 
-  /// Time for clearing a round, shrinking as rounds go by so the run always
-  /// ends eventually however good you are.
+  /// Time for clearing a round, shrinking as rounds go by.
   int get _roundBonusSeconds => max(5, 18 - (round * 2));
 
-  /// How many of the (difficulty-sorted) pairs are in play. Widens each round,
-  /// which pulls in longer and rarer words without ever dropping the easy ones.
-  int get _poolSize => min(_deck.length, 24 + (round * 18));
+  /// All the time a game can win back, rounds and streaks together. The
+  /// clock never stops ticking, so no game outlasts [startingSeconds] plus
+  /// this, however fast and faultless the player: every game ends.
+  static const int maxBonusSeconds = 60;
+
+  /// Of [maxBonusSeconds], what this game has still to give.
+  int bonusSecondsLeft = maxBonusSeconds;
+
+  /// Seconds the last round clear or streak actually added; 0 once the
+  /// allowance is spent.
+  int lastBonusSeconds = 0;
+
+  /// Adds up to [seconds] to the clock, within what is left of the allowance,
+  /// and returns what it added.
+  int _bonus(int seconds) {
+    final given = min(seconds, bonusSecondsLeft);
+    bonusSecondsLeft -= given;
+    secondsRemaining += given;
+    lastBonusSeconds = given;
+    return given;
+  }
+
+  /// Every [streakBonusEvery] matches in a row puts [streakBonusSeconds] back
+  /// on the clock: a run is extended by knowing the words, not only by speed.
+  static const int streakBonusEvery = 5;
+  static const int streakBonusSeconds = 2;
+
+  /// How many letters are in play. Widens each round, which pulls in the
+  /// later letters without ever dropping the first ones.
+  int get _poolSize => min(_letters.length, 24 + (round * 18));
+
+  // ---- words ----------------------------------------------------------------
+
+  TargetLanguage? _preparedLanguage;
+  List<LearnedWord> _learned = const [];
+  MatchMemory? _memory;
+  Set<String> _speakable = const {};
+
+  /// Whether [prepare] has read the learner's words.
+  bool wordsLoaded = false;
+
+  /// Words from the learner's lessons that Word Match can ask about.
+  int get learnedCount => _learned.length;
+
+  /// Of those, the ones matched before and not yet mastered.
+  int get reviewCount => _learned.where((word) {
+    final known = _memoryOf(word);
+    return !known.isNew && !known.isMastered;
+  }).length;
+
+  int get masteredCount =>
+      _learned.where((word) => _memoryOf(word).isMastered).length;
+
+  /// Matched at least once, mastered or not.
+  int get seenCount => _learned.where((word) => !_memoryOf(word).isNew).length;
+
+  /// This language's best Word Match score.
+  int get bestScore => _memory?.bestScore ?? 0;
+
+  WordMemory _memoryOf(LearnedWord word) =>
+      _memory?.of(word.word) ?? const WordMemory();
+
+  /// Reads the words of [language]'s path the learner has reached, and what
+  /// earlier runs learned about them. Call it before [start].
+  Future<void> prepare(TargetLanguage language) async {
+    List<LearnedWord> words;
+    try {
+      words = await loadLearnedWords(language);
+    } catch (error, stackTrace) {
+      // The picker still opens; Word Match says there is nothing to match.
+      logger.e(
+        'Match words would not load',
+        error: error,
+        stackTrace: stackTrace,
+      );
+      words = const [];
+    }
+    await prepareWith(words, language);
+  }
+
+  /// [prepare], with the words already in hand.
+  Future<void> prepareWith(
+    List<LearnedWord> words,
+    TargetLanguage language,
+  ) async {
+    _preparedLanguage = language;
+    _learned = words;
+    _memory = MatchMemory.load(language);
+    wordsLoaded = true;
+    notifyListeners();
+
+    final speech = _speech;
+    if (speech == null) return;
+    speech.prepare(language);
+    final heard = await Future.wait([
+      for (final word in words)
+        speech.canSay(word.shown, language, script: word.script),
+    ]);
+    _speakable = {
+      for (var i = 0; i < words.length; i++)
+        if (heard[i]) words[i].word,
+    };
+  }
 
   // ---- state --------------------------------------------------------------
 
@@ -88,6 +190,10 @@ class MatchProvider extends ChangeNotifier {
   /// The wrong pair just tried, held for a moment so its tiles can say so.
   MatchPair? missedPair;
 
+  /// The word put in the last wrong pair, kept until the next match so the
+  /// coach can say what it really means.
+  LearnedWord? lastMistake;
+
   int secondsRemaining = startingSeconds;
   int score = 0;
   int round = 0;
@@ -103,10 +209,22 @@ class MatchProvider extends ChangeNotifier {
   int missPulse = 0;
   int roundPulse = 0;
 
+  int timePulse = 0;
+
   /// Points the last match was worth, for the floating score.
   int lastMatchPoints = 0;
 
-  List<MatchPair> _deck = const [];
+  /// Whether the run that just ended beat this language's best.
+  bool isNewBest = false;
+
+  /// Word Match's deck for this run.
+  MatchDeck? _deck;
+
+  /// The words on the board, by the tile that shows them.
+  final Map<String, LearnedWord> _onBoard = {};
+
+  List<MatchPair> _letters = const [];
+  bool _finished = false;
   Timer? _timer;
 
   /// Goes up with every game, so a tile still leaving the board when the game
@@ -125,7 +243,18 @@ class MatchProvider extends ChangeNotifier {
     _audioController.prepareMayaAction('fire');
     this.mode = mode;
     _game++;
-    _deck = _buildDeck(mode);
+    _onBoard.clear();
+    _finished = false;
+    isNewBest = false;
+    if (mode == MatchMode.words) {
+      _deck = MatchDeck(
+        words: _learned,
+        memory: _memory ??= MatchMemory.empty(_language),
+      );
+    } else {
+      _deck = null;
+      _letters = _alphabetDeck();
+    }
 
     prompts = [];
     answers = [];
@@ -135,7 +264,10 @@ class MatchProvider extends ChangeNotifier {
     selectedPrompt = null;
     selectedAnswer = null;
     missedPair = null;
+    lastMistake = null;
     secondsRemaining = startingSeconds;
+    bonusSecondsLeft = maxBonusSeconds;
+    lastBonusSeconds = 0;
     score = 0;
     round = 0;
     combo = 0;
@@ -143,7 +275,9 @@ class MatchProvider extends ChangeNotifier {
     matchesThisRound = 0;
     totalMatches = 0;
     isGameOver = false;
-    isReady = _deck.length >= boardSize;
+    isReady =
+        (mode == MatchMode.words ? _learned.length : _letters.length) >=
+        boardSize;
 
     if (mode == MatchMode.alphabet) _speech?.prepare(_language);
     if (isReady) _dealBoard();
@@ -155,6 +289,7 @@ class MatchProvider extends ChangeNotifier {
   void stop() {
     _timer?.cancel();
     _game++;
+    _finishRun();
   }
 
   @override
@@ -178,24 +313,79 @@ class MatchProvider extends ChangeNotifier {
   void _endGame() {
     _timer?.cancel();
     isGameOver = true;
+    _finishRun();
     if (score > 0) _audioController.playMayaAction('xp_spin');
     notifyListeners();
+  }
+
+  /// Writes down what the run taught, once, however it ended.
+  void _finishRun() {
+    final deck = _deck;
+    final memory = _memory;
+    if (_finished || deck == null || memory == null) return;
+    _finished = true;
+    if (totalMatches == 0) return;
+    isNewBest = memory.runs > 0 && score > memory.bestScore;
+    memory.bestScore = max(memory.bestScore, score);
+    unawaited(deck.finish());
+  }
+
+  // ---- what the run taught ------------------------------------------------
+
+  /// Words missed this run, to go over on the results screen.
+  List<LearnedWord> get toPractise => _deck?.toPractise ?? const [];
+
+  /// Words that moved up a box this run.
+  int get strongerCount => _deck?.strongerCount ?? 0;
+
+  /// Words mastered this run.
+  int get newlyMasteredCount => _deck?.newlyMasteredCount ?? 0;
+
+  /// The word a tile on the right shows, in Word Match.
+  LearnedWord? wordFor(String answer) => _onBoard[answer];
+
+  /// The word whose meaning a tile on the left shows, in Word Match.
+  LearnedWord? wordMeaning(String prompt) => switch (pairsInPlay[prompt]) {
+    final answer? => _onBoard[answer],
+    _ => null,
+  };
+
+  /// Not matched in any run before, so the tile can say so. Every word is
+  /// new in a learner's very first game, and then the mark would say nothing.
+  bool isNewWord(String answer) {
+    final word = _onBoard[answer];
+    final deck = _deck;
+    if (word == null || deck == null || (_memory?.runs ?? 0) == 0) {
+      return false;
+    }
+    return deck.isNew(word);
+  }
+
+  /// Whether tapping this word reads it aloud.
+  bool canHear(String answer) => _speakable.contains(answer);
+
+  /// Reads [word] aloud, if it can be heard (the results screen's list).
+  void say(LearnedWord word) {
+    if (canHear(word.word)) _speech?.speak(word.shown, language: _language);
   }
 
   // ---- play ---------------------------------------------------------------
 
   void selectPrompt(String prompt) {
-    if (isGameOver || matchedPrompts.contains(prompt)) return;
+    // A tile still shrinking off the board is not a choice any more.
+    if (isGameOver || !prompts.contains(prompt)) return;
+    if (matchedPrompts.contains(prompt)) return;
     selectedPrompt = selectedPrompt == prompt ? null : prompt;
     _resolve();
   }
 
   void selectAnswer(String answer) {
-    if (isGameOver || matchedAnswers.contains(answer)) return;
+    if (isGameOver || !answers.contains(answer)) return;
+    if (matchedAnswers.contains(answer)) return;
     // Synchronously, inside the tap: iPhone Safari plays a recording only
     // when it starts there.
-    if (mode == MatchMode.alphabet) {
-      _speech?.speak(answer, language: _language);
+    if (mode == MatchMode.alphabet || canHear(answer)) {
+      _speech?.speak(_onBoard[answer]?.shown ?? answer, language: _language);
     }
     selectedAnswer = selectedAnswer == answer ? null : answer;
     _resolve();
@@ -225,8 +415,13 @@ class MatchProvider extends ChangeNotifier {
       totalMatches++;
       matchPulse++;
       missedPair = null;
+      lastMistake = null;
       matchedPrompts.add(prompt);
       matchedAnswers.add(answer);
+      if (_onBoard[answer] case final word?) _deck?.matched(word);
+      if (combo % streakBonusEvery == 0 && _bonus(streakBonusSeconds) > 0) {
+        timePulse++;
+      }
       if (matchesThisRound >= matchesPerRound) _clearRound();
       // The coach ignites once when the first multiplier starts.
       if (combo == 3 && !isRunningLow) {
@@ -247,6 +442,12 @@ class MatchProvider extends ChangeNotifier {
       notifyListeners();
     } else {
       final missed = missedPair = MatchPair(prompt, answer);
+      // Both are in doubt: the meaning that was picked, and the word that
+      // was put with it.
+      for (final word in [_onBoard[pairsInPlay[prompt]], _onBoard[answer]]) {
+        if (word != null) _deck?.missed(word);
+      }
+      lastMistake = _onBoard[answer];
       combo = 0;
       missPulse++;
       secondsRemaining = max(0, secondsRemaining - missPenaltySeconds);
@@ -265,7 +466,7 @@ class MatchProvider extends ChangeNotifier {
   }
 
   void _clearRound() {
-    secondsRemaining += _roundBonusSeconds;
+    _bonus(_roundBonusSeconds);
     round++;
     matchesThisRound = 0;
     roundPulse++;
@@ -294,6 +495,7 @@ class MatchProvider extends ChangeNotifier {
     final promptSlot = prompts.indexOf(prompt);
     final answerSlot = answers.indexOf(answer);
     pairsInPlay.remove(prompt);
+    _onBoard.remove(answer);
 
     final pair = _drawPair();
     if (pair == null) {
@@ -308,11 +510,14 @@ class MatchProvider extends ChangeNotifier {
 
     // The columns were dealt independently, so a replacement normally lands on
     // two different rows. When it does not, the new pair would sit side by side
-    // and give itself away — so bump it to another row.
-    if (promptSlot == answerSlot && answers.length > 1) {
-      final other =
-          (answerSlot + 1 + _random.nextInt(answers.length - 1)) %
-          answers.length;
+    // and give itself away — so bump it to another row: never the word the
+    // learner has picked, which would move out from under their next tap.
+    final others = [
+      for (var slot = 0; slot < answers.length; slot++)
+        if (slot != answerSlot && answers[slot] != selectedAnswer) slot,
+    ];
+    if (promptSlot == answerSlot && others.isNotEmpty) {
+      final other = others[_random.nextInt(others.length)];
       final swapped = answers[other];
       answers[other] = answers[answerSlot];
       answers[answerSlot] = swapped;
@@ -329,15 +534,22 @@ class MatchProvider extends ChangeNotifier {
   SpeechService? get _speech =>
       getIt.isRegistered<SpeechService>() ? getIt<SpeechService>() : null;
 
-  /// Fetches the recordings of the letters on the board ahead of their taps.
+  /// Fetches the recordings on the board ahead of their taps.
   void _warmLetters() {
-    if (mode == MatchMode.alphabet) _speech?.prepareWords(_language, answers);
+    final heard = mode == MatchMode.alphabet ? answers : answers.where(canHear);
+    _speech?.prepareWords(_language, heard);
   }
 
-  /// Draws from the front of the difficulty-sorted deck, within a window that
-  /// widens as the run goes on.
+  /// The next pair: Word Match asks its deck, Letter Match draws from the
+  /// front of the alphabet, within a window that widens as the run goes on.
   MatchPair? _drawPair() {
-    final pool = _deck
+    if (_deck case final deck?) {
+      final word = deck.draw(_onBoard.values);
+      if (word == null) return null;
+      _onBoard[word.word] = word;
+      return MatchPair(word.meaning, word.word);
+    }
+    final pool = _letters
         .take(_poolSize)
         .where((pair) {
           return !pairsInPlay.containsKey(pair.prompt) &&
@@ -352,59 +564,8 @@ class MatchProvider extends ChangeNotifier {
   // ---- decks --------------------------------------------------------------
 
   TargetLanguage get _language =>
+      _preparedLanguage ??
       getIt<AppPrefs>().currentLanguage.getValue().getEnumValue();
-
-  List<MatchPair> _buildDeck(MatchMode mode) =>
-      mode == MatchMode.words ? _wordDeck() : _alphabetDeck();
-
-  /// Prefers the language's full lesson dictionary — a couple of thousand words
-  /// that can actually get harder — and falls back to the small starter list if
-  /// no course has been opened yet this session.
-  List<MatchPair> _wordDeck() {
-    final dictionary = courseRepository.activeDictionary;
-    final pairs = <MatchPair>[];
-    final seenGlosses = <String>{};
-    final seenWords = <String>{};
-
-    if (dictionary != null && dictionary.isNotEmpty) {
-      for (final entry in dictionary.entries) {
-        final word = entry.key;
-        final gloss = entry.value.trim();
-        if (!_isGoodGloss(gloss)) continue;
-        // "bus — bus" is not a pair worth matching.
-        if (glossTeachesNothing(word, gloss)) continue;
-        if (!seenGlosses.add(gloss.toLowerCase())) continue;
-        if (!seenWords.add(word.toLowerCase())) continue;
-        pairs.add(MatchPair(gloss, word));
-      }
-    }
-
-    if (pairs.length < boardSize) {
-      pairs.clear();
-      seenGlosses.clear();
-      seenWords.clear();
-      for (final entry in (wordsMap[_language] ?? const {}).entries) {
-        if (!seenGlosses.add(entry.key.toLowerCase())) continue;
-        if (!seenWords.add(entry.value.toLowerCase())) continue;
-        pairs.add(MatchPair(entry.key, entry.value));
-      }
-    }
-
-    pairs.sort((a, b) => _difficulty(a).compareTo(_difficulty(b)));
-    return pairs;
-  }
-
-  /// A gloss has to work as a tile: short, plain, and not a grammar note like
-  /// "(question marker)".
-  bool _isGoodGloss(String gloss) {
-    if (gloss.isEmpty || gloss.length > 20) return false;
-    if (gloss.contains('(') || gloss.contains('/')) return false;
-    return gloss.split(' ').length <= 2;
-  }
-
-  /// Short common words first, longer and wordier ones later.
-  int _difficulty(MatchPair pair) =>
-      pair.answer.length + (pair.prompt.split(' ').length * 3);
 
   /// Letters in teaching order, which is already easiest-first. Sounds shared by
   /// more than one letter are dropped — with two tiles reading "ta" there would

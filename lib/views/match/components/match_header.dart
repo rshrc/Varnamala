@@ -51,12 +51,36 @@ class MatchHeader extends StatelessWidget {
             // Wide enough for three digits, so the bar never changes length.
             SizedBox(
               width: 32,
-              child: Text(
-                '${match.secondsRemaining}',
-                style: text.titleMedium?.copyWith(
-                  color: clock,
-                  fontFeatures: const [FontFeature.tabularFigures()],
-                ),
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  Text(
+                    '${match.secondsRemaining}',
+                    style: text.titleMedium?.copyWith(
+                      color: clock,
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
+                  ),
+                  // Five in a row bought time back: say so where the time is.
+                  if (match.timePulse > 0)
+                    Positioned(
+                      left: 0,
+                      top: 18,
+                      child: IgnorePointer(
+                        child:
+                            Text(
+                                  '+${match.lastBonusSeconds}s',
+                                  key: ValueKey(match.timePulse),
+                                  style: text.titleSmall?.copyWith(
+                                    color: context.appSuccess,
+                                  ),
+                                )
+                                .animate()
+                                .moveY(end: 10, duration: 700.ms)
+                                .fadeOut(delay: 300.ms, duration: 400.ms),
+                      ),
+                    ),
+                ],
               ),
             ),
           ],

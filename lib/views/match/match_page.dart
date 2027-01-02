@@ -29,6 +29,7 @@ class MatchPage extends StatefulWidget {
 class _MatchPageState extends State<MatchPage> {
   MatchMode? _mode;
   bool _scoreBanked = false;
+  bool _preparing = false;
 
   // Held directly rather than read from context, so the score can still be
   // banked while the route is on its way out.
@@ -46,6 +47,12 @@ class _MatchPageState extends State<MatchPage> {
     _game = context.read<GameProvider>();
     _match = context.read<MatchProvider>();
     _language = context.read<LanguageProvider>().selectedLanguage;
+    if (!_preparing) {
+      _preparing = true;
+      // Read now, while the learner is looking at the picker, so Word Match
+      // starts at once.
+      _match?.prepare(_language!);
+    }
   }
 
   /// XP earned in Match Madness counts like any other lesson: it goes through
@@ -137,7 +144,7 @@ class _NotEnoughContent extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'Open a course first so there are enough words to match.',
+                'Start your first lesson, and its words will be here to match.',
                 textAlign: TextAlign.center,
                 style: TextStyle(color: context.appTextSecondary, height: 1.4),
               ),

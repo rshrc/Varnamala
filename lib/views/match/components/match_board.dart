@@ -33,6 +33,26 @@ class MatchBoard extends StatelessWidget {
       ? MatchTileState.selected
       : MatchTileState.idle;
 
+  Widget _meaningTile(String label) => MatchTile(
+    key: ValueKey(label),
+    label: label,
+    art: match.wordMeaning(label)?.art,
+    state: _prompt(label),
+    learning: false,
+    onTap: () => match.selectPrompt(label),
+  );
+
+  Widget _wordTile(String label) => MatchTile(
+    key: ValueKey(label),
+    label: match.wordFor(label)?.shown ?? label,
+    script: match.wordFor(label)?.script,
+    isNew: match.isNewWord(label),
+    canHear: match.canHear(label),
+    state: _answer(label),
+    learning: true,
+    onTap: () => match.selectAnswer(label),
+  );
+
   @override
   Widget build(BuildContext context) {
     // Two columns of tiles read as pairs only while they are close enough to
@@ -72,16 +92,12 @@ class MatchBoard extends StatelessWidget {
                                   children: [
                                     _Slot(
                                       label: match.prompts.elementAtOrNull(row),
-                                      state: _prompt,
-                                      learning: false,
-                                      onTap: match.selectPrompt,
+                                      tile: _meaningTile,
                                     ),
                                     const SizedBox(width: 12),
                                     _Slot(
                                       label: match.answers.elementAtOrNull(row),
-                                      state: _answer,
-                                      learning: true,
-                                      onTap: match.selectAnswer,
+                                      tile: _wordTile,
                                     ),
                                   ],
                                 ),
@@ -98,6 +114,7 @@ class MatchBoard extends StatelessWidget {
                           child: _RoundBanner(
                             key: ValueKey(match.roundPulse),
                             round: match.round,
+                            bonus: match.lastBonusSeconds,
                           ),
                         ),
                     ],
@@ -115,17 +132,10 @@ class MatchBoard extends StatelessWidget {
 /// A fixed place on the board. When its pair is cleared the old tile shrinks
 /// away and the replacement grows in, while every other tile holds still.
 class _Slot extends StatelessWidget {
-  const _Slot({
-    required this.label,
-    required this.state,
-    required this.learning,
-    required this.onTap,
-  });
+  const _Slot({required this.label, required this.tile});
 
   final String? label;
-  final MatchTileState Function(String) state;
-  final bool learning;
-  final ValueChanged<String> onTap;
+  final Widget Function(String label) tile;
 
   @override
   Widget build(BuildContext context) {
@@ -137,36 +147,48 @@ class _Slot extends StatelessWidget {
             : const Duration(milliseconds: 300),
         switchInCurve: Curves.easeOutBack,
         switchOutCurve: Curves.easeInCubic,
+        // The leaving tile shrinks under the arriving one. Left tappable, a
+        // quick tap on the new tile could land on the old, matched word and
+        // count as a miss.
+        layoutBuilder: (current, previous) => Stack(
+          alignment: Alignment.center,
+          children: [
+            for (final child in previous) IgnorePointer(child: child),
+            ?current,
+          ],
+        ),
         transitionBuilder: (child, animation) => ScaleTransition(
           scale: Tween<double>(begin: .72, end: 1).animate(animation),
           child: FadeTransition(
-            opacity: animation.drive(
-              TweenSequence([
-                TweenSequenceItem(tween: Tween(begin: 0, end: 1), weight: 1),
-                TweenSequenceItem(tween: ConstantTween(1), weight: 1),
-              ]),
-            ),
+            opacity: animation.drive(const _FadeInEarly()),
             child: child,
           ),
         ),
-        child: label == null
-            ? const SizedBox.expand()
-            : MatchTile(
-                key: ValueKey(label),
-                label: label,
-                state: state(label),
-                learning: learning,
-                onTap: () => onTap(label),
-              ),
+        child: label == null ? const SizedBox.expand() : tile(label),
       ),
     );
   }
 }
 
+/// Fully visible halfway through the entrance, and held there.
+///
+/// The entrance curve bounces past the end (`easeOutBack` reaches about
+/// 1.1), and a `TweenSequence` throws outside 0 to 1: each bounce drew the
+/// tile as Flutter's grey error box, which swallowed the learner's taps.
+class _FadeInEarly extends Animatable<double> {
+  const _FadeInEarly();
+
+  @override
+  double transform(double t) => (t * 2).clamp(0.0, 1.0);
+}
+
 class _RoundBanner extends StatelessWidget {
-  const _RoundBanner({required this.round, super.key});
+  const _RoundBanner({required this.round, required this.bonus, super.key});
 
   final int round;
+
+  /// Seconds the round won back: none once the game's allowance is spent.
+  final int bonus;
 
   @override
   Widget build(BuildContext context) {
@@ -190,7 +212,7 @@ class _RoundBanner extends StatelessWidget {
               style: text.headlineSmall?.copyWith(color: ink),
             ),
             Text(
-              'More time on the clock',
+              bonus > 0 ? '+$bonus seconds' : 'No more time to win',
               style: text.bodyLarge?.copyWith(color: ink),
             ),
           ],

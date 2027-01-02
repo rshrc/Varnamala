@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:words625/routing/leave_page.dart';
 import 'package:words625/application/match_provider.dart';
 import 'package:words625/core/enums.dart';
@@ -73,11 +74,16 @@ class MatchModePicker extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 22),
-                  _ModeCard(
-                    mode: MatchMode.words,
-                    accent: context.appAccent,
-                    badge: const Icon(Icons.translate_rounded, size: 28),
-                    onTap: () => onPick(MatchMode.words),
+                  Consumer<MatchProvider>(
+                    builder: (context, match, _) => _ModeCard(
+                      mode: MatchMode.words,
+                      accent: context.appAccent,
+                      badge: const Icon(Icons.translate_rounded, size: 28),
+                      blurb: _wordsBlurb(match),
+                      onTap: match.wordsLoaded
+                          ? () => onPick(MatchMode.words)
+                          : null,
+                    ),
                   ),
                   const SizedBox(height: 12),
                   _ModeCard(
@@ -96,18 +102,34 @@ class MatchModePicker extends StatelessWidget {
   }
 }
 
+/// What Word Match will ask about: the learner's own words, and how many of
+/// them are due to go over.
+String _wordsBlurb(MatchProvider match) {
+  if (!match.wordsLoaded) return 'Finding the words from your lessons…';
+  final review = match.reviewCount;
+  return [
+    '${match.learnedCount} words from your lessons',
+    if (review > 0) '$review to go over',
+    if (match.bestScore > 0) 'best ${match.bestScore}',
+  ].join(' · ');
+}
+
 class _ModeCard extends StatelessWidget {
   const _ModeCard({
     required this.mode,
     required this.accent,
     required this.badge,
     required this.onTap,
+    this.blurb,
   });
 
   final MatchMode mode;
   final Color accent;
   final Widget badge;
-  final VoidCallback onTap;
+  final String? blurb;
+
+  /// Null while the game is not ready to start.
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -154,7 +176,7 @@ class _ModeCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(mode.title, style: text.titleLarge),
-                    Text(mode.blurb, style: text.bodyMedium),
+                    Text(blurb ?? mode.blurb, style: text.bodyMedium),
                   ],
                 ),
               ),

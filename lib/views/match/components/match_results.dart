@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:words625/application/match_provider.dart';
 import 'package:words625/core/responsive.dart';
+import 'package:words625/views/match/components/match_practise_list.dart';
+import 'package:words625/views/match/components/match_progress_card.dart';
 import 'package:words625/views/app_motion.dart';
 import 'package:words625/views/theme.dart';
 import 'package:words625/views/widgets/maya.dart';
@@ -25,6 +27,7 @@ class MatchResults extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     final scored = match.score > 0;
+    final words = match.mode == MatchMode.words;
     final height = MediaQuery.sizeOf(context).height;
     return Column(
       children: [
@@ -33,7 +36,9 @@ class MatchResults extends StatelessWidget {
             child: Column(
               children: [
                 SceneHero(
-                  height: (height * .42).clamp(200.0, 360.0),
+                  height: words
+                      ? (height * .3).clamp(170.0, 300.0)
+                      : (height * .42).clamp(200.0, 360.0),
                   child: Padding(
                     padding: const EdgeInsets.fromLTRB(0, 28, 0, 26),
                     child: FittedBox(
@@ -47,7 +52,12 @@ class MatchResults extends StatelessWidget {
                     padding: const EdgeInsets.fromLTRB(20, 14, 20, 12),
                     child: Column(
                       children: [
-                        Text("Time's up!", style: text.headlineMedium),
+                        Text(
+                          match.isNewBest ? 'New best!' : "Time's up!",
+                          style: text.headlineMedium?.copyWith(
+                            color: match.isNewBest ? context.appWarning : null,
+                          ),
+                        ),
                         const SizedBox(height: 4),
                         Text(
                           scored
@@ -58,6 +68,15 @@ class MatchResults extends StatelessWidget {
                             color: context.appTextSecondary,
                           ),
                         ),
+                        // What was learned comes before what was scored.
+                        if (words) ...[
+                          if (match.toPractise.isNotEmpty) ...[
+                            const SizedBox(height: 20),
+                            MatchPractiseList(match: match),
+                          ],
+                          const SizedBox(height: 16),
+                          MatchProgressCard(match: match),
+                        ],
                         const SizedBox(height: 20),
                         StatRow([
                           StatTile.art(
