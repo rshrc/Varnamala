@@ -176,6 +176,20 @@ class SpeechService {
     );
   }
 
+  /// Whether [speak] would read [text] properly: from a recording, or, when
+  /// the word's [script] is known, with a voice of [language]'s own. A word
+  /// that would only reach an English voice in Latin letters is better left
+  /// unsaid, so callers use this to decide whether a tap should speak.
+  Future<bool> canSay(
+    String text,
+    TargetLanguage language, {
+    String? script,
+  }) async {
+    if (!language.isSpoken) return false;
+    if (await _recordings.has(text, language)) return true;
+    return script != null && await hasNativeVoice(language);
+  }
+
   Future<Map<String, String>?> _voiceFor(TargetLanguage? language) async {
     final key = language?.name ?? '_default';
     if (_resolved.containsKey(key)) return _resolved[key];

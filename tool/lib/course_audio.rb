@@ -28,7 +28,7 @@ module CourseAudio
   PERSONAL = /\{\w+\}/
 
   # Sentence-final marks, after which a word needs no full stop of its own.
-  FINAL = /[.!?।॥]\z/
+  FINAL = /[.!?।॥۔؟]\z/
 
   module_function
 
@@ -60,13 +60,27 @@ module CourseAudio
   # The letters the app teaches, in its own order, from the alphabet table in
   # lib/courses/alphabets/<language>.dart (`<language>Sounds`): what Letter
   # Match and letter practice show. Empty for a language with no table.
-  def letters(language)
-    path = File.join(ROOT, 'lib', 'courses', 'alphabets', "#{language}.dart")
-    return [] unless File.exist?(path)
+  def letters(language) = letter_names(language).keys
 
-    table = File.read(path)[/#{language}Sounds\s*=\s*\{(.*?)\};/m, 1] or return []
-    table.scan(/'([^']+)'\s*:/).flatten.map { |letter| key(letter) }.uniq
+  # Each letter with what the table says it sounds like ('Ñ' => 'eñe').
+  def letter_names(language)
+    path = File.join(ROOT, 'lib', 'courses', 'alphabets', "#{language}.dart")
+    return {} unless File.exist?(path)
+
+    source = File.read(path)
+    table = source[/#{language}Sounds\s*=\s*\{(.*?)\};/m, 1] or return {}
+    # A table may spread others (`...urduVowels`): take their letters first.
+    table = table.gsub(/\.\.\.(\w+)/) { source[/#{Regexp.last_match(1)}\s*=\s*\{(.*?)\};/m, 1].to_s }
+    table.scan(/'([^']+)'\s*:\s*'([^']*)'/).each_with_object({}) do |(letter, name), all|
+      all[key(letter)] ||= name
+    end
   end
+
+  # A language written in its own spelling (`spelling: own` on its row:
+  # Spanish, Italian, German) needs no transcription: each line is its own
+  # script, and a letter is said by its name. A YAML file can still override
+  # a line, to steer a word the voice gets wrong.
+  def own_spelling?(language) = language!(language)['spelling'] == 'own'
 
   # Every line the lessons read aloud, as { key => course }: each word of
   # First words, each question's sentence, and each letter of the alphabet
@@ -91,8 +105,13 @@ module CourseAudio
 
   # How each line is written, merged across the language's course files.
   def script(language)
+    written = {}
+    if own_spelling?(language)
+      spoken(language).each_key { |line| written[line] = line }
+      letter_names(language).each { |letter, name| written[letter] = name }
+    end
     Dir[File.join(DIR, language, '*.yaml')].reject { |f| File.basename(f) == 'recordings.yaml' }
-                                           .sort.each_with_object({}) do |file, all|
+                                           .sort.each_with_object(written) do |file, all|
       (YAML.load_file(file) || {}).each { |roman, native| all[key(roman)] = native.to_s.strip }
     end
   end
@@ -102,7 +121,7 @@ module CourseAudio
   def foreign_characters(language, native)
     first, last = language!(language).fetch('block').split('-').map { |hex| hex.to_i(16) }
     native.each_char.reject do |c|
-      c.ord.between?(first, last) || c.match?(/[\s\d.,!?;:'"()\-–—…₹%‌‍]/)
+      c.ord.between?(first, last) || c.match?(/[\s\d.,!?;:'"()\-–—…₹%‌‍।॥]/)
     end.uniq
   end
 

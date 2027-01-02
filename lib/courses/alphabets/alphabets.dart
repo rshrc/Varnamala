@@ -16,6 +16,8 @@ export 'nepali.dart';
 export 'spanish.dart';
 export 'italian.dart';
 export 'german.dart';
+export 'french.dart';
 export 'navajo.dart';
+export 'cherokee.dart';
 export 'quechua.dart';
 export 'zulu.dart';

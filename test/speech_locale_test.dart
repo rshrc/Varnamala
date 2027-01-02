@@ -11,7 +11,7 @@ void main() {
       final locale = language.speechLocale;
       expect(
         locale,
-        matches(RegExp(r'^[a-z]{2}-[A-Z]{2}$')),
+        matches(RegExp(r'^[a-z]{2,3}-[A-Z]{2}$')),
         reason: '${language.name} has a malformed locale: $locale',
       );
       locales.add(locale);
@@ -53,12 +53,20 @@ void main() {
     }
   });
 
-  test('the scripts that share a reader say so', () {
-    // Sanskrit and Nepali are written in Devanagari, and voices for them are
-    // rare, so Hindi is a far better reader than English.
+  test('Sanskrit borrows a Hindi reader; recorded languages never do', () {
+    // Sanskrit voices barely exist, and Hindi shares its script and sounds.
     expect(TargetLanguage.sanskrit.speechLocaleFallbacks, contains('hi-IN'));
-    expect(TargetLanguage.nepali.speechLocaleFallbacks, contains('hi-IN'));
-    // Assamese is written in the Bengali script.
-    expect(TargetLanguage.assamese.speechLocaleFallbacks, contains('bn-IN'));
+    // A Hindi voice made Nepali and Urdu sound like Hindi, and a Bengali one
+    // did the same to Assamese. They are recorded instead.
+    for (final language in [
+      TargetLanguage.nepali,
+      TargetLanguage.urdu,
+      TargetLanguage.assamese,
+    ]) {
+      expect(
+        language.speechLocaleFallbacks,
+        everyElement(startsWith(language.speechLocale.split('-').first)),
+      );
+    }
   });
 }

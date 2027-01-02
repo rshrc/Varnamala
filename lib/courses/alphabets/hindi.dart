@@ -37,7 +37,7 @@ Map<String, String> hindiSounds = {
   'म': 'ma',
   'य': 'ya',
   'र': 'ra',
-  'l': 'la',
+  'ल': 'la',
   'व': 'va',
   'श': 'sha',
   'ष': 'sha',

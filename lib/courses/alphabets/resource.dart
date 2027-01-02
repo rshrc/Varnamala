@@ -27,7 +27,9 @@ Map<String, String> getLanguageSounds(TargetLanguage language) =>
       TargetLanguage.spanish => spanishSounds,
       TargetLanguage.italian => italianSounds,
       TargetLanguage.german => germanSounds,
+      TargetLanguage.french => frenchSounds,
       TargetLanguage.navajo => navajoSounds,
+      TargetLanguage.cherokee => cherokeeSounds,
       TargetLanguage.quechua => quechuaSounds,
       TargetLanguage.zulu => zuluSounds,
     });
@@ -50,7 +52,9 @@ Map<String, String> getLanguageVowels(TargetLanguage language) =>
       TargetLanguage.spanish => spanishVowels,
       TargetLanguage.italian => italianVowels,
       TargetLanguage.german => germanVowels,
+      TargetLanguage.french => frenchVowels,
       TargetLanguage.navajo => navajoVowels,
+      TargetLanguage.cherokee => cherokeeVowels,
       TargetLanguage.quechua => quechuaVowels,
       TargetLanguage.zulu => zuluVowels,
     });
@@ -73,7 +77,9 @@ Map<String, String> getLanguageConsonants(TargetLanguage language) =>
       TargetLanguage.spanish => spanishConsonants,
       TargetLanguage.italian => italianConsonants,
       TargetLanguage.german => germanConsonants,
+      TargetLanguage.french => frenchConsonants,
       TargetLanguage.navajo => navajoConsonants,
+      TargetLanguage.cherokee => cherokeeConsonants,
       TargetLanguage.quechua => quechuaConsonants,
       TargetLanguage.zulu => zuluConsonants,
     });

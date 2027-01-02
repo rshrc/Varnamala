@@ -23,3 +23,13 @@ languages:
   malayalam: { code: ml, voice: OVkoEbwxsYHiSRMFV9t3, block: 0D00-0D7F }   # Samitha, the narrator of Meera in Kochi
   odia:      { code: or, voice: pUF8LP3Hb7NlylGHImJK, block: 0B00-0B7F, alphabet: { model: eleven_v4, settings: { stability: 0.5, similarity_boost: 0.75 } } }   # Archita (warm, friendly tutor): provisional, not yet heard
   telugu:    { code: te, voice: 4XvBGCPMXWyVQa75dbZg, block: 0C00-0C7F }   # Madhavi (clear, natural): provisional, not yet heard
+  hindi:     { code: hi, voice: 1qEiC6qsybMkmnNdVMbK, block: 0900-097F }   # Monika Sogam, the narrator of Dev in the City in Hindi: provisional for lessons, not yet heard
+  nepali:    { code: ne, voice: Mj7hx5I2CcHFdEk5Usby, block: 0900-097F }   # Rijma, Nepali educational narrator: provisional, not yet heard
+  urdu:      { code: ur, voice: 9cI5mhBtM4WtQ9Fo6jWQ, block: 0600-06FF }   # Sara, an Indian voice (Urdu as spoken in India, not a Pakistani accent): provisional, not yet heard
+  assamese:  { code: as, voice: TukQ1ITzWEkA6YPoCkaw, block: 0980-09FF }   # Anu, warm Assamese: provisional, not yet heard
+  # Written in their own spelling: each line is its own script, a letter is
+  # said by its name from the alphabet table (see CourseAudio.own_spelling?).
+  spanish:   { code: es, voice: rixsIpPlTphvsJd2mI03, block: 0000-024F, spelling: own }   # Isabel, calm neutral Mexican (the course teaches Mexico's Spanish): provisional, not yet heard
+  italian:   { code: it, voice: BZc8d1MPTdZkyGbE9Sin, block: 0000-024F, spelling: own }   # Luna, natural standard Italian: provisional, not yet heard
+  german:    { code: de, voice: pMrwpTuGOma7Nubxs5jo, block: 0000-024F, spelling: own }   # Lea, warm standard German: provisional, not yet heard
+  french:    { code: fr, voice: QbsdzCokdlo98elkq4Pc, block: 0000-024F, spelling: own }   # Koraly, e-learning instructor, Parisian: provisional, not yet heard

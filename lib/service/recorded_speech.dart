@@ -45,6 +45,10 @@ class RecordedSpeech {
     );
   }
 
+  /// Whether [text] has a recording, once [language]'s index is in.
+  Future<bool> has(String text, TargetLanguage language) async =>
+      await _index.resolve(text, language) != null;
+
   /// Lets a recording start after an await. Call it from the tap itself,
   /// before anything is awaited: iPhone Safari allows sound only there.
   void unlock() {
