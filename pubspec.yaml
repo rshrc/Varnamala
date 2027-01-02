@@ -1,5 +1,5 @@
 name: words625
-version: 0.8.2+2
+version: 0.9.0+3
 publish_to: none
 environment:
   sdk: ">=3.14.0 <4.0.0"
@@ -20,7 +20,6 @@ dependencies:
   firebase_auth: any
   firebase_core: any
   firebase_crashlytics: any
-  flame: ^1.38.2
   rive: ^0.14.11
   flutter:
     sdk: flutter
@@ -59,7 +58,6 @@ dev_dependencies:
   flutter_gen: ^5.15.0
   flutter_gen_runner: ^5.15.0
   flutter_launcher_icons: any
-  flame_test: any
   flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
@@ -120,7 +118,9 @@ flutter:
     - assets/courses/spanish/
     - assets/courses/italian/
     - assets/courses/german/
+    - assets/courses/french/
     - assets/courses/navajo/
+    - assets/courses/cherokee/
     - assets/courses/quechua/
     - assets/courses/zulu/
     # Stories, compiled from stories/ by `ruby tool/story_build.rb`
@@ -290,6 +290,72 @@ flutter:
     - assets/stories/simran-in-hyderabad/s1e09/tellings/
     - assets/stories/simran-in-hyderabad/s1e10/
     - assets/stories/simran-in-hyderabad/s1e10/tellings/
+    - assets/stories/kabir-in-guwahati/
+    - assets/stories/kabir-in-guwahati/s1e01/
+    - assets/stories/kabir-in-guwahati/s1e01/tellings/
+    - assets/stories/kabir-in-guwahati/s1e02/
+    - assets/stories/kabir-in-guwahati/s1e02/tellings/
+    - assets/stories/kabir-in-guwahati/s1e03/
+    - assets/stories/kabir-in-guwahati/s1e03/tellings/
+    - assets/stories/kabir-in-guwahati/s1e04/
+    - assets/stories/kabir-in-guwahati/s1e04/tellings/
+    - assets/stories/kabir-in-guwahati/s1e05/
+    - assets/stories/kabir-in-guwahati/s1e05/tellings/
+    - assets/stories/maya-in-kathmandu/
+    - assets/stories/maya-in-kathmandu/s1e01/
+    - assets/stories/maya-in-kathmandu/s1e01/tellings/
+    - assets/stories/maya-in-kathmandu/s1e02/
+    - assets/stories/maya-in-kathmandu/s1e02/tellings/
+    - assets/stories/maya-in-kathmandu/s1e03/
+    - assets/stories/maya-in-kathmandu/s1e03/tellings/
+    - assets/stories/maya-in-kathmandu/s1e04/
+    - assets/stories/maya-in-kathmandu/s1e04/tellings/
+    - assets/stories/maya-in-kathmandu/s1e05/
+    - assets/stories/maya-in-kathmandu/s1e05/tellings/
+    - assets/stories/ek-lafz-roz/
+    - assets/stories/ek-lafz-roz/s1e01/
+    - assets/stories/ek-lafz-roz/s1e01/tellings/
+    - assets/stories/ek-lafz-roz/s1e02/
+    - assets/stories/ek-lafz-roz/s1e02/tellings/
+    - assets/stories/ek-lafz-roz/s1e03/
+    - assets/stories/ek-lafz-roz/s1e03/tellings/
+    - assets/stories/ek-lafz-roz/s1e04/
+    - assets/stories/ek-lafz-roz/s1e04/tellings/
+    - assets/stories/ek-lafz-roz/s1e05/
+    - assets/stories/ek-lafz-roz/s1e05/tellings/
+    - assets/stories/arjun-en-cdmx/
+    - assets/stories/arjun-en-cdmx/s1e01/
+    - assets/stories/arjun-en-cdmx/s1e01/tellings/
+    - assets/stories/arjun-en-cdmx/s1e02/
+    - assets/stories/arjun-en-cdmx/s1e02/tellings/
+    - assets/stories/arjun-en-cdmx/s1e03/
+    - assets/stories/arjun-en-cdmx/s1e03/tellings/
+    - assets/stories/arjun-en-cdmx/s1e04/
+    - assets/stories/arjun-en-cdmx/s1e04/tellings/
+    - assets/stories/arjun-en-cdmx/s1e05/
+    - assets/stories/arjun-en-cdmx/s1e05/tellings/
+    - assets/stories/anu-in-hamburg/
+    - assets/stories/anu-in-hamburg/s1e01/
+    - assets/stories/anu-in-hamburg/s1e01/tellings/
+    - assets/stories/anu-in-hamburg/s1e02/
+    - assets/stories/anu-in-hamburg/s1e02/tellings/
+    - assets/stories/anu-in-hamburg/s1e03/
+    - assets/stories/anu-in-hamburg/s1e03/tellings/
+    - assets/stories/anu-in-hamburg/s1e04/
+    - assets/stories/anu-in-hamburg/s1e04/tellings/
+    - assets/stories/anu-in-hamburg/s1e05/
+    - assets/stories/anu-in-hamburg/s1e05/tellings/
+    - assets/stories/rohan-a-napoli/
+    - assets/stories/rohan-a-napoli/s1e01/
+    - assets/stories/rohan-a-napoli/s1e01/tellings/
+    - assets/stories/rohan-a-napoli/s1e02/
+    - assets/stories/rohan-a-napoli/s1e02/tellings/
+    - assets/stories/rohan-a-napoli/s1e03/
+    - assets/stories/rohan-a-napoli/s1e03/tellings/
+    - assets/stories/rohan-a-napoli/s1e04/
+    - assets/stories/rohan-a-napoli/s1e04/tellings/
+    - assets/stories/rohan-a-napoli/s1e05/
+    - assets/stories/rohan-a-napoli/s1e05/tellings/
 flutter_launcher_icons:
   # After generation, run flutter test tool/export_maya_icons.dart for
   # transparent web and Android foregrounds from the Rive source.
